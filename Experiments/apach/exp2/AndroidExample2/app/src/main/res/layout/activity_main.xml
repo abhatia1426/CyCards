@@ -5,7 +5,9 @@
     tools:context=".MainActivity"
     android:layout_height="match_parent"
     android:layout_width="match_parent"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    android:background="#D6EAF8">
+
 
     <TextView
         android:id="@+id/main_msg_txt"
@@ -15,7 +17,7 @@
         android:layout_gravity="center"
         android:layout_marginTop="200dp"
         android:textSize="30dp"
-        android:textColor="#3F51B5">
+        android:textColor="#1C5D99">
     </TextView>
 
     <Button
@@ -24,9 +26,11 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="100dp"
         android:layout_gravity="center"
-        android:text="To the Counter Activity"
+        android:text="Generate a Number"
         android:textSize="20sp"
-        android:textColor="#ffffff">
+        android:textColor="#A6CFD5"
+        android:backgroundTint="#1C5D99">
+
     </Button>
 
 </androidx.appcompat.widget.LinearLayoutCompat>
