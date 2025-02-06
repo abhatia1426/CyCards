@@ -5,7 +5,8 @@
     tools:context=".MainActivity"
     android:layout_height="match_parent"
     android:layout_width="match_parent"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    android:background="#BC8DA7">
 
     <TextView
         android:id="@+id/main_msg_txt"
@@ -14,8 +15,11 @@
         android:layout_gravity="center"
         android:layout_marginTop="100dp"
         android:layout_marginBottom="50dp"
-        android:textSize="50dp"
-        android:textColor="#000000" >
+        android:textSize="80dp"
+        android:textColor="#89BD9E"
+        android:background="#2A4849"
+        android:textStyle="italic"
+    >
     </TextView>
 
 </androidx.appcompat.widget.LinearLayoutCompat>

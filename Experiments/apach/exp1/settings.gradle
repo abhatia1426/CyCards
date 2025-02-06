@@ -1,2 +1,0 @@
-project(':app').projectDir = new File(rootDir, 'tutorials-android_unit1_1_helloworld/AndroidExample/app/')
-include ':app'
