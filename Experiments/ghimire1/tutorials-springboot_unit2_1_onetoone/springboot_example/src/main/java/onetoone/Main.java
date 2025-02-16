@@ -39,10 +39,12 @@ class Main {
             Person Person3 = new Person("Sam", "samemail@somemail.com");
             Laptop laptop1 = new Laptop( 2.5, 4, 8, "Lenovo", 300);
             Laptop laptop2 = new Laptop( 4.1, 8, 16, "Hp", 800);
-            Laptop laptop3 = new Laptop( 3.5, 32, 32, "Dell", 2300);  
+            Laptop laptop3 = new Laptop( 3.5, 32, 32, "Dell", 2300);
+            Laptop laptop4 = new Laptop( 4.7, 64, 64, "Huawei", 3000);
+
             Person1.setLaptop(laptop1);
             Person2.setLaptop(laptop2);
-            Person3.setLaptop(laptop3);            
+            Person3.setLaptop(laptop4);
             PersonRepository.save(Person1);
             PersonRepository.save(Person2);
             PersonRepository.save(Person3);
