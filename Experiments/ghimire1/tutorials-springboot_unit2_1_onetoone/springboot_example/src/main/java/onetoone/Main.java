@@ -36,7 +36,7 @@ class Main {
         return args -> {
             Person Person1 = new Person("John", "john@somemail.com");
             Person Person2 = new Person("Jane", "jane@somemail.com");
-            Person Person3 = new Person("Justin", "justin@somemail.com");
+            Person Person3 = new Person("Sam", "samemail@somemail.com");
             Laptop laptop1 = new Laptop( 2.5, 4, 8, "Lenovo", 300);
             Laptop laptop2 = new Laptop( 4.1, 8, 16, "Hp", 800);
             Laptop laptop3 = new Laptop( 3.5, 32, 32, "Dell", 2300);  
