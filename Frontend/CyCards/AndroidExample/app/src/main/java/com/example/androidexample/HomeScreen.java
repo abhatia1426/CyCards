@@ -20,8 +20,17 @@ public class HomeScreen extends AppCompatActivity {
         setContentView(R.layout.screen_home);
 
         // Initialize UI elements
-        homeText = findViewById(R.id.home_screen_text);
+        homeText = findViewById(R.id.home_screen_txt);
         usersettingsButton = findViewById(R.id.home_settings_btn);
         createlobbyButton = findViewById(R.id.home_lobby_btn);
+
+        Bundle extras = getIntent().getExtras();
+        if(extras == null) {
+            homeText.setText("Welcome!");
+        }
+        else {
+            homeText.setText("Welcome, " + extras.getString("USERNAME"));
+        }
+
     }
 }
