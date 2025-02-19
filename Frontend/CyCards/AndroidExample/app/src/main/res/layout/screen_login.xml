@@ -5,17 +5,19 @@
     tools:context=".WelcomeScreen"
     android:layout_height="match_parent"
     android:layout_width="match_parent"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    android:background="#043114">
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Login Example"
+        android:text="Login"
+        android:textAppearance="@style/TextAppearance.AppCompat.Menu"
         android:layout_gravity="center"
         android:layout_marginTop="100dp"
         android:layout_marginBottom="150dp"
         android:textSize="30dp"
-        android:textColor="#fc0303">
+        android:textColor="#c8102e">
     </TextView>
 
     <LinearLayout
@@ -28,7 +30,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="username: "
+            android:text="Username: "
             android:textSize="20dp"
             android:textColor="#000000">
         </TextView>
@@ -51,7 +53,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="password: "
+            android:text="Password: "
             android:textSize="20dp"
             android:textColor="#000000">
         </TextView>
@@ -75,22 +77,12 @@
 
         <Button
             android:id="@+id/login_login_btn"
-            android:layout_width="150dp"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginRight="10dp"
+            android:backgroundTint="#c8102e"
             android:text="Login"
             android:textSize="20sp"
-            android:textColor="#ffffff">
-        </Button>
-
-        <Button
-            android:id="@+id/login_signup_btn"
-            android:layout_width="150dp"
-            android:layout_height="wrap_content"
-            android:layout_marginLeft="10dp"
-            android:text="Signup"
-            android:textSize="20sp"
-            android:textColor="#ffffff">
+            android:textColor="#f1be48">
         </Button>
 
     </LinearLayout>
