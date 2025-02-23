@@ -1,4 +1,4 @@
-package onetoone.Users;
+package project.Users;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;

@@ -1,4 +1,4 @@
-package onetoone.Users;
+package project.Users;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
