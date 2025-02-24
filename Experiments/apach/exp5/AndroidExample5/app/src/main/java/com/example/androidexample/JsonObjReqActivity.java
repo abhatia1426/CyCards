@@ -27,6 +27,9 @@ public class JsonObjReqActivity extends AppCompatActivity {
     private TextView tvName, tvEmail, tvPhone;
 
     private static final String URL_JSON_OBJECT = "https://jsonplaceholder.typicode.com/users/1";
+//private static final String URL_JSON_OBJECT = "http://coms-3090-044.class.las.iastate.edu:8080/Persons/1";
+
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
