@@ -27,7 +27,7 @@ public class UserController {
         return userRepository.findAll();
     }
 
-    @GetMapping("/") // Explicitly maps to /api/users/
+    @GetMapping("/")
     public List<User> getAllUsersWithSlash() {
         LOGGER.info("Fetching all users (with slash)");
         return userRepository.findAll();
