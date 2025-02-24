@@ -14,8 +14,10 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
                 .csrf(csrf -> csrf.disable())
+                .headers(headers -> headers
+                        .frameOptions(frameOptions -> frameOptions.disable()))  // Updated syntax
                 .authorizeHttpRequests(auth -> auth
-                        .anyRequest().permitAll() // Temporarily allow all requests
+                        .anyRequest().permitAll()
                 );
         return http.build();
     }
