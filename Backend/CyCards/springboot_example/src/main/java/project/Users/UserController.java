@@ -21,9 +21,27 @@ public class UserController {
     private String success = "{\"message\":\"success\"}";
     private String failure = "{\"message\":\"failure\"}";
 
-    @GetMapping
+    @GetMapping // Maps to /api/users
     public List<User> getAllUsers() {
+        LOGGER.info("Fetching all users (no path)");
         return userRepository.findAll();
+    }
+
+    @GetMapping("/") // Explicitly maps to /api/users/
+    public List<User> getAllUsersWithSlash() {
+        LOGGER.info("Fetching all users (with slash)");
+        return userRepository.findAll();
+    }
+
+    @GetMapping("/{id}")
+    public User getUserById(@PathVariable int id) {
+        LOGGER.info("Fetching user with ID: " + id);
+        User user = userRepository.findById(id);
+        if (user == null) {
+            LOGGER.warning("User with ID " + id + " not found");
+            throw new RuntimeException("User not found");
+        }
+        return user;
     }
 
     @PostMapping("/signup")
@@ -56,10 +74,26 @@ public class UserController {
 
     @PostMapping("/login")
     public String login(@RequestBody User loginRequest) {
+        LOGGER.info("Received login request for username: " + loginRequest.getUsername());
         User user = userRepository.findByUsername(loginRequest.getUsername());
         if (user == null || !passwordEncoder.matches(loginRequest.getPassword(), user.getPassword())) {
+            LOGGER.warning("Login failed for username: " + loginRequest.getUsername());
             return failure;
         }
+        LOGGER.info("Login successful for username: " + loginRequest.getUsername());
+        return success;
+    }
+
+    @DeleteMapping("/{id}")
+    public String deleteUser(@PathVariable int id) {
+        LOGGER.info("Attempting to delete user with ID: " + id);
+        User user = userRepository.findById(id);
+        if (user == null) {
+            LOGGER.warning("User with ID " + id + " not found for deletion");
+            return failure;
+        }
+        userRepository.deleteById(id);
+        LOGGER.info("User with ID " + id + " deleted successfully");
         return success;
     }
 }
