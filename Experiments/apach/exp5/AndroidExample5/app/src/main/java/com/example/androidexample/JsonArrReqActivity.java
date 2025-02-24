@@ -30,10 +30,13 @@ public class JsonArrReqActivity extends AppCompatActivity {
     private ListView listView;
 
     private static final String URL_JSON_ARRAY = "https://jsonplaceholder.typicode.com/users";
+<<<<<<< HEAD
 //private static final String URL_JSON_ARRAY = "http://coms-3090-044.class.las.iastate.edu:8080/Persons";
 
 
 
+=======
+>>>>>>> main
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

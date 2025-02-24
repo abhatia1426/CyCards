@@ -45,10 +45,14 @@ public class StringReqActivity extends AppCompatActivity {
 
     /** Uncomment to use: if sending a [POST] StringRequest */
     /** Use backend: https://git.las.iastate.edu/cs309/tutorials/-/tree/springboot_unit2_1_onetoone */
+<<<<<<< HEAD
 //    public static final String URL_STRING_REQ = "http://10.0.2.2:8080/users";
 
     public static final String URL_STRING_REQ = "http://coms-3090-044.class.las.iastate.edu:8080/Persons";
 
+=======
+    public static final String URL_STRING_REQ = "http://10.0.2.2:8080/users";
+>>>>>>> main
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
