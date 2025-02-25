@@ -24,6 +24,12 @@
             android:name=".LoginScreen"
             android:exported="false" />
         <activity
+            android:name=".EditUserScreen"
+            android:exported="false" />
+        <activity
+            android:name=".EditUserDetailsActivity"
+            android:exported="false" />
+        <activity
             android:name=".WelcomeScreen"
             android:exported="true">
             <intent-filter>

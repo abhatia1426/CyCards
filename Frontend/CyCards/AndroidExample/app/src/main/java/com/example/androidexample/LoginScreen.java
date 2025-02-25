@@ -27,7 +27,7 @@ public class LoginScreen extends AppCompatActivity {
     private Button loginButton;
     private EditText usernameEntered, passwordEntered;
 
-    private String GET_LOGIN = "https://85f4ff33-2f2d-471b-a988-b3de56824e6f.mock.pstmn.io/helloName";
+    private String GET_LOGIN = "https://76b398be-6868-4016-a292-be599b488f05.mock.pstmn.io/users";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
