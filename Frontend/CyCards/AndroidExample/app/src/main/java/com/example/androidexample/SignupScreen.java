@@ -62,7 +62,7 @@ public class SignupScreen extends AppCompatActivity {
                         JSONObject newUser = new JSONObject();
                         newUser.put("USERNAME", username);
                         newUser.put("PASSWORD", password);
-                        makePushRequest(newUser);
+                        makePostRequest(newUser);
                     }
                     catch(JSONException e) {
                         e.printStackTrace();
@@ -79,7 +79,7 @@ public class SignupScreen extends AppCompatActivity {
         });
     }
 
-    private void makePushRequest(JSONObject jsonBody) {
+    private void makePostRequest(JSONObject jsonBody) {
         JsonObjectRequest newUserRequest = new JsonObjectRequest(
                 Request.Method.POST,
                 Signup_Url,
