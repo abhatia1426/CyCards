@@ -33,14 +33,6 @@
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter-web</artifactId>
     </dependency>
-    
-    <!-- The H2 database dependency -->
-    <dependency>
-        <groupId>com.h2database</groupId>
-        <artifactId>h2</artifactId>
-        <scope>runtime</scope>
-        <version>2.3.232</version>
-    </dependency>
 
     <!-- The ORM JPA specs/hibernate impl -->
     <dependency>
@@ -62,7 +54,7 @@
     <dependency>
       <groupId>mysql</groupId>
       <artifactId>mysql-connector-java</artifactId>
-      <version >8.0.33</version>
+      <version>8.0.33</version>
     </dependency>
 
 
