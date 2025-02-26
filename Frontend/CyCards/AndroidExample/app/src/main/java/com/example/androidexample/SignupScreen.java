@@ -28,6 +28,7 @@ import java.util.Map;
 
 public class SignupScreen extends AppCompatActivity {
 
+    private EditText emailEditText;
     private EditText usernameEditText;  // define username edittext variable
     private EditText passwordEditText;  // define password edittext variable
     private EditText confirmEditText;   // define confirm edittext variable
@@ -41,6 +42,7 @@ public class SignupScreen extends AppCompatActivity {
         setContentView(R.layout.screen_signup);
 
         /* initialize UI elements */
+        emailEditText = findViewById(R.id.signup_email_edt);
         usernameEditText = findViewById(R.id.signup_username_edt);  // link to username edtext in the Signup activity XML
         passwordEditText = findViewById(R.id.signup_password_edt);  // link to password edtext in the Signup activity XML
         confirmEditText = findViewById(R.id.signup_confirm_edt);    // link to confirm edtext in the Signup activity XML
@@ -52,6 +54,7 @@ public class SignupScreen extends AppCompatActivity {
             public void onClick(View v) {
 
                 /* grab strings from user inputs */
+                String email = emailEditText.getText().toString();
                 String username = usernameEditText.getText().toString();
                 String password = passwordEditText.getText().toString();
                 String confirm = confirmEditText.getText().toString();
@@ -60,17 +63,14 @@ public class SignupScreen extends AppCompatActivity {
                     Toast.makeText(getApplicationContext(), "Signing up", Toast.LENGTH_LONG).show();
                     try{
                         JSONObject newUser = new JSONObject();
-                        newUser.put("USERNAME", username);
-                        newUser.put("PASSWORD", password);
+                        newUser.put("email", email);
+                        newUser.put("username", username);
+                        newUser.put("password", password);
                         makePostRequest(newUser);
                     }
                     catch(JSONException e) {
                         e.printStackTrace();
                     }
-                    Intent intent = new Intent(SignupScreen.this, HomeScreen.class);
-                    intent.putExtra("USERNAME", username);  // key-value to pass to the MainActivity
-                    intent.putExtra("PASSWORD", password);  // key-value to pass to the MainActivity
-                    startActivity(intent);  // go to Home Screen with the key-value data
                 }
                 else {
                     Toast.makeText(getApplicationContext(), "Password doesn't match", Toast.LENGTH_LONG).show();
@@ -88,12 +88,14 @@ public class SignupScreen extends AppCompatActivity {
                     @Override
                     public void onResponse(JSONObject response) {
                         try{
-                            String username = response.getString("USERNAME");
-                            String password = response.getString("PASSWORD");
+                            String email = response.getString("email");
+                            String username = response.getString("username");
+                            String password = response.getString("password");
                             Toast.makeText(getApplicationContext(), "Signup successful", Toast.LENGTH_LONG).show();
                             Intent intent = new Intent(SignupScreen.this, HomeScreen.class);
-                            intent.putExtra("USERNAME", username);  // key-value to pass to the MainActivity
-                            intent.putExtra("PASSWORD", password);  // key-value to pass to the MainActivity
+                            intent.putExtra("email", email);
+                            intent.putExtra("username", username);  // key-value to pass to the MainActivity
+                            intent.putExtra("password", password);  // key-value to pass to the MainActivity
                             startActivity(intent);  // go to Home Screen with the key-value data
                         }
                         catch(JSONException e) {
