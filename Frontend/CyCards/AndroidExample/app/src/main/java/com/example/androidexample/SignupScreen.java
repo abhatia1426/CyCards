@@ -92,9 +92,9 @@ public class SignupScreen extends AppCompatActivity {
                     public void onResponse(JSONObject response) {
                         Toast.makeText(getApplicationContext(), "Signup successful", Toast.LENGTH_LONG).show();
                         Intent intent = new Intent(SignupScreen.this, HomeScreen.class);
-                        intent.putExtra("email", email);  // Key-values to pass to the Home Screen
-                        intent.putExtra("username", username);
-                        intent.putExtra("password", password);
+                        intent.putExtra("EMAIL", email);  // Key-values to pass to the Home Screen
+                        intent.putExtra("USERNAME", username);
+                        intent.putExtra("PASSWORD", password);
                         startActivity(intent);  // go to Home Screen with the key-value data
                     }
                 },
