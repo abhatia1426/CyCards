@@ -45,7 +45,9 @@ public class StringReqActivity extends AppCompatActivity {
 
     /** Uncomment to use: if sending a [POST] StringRequest */
     /** Use backend: https://git.las.iastate.edu/cs309/tutorials/-/tree/springboot_unit2_1_onetoone */
-    public static final String URL_STRING_REQ = "http://10.0.2.2:8080/users";
+//    public static final String URL_STRING_REQ = "http://10.0.2.2:8080/users";
+    public static final String URL_STRING_REQ = "https://85f4ff33-2f2d-471b-a988-b3de56824e6f.mock.pstmn.io/helloName";
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
