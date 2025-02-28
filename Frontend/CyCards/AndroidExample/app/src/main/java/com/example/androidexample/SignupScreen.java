@@ -33,8 +33,11 @@ public class SignupScreen extends AppCompatActivity {
     private EditText passwordEditText;  // define password edittext variable
     private EditText confirmEditText;   // define confirm edittext variable
     private Button signupButton;        // define signup button variable
+    private String email;
+    private String username;
+    private String password;
 
-    private static final String Signup_Url = "https://bffb50b0-b279-47f8-b9db-2b43219d56fd.mock.pstmn.io/signup";
+    private static final String Signup_Url = "https://31830d77-a633-4131-b0d4-a37f707edc94.mock.pstmn.io/Signup";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -54,9 +57,9 @@ public class SignupScreen extends AppCompatActivity {
             public void onClick(View v) {
 
                 /* grab strings from user inputs */
-                String email = emailEditText.getText().toString();
-                String username = usernameEditText.getText().toString();
-                String password = passwordEditText.getText().toString();
+                email = emailEditText.getText().toString();
+                username = usernameEditText.getText().toString();
+                password = passwordEditText.getText().toString();
                 String confirm = confirmEditText.getText().toString();
 
                 if (password.equals(confirm)){
@@ -87,28 +90,38 @@ public class SignupScreen extends AppCompatActivity {
                 new Response.Listener<JSONObject>() {
                     @Override
                     public void onResponse(JSONObject response) {
-                        try{
-                            String email = response.getString("email");
-                            String username = response.getString("username");
-                            String password = response.getString("password");
-                            Toast.makeText(getApplicationContext(), "Signup successful", Toast.LENGTH_LONG).show();
-                            Intent intent = new Intent(SignupScreen.this, HomeScreen.class);
-                            intent.putExtra("email", email);
-                            intent.putExtra("username", username);  // key-value to pass to the MainActivity
-                            intent.putExtra("password", password);  // key-value to pass to the MainActivity
-                            startActivity(intent);  // go to Home Screen with the key-value data
-                        }
-                        catch(JSONException e) {
-                            e.printStackTrace();
-                        }
-
+                        Toast.makeText(getApplicationContext(), "Signup successful", Toast.LENGTH_LONG).show();
+                        Intent intent = new Intent(SignupScreen.this, HomeScreen.class);
+                        intent.putExtra("email", email);  // Key-values to pass to the Home Screen
+                        intent.putExtra("username", username);
+                        intent.putExtra("password", password);
+                        startActivity(intent);  // go to Home Screen with the key-value data
                     }
                 },
                 new Response.ErrorListener() {
                     @Override
                     public void onErrorResponse(VolleyError error) {
+                        error.printStackTrace();
                         Toast.makeText(getApplicationContext(), "Signup error, try again", Toast.LENGTH_LONG).show();
                     }
-                });
+                })
+        {
+            @Override
+            public Map<String, String> getHeaders() throws AuthFailureError {
+                HashMap<String, String> headers = new HashMap<String, String>();
+                headers.put("Content-Type", "application/json");
+                return headers;
+            }
+
+            @Override
+            public Map<String, String> getParams() {
+                HashMap<String, String> params = new HashMap<String, String>();
+                params.put("email", email);
+                params.put("username", username);
+                params.put("password", password);
+                return params;
+            }
+        };
+        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(newUserRequest);
     }
 }
