@@ -3,6 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools">
     <uses-permission android:name="android.permission.INTERNET"/>
 
+
     <application
         android:usesCleartextTraffic="true"
         android:allowBackup="true"
@@ -22,6 +23,12 @@
             android:exported="false" />
         <activity
             android:name=".LoginScreen"
+            android:exported="false" />
+        <activity
+            android:name=".EditUserScreen"
+            android:exported="false" />
+        <activity
+            android:name=".EditUserDetailsActivity"
             android:exported="false" />
         <activity
             android:name=".WelcomeScreen"
