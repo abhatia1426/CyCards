@@ -84,6 +84,28 @@ public class UserController {
         return success;
     }
 
+    @PutMapping("/{id}")
+    public String updateUser(@PathVariable int id, @RequestBody User updatedUser){
+        LOGGER.info("Attempting to update user with ID: " + id);
+        User user = userRepository.findById(id);
+        if(user == null){
+            LOGGER.warning ("User with Id " + id + " not found for update");
+            return failure;
+        }
+        if(updatedUser.getUsername() != null){
+            user.setUsername(updatedUser.getUsername());
+        }
+        if(updatedUser.getEmail() != null){
+            user.setEmail(updatedUser.getEmail());
+        }
+        if(updatedUser.getPassword() != null){
+            user.setPassword(passwordEncoder.encode(updatedUser.getPassword()));
+        }
+        userRepository.save(user);
+        LOGGER.info("User with ID " + id + " updated successfully");
+        return success;
+    }
+
     @DeleteMapping("/{id}")
     public String deleteUser(@PathVariable int id) {
         LOGGER.info("Attempting to delete user with ID: " + id);
