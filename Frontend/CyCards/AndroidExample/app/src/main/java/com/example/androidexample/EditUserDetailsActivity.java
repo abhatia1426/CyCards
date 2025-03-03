@@ -69,10 +69,6 @@ public class EditUserDetailsActivity extends AppCompatActivity {
     }
 
 
-
-
-
-
     private void saveChanges() {
         String updatedUsername = usernameEdit.getText().toString();
         String updatedEmail = emailEdit.getText().toString();
