@@ -32,7 +32,7 @@
             android:layout_height="wrap_content"
             android:layout_marginLeft="10dp"
             android:backgroundTint="#c8102e"
-            android:text="PLAY"
+            android:text="Join a Game"
             android:textSize="20sp"
             android:textColor="#f1be48" />
 
