@@ -37,6 +37,9 @@
             android:name=".LobbyRoomScreen"
             android:exported="false" />
         <activity
+            android:name=".GameScreen"
+            android:exported="false" />
+        <activity
             android:name=".WelcomeScreen"
             android:exported="true">
             <intent-filter>
