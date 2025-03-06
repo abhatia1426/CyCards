@@ -344,7 +344,7 @@ public class GameScreen extends AppCompatActivity {
                     Log.d("API_RESPONSE", "DELETE Response: " + response);
                     Toast.makeText(GameScreen.this, "Card ID " + cardId + " deleted!", Toast.LENGTH_SHORT).show();
 
-                    // ✅ Delay refresh to allow server to process the deletion
+                    // Delay refresh to allow server to process the deletion
                     new android.os.Handler().postDelayed(this::fetchCards, 1000);
                 },
                 error -> {
@@ -389,7 +389,7 @@ public class GameScreen extends AppCompatActivity {
     }
 
     /**
-     * ✅ Fetch all possible UNO cards and add a random one to the deck
+     * Fetch all possible UNO cards and add a random one to the deck
      */
     private void addRandomCard() {
         Log.d("API_REQUEST", "GET " + ALL_CARDS_URL + " (Fetching all possible cards)");
@@ -426,7 +426,7 @@ public class GameScreen extends AppCompatActivity {
     }
 
     /**
-     * ✅ Adds the selected card to the deck
+     * Adds the selected card to the deck
      */
     private void postCardToDeck(JSONObject cardJson) {
         Log.d("API_REQUEST", "POST " + POST_CARDS_URL + " Body: " + cardJson.toString());
@@ -472,7 +472,7 @@ public class GameScreen extends AppCompatActivity {
     }
 
     /**
-     * ✅ Simulates drawing a card from the deck (always from the top)
+     * Simulates drawing a card from the deck (always from the top)
      */
     private void drawCard() {
         if (deckArray == null || deckArray.length() == 0) {
@@ -501,7 +501,7 @@ public class GameScreen extends AppCompatActivity {
     }
 
     /**
-     * ✅ DELETE: Removes a card from the deck
+     * DELETE: Removes a card from the deck
      */
     private void removeCard(int cardId) {
         String url = DELETE_CARDS_URL + cardId;
@@ -512,7 +512,7 @@ public class GameScreen extends AppCompatActivity {
                 response -> {
                     Log.d("API_RESPONSE", "DELETE Response: " + response);
                     Toast.makeText(GameScreen.this, "Card removed from deck!", Toast.LENGTH_SHORT).show();
-                    fetchCards(); // ✅ Refresh the deck after deletion
+                    fetchCards(); // Refresh the deck after deletion
                 },
                 error -> {
                     Log.e("API_ERROR", "DELETE Error: " + error.toString());
@@ -523,7 +523,7 @@ public class GameScreen extends AppCompatActivity {
     }
 
     /**
-     * ✅ Formats a card's details into a readable string
+     * Formats a card's details into a readable string
      */
     private String formatCardText(JSONObject card) throws JSONException {
         String type = card.getString("type");
