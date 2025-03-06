@@ -32,9 +32,9 @@ public class EditUserScreen extends AppCompatActivity {
     private RecyclerView recyclerView;
     private UserAdapter userAdapter;
     private List<User> userList = new ArrayList<>();
-    private static final String URL = "https://76b398be-6868-4016-a292-be599b488f05.mock.pstmn.io/users";
+//    private static final String URL = "https://76b398be-6868-4016-a292-be599b488f05.mock.pstmn.io/users";
 
-  //  private static final String URL = "http://coms-3090-044.class.las.iastate.edu:8080/api/users"; // Update this with the correct API
+    private static final String URL = "http://coms-3090-044.class.las.iastate.edu:8080/api/users"; // Update this with the correct API
 
 
 
