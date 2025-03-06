@@ -31,6 +31,18 @@
             android:name=".EditUserDetailsActivity"
             android:exported="false" />
         <activity
+            android:name=".LobbyScreen"
+            android:exported="false" />
+        <activity
+            android:name=".LobbyRoomScreen"
+            android:exported="false" />
+        <activity
+            android:name=".GameScreen"
+            android:exported="false" />
+        <activity
+            android:name=".AddCardActivity"
+            android:exported="false" />
+        <activity
             android:name=".WelcomeScreen"
             android:exported="true">
             <intent-filter>

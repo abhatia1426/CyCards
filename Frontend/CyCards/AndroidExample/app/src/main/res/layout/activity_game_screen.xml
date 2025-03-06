@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:context=".GameScreen"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+
+
+
+
+
+    <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="16dp"
+        android:background="#008000">
+
+
+        <Button
+            android:id="@+id/deleteTopCardButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Delete Top Card" />
+
+        <Button
+            android:id="@+id/addCardButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Add Card" />
+
+        <Button
+            android:id="@+id/editCardButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Edit Card" />
+
+
+
+
+
+
+        <!--        &lt;!&ndash; Last Drawn Card &ndash;&gt;-->
+        <TextView
+            android:id="@+id/lastDrawnCardText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Last Drawn: None"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="20dp" />
+
+<!--        &lt;!&ndash; UNO Deck (Clickable) &ndash;&gt;-->
+        <ImageView
+            android:id="@+id/deckImageView"
+            android:layout_width="200dp"
+            android:layout_height="300dp"
+            android:src="@drawable/uno_back"
+            android:contentDescription="UNO Deck"
+            android:scaleType="fitCenter"
+            android:clickable="true"
+            android:focusable="true"/>
+
+        <Button
+            android:id="@+id/deleteCardByIdButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Delete Card by ID" />
+
+
+        <!--        <Button-->
+<!--            android:id="@+id/postCardButton"-->
+<!--            android:layout_width="wrap_content"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:text="Add Card"-->
+<!--            android:layout_marginTop="20dp"/>-->
+
+<!--        <Button-->
+<!--            android:id="@+id/putCardButton"-->
+<!--            android:layout_width="wrap_content"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:text="Update Card"-->
+<!--            android:layout_marginTop="10dp"/>-->
+
+
+
+
+
+
+    </LinearLayout>
+
+
+
+
+
+
+
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>
