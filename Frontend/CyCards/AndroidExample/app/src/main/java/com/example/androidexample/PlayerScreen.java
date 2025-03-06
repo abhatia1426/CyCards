@@ -88,9 +88,16 @@ public class PlayerScreen extends AppCompatActivity {
         statusUpdate.setOnClickListener(v -> updateHands());
 
         p1Hand = findViewById(R.id.p1Hand_txt);
+        p1Hand.setText(player1Hand.toString());
+
         p2Hand = findViewById(R.id.p2Hand_txt);
+        p2Hand.setText(player2Hand.toString());
+
         p3Hand = findViewById(R.id.p3Hand_txt);
+        p3Hand.setText(player3Hand.toString());
+
         p4Hand = findViewById(R.id.p4Hand_txt);
+        p4Hand.setText(player4Hand.toString());
 
         queue = Volley.newRequestQueue(this);
         updateHands();
@@ -113,18 +120,18 @@ public class PlayerScreen extends AppCompatActivity {
                         try {
                             for (int i = 0; i < response.length(); i++) {
                                 JSONObject card = response.getJSONObject(i);
-                                String id = card.getString("id");
+                                String user = card.getString("userNumber");
 
-                                if (id.equals("1")) {
+                                if (user.equals("1")) {
                                     player1Hand.put(card);
                                 }
-                                if (id.equals("2")) {
+                                if (user.equals("2")) {
                                     player2Hand.put(card);
                                 }
-                                if (id.equals("3")) {
+                                if (user.equals("3")) {
                                     player3Hand.put(card);
                                 }
-                                if (id.equals("4")) {
+                                if (user.equals("4")) {
                                     player4Hand.put(card);
                                 }
                             }
@@ -325,7 +332,7 @@ public class PlayerScreen extends AppCompatActivity {
             newCard.put("type", type);
             newCard.put("color", color.isEmpty() ? JSONObject.NULL : color);
             newCard.put("value", value);
-            newCard.put("id", id);
+            newCard.put("userNumber", id);
 
             JsonObjectRequest postRequest = new JsonObjectRequest(Request.Method.POST,
                     BASE_URL,
