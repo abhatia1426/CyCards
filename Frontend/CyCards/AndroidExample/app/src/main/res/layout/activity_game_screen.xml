@@ -27,6 +27,13 @@
             android:text="Delete Top Card" />
 
         <Button
+            android:id="@+id/deleteCardByIdButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Delete Card by ID" />
+
+
+        <Button
             android:id="@+id/addCardButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -64,29 +71,6 @@
             android:scaleType="fitCenter"
             android:clickable="true"
             android:focusable="true"/>
-
-        <Button
-            android:id="@+id/deleteCardByIdButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Delete Card by ID" />
-
-
-        <!--        <Button-->
-<!--            android:id="@+id/postCardButton"-->
-<!--            android:layout_width="wrap_content"-->
-<!--            android:layout_height="wrap_content"-->
-<!--            android:text="Add Card"-->
-<!--            android:layout_marginTop="20dp"/>-->
-
-<!--        <Button-->
-<!--            android:id="@+id/putCardButton"-->
-<!--            android:layout_width="wrap_content"-->
-<!--            android:layout_height="wrap_content"-->
-<!--            android:text="Update Card"-->
-<!--            android:layout_marginTop="10dp"/>-->
-
-
 
 
 

@@ -33,22 +33,19 @@ import java.util.Random;
 
 public class GameScreen extends AppCompatActivity {
    // private static final String BASE_URL = "https://7fad051b-773b-44eb-bd4a-bf11af50f95d.mock.pstmn.io";
-   private static final String BASE_URL = "http://coms-3090-044.class.las.iastate.edu:8080/api/cards";
+   private static final String CARDS_URL = "http://coms-3090-044.class.las.iastate.edu:8080/api/cards";
 
    // /create-deck
-    private static final String GET_CARDS_URL = BASE_URL;
-    private static final String POST_CARDS_URL = BASE_URL;
-    private static final String PUT_CARDS_URL = BASE_URL;
-    private static final String DELETE_CARDS_URL = BASE_URL + "/";
-    private static final String ALL_CARDS_URL = BASE_URL + "/"; // Fetch all possible UNO cards
+//    private static final String GET_CARDS_URL = BASE_URL;
+//    private static final String POST_CARDS_URL = BASE_URL;
+//    private static final String PUT_CARDS_URL = BASE_URL;
+    private static final String DELETE_CARDS_URL = CARDS_URL + "/";
+    private static final String ALL_CARDS_URL = CARDS_URL + "/"; // Fetch all possible UNO cards
 
     private ImageView deckImageView;
     private TextView lastDrawnCardText;
     private JSONArray deckArray;
     private RequestQueue queue;
-    private Button postCardButton, putCardButton;
-
-
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -59,8 +56,6 @@ public class GameScreen extends AppCompatActivity {
         lastDrawnCardText = findViewById(R.id.lastDrawnCardText);
 
         Button deleteCardByIdButton = findViewById(R.id.deleteCardByIdButton);
-
-
         deleteCardByIdButton.setOnClickListener(v -> showDeleteCardDialog());
 
         Button addCardButton = findViewById(R.id.addCardButton);
@@ -80,8 +75,6 @@ public class GameScreen extends AppCompatActivity {
 
 
     }
-
-
 
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
@@ -105,205 +98,32 @@ public class GameScreen extends AppCompatActivity {
 
 
 
-    private void showEditCardDialog() {
-        AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        builder.setTitle("Enter Card ID to Edit");
+    /**
+     *  GET: Fetches the deck of UNO cards from the API
+     */
+    private void fetchCards() {
+        Log.d("API_REQUEST", "GET " + CARDS_URL);
 
-        // Input field for card ID
-        final EditText input = new EditText(this);
-        input.setInputType(InputType.TYPE_CLASS_NUMBER);
-        input.setHint("Enter Card ID");
-        builder.setView(input);
-
-        builder.setPositiveButton("Next", (dialog, which) -> {
-            String cardIdStr = input.getText().toString().trim();
-            if (!cardIdStr.isEmpty()) {
-                try {
-                    int cardId = Integer.parseInt(cardIdStr);
-                    fetchCardById(cardId);
-                } catch (NumberFormatException e) {
-                    Toast.makeText(GameScreen.this, "Invalid ID!", Toast.LENGTH_SHORT).show();
-                }
-            } else {
-                Toast.makeText(GameScreen.this, "ID cannot be empty!", Toast.LENGTH_SHORT).show();
-            }
-        });
-
-        builder.setNegativeButton("Cancel", (dialog, which) -> dialog.dismiss());
-        builder.show();
-    }
-
-    private void fetchCardById(int cardId) {
-        String url = GET_CARDS_URL + "/" + cardId;
-
-        Log.d("API_REQUEST", "GET " + url);
-
-        JsonObjectRequest getRequest = new JsonObjectRequest(Request.Method.GET, url, null,
+        JsonArrayRequest jsonArrayRequest = new JsonArrayRequest(
+                Request.Method.GET, CARDS_URL, null,
                 response -> {
-                    Log.d("API_RESPONSE", "GET Card Response: " + response.toString());
-                    showUpdateCardDialog(cardId, response);
+                    deckArray = response;
+                    Log.d("API_RESPONSE", "Updated Deck After Fetch: " + deckArray.toString());
+
+                    if (deckArray.length() == 0) {
+                        Log.w("GAME_LOGIC", "Deck is empty after fetch!");
+                        Toast.makeText(GameScreen.this, "Deck is empty!", Toast.LENGTH_SHORT).show();
+                    }
                 },
                 error -> {
-                    Log.e("API_ERROR", "GET Card Error: " + error.toString());
-                    Toast.makeText(GameScreen.this, "Card ID not found!", Toast.LENGTH_SHORT).show();
+                    Log.e("API_ERROR", "GET Error: " + error.toString());
+                    Toast.makeText(GameScreen.this, "Error loading deck!", Toast.LENGTH_SHORT).show();
                 });
 
-        queue.add(getRequest);
+        queue.add(jsonArrayRequest);
     }
 
-    private void showUpdateCardDialog(int cardId, JSONObject cardDetails) {
-        AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        builder.setTitle("Edit Card ID: " + cardId);
-
-        LinearLayout layout = new LinearLayout(this);
-        layout.setOrientation(LinearLayout.VERTICAL);
-
-        // Extract current card values
-        String currentType = cardDetails.optString("type", "");
-        String currentColor = cardDetails.optString("color", "");
-        String currentValue = cardDetails.optString("value", "");
-
-        // Type input
-        final EditText typeInput = new EditText(this);
-        typeInput.setHint("Type (NUMBER, SPECIAL, WILD)");
-        typeInput.setText(currentType);
-        layout.addView(typeInput);
-
-        // Color input
-        final EditText colorInput = new EditText(this);
-        colorInput.setHint("Color (RED, YELLOW, GREEN, BLUE or empty for WILD)");
-        colorInput.setText(currentColor);
-        layout.addView(colorInput);
-
-        // Value input
-        final EditText valueInput = new EditText(this);
-        valueInput.setHint("Value (0-9, SKIP, REVERSE, DRAW_TWO, WILD, WILD_DRAW_FOUR)");
-        valueInput.setText(currentValue);
-        layout.addView(valueInput);
-
-        builder.setView(layout);
-
-        builder.setPositiveButton("Update", (dialog, which) -> {
-            String newType = typeInput.getText().toString().trim().toUpperCase();
-            String newColor = colorInput.getText().toString().trim().toUpperCase();
-            String newValue = valueInput.getText().toString().trim().toUpperCase();
-
-            if (validateCardInput(newType, newColor, newValue)) {
-                updateCard(cardId, newType, newColor, newValue);
-            } else {
-                Toast.makeText(GameScreen.this, "Invalid card input!", Toast.LENGTH_SHORT).show();
-            }
-        });
-
-        builder.setNegativeButton("Cancel", (dialog, which) -> dialog.dismiss());
-        builder.show();
-    }
-
-
-
-
-
-
-
-
-
-    private void showAddCardDialog() {
-        AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        builder.setTitle("Add a New Card");
-
-        // Create a layout for the input fields
-        LinearLayout layout = new LinearLayout(this);
-        layout.setOrientation(LinearLayout.VERTICAL);
-
-        // Type input
-        final EditText typeInput = new EditText(this);
-        typeInput.setHint("Type (NUMBER, SPECIAL, WILD)");
-        layout.addView(typeInput);
-
-        // Color input
-        final EditText colorInput = new EditText(this);
-        colorInput.setHint("Color (RED, YELLOW, GREEN, BLUE or empty for WILD)");
-        layout.addView(colorInput);
-
-        // Value input
-        final EditText valueInput = new EditText(this);
-        valueInput.setHint("Value (0-9, SKIP, REVERSE, DRAW_TWO, WILD, WILD_DRAW_FOUR)");
-        layout.addView(valueInput);
-
-        builder.setView(layout);
-
-        builder.setPositiveButton("Add", (dialog, which) -> {
-            String type = typeInput.getText().toString().trim().toUpperCase();
-            String color = colorInput.getText().toString().trim().toUpperCase();
-            String value = valueInput.getText().toString().trim().toUpperCase();
-
-            if (validateCardInput(type, color, value)) {
-                addCardToDeck(type, color, value);
-            } else {
-                Toast.makeText(GameScreen.this, "Invalid card input!", Toast.LENGTH_SHORT).show();
-            }
-        });
-
-        builder.setNegativeButton("Cancel", (dialog, which) -> dialog.dismiss());
-        builder.show();
-    }
-
-    private boolean validateCardInput(String type, String color, String value) {
-        String[] validTypes = {"NUMBER", "SPECIAL", "WILD"};
-        String[] validColors = {"RED", "YELLOW", "GREEN", "BLUE", ""}; // Empty for wild cards
-        String[] validSpecialValues = {"SKIP", "REVERSE", "DRAW_TWO"};
-        String[] validWildValues = {"WILD", "WILD_DRAW_FOUR"};
-
-        if (!Arrays.asList(validTypes).contains(type)) return false;
-
-        if (type.equals("NUMBER")) {
-            try {
-                int num = Integer.parseInt(value);
-                return num >= 0 && num <= 9 && Arrays.asList(validColors).contains(color);
-            } catch (NumberFormatException e) {
-                return false;
-            }
-        } else if (type.equals("SPECIAL")) {
-            return Arrays.asList(validSpecialValues).contains(value) && Arrays.asList(validColors).contains(color);
-        } else if (type.equals("WILD")) {
-            return Arrays.asList(validWildValues).contains(value) && color.isEmpty();
-        }
-
-        return false;
-    }
-
-    private void addCardToDeck(String type, String color, String value) {
-        try {
-            JSONObject newCard = new JSONObject();
-            newCard.put("type", type);
-            newCard.put("color", color.isEmpty() ? JSONObject.NULL : color);
-            newCard.put("value", value);
-
-            Log.d("API_REQUEST", "POST " + POST_CARDS_URL + " Body: " + newCard.toString());
-
-            JsonObjectRequest postRequest = new JsonObjectRequest(Request.Method.POST, POST_CARDS_URL, newCard,
-                    response -> {
-                        Log.d("API_RESPONSE", "POST Response: " + response.toString());
-                        Toast.makeText(GameScreen.this, "Card added to the deck!", Toast.LENGTH_SHORT).show();
-                        fetchCards(); // Refresh deck
-                    },
-                    error -> {
-                        if (error.networkResponse != null) {
-                            String errorData = new String(error.networkResponse.data);
-                            Log.e("API_ERROR", "POST Error: " + error.toString());
-                            Log.e("API_ERROR", "Error Response: " + errorData);
-                        } else {
-                            Log.e("API_ERROR", "POST Error: No response data (Possibly network issue)");
-                        }
-                        Toast.makeText(GameScreen.this, "Error adding card!", Toast.LENGTH_SHORT).show();
-                    });
-
-            queue.add(postRequest);
-        } catch (JSONException e) {
-            e.printStackTrace();
-            Toast.makeText(GameScreen.this, "Error creating card JSON!", Toast.LENGTH_SHORT).show();
-        }
-    }
+    // DELETE /////////////////////////////
 
 
     private void showDeleteCardDialog() {
@@ -357,11 +177,135 @@ public class GameScreen extends AppCompatActivity {
 
 
 
+    // POST /////////////////////////////
 
+    private void showAddCardDialog() {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setTitle("Add a New Card");
+
+        // Create a layout for the input fields
+        LinearLayout layout = new LinearLayout(this);
+        layout.setOrientation(LinearLayout.VERTICAL);
+
+        // Type input
+        final EditText typeInput = new EditText(this);
+        typeInput.setHint("Type (NUMBER, SPECIAL, WILD)");
+        layout.addView(typeInput);
+
+        // Color input
+        final EditText colorInput = new EditText(this);
+        colorInput.setHint("Color (RED, YELLOW, GREEN, BLUE or empty for WILD)");
+        layout.addView(colorInput);
+
+        // Value input
+        final EditText valueInput = new EditText(this);
+        valueInput.setHint("Value (0-9, SKIP, REVERSE, DRAW_TWO, WILD, WILD_DRAW_FOUR)");
+        layout.addView(valueInput);
+
+        builder.setView(layout);
+
+        builder.setPositiveButton("Add", (dialog, which) -> {
+            String type = typeInput.getText().toString().trim().toUpperCase();
+            String color = colorInput.getText().toString().trim().toUpperCase();
+            String value = valueInput.getText().toString().trim().toUpperCase();
+
+            if (validateCardInput(type, color, value)) {
+                addCardToDeck(type, color, value);
+            } else {
+                Toast.makeText(GameScreen.this, "Invalid card input!", Toast.LENGTH_SHORT).show();
+            }
+        });
+
+        builder.setNegativeButton("Cancel", (dialog, which) -> dialog.dismiss());
+        builder.show();
+    }
+
+    private void addCardToDeck(String type, String color, String value) {
+        try {
+            JSONObject newCard = new JSONObject();
+            newCard.put("type", type);
+            newCard.put("color", color.isEmpty() ? JSONObject.NULL : color);
+            newCard.put("value", value);
+
+            Log.d("API_REQUEST", "POST " + CARDS_URL + " Body: " + newCard.toString());
+
+            JsonObjectRequest postRequest = new JsonObjectRequest(Request.Method.POST, CARDS_URL, newCard,
+                    response -> {
+                        Log.d("API_RESPONSE", "POST Response: " + response.toString());
+                        Toast.makeText(GameScreen.this, "Card added to the deck!", Toast.LENGTH_SHORT).show();
+                        fetchCards(); // Refresh deck
+                    },
+                    error -> {
+                        if (error.networkResponse != null) {
+                            String errorData = new String(error.networkResponse.data);
+                            Log.e("API_ERROR", "POST Error: " + error.toString());
+                            Log.e("API_ERROR", "Error Response: " + errorData);
+                        } else {
+                            Log.e("API_ERROR", "POST Error: No response data (Possibly network issue)");
+                        }
+                        Toast.makeText(GameScreen.this, "Error adding card!", Toast.LENGTH_SHORT).show();
+                    });
+
+            queue.add(postRequest);
+        } catch (JSONException e) {
+            e.printStackTrace();
+            Toast.makeText(GameScreen.this, "Error creating card JSON!", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+
+
+    private void postCardToDeck(JSONObject cardJson) {
+        Log.d("API_REQUEST", "POST " + CARDS_URL + " Body: " + cardJson.toString());
+
+        JsonObjectRequest postRequest = new JsonObjectRequest(Request.Method.POST, CARDS_URL, cardJson,
+                response -> {
+                    Log.d("API_RESPONSE", "POST Response: " + response.toString());
+                    Toast.makeText(GameScreen.this, "Card added to the deck!", Toast.LENGTH_SHORT).show();
+                    fetchCards();
+                },
+                error -> {
+                    Log.e("API_ERROR", "POST Error: " + error.toString());
+                    Toast.makeText(GameScreen.this, "Error adding card!", Toast.LENGTH_SHORT).show();
+                });
+
+        queue.add(postRequest);
+    }
+
+
+    // PUT /////////////////////////////
+
+    private void showEditCardDialog() {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setTitle("Enter Card ID to Edit");
+
+        // Input field for card ID
+        final EditText input = new EditText(this);
+        input.setInputType(InputType.TYPE_CLASS_NUMBER);
+        input.setHint("Enter Card ID");
+        builder.setView(input);
+
+        builder.setPositiveButton("Next", (dialog, which) -> {
+            String cardIdStr = input.getText().toString().trim();
+            if (!cardIdStr.isEmpty()) {
+                try {
+                    int cardId = Integer.parseInt(cardIdStr);
+                    fetchCardById(cardId);
+                } catch (NumberFormatException e) {
+                    Toast.makeText(GameScreen.this, "Invalid ID!", Toast.LENGTH_SHORT).show();
+                }
+            } else {
+                Toast.makeText(GameScreen.this, "ID cannot be empty!", Toast.LENGTH_SHORT).show();
+            }
+        });
+
+        builder.setNegativeButton("Cancel", (dialog, which) -> dialog.dismiss());
+        builder.show();
+    }
 
 
     private void updateCard(int cardId, String newType, String newColor, String newValue) {
-        String url = PUT_CARDS_URL + "/" + cardId;
+        String url = CARDS_URL + "/" + cardId;
 
         JSONObject updatedCard = new JSONObject();
         try {
@@ -388,92 +332,102 @@ public class GameScreen extends AppCompatActivity {
         queue.add(putRequest);
     }
 
-    /**
-     * Fetch all possible UNO cards and add a random one to the deck
-     */
-    private void addRandomCard() {
-        Log.d("API_REQUEST", "GET " + ALL_CARDS_URL + " (Fetching all possible cards)");
 
-        JsonArrayRequest jsonArrayRequest = new JsonArrayRequest(
-                Request.Method.GET, ALL_CARDS_URL, null,
+    private void fetchCardById(int cardId) {
+        String url = CARDS_URL + "/" + cardId;
+
+        Log.d("API_REQUEST", "GET " + url);
+
+        JsonObjectRequest getRequest = new JsonObjectRequest(Request.Method.GET, url, null,
                 response -> {
-                    try {
-                        if (response.length() == 0) {
-                            Toast.makeText(GameScreen.this, "No cards available!", Toast.LENGTH_SHORT).show();
-                            return;
-                        }
-
-                        Random random = new Random();
-                        int randomIndex = random.nextInt(response.length());
-                        JSONObject selectedCard = response.getJSONObject(randomIndex);
-
-                        Log.d("API_RESPONSE", "Random Card Selected: " + selectedCard.toString());
-
-                        postCardToDeck(selectedCard);
-
-                    } catch (JSONException e) {
-                        e.printStackTrace();
-                        Log.e("API_ERROR", "Error selecting random card!", e);
-                        Toast.makeText(GameScreen.this, "Error selecting random card!", Toast.LENGTH_SHORT).show();
-                    }
+                    Log.d("API_RESPONSE", "GET Card Response: " + response.toString());
+                    showUpdateCardDialog(cardId, response);
                 },
                 error -> {
-                    Log.e("API_ERROR", "GET Error (Fetching all possible cards): " + error.toString());
-                    Toast.makeText(GameScreen.this, "Error fetching all cards!", Toast.LENGTH_SHORT).show();
+                    Log.e("API_ERROR", "GET Card Error: " + error.toString());
+                    Toast.makeText(GameScreen.this, "Card ID not found!", Toast.LENGTH_SHORT).show();
                 });
 
-        queue.add(jsonArrayRequest);
-    }
-
-    /**
-     * Adds the selected card to the deck
-     */
-    private void postCardToDeck(JSONObject cardJson) {
-        Log.d("API_REQUEST", "POST " + POST_CARDS_URL + " Body: " + cardJson.toString());
-
-        JsonObjectRequest postRequest = new JsonObjectRequest(Request.Method.POST, POST_CARDS_URL, cardJson,
-                response -> {
-                    Log.d("API_RESPONSE", "POST Response: " + response.toString());
-                    Toast.makeText(GameScreen.this, "Card added to the deck!", Toast.LENGTH_SHORT).show();
-                    fetchCards();
-                },
-                error -> {
-                    Log.e("API_ERROR", "POST Error: " + error.toString());
-                    Toast.makeText(GameScreen.this, "Error adding card!", Toast.LENGTH_SHORT).show();
-                });
-
-        queue.add(postRequest);
+        queue.add(getRequest);
     }
 
 
-    /**
-     *  GET: Fetches the deck of UNO cards from the API
-     */
-    private void fetchCards() {
-        Log.d("API_REQUEST", "GET " + GET_CARDS_URL);
+    private void showUpdateCardDialog(int cardId, JSONObject cardDetails) {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setTitle("Edit Card ID: " + cardId);
 
-        JsonArrayRequest jsonArrayRequest = new JsonArrayRequest(
-                Request.Method.GET, GET_CARDS_URL, null,
-                response -> {
-                    deckArray = response;
-                    Log.d("API_RESPONSE", "Updated Deck After Fetch: " + deckArray.toString());
+        LinearLayout layout = new LinearLayout(this);
+        layout.setOrientation(LinearLayout.VERTICAL);
 
-                    if (deckArray.length() == 0) {
-                        Log.w("GAME_LOGIC", "Deck is empty after fetch!");
-                        Toast.makeText(GameScreen.this, "Deck is empty!", Toast.LENGTH_SHORT).show();
-                    }
-                },
-                error -> {
-                    Log.e("API_ERROR", "GET Error: " + error.toString());
-                    Toast.makeText(GameScreen.this, "Error loading deck!", Toast.LENGTH_SHORT).show();
-                });
+        // Extract current card values
+        String currentType = cardDetails.optString("type", "");
+        String currentColor = cardDetails.optString("color", "");
+        String currentValue = cardDetails.optString("value", "");
 
-        queue.add(jsonArrayRequest);
+        // Type input
+        final EditText typeInput = new EditText(this);
+        typeInput.setHint("Type (NUMBER, SPECIAL, WILD)");
+        typeInput.setText(currentType);
+        layout.addView(typeInput);
+
+        // Color input
+        final EditText colorInput = new EditText(this);
+        colorInput.setHint("Color (RED, YELLOW, GREEN, BLUE or empty for WILD)");
+        colorInput.setText(currentColor);
+        layout.addView(colorInput);
+
+        // Value input
+        final EditText valueInput = new EditText(this);
+        valueInput.setHint("Value (0-9, SKIP, REVERSE, DRAW_TWO, WILD, WILD_DRAW_FOUR)");
+        valueInput.setText(currentValue);
+        layout.addView(valueInput);
+
+        builder.setView(layout);
+
+        builder.setPositiveButton("Update", (dialog, which) -> {
+            String newType = typeInput.getText().toString().trim().toUpperCase();
+            String newColor = colorInput.getText().toString().trim().toUpperCase();
+            String newValue = valueInput.getText().toString().trim().toUpperCase();
+
+            if (validateCardInput(newType, newColor, newValue)) {
+                updateCard(cardId, newType, newColor, newValue);
+            } else {
+                Toast.makeText(GameScreen.this, "Invalid card input!", Toast.LENGTH_SHORT).show();
+            }
+        });
+
+        builder.setNegativeButton("Cancel", (dialog, which) -> dialog.dismiss());
+        builder.show();
     }
 
-    /**
-     * Simulates drawing a card from the deck (always from the top)
-     */
+
+    /////////////////////////////
+
+
+    private boolean validateCardInput(String type, String color, String value) {
+        String[] validTypes = {"NUMBER", "SPECIAL", "WILD"};
+        String[] validColors = {"RED", "YELLOW", "GREEN", "BLUE", ""}; // Empty for wild cards
+        String[] validSpecialValues = {"SKIP", "REVERSE", "DRAW_TWO"};
+        String[] validWildValues = {"WILD", "WILD_DRAW_FOUR"};
+
+        if (!Arrays.asList(validTypes).contains(type)) return false;
+
+        if (type.equals("NUMBER")) {
+            try {
+                int num = Integer.parseInt(value);
+                return num >= 0 && num <= 9 && Arrays.asList(validColors).contains(color);
+            } catch (NumberFormatException e) {
+                return false;
+            }
+        } else if (type.equals("SPECIAL")) {
+            return Arrays.asList(validSpecialValues).contains(value) && Arrays.asList(validColors).contains(color);
+        } else if (type.equals("WILD")) {
+            return Arrays.asList(validWildValues).contains(value) && color.isEmpty();
+        }
+
+        return false;
+    }
+
     private void drawCard() {
         if (deckArray == null || deckArray.length() == 0) {
             Toast.makeText(this, "Deck is empty!", Toast.LENGTH_SHORT).show();
@@ -500,9 +454,6 @@ public class GameScreen extends AppCompatActivity {
         }
     }
 
-    /**
-     * DELETE: Removes a card from the deck
-     */
     private void removeCard(int cardId) {
         String url = DELETE_CARDS_URL + cardId;
 
@@ -522,9 +473,6 @@ public class GameScreen extends AppCompatActivity {
         queue.add(deleteRequest);
     }
 
-    /**
-     * Formats a card's details into a readable string
-     */
     private String formatCardText(JSONObject card) throws JSONException {
         String type = card.getString("type");
         String color = card.getString("color");
