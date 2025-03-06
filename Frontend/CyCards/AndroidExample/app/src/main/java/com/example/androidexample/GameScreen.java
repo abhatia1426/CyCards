@@ -69,6 +69,9 @@ public class GameScreen extends AppCompatActivity {
         Button editCardButton = findViewById(R.id.editCardButton);
         editCardButton.setOnClickListener(v -> showEditCardDialog());
 
+        Button playerViewButton = findViewById(R.id.playerViewButton);
+        playerViewButton.setOnClickListener(v -> gotoPlayerView());
+
 
 
 
@@ -537,5 +540,10 @@ public class GameScreen extends AppCompatActivity {
         } else {
             return color.toUpperCase() + " " + value;
         }
+    }
+
+    protected void gotoPlayerView() {
+        Intent intent = new Intent(GameScreen.this, PlayerScreen.class);
+        startActivity(intent);
     }
 }
