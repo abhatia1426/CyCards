@@ -30,7 +30,7 @@ public class LobbyRoomScreen extends AppCompatActivity {
     private List<String> userList = new ArrayList<>();
     private Button startGameButton;
     private String lobbyCode;
-    private String GET_LOBBY = "https://f4d8bf00-b472-49fe-a0fa-ef836bc49470.mock.pstmn.io/lobby"; // API URL
+    private String GET_LOBBY = "http://10.0.2.2:3002/lobby"; // API URL
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

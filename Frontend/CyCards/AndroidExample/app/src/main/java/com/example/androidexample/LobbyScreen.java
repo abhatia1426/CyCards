@@ -30,8 +30,9 @@ public class LobbyScreen extends AppCompatActivity {
     private TextView lobbyCodeText;
     private SharedPreferences sharedPreferences;
 
-    private String GET_LOBBY = "https://f4d8bf00-b472-49fe-a0fa-ef836bc49470.mock.pstmn.io/lobby";
-    private String POST_LOBBY = "https://f4d8bf00-b472-49fe-a0fa-ef836bc49470.mock.pstmn.io/lobby";
+
+    private String GET_LOBBY = "http://10.0.2.2:3002/lobby";
+    private String POST_LOBBY = "http://10.0.2.2:3002/lobby";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

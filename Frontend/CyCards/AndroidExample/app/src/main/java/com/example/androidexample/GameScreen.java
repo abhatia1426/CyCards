@@ -32,8 +32,10 @@ import java.util.Arrays;
 import java.util.Random;
 
 public class GameScreen extends AppCompatActivity {
-   // private static final String BASE_URL = "https://7fad051b-773b-44eb-bd4a-bf11af50f95d.mock.pstmn.io";
-   private static final String CARDS_URL = "http://coms-3090-044.class.las.iastate.edu:8080/api/cards";
+
+//    private static final String CARDS_URL = "http://10.0.2.2:3003/cards";
+
+    private static final String CARDS_URL = "http://coms-3090-044.class.las.iastate.edu:8080/api/cards";
 
    // /create-deck
 //    private static final String GET_CARDS_URL = BASE_URL;
