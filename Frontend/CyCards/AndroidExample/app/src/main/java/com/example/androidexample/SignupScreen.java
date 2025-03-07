@@ -37,7 +37,7 @@ public class SignupScreen extends AppCompatActivity {
     private String username;
     private String password;
 
-    private static final String Signup_Url = "http://coms-3090-044.class.las.iastate.edu:8080/api/users/signup";
+    private static final String Signup_Url = "http://coms-3090-044.class.las.iastate.edu:8080/api/user_deck/deal";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
