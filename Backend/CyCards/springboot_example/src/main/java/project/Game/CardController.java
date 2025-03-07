@@ -58,19 +58,17 @@ public class CardController {
 
     // POST: Create a new deck and save all cards to the database
     @PostMapping("/create-deck")
-    @Transactional // Ensure transaction for delete and ALTER TABLE
+    @Transactional
     public ResponseEntity<?> createDeck(@RequestBody(required = false) Object ignoredBody) {
         LOGGER.info("Creating and saving new Uno deck");
         try {
-            cardRepository.deleteAll(); // Clear existing cards
+            cardRepository.deleteAll();
             LOGGER.info("Deleted all existing cards");
-
-            // Reset AUTO_INCREMENT to 1
             entityManager.createNativeQuery("ALTER TABLE cards AUTO_INCREMENT = 1").executeUpdate();
             LOGGER.info("Reset AUTO_INCREMENT to 1");
-
             List<Card> deck = deckService.createDeck();
             LOGGER.info("Deck created with " + deck.size() + " cards");
+            LOGGER.info("First 5 cards: " + deck.subList(0, Math.min(5, deck.size())));
             return ResponseEntity.ok("{\"message\":\"success\", \"deckSize\":" + deck.size() + "}");
         } catch (Exception e) {
             LOGGER.severe("Error creating deck: " + e.getMessage());
