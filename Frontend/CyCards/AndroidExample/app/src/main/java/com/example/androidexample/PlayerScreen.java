@@ -153,7 +153,7 @@ public class PlayerScreen extends AppCompatActivity {
 
     private void showDrawCardDialog() {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        builder.setTitle("Add a New Card");
+        builder.setTitle("Draw a Card");
 
         // Create a layout for the input fields
         LinearLayout layout = new LinearLayout(this);
@@ -265,6 +265,7 @@ public class PlayerScreen extends AppCompatActivity {
         String currentType = cardDetails.optString("type", "");
         String currentColor = cardDetails.optString("color", "");
         String currentValue = cardDetails.optString("value", "");
+        String currentID = cardDetails.optString("userNumber", "");
 
         // Type input
         final EditText typeInput = new EditText(this);
@@ -284,15 +285,21 @@ public class PlayerScreen extends AppCompatActivity {
         valueInput.setText(currentValue);
         layout.addView(valueInput);
 
+        final EditText userInput = new EditText(this);
+        userInput.setHint("Player Number 1-4");
+        userInput.setText(currentID);
+        layout.addView(userInput);
+
         builder.setView(layout);
 
         builder.setPositiveButton("Update", (dialog, which) -> {
             String newType = typeInput.getText().toString().trim().toUpperCase();
             String newColor = colorInput.getText().toString().trim().toUpperCase();
             String newValue = valueInput.getText().toString().trim().toUpperCase();
+            String newID = userInput.getText().toString().trim();
 
             if (validateCardInput(newType, newColor, newValue)) {
-                makePutRequest(cardID, newType, newColor, newValue);
+                makePutRequest(cardID, newType, newColor, newValue, newID);
             } else {
                 Toast.makeText(PlayerScreen.this, "Invalid card input!", Toast.LENGTH_SHORT).show();
             }
@@ -338,7 +345,6 @@ public class PlayerScreen extends AppCompatActivity {
                     BASE_URL,
                     newCard,
                     response -> {
-                        Log.d("API_RESPONSE", "POST Response: " + response.toString());
                         Toast.makeText(PlayerScreen.this, "Card added to the deck!", Toast.LENGTH_SHORT).show();
                         updateHands(); // Refresh player hands
                     },
@@ -396,7 +402,7 @@ public class PlayerScreen extends AppCompatActivity {
         queue.add(deleteRequest);
     }
 
-    private void makePutRequest(int cardID, String newType, String newColor, String newValue) {
+    private void makePutRequest(int cardID, String newType, String newColor, String newValue, String newID) {
         String url = BASE_URL + "/" + cardID;
 
         JSONObject updatedCard = new JSONObject();
@@ -404,20 +410,17 @@ public class PlayerScreen extends AppCompatActivity {
             updatedCard.put("type", newType);
             updatedCard.put("color", newColor.isEmpty() ? JSONObject.NULL : newColor);
             updatedCard.put("value", newValue);
+            updatedCard.put("userNumber", newID);
         } catch (JSONException e) {
             e.printStackTrace();
         }
 
-        Log.d("API_REQUEST", "PUT " + url + " Body: " + updatedCard.toString());
-
         JsonObjectRequest putRequest = new JsonObjectRequest(Request.Method.PUT, url, updatedCard,
                 response -> {
-                    Log.d("API_RESPONSE", "PUT Response: " + response.toString());
                     Toast.makeText(PlayerScreen.this, "Card updated!", Toast.LENGTH_SHORT).show();
                     updateHands();
                 },
                 error -> {
-                    Log.e("API_ERROR", "PUT Error: " + error.toString());
                     Toast.makeText(PlayerScreen.this, "Error updating card!", Toast.LENGTH_SHORT).show();
                 });
 
