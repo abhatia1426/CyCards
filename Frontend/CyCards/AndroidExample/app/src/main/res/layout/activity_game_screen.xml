@@ -66,12 +66,6 @@
             android:focusable="true"/>
 
         <Button
-            android:id="@+id/deleteCardByIdButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Delete Card by ID" />
-
-        <Button
             android:id="@+id/playerViewButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
