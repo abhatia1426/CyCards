@@ -32,7 +32,7 @@ import java.util.Arrays;
 import java.util.Random;
 
 public class PlayerScreen extends AppCompatActivity {
-    private static final String BASE_URL = "http://coms-3090-044.class.las.iastate.edu:8080/api/gamedealing";
+    private static final String BASE_URL = "http://coms-3090-044.class.las.iastate.edu:8080/api/hands";
 
     private Button draw1, draw2, draw3, draw4, play1, play2, play3, play4, edit1, edit2, edit3, edit4, statusUpdate;
     private TextView p1Hand, p2Hand, p3Hand, p4Hand;
