@@ -20,30 +20,72 @@
         android:background="#008000">
 
 
-        <Button
-            android:id="@+id/deleteTopCardButton"
-            android:layout_width="match_parent"
+        <EditText
+            android:id="@+id/cardIdInput"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Delete Top Card" />
+            android:hint="Enter Card ID"
+            android:inputType="number" />
 
         <Button
-            android:id="@+id/deleteCardByIdButton"
-            android:layout_width="match_parent"
+            android:id="@+id/getCardButton"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Delete Card by ID" />
+            android:text="Get Card" />
+
+        <TextView
+            android:id="@+id/cardDetailsText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Card Details will appear here" />
+
+
+
+
+<!--        <Button-->
+<!--            android:id="@+id/deleteTopCardButton"-->
+<!--            android:layout_width="match_parent"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:text="Delete Top Card" />-->
+
 
 
         <Button
             android:id="@+id/addCardButton"
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Add Card" />
 
         <Button
             android:id="@+id/editCardButton"
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Edit Card" />
+
+
+        <Button
+            android:id="@+id/deleteCardByIdButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Delete Card by ID" />
+
+        <Button
+            android:id="@+id/deleteAllCardsButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Delete All Cards" />
+
+
+
+<!--        <Button-->
+<!--            android:id="@+id/addOriginalDeckButton"-->
+<!--            android:layout_width="wrap_content"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:text="Add Original Deck"-->
+<!--            android:layout_marginTop="20dp"/>-->
+
+
+
 
 
 

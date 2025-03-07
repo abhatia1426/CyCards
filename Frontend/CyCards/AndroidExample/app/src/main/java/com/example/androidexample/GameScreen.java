@@ -67,11 +67,41 @@ public class GameScreen extends AppCompatActivity {
 
 
 
+        Button deleteAllCardsButton = findViewById(R.id.deleteAllCardsButton);
+        deleteAllCardsButton.setOnClickListener(v -> deleteAllCards());
+
+//        Button addOriginalDeckButton = findViewById(R.id.addOriginalDeckButton);
+//        addOriginalDeckButton.setOnClickListener(v -> addOriginalDeckToCards());
+
+
+
         queue = Volley.newRequestQueue(this);
 
+        queue.getCache().clear(); // Clears the request cache
         fetchCards();
 
         deckImageView.setOnClickListener(v -> drawCard());
+
+
+        Button getCardButton = findViewById(R.id.getCardButton);
+        EditText cardIdInput = findViewById(R.id.cardIdInput);
+
+        getCardButton.setOnClickListener(v -> {
+            String cardIdStr = cardIdInput.getText().toString().trim();
+
+            if (!cardIdStr.isEmpty()) {
+                try {
+                    int cardId = Integer.parseInt(cardIdStr); // Convert string to integer safely
+                    getCardById(cardId); // Pass the int ID
+                } catch (NumberFormatException e) {
+                    Toast.makeText(GameScreen.this, "Invalid Card ID! Enter a number.", Toast.LENGTH_SHORT).show();
+                }
+            } else {
+                Toast.makeText(GameScreen.this, "Please enter a Card ID!", Toast.LENGTH_SHORT).show();
+            }
+        });
+
+
 
 
     }
@@ -122,6 +152,88 @@ public class GameScreen extends AppCompatActivity {
 
         queue.add(jsonArrayRequest);
     }
+
+    private void getCardById(int cardId) {
+        String url = CARDS_URL + "/" + cardId;
+
+        Log.d("API_REQUEST", "GET " + url);
+
+        JsonObjectRequest getRequest = new JsonObjectRequest(Request.Method.GET, url, null,
+                response -> {
+                    Log.d("API_RESPONSE", "GET Card Response: " + response.toString());
+
+                    // Extract relevant card details
+                    String type = response.optString("type", "Unknown");
+                    String color = response.optString("color", "Unknown");
+                    String value = response.optString("value", "Unknown");
+
+                    // Display card details in a TextView
+                    TextView cardDetailsText = findViewById(R.id.cardDetailsText);
+                    cardDetailsText.setText("Type: " + type + "\nColor: " + color + "\nValue: " + value);
+
+                },
+                error -> {
+                    Log.e("API_ERROR", "GET Card Error: " + error.toString());
+                    Toast.makeText(GameScreen.this, "Card ID not found!", Toast.LENGTH_SHORT).show();
+                });
+
+        queue.add(getRequest);
+    }
+
+
+    private void addOriginalDeckToCards() {
+        String originalDeckUrl = "http://coms-3090-044.class.las.iastate.edu/api/cards/create-deck";
+        String targetDeckUrl = "http://coms-3090-044.class.las.iastate.edu/api/cards";
+
+        Log.d("API_REQUEST", "Fetching original deck from " + originalDeckUrl);
+
+        JsonArrayRequest jsonArrayRequest = new JsonArrayRequest(Request.Method.GET, originalDeckUrl, null,
+                response -> {
+                    Log.d("API_RESPONSE", "Fetched original deck: " + response.toString());
+
+                    if (response.length() == 0) {
+                        Toast.makeText(GameScreen.this, "Original deck is empty!", Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+
+                    for (int i = 0; i < response.length(); i++) {
+                        try {
+                            JSONObject card = response.getJSONObject(i);
+                            addingCardToDeck(card, targetDeckUrl);
+                        } catch (JSONException e) {
+                            e.printStackTrace();
+                            Toast.makeText(GameScreen.this, "Error parsing original deck!", Toast.LENGTH_SHORT).show();
+                        }
+                    }
+                },
+                error -> {
+                    Log.e("API_ERROR", "GET Error: " + error.toString());
+                    Toast.makeText(GameScreen.this, "Error fetching original deck!", Toast.LENGTH_SHORT).show();
+                });
+
+        queue.add(jsonArrayRequest);
+    }
+
+
+
+    private void addingCardToDeck(JSONObject card, String url) {
+        Log.d("API_REQUEST", "POST " + url + " Body: " + card.toString());
+
+        JsonObjectRequest postRequest = new JsonObjectRequest(Request.Method.POST, url, card,
+                response -> {
+                    Log.d("API_RESPONSE", "POST Response: " + response.toString());
+                    Toast.makeText(GameScreen.this, "Card added to deck!", Toast.LENGTH_SHORT).show();
+                },
+                error -> {
+                    Log.e("API_ERROR", "POST Error: " + error.toString());
+                    Toast.makeText(GameScreen.this, "Error adding card!", Toast.LENGTH_SHORT).show();
+                });
+
+        queue.add(postRequest);
+    }
+
+
+
 
     // DELETE /////////////////////////////
 
@@ -174,6 +286,39 @@ public class GameScreen extends AppCompatActivity {
 
         queue.add(deleteRequest);
     }
+
+    private void deleteAllCards() {
+        Log.d("API_REQUEST", "Fetching all cards before deletion...");
+
+        JsonArrayRequest jsonArrayRequest = new JsonArrayRequest(Request.Method.GET, CARDS_URL, null,
+                response -> {
+                    Log.d("API_RESPONSE", "Fetched deck for deletion: " + response.toString());
+
+                    if (response.length() == 0) {
+                        Toast.makeText(GameScreen.this, "Deck is already empty!", Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+
+                    for (int i = 0; i < response.length(); i++) {
+                        try {
+                            JSONObject card = response.getJSONObject(i);
+                            int cardId = card.getInt("id");
+                            deleteCardById(cardId);
+                        } catch (JSONException e) {
+                            e.printStackTrace();
+                            Toast.makeText(GameScreen.this, "Error parsing deck cards!", Toast.LENGTH_SHORT).show();
+                        }
+                    }
+                },
+                error -> {
+                    Log.e("API_ERROR", "GET Error: " + error.toString());
+                    Toast.makeText(GameScreen.this, "Error fetching deck!", Toast.LENGTH_SHORT).show();
+                });
+
+        queue.add(jsonArrayRequest);
+    }
+
+
 
 
 
@@ -233,6 +378,7 @@ public class GameScreen extends AppCompatActivity {
                     response -> {
                         Log.d("API_RESPONSE", "POST Response: " + response.toString());
                         Toast.makeText(GameScreen.this, "Card added to the deck!", Toast.LENGTH_SHORT).show();
+
                         fetchCards(); // Refresh deck
                     },
                     error -> {
