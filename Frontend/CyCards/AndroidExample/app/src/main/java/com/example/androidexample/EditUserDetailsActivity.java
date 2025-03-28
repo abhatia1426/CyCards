@@ -33,9 +33,9 @@ public class EditUserDetailsActivity extends AppCompatActivity {
     private Switch activeSwitch, deleteSwitch;
     private Button saveButton, deleteButton;
     private int userId;
- //   private static final String URL = "http://10.0.2.2:3001/users"; // Update this with the correct API
+    private static final String URL = "http://10.0.2.2:3001/users"; // Update this with the correct API
 
-    private static final String URL = "http://coms-3090-044.class.las.iastate.edu:8080/api/users"; // Update this with the correct API
+ //   private static final String URL = "http://coms-3090-044.class.las.iastate.edu:8080/api/users"; // Update this with the correct API
 
 
     @Override
