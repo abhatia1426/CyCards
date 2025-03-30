@@ -7,6 +7,7 @@ import android.util.Log;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import org.java_websocket.handshake.ServerHandshake;
 
@@ -34,6 +35,7 @@ public class ChatActivity extends AppCompatActivity implements WebSocketListener
             try {
                 // send message
                 WebSocketManager.getInstance().sendMessage(msgEtx.getText().toString());
+                Toast.makeText(ChatActivity.this, "Message Sent!", Toast.LENGTH_SHORT).show();
             } catch (Exception e) {
                 Log.d("ExceptionSendMessage:", e.getMessage().toString());
             }

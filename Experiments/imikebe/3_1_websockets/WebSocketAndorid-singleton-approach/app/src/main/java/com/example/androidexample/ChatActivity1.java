@@ -43,6 +43,7 @@ public class ChatActivity1 extends AppCompatActivity implements WebSocketListene
                     // send message
                     WebSocketManager1.getInstance().sendMessage(msgEtx.getText().toString());
                     msgEtx.setText(""); //clear text box
+                    Toast.makeText(ChatActivity1.this, "Message Sent!", Toast.LENGTH_SHORT).show();
                 } catch (Exception e) {
                     Log.d("ExceptionSendMessage:", e.getMessage().toString());
                 }
