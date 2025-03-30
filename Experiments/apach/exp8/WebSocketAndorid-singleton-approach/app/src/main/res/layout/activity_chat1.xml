@@ -5,7 +5,9 @@
     tools:context=".ChatActivity1"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="16dp">
+    android:padding="16dp"
+    android:background="#FAF9E1"
+    >
 
     <!-- Chat Display Area -->
     <ScrollView
@@ -24,12 +26,20 @@
                 android:id="@+id/tx1"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="The Conversation will appear here:"
-                android:textSize="18sp"
-                android:padding="12dp"
-                android:background="@android:color/darker_gray"
-                android:textColor="@android:color/white"
-                android:gravity="center" />
+                android:text="MESSAGES"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.1"
+                android:padding="16dp"
+                android:textColor="@android:color/darker_gray"
+                android:gravity="center"
+                android:elevation="4dp"
+                android:fontFamily="sans-serif-medium"
+                android:shadowColor="#80000000"
+                android:shadowDx="0"
+                android:shadowDy="2"
+                android:shadowRadius="4" />
+
         </LinearLayout>
 
     </ScrollView>
@@ -41,29 +51,48 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:padding="8dp"
-        android:background="@android:color/white"
         app:layout_constraintBottom_toTopOf="@id/backMainBtn"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
+        app:layout_constraintEnd_toEndOf="parent"
+        >
 
-        <EditText
-            android:id="@+id/msgEdt"
+        <com.google.android.material.textfield.TextInputLayout
             android:layout_width="0dp"
-            android:layout_height="50dp"
+            android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:hint="Type a message..."
-            android:textSize="16sp"
-            android:background="@android:color/white"
-            android:padding="12dp"
             android:layout_marginEnd="8dp"
-            android:elevation="4dp" />
+            android:elevation="4dp"
+            app:boxCornerRadiusTopStart="12dp"
+            app:boxCornerRadiusTopEnd="12dp"
+            app:boxCornerRadiusBottomStart="12dp"
+            app:boxCornerRadiusBottomEnd="12dp"
+            app:boxStrokeColor="#40C9A2"
+            app:boxStrokeWidth="1dp"
+            app:boxStrokeWidthFocused="2dp">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/msgEdt"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:hint="Type a message..."
+                android:textSize="16sp"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:textColor="@android:color/black"
+                android:textColorHint="#888888"
+                android:backgroundTint="@android:color/transparent"/>
+        </com.google.android.material.textfield.TextInputLayout>
+
 
         <Button
             android:id="@+id/sendBtn"
             android:layout_width="wrap_content"
             android:layout_height="50dp"
             android:text="Send"
-            android:padding="12dp" />
+            android:padding="12dp"
+            android:backgroundTint="#40C9A2"
+
+            />
     </LinearLayout>
 
     <!-- Back Button -->
@@ -75,6 +104,8 @@
         android:layout_marginTop="16dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintEnd_toEndOf="parent"
+        android:backgroundTint="#40C9A2"
+        />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
