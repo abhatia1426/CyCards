@@ -27,6 +27,7 @@ public class ChatActivity extends AppCompatActivity implements WebSocketListener
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_chat);
 
+
         /* initialize UI elements */
         sendBtn = (Button) findViewById(R.id.sendBtn);
         msgEtx = (EditText) findViewById(R.id.msgEdt);

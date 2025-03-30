@@ -4,7 +4,7 @@ plugins {
 
 android {
     namespace 'com.example.androidexample'
-    compileSdk 33
+    compileSdk 35
 
     defaultConfig {
         applicationId "com.example.androidexample"
@@ -25,6 +25,7 @@ android {
 }
 
 dependencies {
+    implementation 'com.google.android.material:material:1.11.0'
     implementation 'org.java-websocket:Java-WebSocket:1.5.1'
     implementation 'androidx.appcompat:appcompat:1.6.1'
     implementation 'com.google.android.material:material:1.9.0'
