@@ -9,9 +9,6 @@
     android:padding="16dp"
     android:background="#164931" >
 
-    <!--    android:background="#164931"-->
-
-
     <!-- Header TextView -->
     <TextView
         android:id="@+id/header_text"
