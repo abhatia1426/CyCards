@@ -23,7 +23,7 @@
             android:layout_height="wrap_content"
             android:text="MESSAGES"
             android:textSize="22sp"
-            android:textColor="@color/black"
+            android:textColor="#2F9C95"
             android:padding="16dp"
             android:textStyle="bold"
             android:letterSpacing="0.1"
@@ -69,7 +69,7 @@
                 android:padding="12dp"
                 android:backgroundTint="@android:color/transparent"
                 android:textColor="@android:color/black"
-                android:textColorHint="#888888" />
+                android:textColorHint="#2F9C95" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.button.MaterialButton
@@ -83,13 +83,13 @@
             android:layout_marginStart="16dp"
             android:layout_marginTop="8dp"
             android:layout_marginBottom="8dp"
-            android:backgroundTint="#3185FC"
+            android:backgroundTint="#40C9A2"
             android:textColor="@android:color/white"
             android:elevation="4dp"
             app:cornerRadius="25dp"
             app:iconPadding="8dp"
             app:strokeWidth="1dp"
-            app:strokeColor="#3185FC"
+            app:strokeColor="#40C9A2"
             />
 
     </LinearLayout>
