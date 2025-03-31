@@ -64,3 +64,4 @@ public class Card {
         return type + " " + (color != null ? color + " " : "") + value;
     }
 }
+
