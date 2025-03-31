@@ -10,6 +10,7 @@ import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import com.android.volley.AuthFailureError;
 import com.android.volley.Request;
 import com.android.volley.RequestQueue;
 import com.android.volley.Response;
@@ -22,6 +23,9 @@ import android.content.SharedPreferences;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
+
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Random;
 
 public class LobbyScreen extends AppCompatActivity {
@@ -111,27 +115,22 @@ public class LobbyScreen extends AppCompatActivity {
         queue.add(request);
     }
 
-    /**
-     * ✅ **Join an Existing Lobby**
-     */
     private void joinLobby(String username) {
         String enteredCode = lobbyCodeInput.getText().toString().trim().toUpperCase();
 
-        if (enteredCode.length() != 4) {
-            Toast.makeText(this, "Enter a valid 4-letter lobby code!", Toast.LENGTH_SHORT).show();
+        if (enteredCode.isEmpty()) {
+            Toast.makeText(this, "Please enter a lobby code", Toast.LENGTH_SHORT).show();
             return;
         }
 
-        RequestQueue queue = Volley.newRequestQueue(this);
-
-        JsonArrayRequest jsonArrayRequest = new JsonArrayRequest(
+        JsonArrayRequest jsonArrayReq = new JsonArrayRequest(
                 Request.Method.GET,
                 GET_LOBBY,
                 null,
                 new Response.Listener<JSONArray>() {
                     @Override
                     public void onResponse(JSONArray response) {
-                        Log.d("Volley Response", response.toString());
+                        Log.d("JOIN_LOBBY", "Response: " + response.toString());
 
                         boolean lobbyFound = false;
 
@@ -139,26 +138,25 @@ public class LobbyScreen extends AppCompatActivity {
                             for (int i = 0; i < response.length(); i++) {
                                 JSONObject lobby = response.getJSONObject(i);
                                 String lobbyCode = lobby.getString("code");
-                                int lobbyId = lobby.getInt("id");
-                                boolean isActive = lobby.getBoolean("active");
+                                String isActive = lobby.getString("active");
 
-                                if (enteredCode.equals(lobbyCode) && isActive) {
+                                if (enteredCode.equals(lobbyCode) && isActive.equals("true")) {
                                     lobbyFound = true;
 
+                                    int lobbyId = lobby.getInt("id");
                                     JSONArray usersArray = lobby.getJSONArray("users");
 
-                                    // Prevent duplicate users
+                                    // Add user if not already exists
                                     if (!userAlreadyExists(usersArray, username)) {
                                         usersArray.put(username);
                                     }
 
                                     JSONObject updatedLobby = new JSONObject();
                                     updatedLobby.put("id", lobbyId);
-                                    updatedLobby.put("code", enteredCode);
+                                    updatedLobby.put("code", lobbyCode);
                                     updatedLobby.put("users", usersArray);
-                                    updatedLobby.put("active", true);
+                                    updatedLobby.put("active", "true");
 
-                                    // Update lobby with new user
                                     updateLobbyUsers(lobbyId, updatedLobby, username);
                                     return;
                                 }
@@ -167,32 +165,39 @@ public class LobbyScreen extends AppCompatActivity {
                             e.printStackTrace();
                         }
 
-                        // If lobby is not found, display error message
                         if (!lobbyFound) {
-                            Toast.makeText(LobbyScreen.this, "Lobby does not exist!", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(LobbyScreen.this, "Lobby code does not exist or is inactive", Toast.LENGTH_SHORT).show();
                         }
                     }
                 },
                 new Response.ErrorListener() {
                     @Override
                     public void onErrorResponse(VolleyError error) {
-                        Log.e("Volley Error", error.toString());
+                        Log.e("JOIN_LOBBY", "Volley Error: " + error.toString());
                         Toast.makeText(LobbyScreen.this, "Error connecting to server", Toast.LENGTH_SHORT).show();
                     }
-                });
+                }
+        ) {
+            @Override
+            public Map<String, String> getHeaders() throws AuthFailureError {
+                HashMap<String, String> headers = new HashMap<>();
+                // If you need headers, add them here (optional)
+                return headers;
+            }
+        };
 
-        queue.add(jsonArrayRequest);
+        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonArrayReq);
     }
 
-    /**
-     * ✅ **Update the Lobby with the New User**
-     */
+
+
     private void updateLobbyUsers(int lobbyId, JSONObject updatedLobby, String username) {
-        if (lobbyId == 0) {
+        if (lobbyId < 0) { // Negative ID is invalid, but 0 is valid
             Log.e("PUT_ERROR", "Invalid lobby ID: " + lobbyId);
             Toast.makeText(this, "Invalid lobby ID!", Toast.LENGTH_SHORT).show();
             return;
         }
+
 
         String updateUrl = POST_LOBBY + "/" + lobbyId;
         Log.d("PUT_REQUEST", "URL: " + updateUrl);
@@ -206,7 +211,9 @@ public class LobbyScreen extends AppCompatActivity {
                     Intent intent = new Intent(LobbyScreen.this, LobbyRoomScreen.class);
                     intent.putExtra("LOBBY_CODE", updatedLobby.optString("code"));
                     intent.putExtra("USERNAME", username);
+                    intent.putExtra("LOBBY_ID", lobbyId); // <- Add this!
                     startActivity(intent);
+
                 },
                 error -> {
                     Log.e("PUT_ERROR", "Failed to update lobby: " + error.toString());

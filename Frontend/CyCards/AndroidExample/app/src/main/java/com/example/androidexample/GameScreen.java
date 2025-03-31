@@ -33,9 +33,9 @@ import java.util.Random;
 
 public class GameScreen extends AppCompatActivity {
 
-//    private static final String CARDS_URL = "http://10.0.2.2:3003/cards";
+    private static final String CARDS_URL = "http://10.0.2.2:3003/cards";
 
-    private static final String CARDS_URL = "http://coms-3090-044.class.las.iastate.edu:8080/api/cards";
+//    private static final String CARDS_URL = "http://coms-3090-044.class.las.iastate.edu:8080/api/cards";
 
    // /create-deck
 //    private static final String GET_CARDS_URL = BASE_URL;

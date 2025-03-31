@@ -1,5 +1,6 @@
 package com.example.androidexample;
 
+import android.graphics.Color;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -27,7 +28,16 @@ public class LobbyAdapter extends RecyclerView.Adapter<LobbyAdapter.ViewHolder> 
     @Override
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         holder.userName.setText(users.get(position));
+        holder.userName.setTextColor(Color.WHITE); // Directly set to white
     }
+
+
+//    @Override
+//    public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
+//        holder.userName.setText(users.get(position));
+//        holder.userName.setTextColor(holder.itemView.getContext().getResources().getColor(android.R.color.white));
+//    }
+
 
     @Override
     public int getItemCount() {
