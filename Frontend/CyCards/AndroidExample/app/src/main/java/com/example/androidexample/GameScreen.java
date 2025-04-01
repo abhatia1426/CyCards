@@ -57,8 +57,8 @@ public class GameScreen extends AppCompatActivity {
         deckImageView = findViewById(R.id.deckImageView);
         lastDrawnCardText = findViewById(R.id.lastDrawnCardText);
 
-        Button deleteCardByIdButton = findViewById(R.id.deleteCardByIdButton);
-        deleteCardByIdButton.setOnClickListener(v -> showDeleteCardDialog());
+     //   Button deleteCardByIdButton = findViewById(R.id.deleteCardByIdButton);
+     //   deleteCardByIdButton.setOnClickListener(v -> showDeleteCardDialog());
 
         Button addCardButton = findViewById(R.id.addCardButton);
         addCardButton.setOnClickListener(v -> showAddCardDialog());
@@ -72,8 +72,8 @@ public class GameScreen extends AppCompatActivity {
 
 
 
-        Button deleteAllCardsButton = findViewById(R.id.deleteAllCardsButton);
-        deleteAllCardsButton.setOnClickListener(v -> deleteAllCards());
+//        Button deleteAllCardsButton = findViewById(R.id.deleteAllCardsButton);
+//        deleteAllCardsButton.setOnClickListener(v -> deleteAllCards());
 
 //        Button addOriginalDeckButton = findViewById(R.id.addOriginalDeckButton);
 //        addOriginalDeckButton.setOnClickListener(v -> addOriginalDeckToCards());
@@ -88,23 +88,23 @@ public class GameScreen extends AppCompatActivity {
         deckImageView.setOnClickListener(v -> drawCard());
 
 
-        Button getCardButton = findViewById(R.id.getCardButton);
-        EditText cardIdInput = findViewById(R.id.cardIdInput);
+    //    Button getCardButton = findViewById(R.id.getCardButton);
+    //    EditText cardIdInput = findViewById(R.id.cardIdInput);
 
-        getCardButton.setOnClickListener(v -> {
-            String cardIdStr = cardIdInput.getText().toString().trim();
+    //    getCardButton.setOnClickListener(v -> {
+    //        String cardIdStr = cardIdInput.getText().toString().trim();
 
-            if (!cardIdStr.isEmpty()) {
-                try {
-                    int cardId = Integer.parseInt(cardIdStr); // Convert string to integer safely
-                    getCardById(cardId); // Pass the int ID
-                } catch (NumberFormatException e) {
-                    Toast.makeText(GameScreen.this, "Invalid Card ID! Enter a number.", Toast.LENGTH_SHORT).show();
-                }
-            } else {
-                Toast.makeText(GameScreen.this, "Please enter a Card ID!", Toast.LENGTH_SHORT).show();
-            }
-        });
+//            if (!cardIdStr.isEmpty()) {
+//                try {
+//                    int cardId = Integer.parseInt(cardIdStr); // Convert string to integer safely
+//                    getCardById(cardId); // Pass the int ID
+//                } catch (NumberFormatException e) {
+//                    Toast.makeText(GameScreen.this, "Invalid Card ID! Enter a number.", Toast.LENGTH_SHORT).show();
+//                }
+//            } else {
+//                Toast.makeText(GameScreen.this, "Please enter a Card ID!", Toast.LENGTH_SHORT).show();
+//            }
+//        });
 
 
 
@@ -173,8 +173,8 @@ public class GameScreen extends AppCompatActivity {
                     String value = response.optString("value", "Unknown");
 
                     // Display card details in a TextView
-                    TextView cardDetailsText = findViewById(R.id.cardDetailsText);
-                    cardDetailsText.setText("Type: " + type + "\nColor: " + color + "\nValue: " + value);
+            //        TextView cardDetailsText = findViewById(R.id.cardDetailsText);
+              //      cardDetailsText.setText("Type: " + type + "\nColor: " + color + "\nValue: " + value);
 
                 },
                 error -> {
