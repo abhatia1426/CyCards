@@ -1,17 +1,22 @@
 package project.Game;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
-import java.util.List;
-import java.util.logging.Logger;
 
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.logging.Logger;
 
 @RestController
 @RequestMapping("/api/cards")
+@CrossOrigin(origins = "*")
 public class CardController {
 
     private static final Logger LOGGER = Logger.getLogger(CardController.class.getName());
@@ -27,82 +32,159 @@ public class CardController {
 
     // GET: Fetch all cards
     @GetMapping
-    public List<Card> getAllCards() {
+    public ResponseEntity<List<Card>> getAllCards() {
         LOGGER.info("Fetching all cards");
-        return cardRepository.findAll();
+        return ResponseEntity.ok(cardRepository.findAll());
     }
 
     // GET: Fetch a card by ID
     @GetMapping("/{id}")
     public ResponseEntity<?> getCardById(@PathVariable Long id) {
         LOGGER.info("Fetching card with ID: " + id);
-        Card card = cardRepository.findById(id).orElse(null);
-        if (card == null) {
+
+        Optional<Card> cardOptional = cardRepository.findById(id);
+
+        if (cardOptional.isEmpty()) {
             LOGGER.warning("Card with ID " + id + " not found");
-            return ResponseEntity.badRequest().body("{\"message\":\"Card not found\"}");
+            Map<String, String> error = new HashMap<>();
+            error.put("error", "Card not found");
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
         }
-        return ResponseEntity.ok(card);
+
+        return ResponseEntity.ok(cardOptional.get());
     }
 
     // POST: Create a new card
     @PostMapping
     public ResponseEntity<?> createCard(@RequestBody Card card) {
         LOGGER.info("Creating new card: " + card);
+
         if (card == null || card.getType() == null || card.getValue() == null) {
             LOGGER.warning("Invalid card data");
-            return ResponseEntity.badRequest().body("{\"message\":\"Invalid card data\"}");
+            Map<String, String> error = new HashMap<>();
+            error.put("error", "Invalid card data");
+            return ResponseEntity.badRequest().body(error);
         }
-        Card savedCard = cardRepository.save(card);
-        LOGGER.info("Card created with ID: " + savedCard.getId());
-        return ResponseEntity.ok("{\"message\":\"success\", \"id\":" + savedCard.getId() + "}");
+
+        try {
+            Card savedCard = cardRepository.save(card);
+            LOGGER.info("Card created with ID: " + savedCard.getId());
+
+            Map<String, Object> response = new HashMap<>();
+            response.put("message", "Card created successfully");
+            response.put("id", savedCard.getId());
+            return ResponseEntity.status(HttpStatus.CREATED).body(response);
+        } catch (Exception e) {
+            LOGGER.severe("Error creating card: " + e.getMessage());
+            Map<String, String> error = new HashMap<>();
+            error.put("error", "Failed to create card: " + e.getMessage());
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(error);
+        }
     }
 
-    // POST: Create a new deck and save all cards to the database
-    @PostMapping("/create-deck")
+    // POST: Initialize the standard deck in the database
+    @PostMapping("/initialize")
     @Transactional
-    public ResponseEntity<?> createDeck(@RequestBody(required = false) Object ignoredBody) {
-        LOGGER.info("Creating and saving new Uno deck");
+    public ResponseEntity<?> initializeDeck() {
+        LOGGER.info("Initializing standard Uno deck in database");
+
         try {
-            cardRepository.deleteAll();
-            LOGGER.info("Deleted all existing cards");
-            entityManager.createNativeQuery("ALTER TABLE cards AUTO_INCREMENT = 1").executeUpdate();
-            LOGGER.info("Reset AUTO_INCREMENT to 1");
-            List<Card> deck = deckService.createDeck();
-            LOGGER.info("Deck created with " + deck.size() + " cards");
-            LOGGER.info("First 5 cards: " + deck.subList(0, Math.min(5, deck.size())));
-            return ResponseEntity.ok("{\"message\":\"success\", \"deckSize\":" + deck.size() + "}");
+            // Check if cards already exist
+            long cardCount = cardRepository.count();
+
+            if (cardCount > 0) {
+                LOGGER.info("Cards already exist in database. Count: " + cardCount);
+                Map<String, Object> response = new HashMap<>();
+                response.put("message", "Cards already exist in database");
+                response.put("count", cardCount);
+                return ResponseEntity.ok(response);
+            }
+
+            // Create standard deck
+            deckService.createStandardDeck();
+            long newCount = cardRepository.count();
+
+            LOGGER.info("Standard deck created with " + newCount + " cards");
+
+            Map<String, Object> response = new HashMap<>();
+            response.put("message", "Standard deck initialized successfully");
+            response.put("cardCount", newCount);
+            return ResponseEntity.status(HttpStatus.CREATED).body(response);
         } catch (Exception e) {
-            LOGGER.severe("Error creating deck: " + e.getMessage());
-            return ResponseEntity.badRequest().body("{\"message\":\"Error: " + e.getMessage() + "\"}");
+            LOGGER.severe("Error initializing deck: " + e.getMessage());
+            Map<String, String> error = new HashMap<>();
+            error.put("error", "Failed to initialize deck: " + e.getMessage());
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(error);
+        }
+    }
+
+    // GET: Get a shuffled deck for a new game
+    @GetMapping("/shuffled-deck")
+    public ResponseEntity<?> getShuffledDeck() {
+        LOGGER.info("Getting shuffled deck for new game");
+
+        try {
+            List<Card> shuffledDeck = deckService.createShuffledDeck();
+            LOGGER.info("Created shuffled deck with " + shuffledDeck.size() + " cards");
+
+            Map<String, Object> response = new HashMap<>();
+            response.put("message", "Shuffled deck created successfully");
+            response.put("deckSize", shuffledDeck.size());
+            response.put("deck", shuffledDeck);
+            return ResponseEntity.ok(response);
+        } catch (Exception e) {
+            LOGGER.severe("Error creating shuffled deck: " + e.getMessage());
+            Map<String, String> error = new HashMap<>();
+            error.put("error", "Failed to create shuffled deck: " + e.getMessage());
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(error);
         }
     }
 
     // PUT: Update a card by ID
     @PutMapping("/{id}")
-    public ResponseEntity<?> updateCard(@PathVariable Long id, @RequestBody CardUpdateRequest updateRequest) {
+    public ResponseEntity<?> updateCard(@PathVariable Long id, @RequestBody Card updatedCard) {
         LOGGER.info("Updating card with ID: " + id);
-        Card existingCard = cardRepository.findById(id).orElse(null);
-        if (existingCard == null) {
-            LOGGER.warning("Card with ID " + id + " not found");
-            return ResponseEntity.badRequest().body("{\"message\":\"Card not found\"}");
+
+        Optional<Card> existingCardOptional = cardRepository.findById(id);
+
+        if (existingCardOptional.isEmpty()) {
+            LOGGER.warning("Card with ID " + id + " not found for update");
+            Map<String, String> error = new HashMap<>();
+            error.put("error", "Card not found");
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
         }
 
         try {
-            if (updateRequest.getType() != null && !updateRequest.getType().trim().isEmpty()) {
-                existingCard.setType(updateRequest.getType());
+            Card existingCard = existingCardOptional.get();
+
+            // Update fields if provided
+            if (updatedCard.getType() != null) {
+                existingCard.setType(updatedCard.getType());
             }
-            if (updateRequest.getColor() != null) {
-                existingCard.setColor(updateRequest.getColor());
+
+            if (updatedCard.getColor() != null) {
+                existingCard.setColor(updatedCard.getColor());
             }
-            if (updateRequest.getValue() != null && !updateRequest.getValue().trim().isEmpty()) {
-                existingCard.setValue(updateRequest.getValue());
+
+            if (updatedCard.getValue() != null) {
+                existingCard.setValue(updatedCard.getValue());
             }
-            cardRepository.save(existingCard);
+
+            if (updatedCard.getActiveColor() != null) {
+                existingCard.setActiveColor(updatedCard.getActiveColor());
+            }
+
+            Card savedCard = cardRepository.save(existingCard);
             LOGGER.info("Card with ID " + id + " updated successfully");
-            return ResponseEntity.ok("{\"message\":\"success\"}");
+
+            Map<String, String> response = new HashMap<>();
+            response.put("message", "Card updated successfully");
+            return ResponseEntity.ok(response);
         } catch (Exception e) {
-            LOGGER.severe("Error updating card with ID " + id + ": " + e.getMessage());
-            throw e;
+            LOGGER.severe("Error updating card: " + e.getMessage());
+            Map<String, String> error = new HashMap<>();
+            error.put("error", "Failed to update card: " + e.getMessage());
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(error);
         }
     }
 
@@ -110,63 +192,67 @@ public class CardController {
     @DeleteMapping("/{id}")
     public ResponseEntity<?> deleteCard(@PathVariable Long id) {
         LOGGER.info("Deleting card with ID: " + id);
-        Card card = cardRepository.findById(id).orElse(null);
-        if (card == null) {
-            LOGGER.warning("Card with ID " + id + " not found");
-            return ResponseEntity.badRequest().body("{\"message\":\"Card not found\"}");
+
+        if (!cardRepository.existsById(id)) {
+            LOGGER.warning("Card with ID " + id + " not found for deletion");
+            Map<String, String> error = new HashMap<>();
+            error.put("error", "Card not found");
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
         }
-        cardRepository.deleteById(id);
-        LOGGER.info("Card with ID " + id + " deleted successfully");
-        return ResponseEntity.ok("{\"message\":\"success\"}");
+
+        try {
+            cardRepository.deleteById(id);
+            LOGGER.info("Card with ID " + id + " deleted successfully");
+
+            Map<String, String> response = new HashMap<>();
+            response.put("message", "Card deleted successfully");
+            return ResponseEntity.ok(response);
+        } catch (Exception e) {
+            LOGGER.severe("Error deleting card: " + e.getMessage());
+            Map<String, String> error = new HashMap<>();
+            error.put("error", "Failed to delete card: " + e.getMessage());
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(error);
+        }
     }
 
-    // DELETE: Delete all cards in the table
-    @DeleteMapping("/all")
-    public ResponseEntity<?> deleteAllCards() {
-        LOGGER.info("Received request to delete all cards");
+    // DELETE: Reset the card database
+    @DeleteMapping("/reset")
+    @Transactional
+    public ResponseEntity<?> resetCardDatabase() {
+        LOGGER.info("Resetting card database");
+
         try {
             long cardCount = cardRepository.count();
-            if (cardCount == 0) {
-                LOGGER.info("No cards to delete");
-                return ResponseEntity.ok("{\"message\":\"No cards to delete\"}");
-            }
             cardRepository.deleteAll();
-            LOGGER.info("Deleted all " + cardCount + " cards from the table");
-            return ResponseEntity.ok("{\"message\":\"success\", \"deletedCount\":" + cardCount + "}");
+
+            // Reset auto-increment if needed
+            if (cardCount > 0) {
+                try {
+                    entityManager.createNativeQuery("ALTER TABLE cards AUTO_INCREMENT = 1").executeUpdate();
+                    LOGGER.info("Reset AUTO_INCREMENT to 1");
+                } catch (Exception e) {
+                    LOGGER.warning("Failed to reset AUTO_INCREMENT: " + e.getMessage() + " (This may be expected for some database types)");
+                }
+            }
+
+            LOGGER.info("Deleted all " + cardCount + " cards from the database");
+
+            // Recreate standard deck
+            deckService.createStandardDeck();
+            long newCount = cardRepository.count();
+
+            LOGGER.info("Reset complete. New card count: " + newCount);
+
+            Map<String, Object> response = new HashMap<>();
+            response.put("message", "Card database reset successfully");
+            response.put("deletedCount", cardCount);
+            response.put("newCount", newCount);
+            return ResponseEntity.ok(response);
         } catch (Exception e) {
-            LOGGER.severe("Error deleting all cards: " + e.getMessage());
-            return ResponseEntity.status(500).body("{\"message\":\"Error deleting cards: " + e.getMessage() + "\"}");
+            LOGGER.severe("Error resetting card database: " + e.getMessage());
+            Map<String, String> error = new HashMap<>();
+            error.put("error", "Failed to reset card database: " + e.getMessage());
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(error);
         }
-    }
-}
-
-// DTO for updating cards
-class CardUpdateRequest {
-    private String type;
-    private String color;
-    private String value;
-
-    public String getType() {
-        return type;
-    }
-
-    public void setType(String type) {
-        this.type = type;
-    }
-
-    public String getColor() {
-        return color;
-    }
-
-    public void setColor(String color) {
-        this.color = color;
-    }
-
-    public String getValue() {
-        return value;
-    }
-
-    public void setValue(String value) {
-        this.value = value;
     }
 }
