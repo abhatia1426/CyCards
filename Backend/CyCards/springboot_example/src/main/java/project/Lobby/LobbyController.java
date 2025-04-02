@@ -3,7 +3,7 @@ package project.Lobby;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import project.Game.GameService;
+import project.Card.GameService;
 
 import java.util.HashMap;
 import java.util.List;

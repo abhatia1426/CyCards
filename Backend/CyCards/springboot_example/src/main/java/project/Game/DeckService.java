@@ -4,221 +4,197 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import project.card.Card;
+import project.card.CardColor;
+import project.card.CardRepository;
+import project.card.CardType;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.logging.Logger;
+import java.util.Optional;
 
+/**
+ * Service class for managing the deck of cards in the UNO game.
+ */
 @Service
 public class DeckService {
-
-    private static final Logger LOGGER = Logger.getLogger(DeckService.class.getName());
 
     @Autowired
     private CardRepository cardRepository;
 
     /**
-     * Create a standard Uno deck and save it to the database
-     *
-     * @return The list of cards created
+     * Creates a new UNO deck with all the standard cards.
+     * @param gameId The ID of the game to associate these cards with
+     * @return List of cards in the shuffled deck
      */
     @Transactional
-    public List<Card> createStandardDeck() {
-        LOGGER.info("Creating standard Uno deck");
+    public List<Card> createDeck(Long gameId) {
+        List<Card> deck = new ArrayList<>();
 
-        List<Card> deck = generateStandardDeck();
-        saveCards(deck);
+        // Create number cards (0-9) in each color
+        for (CardColor color : new CardColor[] {CardColor.RED, CardColor.YELLOW, CardColor.GREEN, CardColor.BLUE}) {
+            // Add one 0 card per color
+            Card zeroCard = new Card(color, CardType.NUMBER, "0");
+            zeroCard.setGameId(gameId);
+            deck.add(zeroCard);
 
-        LOGGER.info("Created and saved standard Uno deck with " + deck.size() + " cards");
-        return deck;
-    }
-
-    /**
-     * Create a shuffled Uno deck for a new game
-     *
-     * @return The shuffled deck of cards
-     */
-    public List<Card> createShuffledDeck() {
-        LOGGER.info("Creating shuffled deck for new game");
-
-        // Get all cards from database
-        List<Card> allCards = cardRepository.findAll();
-
-        if (allCards.isEmpty()) {
-            LOGGER.info("No cards found in database - creating new standard deck");
-            allCards = createStandardDeck();
+            // Add two of each 1-9 per color
+            for (int num = 1; num <= 9; num++) {
+                Card card1 = new Card(color, CardType.NUMBER, String.valueOf(num));
+                Card card2 = new Card(color, CardType.NUMBER, String.valueOf(num));
+                card1.setGameId(gameId);
+                card2.setGameId(gameId);
+                deck.add(card1);
+                deck.add(card2);
+            }
         }
 
-        // Create a copy of the cards to work with
-        List<Card> gameDeck = new ArrayList<>(allCards.size());
+        // Action cards: Two of each (Skip, Reverse, Draw Two) per color
+        CardType[] actionTypes = {CardType.SKIP, CardType.REVERSE, CardType.DRAW_TWO};
+        for (CardColor color : new CardColor[] {CardColor.RED, CardColor.YELLOW, CardColor.GREEN, CardColor.BLUE}) {
+            for (CardType actionType : actionTypes) {
+                Card card1 = new Card(color, actionType);
+                Card card2 = new Card(color, actionType);
+                card1.setGameId(gameId);
+                card2.setGameId(gameId);
+                deck.add(card1);
+                deck.add(card2);
+            }
+        }
 
-        // Reset card state and add to game deck
-        for (Card card : allCards) {
-            Card gameCard = new Card(card.getType(), card.getColor(), card.getValue());
-            gameCard.setId(card.getId());
-            gameCard.setInDeck(true);
-            gameCard.setInDiscard(false);
-            gameCard.setActiveColor(null);
-            gameDeck.add(gameCard);
+        // Wild cards: Four Wild, Four Wild Draw Four
+        for (int i = 0; i < 4; i++) {
+            Card wildCard = new Card(CardColor.WILD, CardType.WILD);
+            Card wildDrawFourCard = new Card(CardColor.WILD, CardType.WILD_DRAW_FOUR);
+            wildCard.setGameId(gameId);
+            wildDrawFourCard.setGameId(gameId);
+            deck.add(wildCard);
+            deck.add(wildDrawFourCard);
         }
 
         // Shuffle the deck
-        Collections.shuffle(gameDeck);
-        LOGGER.info("Created shuffled deck with " + gameDeck.size() + " cards");
+        Collections.shuffle(deck);
 
-        return gameDeck;
-    }
+        // Save to database
+        cardRepository.saveAll(deck);
 
-    /**
-     * Generate a standard Uno deck (108 cards) without saving to database
-     *
-     * @return The list of cards in a standard Uno deck
-     */
-    private List<Card> generateStandardDeck() {
-        List<Card> deck = new ArrayList<>(108); // Standard Uno deck has 108 cards
-
-        String[] colors = {"RED", "YELLOW", "GREEN", "BLUE"};
-
-        // Number cards: One 0 and two each of 1-9 for each color (total: 76 cards)
-        for (String color : colors) {
-            // One 0 card per color
-            deck.add(new Card("NUMBER", color, "0"));
-
-            // Two of each 1-9 per color
-            for (int num = 1; num <= 9; num++) {
-                String value = String.valueOf(num);
-                deck.add(new Card("NUMBER", color, value));
-                deck.add(new Card("NUMBER", color, value));
-            }
-        }
-
-        // Special cards: Two each of Skip, Reverse, Draw Two for each color (total: 24 cards)
-        String[] specialActions = {"SKIP", "REVERSE", "DRAW_TWO"};
-        for (String color : colors) {
-            for (String action : specialActions) {
-                deck.add(new Card("SPECIAL", color, action));
-                deck.add(new Card("SPECIAL", color, action));
-            }
-        }
-
-        // Wild cards: Four each of Wild and Wild Draw Four (total: 8 cards)
-        for (int i = 0; i < 4; i++) {
-            deck.add(new Card("WILD", null, "WILD"));
-            deck.add(new Card("WILD", null, "WILD_DRAW_FOUR"));
-        }
-
-        LOGGER.info("Generated standard Uno deck with " + deck.size() + " cards");
         return deck;
     }
 
     /**
-     * Save a list of cards to the database
-     *
-     * @param cards The list of cards to save
-     * @return The saved cards
+     * Draws a card from the deck for the specified game.
+     * @param gameId The ID of the game
+     * @return The drawn card or null if the deck is empty
      */
     @Transactional
-    public List<Card> saveCards(List<Card> cards) {
-        LOGGER.info("Saving " + cards.size() + " cards to database");
-        return cardRepository.saveAll(cards);
-    }
+    public Card drawCard(Long gameId) {
+        List<Card> cardsInDeck = cardRepository.findByGameIdAndInDeckTrue(gameId);
 
-    /**
-     * Shuffle the discard pile into a new deck
-     *
-     * @return The shuffled deck
-     */
-    @Transactional
-    public List<Card> shuffleDiscardIntoDeck() {
-        LOGGER.info("Shuffling discard pile into new deck");
+        if (cardsInDeck.isEmpty()) {
+            // If the deck is empty, reshuffle the discard pile (except the top card)
+            reshuffleDiscardPile(gameId);
+            cardsInDeck = cardRepository.findByGameIdAndInDeckTrue(gameId);
 
-        // Get all cards in the discard pile
-        List<Card> discardPile = cardRepository.findByInDiscard(true);
-
-        if (discardPile.isEmpty()) {
-            LOGGER.warning("No cards in discard pile to shuffle");
-            return Collections.emptyList();
-        }
-
-        // Reset all cards to be in the deck
-        for (Card card : discardPile) {
-            card.setInDeck(true);
-            card.setInDiscard(false);
-            card.setActiveColor(null); // Reset any active color on wild cards
-        }
-
-        // Shuffle the cards
-        Collections.shuffle(discardPile);
-
-        // Save the updated cards
-        cardRepository.saveAll(discardPile);
-
-        LOGGER.info("Shuffled " + discardPile.size() + " cards from discard pile into deck");
-        return discardPile;
-    }
-
-    /**
-     * Move a card from the deck to the discard pile
-     *
-     * @param cardId The ID of the card to move
-     * @return The updated card
-     */
-    @Transactional
-    public Card moveCardToDiscard(Long cardId) {
-        LOGGER.info("Moving card " + cardId + " to discard pile");
-
-        Card card = cardRepository.findById(cardId)
-                .orElseThrow(() -> new IllegalArgumentException("Card not found: " + cardId));
-
-        card.setInDeck(false);
-        card.setInDiscard(true);
-
-        return cardRepository.save(card);
-    }
-
-    /**
-     * Draw a card from the deck
-     *
-     * @return The drawn card, or null if the deck is empty
-     */
-    @Transactional
-    public Card drawCard() {
-        LOGGER.info("Drawing card from deck");
-
-        List<Card> deckCards = cardRepository.findByInDeck(true);
-
-        if (deckCards.isEmpty()) {
-            LOGGER.warning("No cards in deck to draw");
-            return null;
+            // If still empty after reshuffling, return null
+            if (cardsInDeck.isEmpty()) {
+                return null;
+            }
         }
 
         // Get the top card from the deck
-        Card drawnCard = deckCards.get(0);
-
-        // Update the card state
+        Card drawnCard = cardsInDeck.get(0);
         drawnCard.setInDeck(false);
         cardRepository.save(drawnCard);
 
-        LOGGER.info("Drew card: " + drawnCard);
         return drawnCard;
     }
 
     /**
-     * Reset all cards in the database to their initial state
+     * Reshuffles the discard pile (except the top card) back into the deck.
+     * @param gameId The ID of the game
      */
     @Transactional
-    public void resetAllCards() {
-        LOGGER.info("Resetting all cards to initial state");
+    public void reshuffleDiscardPile(Long gameId) {
+        List<Card> discardPile = cardRepository.findDiscardPileByGameId(gameId);
 
-        List<Card> allCards = cardRepository.findAll();
-
-        for (Card card : allCards) {
-            card.setInDeck(true);
-            card.setInDiscard(false);
-            card.setActiveColor(null);
+        if (discardPile.size() <= 1) {
+            // Not enough cards to reshuffle
+            return;
         }
 
-        cardRepository.saveAll(allCards);
-        LOGGER.info("Reset " + allCards.size() + " cards to initial state");
+        // Keep the top card of the discard pile
+        Card topCard = discardPile.get(0);
+
+        // Move all other cards back to the deck
+        for (int i = 1; i < discardPile.size(); i++) {
+            Card card = discardPile.get(i);
+            card.setDiscarded(false);
+            card.setInDeck(true);
+            cardRepository.save(card);
+        }
+
+        // Reshuffle the deck (fetch again to get updated state)
+        List<Card> newDeck = cardRepository.findByGameIdAndInDeckTrue(gameId);
+        Collections.shuffle(newDeck);
+        cardRepository.saveAll(newDeck);
+    }
+
+    /**
+     * Places a card on the discard pile.
+     * @param cardId The ID of the card to discard
+     * @param gameId The ID of the game
+     * @return The discarded card
+     */
+    @Transactional
+    public Card discardCard(Long cardId, Long gameId) {
+        Optional<Card> cardOpt = cardRepository.findById(cardId);
+        if (cardOpt.isPresent()) {
+            Card card = cardOpt.get();
+            if (card.getGameId().equals(gameId)) {
+                card.setDiscarded(true);
+                card.setInDeck(false);
+                return cardRepository.save(card);
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Sets the color of a wild card after it's played.
+     * @param cardId The ID of the wild card
+     * @param color The chosen color
+     * @return The updated card
+     */
+    @Transactional
+    public Card setWildCardColor(Long cardId, CardColor color) {
+        Optional<Card> cardOpt = cardRepository.findById(cardId);
+        if (cardOpt.isPresent()) {
+            Card card = cardOpt.get();
+            if (card.getType() == CardType.WILD || card.getType() == CardType.WILD_DRAW_FOUR) {
+                card.setColor(color);
+                return cardRepository.save(card);
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Gets the top card from the discard pile.
+     * @param gameId The ID of the game
+     * @return The top card of the discard pile
+     */
+    public Card getTopCard(Long gameId) {
+        List<Card> discardPile = cardRepository.findDiscardPileByGameId(gameId);
+        return discardPile.isEmpty() ? null : discardPile.get(0);
+    }
+
+    /**
+     * Counts the remaining cards in the deck.
+     * @param gameId The ID of the game
+     * @return The number of cards left in the deck
+     */
+    public long countRemainingCards(Long gameId) {
+        return cardRepository.countRemainingCardsInDeck(gameId);
     }
 }
