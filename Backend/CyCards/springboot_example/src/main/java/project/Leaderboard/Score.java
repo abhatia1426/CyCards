@@ -3,6 +3,7 @@ package project.Leaderboard;
 import jakarta.persistence.*;
 
 @Entity
+@Table(name = "Leaderboard")
 public class Score {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
