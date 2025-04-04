@@ -1,238 +1,187 @@
 package com.example.androidexample;
 
-import androidx.appcompat.app.AppCompatActivity;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
-import android.widget.Button;
-import android.widget.EditText;
-import android.widget.TextView;
-import android.widget.Toast;
+import android.widget.*;
 
-import com.android.volley.AuthFailureError;
-import com.android.volley.Request;
-import com.android.volley.RequestQueue;
-import com.android.volley.Response;
-import com.android.volley.VolleyError;
+import androidx.appcompat.app.AppCompatActivity;
+
+import com.android.volley.*;
 import com.android.volley.toolbox.JsonArrayRequest;
-import com.android.volley.toolbox.JsonObjectRequest;
-import com.android.volley.toolbox.Volley;
-import android.content.SharedPreferences;
+import com.android.volley.toolbox.StringRequest;
 
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
+import org.java_websocket.client.WebSocketClient;
+import org.java_websocket.handshake.ServerHandshake;
+import org.json.*;
 
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Random;
+import java.net.URI;
+import java.util.*;
 
 public class LobbyScreen extends AppCompatActivity {
-    private Button createLobbyButton, joinLobbyButton;
-    private EditText lobbyCodeInput;
-    private TextView lobbyCodeText;
-    private SharedPreferences sharedPreferences;
 
+    private Button createLobbyButton;
+    private ListView lobbyListView;
+    private TextView lobbyEmptyView;
 
-    private String GET_LOBBY = "http://10.0.2.2:3002/lobby";
-    private String POST_LOBBY = "http://10.0.2.2:3002/lobby";
+    private ArrayAdapter<String> lobbyAdapter;
+    private List<String> lobbyNames = new ArrayList<>();
+    private Map<String, Integer> lobbyNameToId = new HashMap<>();
+
+    private WebSocketClient webSocketClient;
+
+    private final String WEBSOCKET_URL = "ws://10.0.2.2:3001/lobby-updates";
+    private final String GET_LOBBIES_URL = "http://10.0.2.2:3001/lobbies";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.screen_lobby);
 
-        createLobbyButton = findViewById(R.id.create_lobby_btn);
-        joinLobbyButton = findViewById(R.id.join_lobby_btn);
-        lobbyCodeInput = findViewById(R.id.lobby_code_input);
-        lobbyCodeText = findViewById(R.id.lobby_code_text);
+        createLobbyButton = findViewById(R.id.lobby_create_btn);
+        lobbyListView = findViewById(R.id.lobby_list);
+        lobbyEmptyView = findViewById(R.id.lobby_empty);
 
-        sharedPreferences = getSharedPreferences("UserPrefs", MODE_PRIVATE);
-        String username = sharedPreferences.getString("USERNAME", "Guest");
+        lobbyAdapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, lobbyNames);
+        lobbyListView.setAdapter(lobbyAdapter);
 
-        createLobbyButton.setOnClickListener(v -> createLobby(username));
-        joinLobbyButton.setOnClickListener(v -> joinLobby(username));
+        createLobbyButton.setOnClickListener(v -> createLobby());
+
+        lobbyListView.setOnItemClickListener((parent, view, position, id) -> {
+            String lobbyName = lobbyAdapter.getItem(position);
+            int lobbyId = lobbyNameToId.get(lobbyName);
+            joinLobby(lobbyId);
+        });
+
+        fetchLobbies();
+        connectWebSocket();
     }
 
-    // Generate a random 4-letter lobby code
-    private String generateLobbyCode() {
-        String alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-        Random random = new Random();
-        StringBuilder code = new StringBuilder();
-        for (int i = 0; i < 4; i++) {
-            code.append(alphabet.charAt(random.nextInt(alphabet.length())));
-        }
-        return code.toString();
-    }
-
-    /**
-     * ✅ **Create a New Lobby and Join It**
-     */
-    private void createLobby(String username) {
-        String generatedCode = generateLobbyCode();
-
-        JSONObject jsonBody = new JSONObject();
-        try {
-            jsonBody.put("id", 0);
-            jsonBody.put("code", generatedCode);
-            JSONArray usersArray = new JSONArray();
-            usersArray.put(username);
-            jsonBody.put("users", usersArray);
-            jsonBody.put("active", true);
-        } catch (JSONException e) {
-            e.printStackTrace();
-        }
-
-        RequestQueue queue = Volley.newRequestQueue(this);
-        JsonObjectRequest request = new JsonObjectRequest(Request.Method.POST, POST_LOBBY, jsonBody,
-                response -> {
-                    Log.d("POST_RESPONSE", "Lobby Created Successfully: " + response.toString());
-
-                    try {
-                        String lobbyCode = response.getString("code");
-                        int lobbyId = response.getInt("id");
-
-                        lobbyCodeText.setText("Your Lobby Code: " + lobbyCode);
-                        Toast.makeText(LobbyScreen.this, "Lobby Created! Code: " + lobbyCode, Toast.LENGTH_SHORT).show();
-
-                        // Navigate to Lobby Room and pass the created lobby info
-                        Intent intent = new Intent(LobbyScreen.this, LobbyRoomScreen.class);
-                        intent.putExtra("LOBBY_CODE", lobbyCode);
-                        intent.putExtra("USERNAME", username);
-                        intent.putExtra("LOBBY_ID", lobbyId);
-                        startActivity(intent);
-                    } catch (JSONException e) {
-                        e.printStackTrace();
-                        Log.e("POST_RESPONSE", "Error parsing JSON: " + e.getMessage());
-                    }
-                },
-                error -> {
-                    Toast.makeText(LobbyScreen.this, "Error creating lobby!", Toast.LENGTH_SHORT).show();
-                    Log.e("POST_ERROR", "Request Failed: " + error.toString());
-                });
-
-        queue.add(request);
-    }
-
-    private void joinLobby(String username) {
-        String enteredCode = lobbyCodeInput.getText().toString().trim().toUpperCase();
-
-        if (enteredCode.isEmpty()) {
-            Toast.makeText(this, "Please enter a lobby code", Toast.LENGTH_SHORT).show();
-            return;
-        }
-
-        JsonArrayRequest jsonArrayReq = new JsonArrayRequest(
+    private void fetchLobbies() {
+        JsonArrayRequest request = new JsonArrayRequest(
                 Request.Method.GET,
-                GET_LOBBY,
+                GET_LOBBIES_URL,
                 null,
-                new Response.Listener<JSONArray>() {
-                    @Override
-                    public void onResponse(JSONArray response) {
-                        Log.d("JOIN_LOBBY", "Response: " + response.toString());
-
-                        boolean lobbyFound = false;
-
+                response -> {
+                    lobbyNames.clear();
+                    lobbyNameToId.clear();
+                    for (int i = 0; i < response.length(); i++) {
                         try {
-                            for (int i = 0; i < response.length(); i++) {
-                                JSONObject lobby = response.getJSONObject(i);
-                                String lobbyCode = lobby.getString("code");
-                                String isActive = lobby.getString("active");
-
-                                if (enteredCode.equals(lobbyCode) && isActive.equals("true")) {
-                                    lobbyFound = true;
-
-                                    int lobbyId = lobby.getInt("id");
-                                    JSONArray usersArray = lobby.getJSONArray("users");
-
-                                    // Add user if not already exists
-                                    if (!userAlreadyExists(usersArray, username)) {
-                                        usersArray.put(username);
-                                    }
-
-                                    JSONObject updatedLobby = new JSONObject();
-                                    updatedLobby.put("id", lobbyId);
-                                    updatedLobby.put("code", lobbyCode);
-                                    updatedLobby.put("users", usersArray);
-                                    updatedLobby.put("active", "true");
-
-                                    updateLobbyUsers(lobbyId, updatedLobby, username);
-                                    return;
-                                }
+                            JSONObject obj = response.getJSONObject(i);
+                            if (obj.getBoolean("isActive")) {
+                                String name = obj.getString("name");
+                                int id = obj.getInt("id");
+                                lobbyNames.add(name);
+                                lobbyNameToId.put(name, id);
                             }
                         } catch (JSONException e) {
                             e.printStackTrace();
                         }
-
-                        if (!lobbyFound) {
-                            Toast.makeText(LobbyScreen.this, "Lobby code does not exist or is inactive", Toast.LENGTH_SHORT).show();
-                        }
                     }
+                    updateLobbyList();
                 },
-                new Response.ErrorListener() {
-                    @Override
-                    public void onErrorResponse(VolleyError error) {
-                        Log.e("JOIN_LOBBY", "Volley Error: " + error.toString());
-                        Toast.makeText(LobbyScreen.this, "Error connecting to server", Toast.LENGTH_SHORT).show();
-                    }
-                }
-        ) {
+                error -> Toast.makeText(this, "Failed to fetch lobbies", Toast.LENGTH_SHORT).show()
+        );
+        VolleySingleton.getInstance(this).addToRequestQueue(request);
+    }
+
+    private void updateLobbyList() {
+        runOnUiThread(() -> {
+            lobbyAdapter.notifyDataSetChanged();
+            if (lobbyNames.isEmpty()) {
+                lobbyEmptyView.setVisibility(View.VISIBLE);
+            } else {
+                lobbyEmptyView.setVisibility(View.GONE);
+            }
+        });
+    }
+
+    private void createLobby() {
+        String url = "http://10.0.2.2:3001/lobby/create";
+        StringRequest request = new StringRequest(Request.Method.POST, url,
+                response -> {
+                    Log.d("CreateLobby", "Lobby created: " + response);
+                    Toast.makeText(this, "Lobby Created", Toast.LENGTH_SHORT).show();
+                },
+                error -> {
+                    Log.e("CreateLobby", "Volley error: " + error.toString());
+                    Toast.makeText(this, "Failed to create lobby", Toast.LENGTH_SHORT).show();
+                }) {
+
             @Override
-            public Map<String, String> getHeaders() throws AuthFailureError {
-                HashMap<String, String> headers = new HashMap<>();
-                // If you need headers, add them here (optional)
-                return headers;
+            public byte[] getBody() throws AuthFailureError {
+                String jsonBody = "{\"name\":\"Lobby from Android\"}";
+                return jsonBody.getBytes();
+            }
+
+            @Override
+            public String getBodyContentType() {
+                return "application/json";
             }
         };
 
-        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonArrayReq);
+        VolleySingleton.getInstance(this).addToRequestQueue(request);
     }
 
-
-
-    private void updateLobbyUsers(int lobbyId, JSONObject updatedLobby, String username) {
-        if (lobbyId < 0) { // Negative ID is invalid, but 0 is valid
-            Log.e("PUT_ERROR", "Invalid lobby ID: " + lobbyId);
-            Toast.makeText(this, "Invalid lobby ID!", Toast.LENGTH_SHORT).show();
-            return;
-        }
-
-
-        String updateUrl = POST_LOBBY + "/" + lobbyId;
-        Log.d("PUT_REQUEST", "URL: " + updateUrl);
-        Log.d("PUT_REQUEST", "Body: " + updatedLobby.toString());
-
-        JsonObjectRequest putRequest = new JsonObjectRequest(Request.Method.PUT, updateUrl, updatedLobby,
-                response -> {
-                    Log.d("PUT_RESPONSE", "Lobby Updated Successfully: " + response.toString());
-                    Toast.makeText(LobbyScreen.this, username + " joined the lobby!", Toast.LENGTH_SHORT).show();
-
-                    Intent intent = new Intent(LobbyScreen.this, LobbyRoomScreen.class);
-                    intent.putExtra("LOBBY_CODE", updatedLobby.optString("code"));
-                    intent.putExtra("USERNAME", username);
-                    intent.putExtra("LOBBY_ID", lobbyId); // <- Add this!
-                    startActivity(intent);
-
-                },
-                error -> {
-                    Log.e("PUT_ERROR", "Failed to update lobby: " + error.toString());
-                    Toast.makeText(LobbyScreen.this, "Error joining lobby!", Toast.LENGTH_SHORT).show();
-                });
-
-        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(putRequest);
+    private void joinLobby(int lobbyId) {
+        Intent intent = new Intent(this, GameScreen.class);
+        intent.putExtra("LOBBY_ID", lobbyId);
+        startActivity(intent);
     }
 
-    private boolean userAlreadyExists(JSONArray usersArray, String username) {
-        for (int j = 0; j < usersArray.length(); j++) {
-            try {
-                if (usersArray.getString(j).equals(username)) {
-                    return true;
-                }
-            } catch (JSONException e) {
-                e.printStackTrace();
+    private void connectWebSocket() {
+        URI uri = URI.create(WEBSOCKET_URL);
+        webSocketClient = new WebSocketClient(uri) {
+            @Override
+            public void onOpen(ServerHandshake handshakedata) {
+                Log.i("WebSocket", "Connected to server");
             }
+
+            @Override
+            public void onMessage(String message) {
+                try {
+                    JSONObject obj = new JSONObject(message);
+                    String type = obj.getString("type");
+
+                    if (type.equals("LOBBY_CREATED")) {
+                        String name = obj.getString("name");
+                        int id = obj.getInt("id");
+
+                        lobbyNames.add(name);
+                        lobbyNameToId.put(name, id);
+                        updateLobbyList();
+                    } else if (type.equals("LOBBY_STARTED")) {
+                        String name = obj.getString("name");
+                        lobbyNames.remove(name);
+                        lobbyNameToId.remove(name);
+                        updateLobbyList();
+                    }
+                } catch (JSONException e) {
+                    e.printStackTrace();
+                }
+            }
+
+            @Override
+            public void onClose(int code, String reason, boolean remote) {
+                Log.i("WebSocket", "Closed: " + reason);
+            }
+
+            @Override
+            public void onError(Exception ex) {
+                Log.e("WebSocket", "Error: " + ex.getMessage());
+            }
+        };
+
+        webSocketClient.connect();
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        if (webSocketClient != null) {
+            webSocketClient.close();
         }
-        return false;
     }
 }
+
