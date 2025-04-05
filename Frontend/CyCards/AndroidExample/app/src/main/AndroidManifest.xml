@@ -43,6 +43,9 @@
             android:name=".Player1Screen"
             android:exported="false" />
         <activity
+            android:name=".ChatScreen1"
+            android:exported="false" />
+        <activity
             android:name=".AddCardActivity"
             android:exported="false" />
         <activity

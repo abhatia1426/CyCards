@@ -1,6 +1,7 @@
 package com.example.androidexample;
 
 import android.app.AlertDialog;
+import android.content.Intent;
 import android.os.Bundle;
 import android.text.InputType;
 import android.util.Log;
@@ -32,7 +33,7 @@ import java.util.Arrays;
 public class Player1Screen extends AppCompatActivity {
     private static final String BASE_URL = "http://coms-3090-044.class.las.iastate.edu:8080/api/hands";
 
-    private Button playButton, drawButton, unoButton;
+    private Button playButton, drawButton, unoButton, chatButton;
     private TextView playerLabelText, currentCardText, handLabelText, currentHandText, turnTimerText;
     private JSONArray allCards;
     private JSONArray player1Hand;
@@ -40,6 +41,7 @@ public class Player1Screen extends AppCompatActivity {
     private JSONArray player3Hand;
     private JSONArray player4Hand;
     private CountDownTimer turnTimer = null;
+    private String username, textPL;
     private RequestQueue queue;
 
     @Override
@@ -47,8 +49,11 @@ public class Player1Screen extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_player_one_screen);
 
+        username = getIntent().getStringExtra("USERNAME");
+        textPL = "Your Turn, " + username + "!";
+
         playerLabelText = findViewById(R.id.playerLabelText);
-        playerLabelText.setText("Your Turn, Player 1!"); //TODO: Replace Player 1 with the user's username, either passed in or using a GET
+        playerLabelText.setText(textPL); //TODO: Replace Player 1 with the user's username, either passed in or using a GET
         currentCardText = findViewById(R.id.currentCardText);
         currentCardText.setText("YELLOW_8"); //TODO: Use a GET to obtain the current card information. Or maybe pass it in
         handLabelText = findViewById(R.id.handLabelText); //Hard coded in the layout, this won't change
@@ -62,6 +67,8 @@ public class Player1Screen extends AppCompatActivity {
         drawButton.setOnClickListener(v -> drawCard());
         unoButton = findViewById(R.id.unoButton);
         unoButton.setOnClickListener(v -> unoCallout());
+        chatButton = findViewById(R.id.chatButton);
+        chatButton.setOnClickListener(v -> gotoChat());
 
         queue = Volley.newRequestQueue(this);
 
@@ -86,6 +93,12 @@ public class Player1Screen extends AppCompatActivity {
         if(turnTimer != null) {
             turnTimer.cancel();
         }
+    }
+
+    private void gotoChat() {
+        Intent intent = new Intent(Player1Screen.this, ChatScreen1.class);
+        intent.putExtra("USERNAME", username);
+        startActivity(intent);
     }
 
     private void updateHands() { //TODO: Do I need this?
