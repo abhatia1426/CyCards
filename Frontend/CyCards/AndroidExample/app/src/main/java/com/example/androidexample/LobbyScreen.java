@@ -12,106 +12,89 @@ import com.android.volley.*;
 import com.android.volley.toolbox.JsonArrayRequest;
 import com.android.volley.toolbox.StringRequest;
 
-import org.java_websocket.client.WebSocketClient;
-import org.java_websocket.handshake.ServerHandshake;
 import org.json.*;
 
-import java.net.URI;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public class LobbyScreen extends AppCompatActivity {
 
-    private Button createLobbyButton;
-    private ListView lobbyListView;
-    private TextView lobbyEmptyView;
+    private TextView lobbyIdText;
+    private ListView playersListView;
+    private Button leaveButton;
+    private Button startGameButton;
 
-    private ArrayAdapter<String> lobbyAdapter;
-    private List<String> lobbyNames = new ArrayList<>();
-    private Map<String, Integer> lobbyNameToId = new HashMap<>();
+    private ArrayAdapter<String> playersAdapter;
+    private List<String> playerNames = new ArrayList<>();
 
-    private WebSocketClient webSocketClient;
+    private int lobbyId;
+    private String playerName;
 
-    private final String WEBSOCKET_URL = "ws://10.0.2.2:3001/lobby-updates";
-    private final String GET_LOBBIES_URL = "http://10.0.2.2:3001/lobbies";
+    private final String GET_PLAYERS_URL_BASE = "http://10.0.2.2:3001/lobby";
+    private final String LEAVE_LOBBY_URL = "http://10.0.2.2:3001/lobby/leave";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.screen_lobby);
 
-        createLobbyButton = findViewById(R.id.lobby_create_btn);
-        lobbyListView = findViewById(R.id.lobby_list);
-        lobbyEmptyView = findViewById(R.id.lobby_empty);
+        lobbyIdText = findViewById(R.id.lobby_id_text);
+        playersListView = findViewById(R.id.players_list);
+        leaveButton = findViewById(R.id.leave_lobby_btn);
+        startGameButton = findViewById(R.id.start_game_btn);
 
-        lobbyAdapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, lobbyNames);
-        lobbyListView.setAdapter(lobbyAdapter);
+        playersAdapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, playerNames);
+        playersListView.setAdapter(playersAdapter);
 
-        createLobbyButton.setOnClickListener(v -> createLobby());
+        lobbyId = getIntent().getIntExtra("LOBBY_ID", -1);
+        playerName = getIntent().getStringExtra("PLAYER_NAME");
 
-        lobbyListView.setOnItemClickListener((parent, view, position, id) -> {
-            String lobbyName = lobbyAdapter.getItem(position);
-            int lobbyId = lobbyNameToId.get(lobbyName);
-            joinLobby(lobbyId);
+        lobbyIdText.setText("Lobby #" + lobbyId);
+
+        fetchPlayers();
+
+        leaveButton.setOnClickListener(v -> leaveLobby());
+        startGameButton.setOnClickListener(v -> {
+            Toast.makeText(this, "Game starting... (Not implemented yet)", Toast.LENGTH_SHORT).show();
         });
-
-        fetchLobbies();
-        connectWebSocket();
     }
 
-    private void fetchLobbies() {
+    private void fetchPlayers() {
+        String url = GET_PLAYERS_URL_BASE + "/" + lobbyId + "/players";
         JsonArrayRequest request = new JsonArrayRequest(
                 Request.Method.GET,
-                GET_LOBBIES_URL,
+                url,
                 null,
                 response -> {
-                    lobbyNames.clear();
-                    lobbyNameToId.clear();
+                    playerNames.clear();
                     for (int i = 0; i < response.length(); i++) {
                         try {
-                            JSONObject obj = response.getJSONObject(i);
-                            if (obj.getBoolean("isActive")) {
-                                String name = obj.getString("name");
-                                int id = obj.getInt("id");
-                                lobbyNames.add(name);
-                                lobbyNameToId.put(name, id);
-                            }
+                            playerNames.add(response.getString(i));
                         } catch (JSONException e) {
                             e.printStackTrace();
                         }
                     }
-                    updateLobbyList();
+                    playersAdapter.notifyDataSetChanged();
                 },
-                error -> Toast.makeText(this, "Failed to fetch lobbies", Toast.LENGTH_SHORT).show()
+                error -> Log.e("LobbyScreen", "Error fetching players: " + error.toString())
         );
         VolleySingleton.getInstance(this).addToRequestQueue(request);
     }
 
-    private void updateLobbyList() {
-        runOnUiThread(() -> {
-            lobbyAdapter.notifyDataSetChanged();
-            if (lobbyNames.isEmpty()) {
-                lobbyEmptyView.setVisibility(View.VISIBLE);
-            } else {
-                lobbyEmptyView.setVisibility(View.GONE);
-            }
-        });
-    }
-
-    private void createLobby() {
-        String url = "http://10.0.2.2:3001/lobby/create";
-        StringRequest request = new StringRequest(Request.Method.POST, url,
+    private void leaveLobby() {
+        StringRequest request = new StringRequest(Request.Method.POST, LEAVE_LOBBY_URL,
                 response -> {
-                    Log.d("CreateLobby", "Lobby created: " + response);
-                    Toast.makeText(this, "Lobby Created", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, "Left lobby", Toast.LENGTH_SHORT).show();
+                    finish(); // go back to JoinLobbyScreen
                 },
                 error -> {
-                    Log.e("CreateLobby", "Volley error: " + error.toString());
-                    Toast.makeText(this, "Failed to create lobby", Toast.LENGTH_SHORT).show();
+                    Log.e("LeaveLobby", "Error: " + error.toString());
+                    Toast.makeText(this, "Error leaving lobby", Toast.LENGTH_SHORT).show();
                 }) {
 
             @Override
             public byte[] getBody() throws AuthFailureError {
-                String jsonBody = "{\"name\":\"Lobby from Android\"}";
+                String jsonBody = String.format("{\"lobbyId\": %d, \"playerName\": \"%s\"}", lobbyId, playerName);
                 return jsonBody.getBytes();
             }
 
@@ -123,65 +106,4 @@ public class LobbyScreen extends AppCompatActivity {
 
         VolleySingleton.getInstance(this).addToRequestQueue(request);
     }
-
-    private void joinLobby(int lobbyId) {
-        Intent intent = new Intent(this, GameScreen.class);
-        intent.putExtra("LOBBY_ID", lobbyId);
-        startActivity(intent);
-    }
-
-    private void connectWebSocket() {
-        URI uri = URI.create(WEBSOCKET_URL);
-        webSocketClient = new WebSocketClient(uri) {
-            @Override
-            public void onOpen(ServerHandshake handshakedata) {
-                Log.i("WebSocket", "Connected to server");
-            }
-
-            @Override
-            public void onMessage(String message) {
-                try {
-                    JSONObject obj = new JSONObject(message);
-                    String type = obj.getString("type");
-
-                    if (type.equals("LOBBY_CREATED")) {
-                        String name = obj.getString("name");
-                        int id = obj.getInt("id");
-
-                        lobbyNames.add(name);
-                        lobbyNameToId.put(name, id);
-                        updateLobbyList();
-                    } else if (type.equals("LOBBY_STARTED")) {
-                        String name = obj.getString("name");
-                        lobbyNames.remove(name);
-                        lobbyNameToId.remove(name);
-                        updateLobbyList();
-                    }
-                } catch (JSONException e) {
-                    e.printStackTrace();
-                }
-            }
-
-            @Override
-            public void onClose(int code, String reason, boolean remote) {
-                Log.i("WebSocket", "Closed: " + reason);
-            }
-
-            @Override
-            public void onError(Exception ex) {
-                Log.e("WebSocket", "Error: " + ex.getMessage());
-            }
-        };
-
-        webSocketClient.connect();
-    }
-
-    @Override
-    protected void onDestroy() {
-        super.onDestroy();
-        if (webSocketClient != null) {
-            webSocketClient.close();
-        }
-    }
 }
-
