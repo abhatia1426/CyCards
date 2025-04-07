@@ -58,7 +58,7 @@ public class HomeScreen extends AppCompatActivity {
         createlobbyButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(HomeScreen.this, LobbyScreen.class); //TODO: Fix this when no longer testing
+                Intent intent = new Intent(HomeScreen.this, JoinLobbyScreen.class); //TODO: Fix this when no longer testing
 
 //                Intent intent = new Intent(HomeScreen.this, GameScreen.class);
                 startActivity(intent);

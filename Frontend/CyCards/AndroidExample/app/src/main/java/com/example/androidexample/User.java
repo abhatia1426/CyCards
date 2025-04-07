@@ -25,15 +25,15 @@ public class User {
         return username;
     }
 
-    public String getEmail() {   // ✅ Add this method
+    public String getEmail() {
         return email;
     }
 
-    public String getPassword() {  // ✅ Add this method
+    public String getPassword() {
         return password;
     }
 
-    public boolean isActive() {   // ✅ Add this method
+    public boolean isActive() {
         return active;
     }
 }
