@@ -134,7 +134,6 @@ public class UserService {
     }
 }
 
-// Custom exceptions for better error handling
 class UsernameTakenException extends RuntimeException {
     public UsernameTakenException(String message) {
         super(message);

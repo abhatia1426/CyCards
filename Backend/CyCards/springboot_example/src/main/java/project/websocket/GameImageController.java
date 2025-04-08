@@ -96,7 +96,7 @@ public class GameImageController {
             throw new RuntimeException("Failed to upload image: " + e.getMessage());
         }
     }
-
+    //List images by game Id
     @GetMapping("/{gameId}/images")
     public List<GameImage> getGameImages(@PathVariable Long gameId) {
         return imageRepository.findByGameId(gameId);
