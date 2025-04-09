@@ -46,6 +46,9 @@
             android:name=".AddCardActivity"
             android:exported="false" />
         <activity
+            android:name=".LeaderboardActivity"
+            android:exported="false" />
+        <activity
             android:name=".WelcomeScreen"
             android:exported="true">
             <intent-filter>
