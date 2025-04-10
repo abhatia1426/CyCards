@@ -1,9 +1,5 @@
 package project.PlayerHands;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 
 
 @Entity
@@ -17,7 +13,10 @@ public class PlayerCard {
     private String type; // "NUMBER", "SPECIAL", "WILD"
     private String color; // "RED", "YELLOW", "GREEN", "BLUE", or null for Wild
     private String value; // "0"-"9", "SKIP", "REVERSE", "DRAW_TWO", "WILD", "WILD_DRAW_FOUR"
-    private String userNumber; // "1"-"4"
+
+//    @ManyToOne
+//    @JoinColumn(name = "player_id")
+//    private Player player; // Players 1-4
 
     public PlayerCard() {
     }
@@ -26,7 +25,7 @@ public class PlayerCard {
         this.type = type;
         this.color = color;
         this.value = value;
-        this.userNumber = userNumber;
+//        this.player = player;
     }
 
     // Getters and Setters
@@ -62,9 +61,9 @@ public class PlayerCard {
         this.value = value;
     }
 
-    public String getUserNumber() {return userNumber;}
-
-    public void setUserNumber(String userNumber) {this.userNumber = userNumber;}
+//    public Player getPlayer() { return player; }
+//
+//    public void setPlayer(Player player) { this.player = player; }
 
     @Override
     public String toString() {
