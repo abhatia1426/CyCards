@@ -16,7 +16,7 @@ public class ChatScreen1 extends AppCompatActivity implements WebSocketListener 
     private Button sendBtn, backBtn;
     private EditText msgEtx;
     private TextView msgTv;
-    private String serverUrl = "ws://coms-3090-044.class.las.iastate.edu:8080/chat/";
+    private String serverUrl = "ws://coms-3090-044.class.las.iastate.edu:8080/chat/game/1/";
     private String username;
 
     @Override
@@ -44,6 +44,7 @@ public class ChatScreen1 extends AppCompatActivity implements WebSocketListener 
                 // send message
                 WebSocketManagerChat1.getInstance().sendMessage(msgEtx.getText().toString());
                 Toast.makeText(ChatScreen1.this, "Message Sent!", Toast.LENGTH_SHORT).show();
+                msgEtx.getText().clear();
             } catch (Exception e) {
                 Log.d("ExceptionSendMessage:", e.getMessage().toString());
             }
