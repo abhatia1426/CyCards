@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.widget.Button;
+import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -24,6 +25,7 @@ public class LeaderboardActivity extends AppCompatActivity {
     RecyclerView recyclerView;
     LeaderboardAdapter adapter;
     List<LeaderboardEntry> entries = new ArrayList<>();
+    TextView winnerMessage;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -32,6 +34,8 @@ public class LeaderboardActivity extends AppCompatActivity {
 
         recyclerView = findViewById(R.id.leaderboardRecyclerView);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
+
+        winnerMessage = findViewById(R.id.winnerMessage);
 
         adapter = new LeaderboardAdapter(entries);
         recyclerView.setAdapter(adapter);
@@ -44,12 +48,10 @@ public class LeaderboardActivity extends AppCompatActivity {
             startActivity(intent);
             finish(); // Optional: close leaderboard screen
         });
-
     }
 
-
     private void fetchLeaderboardData() {
-        String url = "http://10.0.2.2:3001/leaderboard"; // if using emulator
+        String url = "http://10.0.2.2:3001/leaderboard"; // emulator localhost
 
         JsonArrayRequest request = new JsonArrayRequest(Request.Method.GET, url, null,
                 response -> {
@@ -70,17 +72,21 @@ public class LeaderboardActivity extends AppCompatActivity {
                         }
                     }
 
-                    // Sort by points descending
+                    // Sort descending by points
                     Collections.sort(entries, (a, b) -> b.points - a.points);
                     adapter.notifyDataSetChanged();
+
+                    // 🎉 Display winner message
+                    if (!entries.isEmpty() && entries.get(0).playerId != null && !entries.get(0).playerId.equals("-")) {
+                        String winner = entries.get(0).playerId;
+                        winnerMessage.setText("Congratulations " + winner + "! You're the UNO champion!");
+                    } else {
+                        winnerMessage.setText("");
+                    }
                 },
                 error -> Log.e("Leaderboard", "Error fetching data", error)
         );
 
         Volley.newRequestQueue(this).add(request);
     }
-
-
-
-
 }

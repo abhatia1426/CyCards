@@ -2,13 +2,23 @@
 
 
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_margin="8dp"
+    android:layout_marginVertical="6dp"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="horizontal"
-    android:padding="12dp"
-    android:background="@android:drawable/dialog_holo_light_frame"
-    android:elevation="2dp">
+    android:padding="14dp"
+    android:background="#40916C"
+    android:layout_gravity="center"
+    android:elevation="3dp"
+    android:gravity="center_vertical"
+    android:layout_marginHorizontal="8dp"
+    android:clipToPadding="false"
+    android:layout_marginTop="8dp"
+    android:layout_marginBottom="8dp"
+    android:backgroundTint="#40916C"
+    android:backgroundTintMode="src_in"
+    android:paddingVertical="16dp"
+    android:paddingHorizontal="12dp">
 
     <TextView
         android:id="@+id/rankText"
@@ -18,7 +28,7 @@
         android:textSize="18sp"
         android:textStyle="bold"
         android:gravity="center"
-        android:textColor="#333" />
+        android:textColor="#FFFFFF" />
 
     <TextView
         android:id="@+id/nameText"
@@ -28,19 +38,20 @@
         android:text="Player"
         android:textSize="18sp"
         android:textStyle="bold"
-        android:textColor="#444" />
+        android:textColor="#FFFFFF"
+        android:gravity="start"
+        android:paddingStart="8dp" />
 
     <TextView
         android:id="@+id/pointsText"
         android:layout_width="60dp"
         android:layout_height="wrap_content"
-        android:text="150"
+        android:text="200"
         android:textSize="18sp"
-        android:gravity="end"
         android:textStyle="bold"
-        android:textColor="#00796B" />
+        android:textColor="#B7E4C7"
+        android:gravity="end" />
 </LinearLayout>
-
 
 
 
