@@ -103,7 +103,7 @@ public class Player1Screen extends AppCompatActivity {
     }
 
     private void timerStartRequest() {
-        String starturl = TIMER_URL + "/create"; //TODO: change back to start-turn
+        String starturl = TIMER_URL + "/start-turn";
         JsonObjectRequest postRequest = new JsonObjectRequest(
                 Request.Method.POST,
                 starturl,
