@@ -32,23 +32,19 @@ public class JoinLobbyScreen extends AppCompatActivity implements WebSocketListe
     private List<String> lobbyNames = new ArrayList<>();
     private Map<String, Integer> lobbyNameToId = new HashMap<>();
 
-  //  private final String WEBSOCKET_URL = "ws://10.0.2.2:3001/lobby-updates";
-
-    private final String WEBSOCKET_URL = "ws://coms-3090-044.class.las.iastate.edu:8080/game-updates/1";
-
-
-    private final String GET_LOBBIES_URL = "http://coms-3090-044.class.las.iastate.edu:8080/api/lobbies";
-
-    // private final String GET_LOBBIES_URL = "http://10.0.2.2:3001/lobbies";
-
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.screen_join_lobby);
 
         SharedPreferences sharedPreferences = getSharedPreferences("UserPrefs", MODE_PRIVATE);
-        username = sharedPreferences.getString("USERNAME", "Pookie"); // save username for use in WebSocket
+        // Get username from intent or fallback to SharedPreferences
+        username = getIntent().getStringExtra("USERNAME");
+        if (username == null || username.isEmpty()) {
+            username = sharedPreferences.getString("USERNAME", "Guest");
+        } else {
+            sharedPreferences.edit().putString("USERNAME", username).apply(); // save for later use
+        }
 
         createLobbyButton = findViewById(R.id.lobby_create_btn);
         lobbyListView = findViewById(R.id.lobby_list);

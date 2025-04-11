@@ -46,9 +46,10 @@ public class HomeScreen extends AppCompatActivity {
             startActivity(intent);
         });
 
-        // ✅ Join Lobby screen
+        // Join Lobby screen
         joinLobbyButton.setOnClickListener(v -> {
             Intent intent = new Intent(HomeScreen.this, JoinLobbyScreen.class);
+            intent.putExtra("USERNAME", finalUsername); //  You’re passing it here
             startActivity(intent);
         });
     }
