@@ -32,8 +32,10 @@ import java.util.Arrays;
 
 public class Player1Screen extends AppCompatActivity {
     private static final String P1_URL = "http://coms-3090-044.class.las.iastate.edu:8080/api/hands"; //TODO: Update to /player1hand or whatever we call the table
-    private static final String CARDS_URL = "http://coms-3090-044.class.las.iastate.edu:8080/api/cards"; //TODO: Check if this link is correct
-    private static final String DISCARD_URL = "http://coms-3090-044.class.las.iastate.edu:8080/api/discard"; //TODO: Make sure this table is created
+    private static final String CARDS_URL = "http://coms-3090-044.class.las.iastate.edu:8080/api/cards";
+    private static final String DISCARD_URL = "http://coms-3090-044.class.las.iastate.edu:8080/api/discard-piles"; //TODO: Make sure this table is created
+    private static final String UNO_URL = "http://coms-3090-044.class.las.iastate.edu:8080/api/hands/game/1/call-uno";
+    private static final String TIMER_URL = "http://coms-3090-044.class.las.iastate.edu:8080/api/timerdata";
 
     private Button playButton, drawButton, unoButton, chatButton;
     private TextView playerLabelText, currentCardText, handLabelText, currentHandText, turnTimerText;
@@ -84,18 +86,67 @@ public class Player1Screen extends AppCompatActivity {
 
             public void onFinish() {
                 turnTimerText.setText("Time's Up!"); //TODO: Initiate the "Draw Card" action sequence from here
-                cancelTimer();
+                timerEndRequest();
+                //cancelTimer();
                 //drawCardSequence();
             }
         };
         turnTimer.start();
-        updateHand(false);
+        timerStartRequest();
+        //updateHand(false);
     }
 
     void cancelTimer() {
         if(turnTimer != null) {
             turnTimer.cancel();
         }
+    }
+
+    private void timerStartRequest() {
+        String starturl = TIMER_URL + "/create"; //TODO: change back to start-turn
+        JsonObjectRequest postRequest = new JsonObjectRequest(
+                Request.Method.POST,
+                starturl,
+                null,
+                new Response.Listener<JSONObject>() {
+                    @Override
+                    public void onResponse(JSONObject response) {
+                        updateHand(false); //TODO: Maybe remove or comment out if not working
+                    }
+                },
+                new Response.ErrorListener() {
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        Toast.makeText(Player1Screen.this, "Error starting timer", Toast.LENGTH_SHORT).show();
+                        error.printStackTrace();
+                    }
+                });
+
+        queue.add(postRequest);
+    }
+
+    private void timerEndRequest() {
+        String endurl = TIMER_URL + "/end-turn";
+        JsonObjectRequest postRequest = new JsonObjectRequest(
+                Request.Method.POST,
+                endurl,
+                null,
+                new Response.Listener<JSONObject>() {
+                    @Override
+                    public void onResponse(JSONObject response) {
+                        updateHand(true); //TODO: Maybe remove or comment out if not working
+                    }
+                },
+                new Response.ErrorListener() {
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        Toast.makeText(Player1Screen.this, "Error stopping timer", Toast.LENGTH_SHORT).show();
+                        error.printStackTrace();
+                    }
+                });
+
+        queue.add(postRequest);
+        cancelTimer();
     }
 
     private void gotoChat() {
@@ -213,7 +264,7 @@ public class Player1Screen extends AppCompatActivity {
                 new Response.Listener<JSONObject>() {
                     @Override
                     public void onResponse(JSONObject response) {
-                        postToDiscard(response, cardId); //Move to posting the card, carry cardId along
+                        clearDiscard(response, cardId); //Move to posting the card, carry card and cardId along through the discard
                     }
                 },
                 new Response.ErrorListener() {
@@ -228,7 +279,26 @@ public class Player1Screen extends AppCompatActivity {
 
     private void unoCallout() {
         uno = true;
-        Toast.makeText(Player1Screen.this, "UNO!", Toast.LENGTH_SHORT).show();
+
+        JsonObjectRequest postRequest = new JsonObjectRequest(
+                Request.Method.POST,
+                UNO_URL,
+                null,
+                new Response.Listener<JSONObject>() {
+                    @Override
+                    public void onResponse(JSONObject response) {
+                        Toast.makeText(Player1Screen.this, "UNO!", Toast.LENGTH_SHORT).show();
+                    }
+                },
+                new Response.ErrorListener() {
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        Toast.makeText(Player1Screen.this, "Error sending uno!", Toast.LENGTH_SHORT).show();
+                        error.printStackTrace();
+                    }
+                });
+
+        queue.add(postRequest);
     }
 
     private boolean validateCardInput(String type, String color, String value) { //TODO: Probably have to change or get rid of this
@@ -298,6 +368,22 @@ public class Player1Screen extends AppCompatActivity {
                     });
 
             queue.add(postRequest);
+    }
+
+    private void clearDiscard(JSONObject card, int cardId) { //TODO: See if this works
+        StringRequest deleteRequest = new StringRequest(
+                Request.Method.DELETE,
+                DISCARD_URL,
+                response -> {
+                    Toast.makeText(Player1Screen.this, "Discard clear!", Toast.LENGTH_SHORT).show();
+
+                    postToDiscard(card, cardId);
+                },
+                error -> {
+                    Toast.makeText(Player1Screen.this, "Error clearing discard!", Toast.LENGTH_SHORT).show();
+                });
+
+        queue.add(deleteRequest);
     }
 
     private void deleteFromHand(int cardID) { //TODO: See if this works

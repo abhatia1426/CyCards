@@ -44,9 +44,9 @@ public class LoginScreen extends AppCompatActivity {
     private Button loginButton;
     private EditText usernameEntered, passwordEntered;
 
-     private String GET_LOGIN = "http://10.0.2.2:3001/users";
+ //    private String GET_LOGIN = "http://10.0.2.2:3001/users";
 
- //   private static final String GET_LOGIN = "http://coms-3090-044.class.las.iastate.edu:8080/api/users"; // Update this with the correct API
+    private static final String GET_LOGIN = "http://coms-3090-044.class.las.iastate.edu:8080/api/users"; // Update this with the correct API
 
 
     private static final String Login_Url = "";
