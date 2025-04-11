@@ -5,53 +5,59 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:padding="24dp"
-    android:background="@android:color/white">
+    android:background="#1B4332">
 
     <TextView
         android:id="@+id/lobby_title"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Available Lobbies"
-        android:textSize="20sp"
+        android:textSize="22sp"
         android:textStyle="bold"
+        android:textColor="#FFFFFF"
         android:layout_gravity="center_horizontal"
-        android:layout_marginBottom="16dp" />
+        android:layout_marginBottom="20dp" />
 
     <Button
         android:id="@+id/lobby_create_btn"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Create Lobby"
+        android:textColor="#FFFFFF"
+        android:backgroundTint="#74C69D"
+        android:textStyle="bold"
         android:layout_marginBottom="16dp"
-        android:backgroundTint="#8dc48e"
-        android:textColor="@android:color/white" />
+        android:padding="12dp" />
 
     <ListView
         android:id="@+id/lobby_list"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:divider="@android:color/darker_gray"
-        android:dividerHeight="1dp" />
+        android:divider="#FFFFFF"
+        android:dividerHeight="1dp"
+        android:background="#2D6A4F"
+        android:padding="8dp" />
 
     <TextView
         android:id="@+id/lobby_empty"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="No available lobbies right now."
+        android:textColor="#CCCCCC"
         android:gravity="center"
-        android:padding="16dp"
         android:textSize="16sp"
-        android:visibility="gone"
-        android:textColor="@android:color/darker_gray" />
+        android:padding="16dp"
+        android:visibility="gone" />
 
     <Button
         android:id="@+id/back_btn"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Back"
-        android:layout_marginTop="16dp"
-        android:layout_marginBottom="16dp"/>
-
-
+        android:textColor="#FFFFFF"
+        android:backgroundTint="#40916C"
+        android:textStyle="bold"
+        android:padding="12dp"
+        android:layout_marginTop="16dp" />
 </LinearLayout>

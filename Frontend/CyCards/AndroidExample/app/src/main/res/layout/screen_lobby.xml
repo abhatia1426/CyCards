@@ -5,13 +5,15 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:padding="20dp"
-    android:gravity="center_horizontal">
+    android:gravity="center_horizontal"
+    android:background="#1B4332">
 
     <TextView
         android:id="@+id/lobby_id_text"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Lobby #"
+        android:textColor="#FFFFFF"
         android:textSize="24sp"
         android:textStyle="bold"
         android:paddingBottom="16dp" />
@@ -21,16 +23,16 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Code: ------"
+        android:textColor="#FFFFFF"
         android:textSize="16sp"
         android:layout_gravity="center_horizontal"
         android:layout_marginBottom="10dp"/>
-
-
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Players in Lobby:"
+        android:textColor="#FFFFFF"
         android:textSize="18sp"
         android:paddingBottom="8dp" />
 
@@ -39,13 +41,19 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:dividerHeight="1dp" />
+        android:divider="#FFFFFF"
+        android:dividerHeight="1dp"
+        android:background="#2D6A4F"
+        android:padding="8dp" />
 
     <Button
         android:id="@+id/start_game_btn"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Start Game"
+        android:textColor="#FFFFFF"
+        android:backgroundTint="#74C69D"
+        android:textStyle="bold"
         android:layout_marginTop="12dp"
         android:visibility="visible" />
 
@@ -54,6 +62,9 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Leave Lobby"
+        android:textColor="#FFFFFF"
+        android:backgroundTint="#40916C"
+        android:textStyle="bold"
         android:layout_marginTop="8dp" />
 
 </LinearLayout>
