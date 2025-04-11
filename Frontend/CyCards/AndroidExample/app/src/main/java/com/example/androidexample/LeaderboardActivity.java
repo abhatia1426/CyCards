@@ -52,6 +52,8 @@ public class LeaderboardActivity extends AppCompatActivity {
 
     private void fetchLeaderboardData() {
         String url = "http://10.0.2.2:3001/leaderboard";
+      //  String url = "http://coms-3090-044.class.las.iastate.edu/api/leaderboard/lobby/1";
+
 
         JsonArrayRequest request = new JsonArrayRequest(Request.Method.GET, url, null,
                 response -> {

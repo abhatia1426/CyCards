@@ -65,7 +65,7 @@ public class JoinLobbyScreen extends AppCompatActivity implements WebSocketListe
 
         // connect WebSocket
         WebSocketManager_LobbyScreen.getInstance().setWebSocketListener(this);
-      //  WebSocketManager_LobbyScreen.getInstance().connectWebSocket("ws://coms-3090-044.class.las.iastate.edu:8080/lobby-updates");
+        //  WebSocketManager_LobbyScreen.getInstance().connectWebSocket("ws://coms-3090-044.class.las.iastate.edu:8080/lobby-updates");
         WebSocketManager_LobbyScreen.getInstance().connectWebSocket("ws://10.0.2.2:3001/lobby-updates");
 
 
@@ -176,12 +176,14 @@ public class JoinLobbyScreen extends AppCompatActivity implements WebSocketListe
 
                 } else if (type.equals("LOBBY_CREATED")) {
                     String code = obj.optString("invitation_code");
+                    Log.d("JoinLobbyScreen", "Lobby created with code: " + code); // ✅ Add this line
                     Toast.makeText(this, "Lobby Created\nCode: " + code, Toast.LENGTH_LONG).show();
                     fetchLobbies();
                 }
                 else if (type.equals("PLAYER_JOINED")) {
                     int lobbyId = obj.getInt("lobbyId");
                     String code = obj.optString("invitation_code");
+                    Log.d("JoinLobbyScreen", "Joining lobby with code: " + code); // ✅ Add this line
 
                     Intent intent = new Intent(this, LobbyScreen.class);
                     intent.putExtra("LOBBY_ID", lobbyId);

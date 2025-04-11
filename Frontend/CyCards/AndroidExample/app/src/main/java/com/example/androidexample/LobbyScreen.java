@@ -73,7 +73,7 @@ public class LobbyScreen extends AppCompatActivity {
 
         lobbyIdText.setText("Lobby #" + lobbyId);
 
-        fetchPlayers();
+        // fetchPlayers();
 
         leaveButton.setOnClickListener(v -> leaveLobby());
 
@@ -118,6 +118,7 @@ public class LobbyScreen extends AppCompatActivity {
                     String type = obj.optString("type");
 
                     if (type.equals("LOBBY_UPDATE") && obj.getInt("lobbyId") == lobbyId) {
+                        fetchPlayers();
                         JSONArray players = obj.getJSONArray("players");
                         Set<String> uniquePlayers = new LinkedHashSet<>();
                         for (int i = 0; i < players.length(); i++) {
@@ -219,9 +220,170 @@ public class LobbyScreen extends AppCompatActivity {
     }
 
     @Override
+    protected void onResume() {
+        super.onResume();
+        fetchPlayers(); // Refresh from backend in case we missed a WebSocket update
+    }
+
+
+    @Override
     protected void onDestroy() {
         super.onDestroy();
         WebSocketManager_LobbyScreen.getInstance().disconnectWebSocket();
         WebSocketManager_LobbyScreen.getInstance().removeWebSocketListener();
     }
 }
+
+
+//package com.example.androidexample;
+//
+//import android.content.Intent;
+//import android.os.Bundle;
+//import android.util.Log;
+//import android.widget.*;
+//
+//import androidx.appcompat.app.AppCompatActivity;
+//
+//import org.java_websocket.handshake.ServerHandshake;
+//import org.json.*;
+//
+//import java.util.*;
+//
+//public class LobbyScreen extends AppCompatActivity {
+//
+//    private String invitationCode;
+//    private TextView invitationCodeText;
+//
+//    private WebSocketListener lobbyWebSocketListener;
+//
+//    private TextView lobbyIdText;
+//    private ListView playersListView;
+//    private Button leaveButton;
+//    private Button startGameButton;
+//
+//    private ArrayAdapter<String> playersAdapter;
+//    private List<String> playerNames = new ArrayList<>();
+//
+//    private int lobbyId;
+//    private String playerName;
+//
+//    @Override
+//    protected void onCreate(Bundle savedInstanceState) {
+//        super.onCreate(savedInstanceState);
+//        setContentView(R.layout.screen_lobby);
+//
+//        lobbyIdText = findViewById(R.id.lobby_id_text);
+//        playersListView = findViewById(R.id.players_list);
+//        leaveButton = findViewById(R.id.leave_lobby_btn);
+//        startGameButton = findViewById(R.id.start_game_btn);
+//        invitationCodeText = findViewById(R.id.invitation_code_text);
+//
+//        invitationCode = getIntent().getStringExtra("invitation_code");
+//        invitationCodeText.setText("Code: " + invitationCode);
+//
+//        playersAdapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, playerNames);
+//        playersListView.setAdapter(playersAdapter);
+//
+//        lobbyId = getIntent().getIntExtra("LOBBY_ID", -1);
+//        playerName = getIntent().getStringExtra("PLAYER_NAME");
+//        lobbyIdText.setText("Lobby #" + lobbyId);
+//
+//        leaveButton.setOnClickListener(v -> leaveLobby());
+//
+//        startGameButton.setEnabled(false);
+//        startGameButton.setOnClickListener(v -> {
+//            if (playerNames.size() == 4) {
+//                try {
+//                    JSONObject startMsg = new JSONObject();
+//                    startMsg.put("action", "start_game");
+//                    startMsg.put("lobbyId", lobbyId);
+//                    WebSocketManager_LobbyScreen.getInstance().sendMessage(startMsg.toString());
+//                } catch (JSONException e) {
+//                    e.printStackTrace();
+//                }
+//            } else {
+//                Toast.makeText(this, "Need 4 players to start the game!", Toast.LENGTH_SHORT).show();
+//            }
+//        });
+//
+//        lobbyWebSocketListener = new WebSocketListener() {
+//            @Override
+//            public void onWebSocketOpen(ServerHandshake handshakedata) {
+//                try {
+//                    JSONObject req = new JSONObject();
+//                    req.put("action", "subscribe_lobby");
+//                    req.put("lobbyId", lobbyId);
+//                    Log.d("LobbyScreen", "Subscribing to lobby ID: " + lobbyId);
+//
+//                    WebSocketManager_LobbyScreen.getInstance().sendMessage(req.toString());
+//                } catch (Exception e) {
+//                    e.printStackTrace();
+//                }
+//            }
+//
+//            @Override
+//            public void onWebSocketMessage(String message) {
+//                try {
+//                    JSONObject obj = new JSONObject(message);
+//                    String type = obj.optString("type");
+//
+//                    if (type.equals("LOBBY_UPDATE") && obj.getInt("lobbyId") == lobbyId) {
+//                        JSONArray players = obj.getJSONArray("players");
+//                        Set<String> uniquePlayers = new LinkedHashSet<>();
+//                        for (int i = 0; i < players.length(); i++) {
+//                            uniquePlayers.add(players.getString(i));
+//                        }
+//
+//                        playerNames.clear();
+//                        playerNames.addAll(uniquePlayers);
+//
+//                        runOnUiThread(() -> {
+//                            playersAdapter.notifyDataSetChanged();
+//                            startGameButton.setEnabled(playerNames.size() == 4);
+//                        });
+//                    } else if (type.equals("GAME_STARTED") && obj.getInt("lobbyId") == lobbyId) {
+//                        runOnUiThread(() -> {
+//                            Intent intent = new Intent(LobbyScreen.this, GameScreen.class);
+//                            intent.putExtra("LOBBY_ID", lobbyId);
+//                            intent.putExtra("PLAYER_NAME", playerName);
+//                            startActivity(intent);
+//                        });
+//                    }
+//                } catch (Exception e) {
+//                    e.printStackTrace();
+//                }
+//            }
+//
+//            @Override public void onWebSocketClose(int code, String reason, boolean remote) {
+//                Log.i("LobbyWebSocket", "Closed: " + reason);
+//            }
+//
+//            @Override public void onWebSocketError(Exception ex) {
+//                Log.e("LobbyWebSocket", "Error: " + ex.getMessage());
+//            }
+//        };
+//
+//        WebSocketManager_LobbyScreen.getInstance().setWebSocketListener(lobbyWebSocketListener);
+//    }
+//
+//    private void leaveLobby() {
+//        try {
+//            JSONObject leaveMsg = new JSONObject();
+//            leaveMsg.put("action", "leave_lobby");
+//            leaveMsg.put("lobbyId", lobbyId);
+//            leaveMsg.put("playerName", playerName);
+//            WebSocketManager_LobbyScreen.getInstance().sendMessage(leaveMsg.toString());
+//
+//            WebSocketManager_LobbyScreen.getInstance().removeWebSocketListener();
+//            finish();
+//        } catch (JSONException e) {
+//            e.printStackTrace();
+//        }
+//    }
+//
+//    @Override
+//    protected void onDestroy() {
+//        super.onDestroy();
+//        WebSocketManager_LobbyScreen.getInstance().removeWebSocketListener();
+//    }
+//}

@@ -1,7 +1,5 @@
 package com.example.androidexample;
 
-import android.util.Log;
-
 import org.java_websocket.client.WebSocketClient;
 import org.java_websocket.handshake.ServerHandshake;
 
@@ -10,8 +8,10 @@ import java.net.URI;
 public class WebSocketManager_LobbyScreen {
 
     private static WebSocketManager_LobbyScreen instance;
-    private MyWebSocketClient webSocketClient;
-    private WebSocketListener webSocketListener;
+    private WebSocketClient webSocketClient;
+    private WebSocketListener listener;
+
+    private boolean isConnected = false;
 
     private WebSocketManager_LobbyScreen() {}
 
@@ -22,21 +22,50 @@ public class WebSocketManager_LobbyScreen {
         return instance;
     }
 
-    public void setWebSocketListener(WebSocketListener listener) {
-        this.webSocketListener = listener;
-    }
+    public void connectWebSocket(String serverUri) {
+        if (isConnected || webSocketClient != null && webSocketClient.isOpen()) {
+            return;
+        }
 
-    public void removeWebSocketListener() {
-        this.webSocketListener = null;
-    }
-
-    public void connectWebSocket(String serverUrl) {
         try {
-            URI serverUri = URI.create(serverUrl);
-            webSocketClient = new MyWebSocketClient(serverUri);
+            URI uri = new URI(serverUri);
+
+            webSocketClient = new WebSocketClient(uri) {
+                @Override
+                public void onOpen(ServerHandshake handshakedata) {
+                    isConnected = true;
+                    if (listener != null) listener.onWebSocketOpen(handshakedata);
+                }
+
+                @Override
+                public void onMessage(String message) {
+                    if (listener != null) listener.onWebSocketMessage(message);
+                }
+
+                @Override
+                public void onClose(int code, String reason, boolean remote) {
+                    isConnected = false;
+                    if (listener != null) listener.onWebSocketClose(code, reason, remote);
+                }
+
+                @Override
+                public void onError(Exception ex) {
+                    isConnected = false;
+                    if (listener != null) listener.onWebSocketError(ex);
+                }
+            };
+
             webSocketClient.connect();
         } catch (Exception e) {
             e.printStackTrace();
+        }
+    }
+
+    public void disconnectWebSocket() {
+        if (webSocketClient != null) {
+            webSocketClient.close();
+            webSocketClient = null;
+            isConnected = false;
         }
     }
 
@@ -46,48 +75,15 @@ public class WebSocketManager_LobbyScreen {
         }
     }
 
-    public void disconnectWebSocket() {
-        if (webSocketClient != null) {
-            webSocketClient.close();
-        }
+    public void setWebSocketListener(WebSocketListener listener) {
+        this.listener = listener;
     }
 
-    private class MyWebSocketClient extends WebSocketClient {
+    public void removeWebSocketListener() {
+        this.listener = null;
+    }
 
-        private MyWebSocketClient(URI serverUri) {
-            super(serverUri);
-        }
-
-        @Override
-        public void onOpen(ServerHandshake handshakedata) {
-            Log.d("WebSocket_Lobby", "Connected");
-            if (webSocketListener != null) {
-                webSocketListener.onWebSocketOpen(handshakedata);
-            }
-        }
-
-        @Override
-        public void onMessage(String message) {
-            Log.d("WebSocket_Lobby", "Received message: " + message);
-            if (webSocketListener != null) {
-                webSocketListener.onWebSocketMessage(message);
-            }
-        }
-
-        @Override
-        public void onClose(int code, String reason, boolean remote) {
-            Log.d("WebSocket_Lobby", "Closed");
-            if (webSocketListener != null) {
-                webSocketListener.onWebSocketClose(code, reason, remote);
-            }
-        }
-
-        @Override
-        public void onError(Exception ex) {
-            Log.d("WebSocket_Lobby", "Error");
-            if (webSocketListener != null) {
-                webSocketListener.onWebSocketError(ex);
-            }
-        }
+    public boolean isConnected() {
+        return isConnected;
     }
 }
