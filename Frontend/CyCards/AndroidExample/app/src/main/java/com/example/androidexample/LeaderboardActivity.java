@@ -46,12 +46,12 @@ public class LeaderboardActivity extends AppCompatActivity {
         backHomeButton.setOnClickListener(v -> {
             Intent intent = new Intent(LeaderboardActivity.this, HomeScreen.class);
             startActivity(intent);
-            finish(); // Optional: close leaderboard screen
+            finish();
         });
     }
 
     private void fetchLeaderboardData() {
-        String url = "http://10.0.2.2:3001/leaderboard"; // localhost
+        String url = "http://10.0.2.2:3001/leaderboard";
 
         JsonArrayRequest request = new JsonArrayRequest(Request.Method.GET, url, null,
                 response -> {
@@ -63,7 +63,7 @@ public class LeaderboardActivity extends AppCompatActivity {
                                     obj.getInt("id"),
                                     obj.getString("playerId"),
                                     obj.getInt("lobbyId"),
-                                    obj.getInt("points"),
+                                    obj.getInt("playerHand"),
                                     obj.getString("timestamp")
                             );
                             entries.add(entry);
@@ -72,8 +72,8 @@ public class LeaderboardActivity extends AppCompatActivity {
                         }
                     }
 
-                    // Sort descending by points
-                    Collections.sort(entries, (a, b) -> b.points - a.points);
+                    // Sort ascending by playerHand (0 cards = winner)
+                    Collections.sort(entries, (a, b) -> a.playerHand - b.playerHand);
                     adapter.notifyDataSetChanged();
 
                     // Display winner message

@@ -29,8 +29,8 @@ public class LeaderboardAdapter extends RecyclerView.Adapter<LeaderboardAdapter.
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         LeaderboardEntry entry = entries.get(position);
         holder.rank.setText(String.valueOf(position + 1));
-        holder.name.setText(entry.playerId); // If you map to username, change this
-        holder.points.setText(String.valueOf(entry.points));
+        holder.name.setText(entry.playerId);
+        holder.points.setText(String.valueOf(entry.playerHand));  // show cards left
     }
 
     @Override

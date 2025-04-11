@@ -14,6 +14,9 @@ public class HomeScreen extends AppCompatActivity {
     private Button editUsersButton;
     private SharedPreferences sharedPreferences;
 
+    private Button leaderboardButton;
+
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -23,6 +26,15 @@ public class HomeScreen extends AppCompatActivity {
         homeText = findViewById(R.id.home_screen_txt);
         joinLobbyButton = findViewById(R.id.home_join_btn);  // Make sure this exists in your layout
         editUsersButton = findViewById(R.id.edit_user_btn);
+
+        leaderboardButton = findViewById(R.id.home_leaderboard_btn);
+
+        leaderboardButton.setOnClickListener(v -> {
+            Intent intent = new Intent(HomeScreen.this, LeaderboardActivity.class);
+            startActivity(intent);
+        });
+
+
 
         // SharedPreferences for saving the username
         sharedPreferences = getSharedPreferences("UserPrefs", MODE_PRIVATE);
