@@ -8,9 +8,12 @@ import java.util.Optional;
 
 @Repository
 public interface GameRepository extends JpaRepository<Game, Long> {
+
     List<Game> findByCreatorId(Long creatorId);
 
     List<Game> findByStatus(Game.Status status);
 
     Optional<Game> findByInvitationCode(String invitationCode);
+
+    boolean existsByInvitationCode(String invitationCode);
 }

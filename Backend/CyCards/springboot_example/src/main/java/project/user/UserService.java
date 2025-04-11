@@ -19,14 +19,6 @@ public class UserService {
         this.passwordEncoder = passwordEncoder;
     }
 
-    public List<User> getAllUsers() {
-        return userRepository.findAll();
-    }
-
-    public Optional<User> getUserById(Long id) {
-        return userRepository.findById(id);
-    }
-
     public Optional<User> getUserByUsername(String username) {
         return userRepository.findByUsername(username);
     }
@@ -48,100 +40,16 @@ public class UserService {
             throw new EmailTakenException("Email already in use: " + user.getEmail());
         }
         user.setPassword(passwordEncoder.encode(user.getPassword()));
+        user.setActive(true);
         return userRepository.save(user);
     }
 
-    public boolean authenticateUser(String username, String rawPassword) {
-        Optional<User> userOpt = getUserByUsername(username);
-        return userOpt.map(user ->
-                user.isActive() && passwordEncoder.matches(rawPassword, user.getPassword())
-        ).orElse(false);
-    }
-
-    @Transactional
-    public Optional<User> updateUser(Long id, User updatedUser) {
-        return userRepository.findById(id).map(existingUser -> {
-            if (updatedUser.getUsername() != null
-                    && !updatedUser.getUsername().equals(existingUser.getUsername())
-                    && isUsernameTaken(updatedUser.getUsername())) {
-                throw new UsernameTakenException("Username already taken: " + updatedUser.getUsername());
-            }
-            if (updatedUser.getEmail() != null
-                    && !updatedUser.getEmail().equals(existingUser.getEmail())
-                    && isEmailTaken(updatedUser.getEmail())) {
-                throw new EmailTakenException("Email already in use: " + updatedUser.getEmail());
-            }
-            if (updatedUser.getUsername() != null) {
-                existingUser.setUsername(updatedUser.getUsername());
-            }
-            if (updatedUser.getEmail() != null) {
-                existingUser.setEmail(updatedUser.getEmail());
-            }
-            if (updatedUser.getPassword() != null) {
-                existingUser.setPassword(passwordEncoder.encode(updatedUser.getPassword()));
-            }
-            if (updatedUser.getRoles() != null) {
-                existingUser.setRoles(updatedUser.getRoles());
-            }
-            return userRepository.save(existingUser);
-        });
-    }
-
-    @Transactional
-    public boolean deactivateUser(Long id) {
-        return userRepository.findById(id).map(user -> {
-            user.setActive(false);
-            userRepository.save(user);
-            return true;
-        }).orElse(false);
-    }
-
-    @Transactional
-    public boolean activateUser(Long id) {
-        return userRepository.findById(id).map(user -> {
-            user.setActive(true);
-            userRepository.save(user);
-            return true;
-        }).orElse(false);
-    }
-
-    @Transactional
-    public boolean deleteUser(Long id) {
-        if (userRepository.existsById(id)) {
-            userRepository.deleteById(id);
-            return true;
-        }
-        return false;
-    }
-
-    @Transactional
-    public void updateUserStats(Long userId, boolean won) {
-        userRepository.findById(userId).ifPresent(user -> {
-            user.incrementGamesPlayed();
-            if (won) {
-                user.incrementGamesWon();
-            }
-            userRepository.save(user);
-        });
-    }
-
-    public List<User> getActiveUsers() {
-        return userRepository.findByActiveTrue();
-    }
-
-    public List<User> getUsersByRole(User.Role role) {
-        return userRepository.findByRolesContaining(role);
-    }
 }
 
 class UsernameTakenException extends RuntimeException {
-    public UsernameTakenException(String message) {
-        super(message);
-    }
+    public UsernameTakenException(String message) { super(message); }
 }
 
 class EmailTakenException extends RuntimeException {
-    public EmailTakenException(String message) {
-        super(message);
-    }
+    public EmailTakenException(String message) { super(message); }
 }

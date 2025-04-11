@@ -1,53 +1,37 @@
 package project.websocket;
 
+import project.game.Game;
+import project.user.User;
+
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class GameStateMessage {
+    private String type = "GAME_STATE_UPDATE";
     private Long gameId;
     private String status;
-    private List<String> players; // Usernames
     private Long currentPlayerId;
+    private List<String> playerUsernames;
 
-    public GameStateMessage() {
+    public GameStateMessage(Game game) {
+        this.gameId = game.getId();
+        this.status = game.getStatus().toString();
+        this.currentPlayerId = game.getCurrentPlayerId();
+        this.playerUsernames = game.getPlayers() != null ?
+                game.getPlayers().stream().map(User::getUsername).collect(Collectors.toList()) :
+                List.of();
     }
 
-    public GameStateMessage(Long gameId, String status, List<String> players, Long currentPlayerId) {
-        this.gameId = gameId;
-        this.status = status;
-        this.players = players;
-        this.currentPlayerId = currentPlayerId;
-    }
+    public GameStateMessage() {}
 
-    // Getters and Setters
-    public Long getGameId() {
-        return gameId;
-    }
-
-    public void setGameId(Long gameId) {
-        this.gameId = gameId;
-    }
-
-    public String getStatus() {
-        return status;
-    }
-
-    public void setStatus(String status) {
-        this.status = status;
-    }
-
-    public List<String> getPlayers() {
-        return players;
-    }
-
-    public void setPlayers(List<String> players) {
-        this.players = players;
-    }
-
-    public Long getCurrentPlayerId() {
-        return currentPlayerId;
-    }
-
-    public void setCurrentPlayerId(Long currentPlayerId) {
-        this.currentPlayerId = currentPlayerId;
-    }
+    public String getType() { return type; }
+    public void setType(String type) { this.type = type; }
+    public Long getGameId() { return gameId; }
+    public void setGameId(Long gameId) { this.gameId = gameId; }
+    public String getStatus() { return status; }
+    public void setStatus(String status) { this.status = status; }
+    public Long getCurrentPlayerId() { return currentPlayerId; }
+    public void setCurrentPlayerId(Long currentPlayerId) { this.currentPlayerId = currentPlayerId; }
+    public List<String> getPlayerUsernames() { return playerUsernames; }
+    public void setPlayerUsernames(List<String> playerUsernames) { this.playerUsernames = playerUsernames; }
 }

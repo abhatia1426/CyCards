@@ -6,65 +6,66 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.Base64;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Optional;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 @RestController
 @RequestMapping("/api/users")
 public class UserController {
 
+    private static final Logger LOGGER = Logger.getLogger(UserController.class.getName());
+
     @Autowired
     private UserService userService;
 
     @Autowired
-    private UserRepository userRepository;
-
-    @Autowired
-    private PasswordEncoder passwordEncoder;
-
-    @Autowired
     private AuthenticationManager authenticationManager;
 
-    /**
-     * Register a new user
-     */
+    @Autowired
+    private UserRepository userRepository;
+
     @PostMapping("/register")
-    public ResponseEntity<?> registerUser(@RequestBody User user) {
-        // Check if username already exists
-        if (userRepository.findByUsername(user.getUsername()).isPresent()) {
-            Map<String, String> response = new HashMap<>();
-            response.put("error", "Username already exists");
-            return ResponseEntity.badRequest().body(response);
+    // Change return type to ResponseEntity<Object>
+    public ResponseEntity<Object> registerUser(@RequestBody User user) {
+        if (user == null || user.getUsername() == null || user.getEmail() == null || user.getPassword() == null) {
+            LOGGER.warning("Invalid registration data received.");
+            // Map<String, String> fits within Object
+            return ResponseEntity.badRequest().body(Map.of("error", "Invalid user data provided."));
         }
-
-        // Encrypt the password
-        user.setPassword(passwordEncoder.encode(user.getPassword()));
-
-        // Set default values
-        user.setActive(true);
-
-        // Save the user
-        User savedUser = userRepository.save(user);
-
-        // Don't return the password
-        savedUser.setPassword(null);
-
-        return ResponseEntity.status(HttpStatus.CREATED).body(savedUser);
+        try {
+            LOGGER.info("Attempting registration for username: " + user.getUsername());
+            User registeredUser = userService.registerUser(user);
+            registeredUser.setPassword(null);
+            LOGGER.info("Registration successful for username: " + registeredUser.getUsername());
+            // User fits within Object
+            return ResponseEntity.status(HttpStatus.CREATED).body(registeredUser);
+        } catch (UsernameTakenException | EmailTakenException e) {
+            LOGGER.log(Level.WARNING, "Registration failed: " + e.getMessage());
+            // Map<String, String> fits within Object
+            return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
+        } catch (Exception e) {
+            LOGGER.log(Level.SEVERE, "Unexpected error during registration for " + user.getUsername(), e);
+            // Map<String, String> fits within Object
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(Map.of("error", "An unexpected error occurred during registration."));
+        }
     }
 
-    /**
-     * JSON-based login endpoint
-     */
     @PostMapping("/login")
-    public ResponseEntity<?> loginUser(@RequestBody LoginRequest loginRequest) {
+    // Change return type to ResponseEntity<Object>
+    public ResponseEntity<Object> loginUser(@RequestBody LoginRequest loginRequest) {
+        if (loginRequest == null || loginRequest.getUsername() == null || loginRequest.getPassword() == null) {
+            LOGGER.warning("Invalid login data received.");
+            // Map<String, String> fits within Object
+            return ResponseEntity.badRequest().body(Map.of("error", "Username and password are required."));
+        }
         try {
-            // Attempt authentication
+            LOGGER.info("Attempting login for username: " + loginRequest.getUsername());
             Authentication authentication = authenticationManager.authenticate(
                     new UsernamePasswordAuthenticationToken(
                             loginRequest.getUsername(),
@@ -72,170 +73,49 @@ public class UserController {
                     )
             );
 
-            // Set the authentication in the security context
             SecurityContextHolder.getContext().setAuthentication(authentication);
 
-            // Get user and generate basic auth token
             User user = userRepository.findByUsername(loginRequest.getUsername())
-                    .orElseThrow(() -> new RuntimeException("User not found"));
+                    .orElseThrow(() -> new RuntimeException("User not found after successful authentication - unexpected state"));
 
-            // Create a Base64 encoded Basic Auth token
-            String authString = loginRequest.getUsername() + ":" + loginRequest.getPassword();
-            String token = "Basic " + Base64.getEncoder().encodeToString(authString.getBytes());
+            user.setPassword(null);
 
-            // Create response
-            LoginResponse response = new LoginResponse(
-                    user.getId(),
-                    user.getUsername(),
-                    token,
-                    "Login successful"
-            );
+            LOGGER.info("Login successful for username: " + loginRequest.getUsername());
+            // User fits within Object
+            return ResponseEntity.ok(user);
 
-            return ResponseEntity.ok(response);
+        } catch (AuthenticationException e) {
+            LOGGER.log(Level.WARNING, "Login failed for username: " + loginRequest.getUsername() + " - " + e.getMessage());
+            // Map<String, String> fits within Object
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("error", "Invalid username or password"));
         } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-                    .body(new LoginResponse(null, null, null, "Invalid username or password"));
+            LOGGER.log(Level.SEVERE, "Unexpected error during login for " + loginRequest.getUsername(), e);
+            // Map<String, String> fits within Object
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(Map.of("error", "An unexpected error occurred during login."));
         }
     }
 
-    /**
-     * Get current user information
-     */
     @GetMapping("/me")
-    public ResponseEntity<?> getCurrentUser(Authentication authentication) {
-        if (authentication == null || !authentication.isAuthenticated()) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Not authenticated");
+    // Change return type to ResponseEntity<Object>
+    public ResponseEntity<Object> getCurrentUser(Authentication authentication) {
+        if (authentication == null || !authentication.isAuthenticated() || "anonymousUser".equals(authentication.getPrincipal())) {
+            LOGGER.warning("Attempt to access /me without authentication.");
+            // Map<String, String> fits within Object
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("error","Not authenticated"));
         }
 
         String username = authentication.getName();
-        User user = userRepository.findByUsername(username)
-                .orElseThrow(() -> new RuntimeException("User not found"));
-
-        // Don't return the password
-        user.setPassword(null);
-
-        return ResponseEntity.ok(user);
-    }
-
-    /**
-     * Get user by ID
-     */
-    @GetMapping("/{userId}")
-    public ResponseEntity<?> getUserById(@PathVariable Long userId) {
-        Optional<User> user = userRepository.findById(userId);
-
-        if (user.isPresent()) {
-            // Don't return the password
-            user.get().setPassword(null);
-            return ResponseEntity.ok(user.get());
-        } else {
-            Map<String, String> response = new HashMap<>();
-            response.put("error", "User not found");
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
-        }
-    }
-
-    /**
-     * Update user
-     */
-    @PutMapping("/{userId}")
-    public ResponseEntity<?> updateUser(
-            @PathVariable Long userId,
-            @RequestBody User userDetails,
-            Authentication authentication) {
-
-        // Check if the authenticated user is trying to update their own account
-        String username = authentication.getName();
-        User authenticatedUser = userRepository.findByUsername(username)
-                .orElseThrow(() -> new RuntimeException("Authenticated user not found"));
-
-        // Only allow updates to the authenticated user or if the user is an admin
-        if (!authenticatedUser.getId().equals(userId)) {
-            return ResponseEntity.status(HttpStatus.FORBIDDEN).body("Cannot update another user's account");
-        }
-
-        Optional<User> userOpt = userRepository.findById(userId);
-
-        if (userOpt.isPresent()) {
-            User user = userOpt.get();
-
-            // Update fields if provided
-            if (userDetails.getUsername() != null && !userDetails.getUsername().isEmpty()) {
-                // Check if the new username is already taken by another user
-                Optional<User> existingUser = userRepository.findByUsername(userDetails.getUsername());
-                if (existingUser.isPresent() && !existingUser.get().getId().equals(userId)) {
-                    Map<String, String> response = new HashMap<>();
-                    response.put("error", "Username already exists");
-                    return ResponseEntity.badRequest().body(response);
-                }
-                user.setUsername(userDetails.getUsername());
-            }
-
-            if (userDetails.getPassword() != null && !userDetails.getPassword().isEmpty()) {
-                user.setPassword(passwordEncoder.encode(userDetails.getPassword()));
-            }
-
-            if (userDetails.getEmail() != null) {
-                user.setEmail(userDetails.getEmail());
-            }
-
-            // Save updated user
-            User updatedUser = userRepository.save(user);
-
-            // Don't return the password
-            updatedUser.setPassword(null);
-
-            return ResponseEntity.ok(updatedUser);
-        } else {
-            Map<String, String> response = new HashMap<>();
-            response.put("error", "User not found");
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
-        }
-    }
-
-    /**
-     * Delete user
-     */
-    @DeleteMapping("/{userId}")
-    public ResponseEntity<?> deleteUser(
-            @PathVariable Long userId,
-            Authentication authentication) {
-
-        // Check if the authenticated user is trying to delete their own account
-        String username = authentication.getName();
-        User authenticatedUser = userRepository.findByUsername(username)
-                .orElseThrow(() -> new RuntimeException("Authenticated user not found"));
-
-        // Only allow deletion of the authenticated user or if the user is an admin
-        if (!authenticatedUser.getId().equals(userId)) {
-            return ResponseEntity.status(HttpStatus.FORBIDDEN).body("Cannot delete another user's account");
-        }
-
-        Optional<User> userOpt = userRepository.findById(userId);
-
-        if (userOpt.isPresent()) {
-            userRepository.deleteById(userId);
-
-            Map<String, String> response = new HashMap<>();
-            response.put("message", "User deleted successfully");
-            return ResponseEntity.ok(response);
-        } else {
-            Map<String, String> response = new HashMap<>();
-            response.put("error", "User not found");
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
-        }
-    }
-
-    /**
-     * Get all users (for admin purposes)
-     */
-    @GetMapping
-    public ResponseEntity<?> getAllUsers() {
-        return ResponseEntity.ok(userRepository.findAll().stream()
+        LOGGER.info("Fetching details for current user: " + username);
+        return userRepository.findByUsername(username)
                 .map(user -> {
-                    user.setPassword(null); // Don't return passwords
-                    return user;
+                    user.setPassword(null);
+                    // User fits within Object
+                    return ResponseEntity.ok((Object)user); // Cast for clarity if needed, though usually implicit
                 })
-                .toList());
+                .orElseGet(() -> {
+                    LOGGER.severe("Authenticated user not found in repository: " + username + " - unexpected state");
+                    // Map<String, String> fits within Object
+                    return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("error", "User details not found"));
+                });
     }
 }

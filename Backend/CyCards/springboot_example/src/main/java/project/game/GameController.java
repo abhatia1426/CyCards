@@ -8,17 +8,26 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 import project.user.User;
 import project.user.UserRepository;
-import project.websocket.GameWebSocketService;
+import project.websocket.LobbyUpdateServer;
+import project.websocket.LobbyUpdateMessage;
+import project.websocket.GameStateServer;
+import project.websocket.GameStateMessage;
+import project.game.HandService;
 
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Random;
 import java.util.stream.Collectors;
+import java.util.logging.Logger;
 
 @RestController
 @RequestMapping("/api/games")
 public class GameController {
+
+    private static final Logger LOGGER = Logger.getLogger(GameController.class.getName());
+    private static final int MAX_PLAYERS = 4;
 
     @Autowired
     private GameRepository gameRepository;
@@ -29,23 +38,33 @@ public class GameController {
     @Autowired
     private HandService handService;
 
-    @Autowired
-    private GameWebSocketService webSocketService;
-
     @PostMapping("/create")
     public ResponseEntity<Map<String, Object>> createGame() {
         User currentUser = getCurrentUser();
         if (currentUser == null) {
-            return ResponseEntity.badRequest().body(Map.of("error", "Not authenticated"));
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("error", "Not authenticated"));
         }
+        String uniqueCode;
+        Random random = new Random();
+        int attempts = 0;
+        do {
+            uniqueCode = String.format("%06d", random.nextInt(1000000));
+            attempts++;
+            if (attempts > 100) {
+                return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(Map.of("error", "Could not generate unique invitation code"));
+            }
+        } while (gameRepository.existsByInvitationCode(uniqueCode));
 
-        Game game = new Game(currentUser);
-        gameRepository.save(game);
+        Game game = new Game(currentUser, uniqueCode);
+        game = gameRepository.save(game);
+
+        LobbyUpdateServer.broadcast(new LobbyUpdateMessage("LOBBY_CREATED", game));
 
         Map<String, Object> response = new HashMap<>();
         response.put("gameId", game.getId());
         response.put("invitationCode", game.getInvitationCode());
-        response.put("message", "Game created successfully");
+        response.put("players", game.getPlayers().stream().map(User::getUsername).collect(Collectors.toList()));
+        response.put("message", "Game lobby created successfully");
 
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
@@ -54,36 +73,35 @@ public class GameController {
     public ResponseEntity<Map<String, Object>> joinGame(@RequestBody Map<String, String> joinRequest) {
         User currentUser = getCurrentUser();
         if (currentUser == null) {
-            return ResponseEntity.badRequest().body(Map.of("error", "Not authenticated"));
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("error", "Not authenticated"));
         }
-
         String invitationCode = joinRequest.get("invitationCode");
-        if (invitationCode == null) {
+        if (invitationCode == null || invitationCode.trim().isEmpty()) {
             return ResponseEntity.badRequest().body(Map.of("error", "Invitation code required"));
         }
-
         Optional<Game> gameOpt = gameRepository.findByInvitationCode(invitationCode);
         if (!gameOpt.isPresent()) {
             return ResponseEntity.badRequest().body(Map.of("error", "Invalid invitation code"));
         }
-
         Game game = gameOpt.get();
-        if (!game.canJoin()) {
-            return ResponseEntity.badRequest().body(Map.of("error", "Game is full or already started"));
+        if (game.getStatus() != Game.Status.WAITING) {
+            return ResponseEntity.badRequest().body(Map.of("error", "Game is not waiting for players"));
         }
-
-        if (game.getPlayers().stream().anyMatch(p -> p.getId().equals(currentUser.getId())) ||
-                game.getCreator().getId().equals(currentUser.getId())) {
+        if (game.hasPlayer(currentUser.getId())) {
             return ResponseEntity.badRequest().body(Map.of("error", "You are already in this game"));
         }
-
+        if (game.getPlayers().size() >= MAX_PLAYERS) {
+            return ResponseEntity.badRequest().body(Map.of("error", "Game lobby is full"));
+        }
         game.getPlayers().add(currentUser);
-        gameRepository.save(game);
+        game = gameRepository.save(game);
 
-        webSocketService.sendSystemMessage(game.getId(), currentUser.getUsername() + " has joined the game.");
+        LobbyUpdateServer.broadcast(new LobbyUpdateMessage("LOBBY_PLAYER_JOINED", game));
+        GameStateServer.broadcastToGame(game.getId(), new GameStateMessage(game));
 
         Map<String, Object> response = new HashMap<>();
         response.put("gameId", game.getId());
+        response.put("players", game.getPlayers().stream().map(User::getUsername).collect(Collectors.toList()));
         response.put("message", "Joined game successfully");
         return ResponseEntity.ok(response);
     }
@@ -92,84 +110,45 @@ public class GameController {
     public ResponseEntity<Map<String, Object>> startGame(@PathVariable Long gameId) {
         User currentUser = getCurrentUser();
         if (currentUser == null) {
-            return ResponseEntity.badRequest().body(Map.of("error", "Not authenticated"));
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("error", "Not authenticated"));
         }
-
         Optional<Game> gameOpt = gameRepository.findById(gameId);
         if (!gameOpt.isPresent()) {
             return ResponseEntity.notFound().build();
         }
-
         Game game = gameOpt.get();
         if (!game.isCreator(currentUser.getId())) {
-            return ResponseEntity.status(HttpStatus.FORBIDDEN).body(Map.of("error", "Only the creator can start the game"));
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).body(Map.of("error", "Only the lobby creator can start the game"));
         }
-
-        if (!game.canStart()) {
-            return ResponseEntity.badRequest().body(Map.of("error", "Game cannot be started yet"));
+        if (game.getStatus() != Game.Status.WAITING) {
+            return ResponseEntity.badRequest().body(Map.of("error", "Game is not waiting to be started"));
+        }
+        if (game.getPlayers().size() != MAX_PLAYERS) {
+            return ResponseEntity.badRequest().body(Map.of("error", "Game requires exactly " + MAX_PLAYERS + " players to start"));
         }
 
         boolean started = game.startGame();
+
         if (started) {
+            List<Long> playerIds = game.getPlayers().stream().map(User::getId).collect(Collectors.toList());
+            handService.dealInitialHands(game.getId(), playerIds);
+            LOGGER.info("Dealt initial hands for game " + game.getId());
+
             game = gameRepository.save(game);
 
-            List<Long> playerIds = game.getPlayers().stream()
-                    .map(User::getId)
-                    .collect(Collectors.toList());
-            handService.dealInitialHands(game.getId(), playerIds);
-
-            webSocketService.sendGameStartedUpdate(game.getId(), game.getPlayers(), game.getCurrentPlayerId());
-            webSocketService.sendSystemMessage(game.getId(), "Game started!");
+            LobbyUpdateServer.broadcast(new LobbyUpdateMessage("LOBBY_STARTED", game));
+            GameStateServer.broadcastToGame(game.getId(), new GameStateMessage(game));
 
             Map<String, Object> response = new HashMap<>();
-            response.put("id", game.getId());
+            response.put("gameId", game.getId());
+            response.put("status", game.getStatus().toString());
+            response.put("currentPlayerId", game.getCurrentPlayerId());
+            response.put("players", game.getPlayers().stream().map(User::getUsername).collect(Collectors.toList()));
             response.put("message", "Game started successfully");
             return ResponseEntity.ok(response);
         } else {
-            return ResponseEntity.badRequest().body(Map.of("error", "Could not start game"));
+            return ResponseEntity.badRequest().body(Map.of("error", "Could not start game due to an internal issue"));
         }
-    }
-
-    @PostMapping("/{gameId}/leave")
-    public ResponseEntity<Map<String, Object>> leaveGame(@PathVariable Long gameId) {
-        User currentUser = getCurrentUser();
-        if (currentUser == null) {
-            return ResponseEntity.badRequest().body(Map.of("error", "Not authenticated"));
-        }
-
-        Optional<Game> gameOpt = gameRepository.findById(gameId);
-        if (!gameOpt.isPresent()) {
-            return ResponseEntity.notFound().build();
-        }
-
-        Game game = gameOpt.get();
-        if (game.getCreator().getId().equals(currentUser.getId())) {
-            gameRepository.delete(game);
-            webSocketService.sendSystemMessage(game.getId(), "Game ended because the creator left.");
-            return ResponseEntity.ok(Map.of("message", "Game deleted as creator left"));
-        }
-
-        if (game.getPlayers().removeIf(p -> p.getId().equals(currentUser.getId()))) {
-            gameRepository.save(game);
-            webSocketService.sendSystemMessage(game.getId(), currentUser.getUsername() + " has left the game.");
-            return ResponseEntity.ok(Map.of("message", "Left game successfully"));
-        }
-
-        return ResponseEntity.badRequest().body(Map.of("error", "You are not in this game"));
-    }
-
-    @GetMapping("/lobby")
-    public ResponseEntity<List<Map<String, Object>>> getLobby() {
-        List<Game> waitingGames = gameRepository.findByStatus(Game.Status.WAITING);
-        List<Map<String, Object>> lobby = waitingGames.stream().map(game -> {
-            Map<String, Object> gameInfo = new HashMap<>();
-            gameInfo.put("gameId", game.getId());
-            gameInfo.put("invitationCode", game.getInvitationCode());
-            gameInfo.put("creator", game.getCreator().getUsername());
-            gameInfo.put("playerCount", game.getPlayers().size() + 1); // Include creator
-            return gameInfo;
-        }).collect(Collectors.toList());
-        return ResponseEntity.ok(lobby);
     }
 
     private User getCurrentUser() {

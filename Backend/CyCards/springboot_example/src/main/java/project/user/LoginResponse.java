@@ -15,7 +15,6 @@ public class LoginResponse {
         this.message = message;
     }
 
-    // Getters and setters
     public Long getUserId() {
         return userId;
     }
