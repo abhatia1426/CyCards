@@ -213,6 +213,13 @@ public class JoinLobbyScreen extends AppCompatActivity implements WebSocketListe
     }
 
     @Override
+    protected void onResume() {
+        super.onResume();
+        fetchLobbies(); // refresh lobbies every time screen is shown again
+    }
+
+
+    @Override
     protected void onDestroy() {
         super.onDestroy();
         WebSocketManager_LobbyScreen.getInstance().disconnectWebSocket();
