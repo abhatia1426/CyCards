@@ -13,6 +13,7 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.android.volley.AuthFailureError;
 import com.android.volley.Request;
 import com.android.volley.RequestQueue;
 import com.android.volley.Response;
@@ -29,6 +30,8 @@ import org.json.JSONObject;
 import android.os.CountDownTimer;
 
 import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
 
 public class Player1Screen extends AppCompatActivity {
     private static final String P1_URL = "http://coms-3090-044.class.las.iastate.edu:8080/api/hands"; //TODO: Update to /player1hand or whatever we call the table
@@ -79,7 +82,7 @@ public class Player1Screen extends AppCompatActivity {
     }
 
     private void startTimer() {
-        turnTimer = new CountDownTimer(120000, 1000) { //Just set to 2 minutes for now, can be adjusted as desired
+        turnTimer = new CountDownTimer(20000, 1000) { //Just set to 2 minutes for now, can be adjusted as desired
             public void onTick(long millisUntilFinished) {
                 turnTimerText.setText("Time Remaining: " + (millisUntilFinished / 1000));
             }
@@ -104,14 +107,13 @@ public class Player1Screen extends AppCompatActivity {
 
     private void timerStartRequest() {
         String starturl = TIMER_URL + "/start-turn";
-        JsonObjectRequest postRequest = new JsonObjectRequest(
+        StringRequest postRequest = new StringRequest(
                 Request.Method.POST,
                 starturl,
-                null,
-                new Response.Listener<JSONObject>() {
+                new Response.Listener<String>() {
                     @Override
-                    public void onResponse(JSONObject response) {
-                        updateHand(false); //TODO: Maybe remove or comment out if not working
+                    public void onResponse(String response) {
+                        //updateHand(false); //TODO: Maybe remove or comment out if not working
                     }
                 },
                 new Response.ErrorListener() {
@@ -127,14 +129,13 @@ public class Player1Screen extends AppCompatActivity {
 
     private void timerEndRequest() {
         String endurl = TIMER_URL + "/end-turn";
-        JsonObjectRequest postRequest = new JsonObjectRequest(
+        StringRequest postRequest = new StringRequest(
                 Request.Method.POST,
                 endurl,
-                null,
-                new Response.Listener<JSONObject>() {
+                new Response.Listener<String>() {
                     @Override
-                    public void onResponse(JSONObject response) {
-                        updateHand(true); //TODO: Maybe remove or comment out if not working
+                    public void onResponse(String response) {
+                        //updateHand(true); //TODO: Maybe remove or comment out if not working
                     }
                 },
                 new Response.ErrorListener() {
