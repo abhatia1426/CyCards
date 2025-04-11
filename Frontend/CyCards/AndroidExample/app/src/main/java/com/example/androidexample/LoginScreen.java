@@ -30,7 +30,10 @@ public class LoginScreen extends AppCompatActivity {
     private Button loginButton;
     private EditText usernameEntered, passwordEntered;
 
-    private static final String LOGIN_URL = "http://coms-3090-044.class.las.iastate.edu:8080/api/users/login";
+    private static final String LOGIN_URL = "http://10.0.2.2:3001/users/";
+
+
+    //  private static final String LOGIN_URL = "http://coms-3090-044.class.las.iastate.edu:8080/api/users/login";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

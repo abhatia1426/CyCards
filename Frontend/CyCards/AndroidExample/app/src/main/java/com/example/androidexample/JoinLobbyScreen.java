@@ -55,8 +55,8 @@ public class JoinLobbyScreen extends AppCompatActivity implements WebSocketListe
 
         // connect WebSocket
         WebSocketManager_LobbyScreen.getInstance().setWebSocketListener(this);
-        WebSocketManager_LobbyScreen.getInstance().connectWebSocket("ws://coms-3090-044.class.las.iastate.edu:8080/lobby-updates");
-      //  WebSocketManager_LobbyScreen.getInstance().connectWebSocket("http://coms-3090-044.class.las.iastate.edu:8080/lobby-updates");
+      //  WebSocketManager_LobbyScreen.getInstance().connectWebSocket("ws://coms-3090-044.class.las.iastate.edu:8080/lobby-updates");
+        WebSocketManager_LobbyScreen.getInstance().connectWebSocket("ws://10.0.2.2:3001/lobby-updates");
 
 
 
