@@ -28,6 +28,9 @@ public class JoinLobbyScreen extends AppCompatActivity implements WebSocketListe
     private ListView lobbyListView;
     private TextView lobbyEmptyView;
 
+    private Button backButton;
+
+
     private ArrayAdapter<String> lobbyAdapter;
     private List<String> lobbyNames = new ArrayList<>();
     private Map<String, Integer> lobbyNameToId = new HashMap<>();
@@ -49,6 +52,13 @@ public class JoinLobbyScreen extends AppCompatActivity implements WebSocketListe
         createLobbyButton = findViewById(R.id.lobby_create_btn);
         lobbyListView = findViewById(R.id.lobby_list);
         lobbyEmptyView = findViewById(R.id.lobby_empty);
+
+        backButton = findViewById(R.id.back_btn);
+        backButton.setOnClickListener(v -> {
+            finish(); //  Go back to the previous screen
+        });
+
+
 
         lobbyAdapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, lobbyNames);
         lobbyListView.setAdapter(lobbyAdapter);

@@ -57,18 +57,7 @@ public class LobbyScreen extends AppCompatActivity {
         leaveButton = findViewById(R.id.leave_lobby_btn);
         startGameButton = findViewById(R.id.start_game_btn);
 
-        startGameButton.setEnabled(false); // 🔒 Disable start button initially
-        startGameButton.setEnabled(false); // Disabled by default
-        startGameButton.setOnClickListener(v -> {
-            if (playerNames.size() == 4) {
-                Intent intent = new Intent(LobbyScreen.this, GameScreen.class);
-                intent.putExtra("LOBBY_ID", lobbyId);
-                intent.putExtra("PLAYER_NAME", playerName);
-                startActivity(intent);
-            } else {
-                Toast.makeText(this, "Need 4 players to start the game", Toast.LENGTH_SHORT).show();
-            }
-        });
+
 
         invitationCode = getIntent().getStringExtra("invitation_code");
         invitationCodeText = findViewById(R.id.invitation_code_text);
@@ -86,12 +75,20 @@ public class LobbyScreen extends AppCompatActivity {
 
         leaveButton.setOnClickListener(v -> leaveLobby());
 
+        startGameButton.setEnabled(false); // disable initially
+
         startGameButton.setOnClickListener(v -> {
-            if (playerNames.size() < 4) {
-                Toast.makeText(this, "Need 4 players to start the game!", Toast.LENGTH_SHORT).show();
+            if (playerNames.size() == 4) {
+                try {
+                    JSONObject startMsg = new JSONObject();
+                    startMsg.put("action", "start_game");
+                    startMsg.put("lobbyId", lobbyId);
+                    WebSocketManager_LobbyScreen.getInstance().sendMessage(startMsg.toString());
+                } catch (JSONException e) {
+                    e.printStackTrace();
+                }
             } else {
-                Toast.makeText(this, "Game starting... (Not implemented yet)", Toast.LENGTH_SHORT).show();
-                // TODO: Start game logic here
+                Toast.makeText(this, "Need 4 players to start the game!", Toast.LENGTH_SHORT).show();
             }
         });
 
@@ -127,24 +124,20 @@ public class LobbyScreen extends AppCompatActivity {
 
                         runOnUiThread(() -> {
                             playersAdapter.notifyDataSetChanged();
-
-                            // 🔁 Always update the Start Game button state with latest player count
                             startGameButton.setEnabled(playerNames.size() == 4);
-
-                            // ✅ Re-bind button with fresh player count check
-                            startGameButton.setOnClickListener(v -> {
-                                if (playerNames.size() == 4) {
-                                    Intent intent = new Intent(LobbyScreen.this, GameScreen.class);
-                                    intent.putExtra("LOBBY_ID", lobbyId);
-                                    intent.putExtra("PLAYER_NAME", playerName);
-                                    startActivity(intent);
-                                } else {
-                                    Toast.makeText(LobbyScreen.this, "Need 4 players to start the game!", Toast.LENGTH_SHORT).show();
-                                }
-                            });
                         });
-
                     }
+
+                    // ✅ NEW: Handle when game is started by any player
+                    else if (type.equals("GAME_STARTED") && obj.getInt("lobbyId") == lobbyId) {
+                        runOnUiThread(() -> {
+                            Intent intent = new Intent(LobbyScreen.this, GameScreen.class);
+                            intent.putExtra("LOBBY_ID", lobbyId);
+                            intent.putExtra("PLAYER_NAME", playerName);
+                            startActivity(intent);
+                        });
+                    }
+
                 } catch (Exception e) {
                     e.printStackTrace();
                 }
