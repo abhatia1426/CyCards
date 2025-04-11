@@ -18,7 +18,9 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 
 import android.content.Intent;
 
@@ -117,10 +119,14 @@ public class LobbyScreen extends AppCompatActivity {
 
                     if (type.equals("LOBBY_UPDATE") && obj.getInt("lobbyId") == lobbyId) {
                         JSONArray players = obj.getJSONArray("players");
-                        playerNames.clear();
+                        Set<String> uniquePlayers = new LinkedHashSet<>();
                         for (int i = 0; i < players.length(); i++) {
-                            playerNames.add(players.getString(i));
+                            uniquePlayers.add(players.getString(i));
                         }
+
+                        playerNames.clear();
+                        playerNames.addAll(uniquePlayers);
+
 
                         runOnUiThread(() -> {
                             playersAdapter.notifyDataSetChanged();
