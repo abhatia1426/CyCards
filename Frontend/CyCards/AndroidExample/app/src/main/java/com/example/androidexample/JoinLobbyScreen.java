@@ -1,6 +1,7 @@
 package com.example.androidexample;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.text.InputType;
 import android.util.Log;
@@ -29,13 +30,21 @@ public class JoinLobbyScreen extends AppCompatActivity implements WebSocketListe
     private List<String> lobbyNames = new ArrayList<>();
     private Map<String, Integer> lobbyNameToId = new HashMap<>();
 
-    private final String WEBSOCKET_URL = "ws://10.0.2.2:3001/lobby-updates";
+  //  private final String WEBSOCKET_URL = "ws://10.0.2.2:3001/lobby-updates";
+
+    private final String WEBSOCKET_URL = "ws://coms-3090-044.class.las.iastate.edu:8080/game-updates/1";
+
     private final String GET_LOBBIES_URL = "http://10.0.2.2:3001/lobbies";
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.screen_join_lobby);
+
+        SharedPreferences sharedPreferences = getSharedPreferences("UserPrefs", MODE_PRIVATE);
+        String authToken = sharedPreferences.getString("TOKEN", null);
+
 
         createLobbyButton = findViewById(R.id.lobby_create_btn);
         lobbyListView = findViewById(R.id.lobby_list);
@@ -117,7 +126,8 @@ public class JoinLobbyScreen extends AppCompatActivity implements WebSocketListe
     }
 
     private void createLobby() {
-        String url = "http://10.0.2.2:3001/lobby/create";
+        String url = "http://coms-3090-044.class.las.iastate.edu:8080/api/games/create";
+
         StringRequest request = new StringRequest(Request.Method.POST, url,
                 response -> {
                     Log.d("CreateLobby", "Lobby created: " + response);
@@ -138,27 +148,37 @@ public class JoinLobbyScreen extends AppCompatActivity implements WebSocketListe
             public String getBodyContentType() {
                 return "application/json";
             }
+
+            // headers
+            @Override
+            public Map<String, String> getHeaders() throws AuthFailureError {
+                HashMap<String, String> headers = new HashMap<>();
+                headers.put("Content-Type", "application/json");
+                return headers;  // CookieManager will attach cookies automatically
+            }
+
+
         };
 
         VolleySingleton.getInstance(this).addToRequestQueue(request);
     }
 
     private void joinLobby(int lobbyId, String code) {
-        String url = "http://10.0.2.2:3001/lobby/join";
+        String url = "http://coms-3090-044.class.las.iastate.edu:8080/api/games/join";
 
         StringRequest request = new StringRequest(Request.Method.POST, url,
                 response -> {
                     Log.d("JoinLobby", "Joined lobby successfully");
-                    Intent intent = new Intent(this, LobbyScreen.class); // actual lobby UI
+                    Intent intent = new Intent(this, LobbyScreen.class);
                     intent.putExtra("LOBBY_ID", lobbyId);
-                    intent.putExtra("PLAYER_NAME", "Pookie"); // or get this from login/user input
+                    intent.putExtra("PLAYER_NAME", "Pookie");
                     startActivity(intent);
                 },
                 error -> {
                     Log.e("JoinLobby", "Failed to join lobby: " + error.toString());
                     Toast.makeText(this, "Failed to join lobby", Toast.LENGTH_SHORT).show();
-                }
-        ) {
+                }) {
+
             @Override
             public byte[] getBody() throws AuthFailureError {
                 String jsonBody = String.format("{\"lobbyId\": %d, \"playerName\": \"%s\"}", lobbyId, "Pookie");
@@ -169,6 +189,16 @@ public class JoinLobbyScreen extends AppCompatActivity implements WebSocketListe
             public String getBodyContentType() {
                 return "application/json";
             }
+
+            // Added headers
+            @Override
+            public Map<String, String> getHeaders() throws AuthFailureError {
+                HashMap<String, String> headers = new HashMap<>();
+                headers.put("Content-Type", "application/json");
+                return headers;  // CookieManager will attach cookies automatically
+            }
+
+
         };
 
         VolleySingleton.getInstance(this).addToRequestQueue(request);
@@ -236,187 +266,129 @@ public class JoinLobbyScreen extends AppCompatActivity implements WebSocketListe
 //package com.example.androidexample;
 //
 //import android.content.Intent;
+//import android.content.SharedPreferences;
 //import android.os.Bundle;
 //import android.util.Log;
-//import android.view.View;
-//import android.widget.*;
+//import android.widget.Button;
+//import android.widget.EditText;
+//import android.widget.Toast;
 //
 //import androidx.appcompat.app.AppCompatActivity;
 //
-//import com.android.volley.*;
-//import com.android.volley.toolbox.JsonArrayRequest;
-//import com.android.volley.toolbox.StringRequest;
-//
-//import org.java_websocket.client.WebSocketClient;
 //import org.java_websocket.handshake.ServerHandshake;
-//import org.json.*;
+//import org.json.JSONObject;
 //
-//import java.net.URI;
-//import java.util.*;
+//public class JoinLobbyScreen extends AppCompatActivity {
 //
-//public class LobbyScreen extends AppCompatActivity {
-//
-//    private Button createLobbyButton;
-//    private ListView lobbyListView;
-//    private TextView lobbyEmptyView;
-//
-//    private ArrayAdapter<String> lobbyAdapter;
-//    private List<String> lobbyNames = new ArrayList<>();
-//    private Map<String, Integer> lobbyNameToId = new HashMap<>();
-//
-//    private WebSocketClient webSocketClient;
-//
-//    private final String WEBSOCKET_URL = "ws://10.0.2.2:3001/lobby-updates";
-//    private final String GET_LOBBIES_URL = "http://10.0.2.2:3001/lobbies";
+//    private EditText codeInput;
+//    private Button joinLobbyBtn, createLobbyBtn;
+//    private SharedPreferences sharedPreferences;
+//    private String username;
+//    private static final String TAG = "JoinLobbyScreen";
 //
 //    @Override
 //    protected void onCreate(Bundle savedInstanceState) {
 //        super.onCreate(savedInstanceState);
-//        setContentView(R.layout.screen_lobby);
+//        setContentView(R.layout.activity_join_lobby);
 //
-//        createLobbyButton = findViewById(R.id.lobby_create_btn);
-//        lobbyListView = findViewById(R.id.lobby_list);
-//        lobbyEmptyView = findViewById(R.id.lobby_empty);
+//        codeInput = findViewById(R.id.join_code_input);
+//        joinLobbyBtn = findViewById(R.id.join_lobby_btn);
+//        createLobbyBtn = findViewById(R.id.create_lobby_btn);
 //
-//        lobbyAdapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, lobbyNames);
-//        lobbyListView.setAdapter(lobbyAdapter);
+//        sharedPreferences = getSharedPreferences("UserPrefs", MODE_PRIVATE);
+//        username = sharedPreferences.getString("USERNAME", "Guest");
 //
-//        createLobbyButton.setOnClickListener(v -> createLobby());
+//        createLobbyBtn.setOnClickListener(v -> {
+//            WebSocketManager_LobbyScreen.getInstance().setWebSocketListener(new WebSocketListener() {
+//                @Override
+//                public void onWebSocketOpen(ServerHandshake handshakedata) {
+//                    try {
+//                        JSONObject createRequest = new JSONObject();
+//                        createRequest.put("action", "create_lobby");
+//                        createRequest.put("username", username);
+//                        WebSocketManager_LobbyScreen.getInstance().sendMessage(createRequest.toString());
+//                    } catch (Exception e) {
+//                        e.printStackTrace();
+//                    }
+//                }
 //
-//        lobbyListView.setOnItemClickListener((parent, view, position, id) -> {
-//            String lobbyName = lobbyAdapter.getItem(position);
-//            int lobbyId = lobbyNameToId.get(lobbyName);
-//            joinLobby(lobbyId);
-//        });
-//
-//        fetchLobbies();
-//        connectWebSocket();
-//    }
-//
-//    private void fetchLobbies() {
-//        JsonArrayRequest request = new JsonArrayRequest(
-//                Request.Method.GET,
-//                GET_LOBBIES_URL,
-//                null,
-//                response -> {
-//                    lobbyNames.clear();
-//                    lobbyNameToId.clear();
-//                    for (int i = 0; i < response.length(); i++) {
+//                @Override
+//                public void onWebSocketMessage(String message) {
+//                    runOnUiThread(() -> {
 //                        try {
-//                            JSONObject obj = response.getJSONObject(i);
-//                            if (obj.getBoolean("isActive")) {
-//                                String name = obj.getString("name");
-//                                int id = obj.getInt("id");
-//                                lobbyNames.add(name);
-//                                lobbyNameToId.put(name, id);
+//                            Log.d(TAG, "Message: " + message);
+//                            JSONObject response = new JSONObject(message);
+//                            if (response.has("error")) {
+//                                Toast.makeText(JoinLobbyScreen.this, response.getString("error"), Toast.LENGTH_SHORT).show();
+//                            } else if (response.optString("lobby_update").equals("player_joined")) {
+//                                WebSocketManager_LobbyScreen.getInstance().setWebSocketListener(null);
+//                                Intent intent = new Intent(JoinLobbyScreen.this, LobbyScreen.class);
+//                                intent.putExtra("username", username);
+//                                intent.putExtra("invitation_code", response.optString("invitation_code"));
+//                                startActivity(intent);
+//                                finish();
 //                            }
-//                        } catch (JSONException e) {
+//                        } catch (Exception e) {
 //                            e.printStackTrace();
 //                        }
-//                    }
-//                    updateLobbyList();
-//                },
-//                error -> Toast.makeText(this, "Failed to fetch lobbies", Toast.LENGTH_SHORT).show()
-//        );
-//        VolleySingleton.getInstance(this).addToRequestQueue(request);
-//    }
+//                    });
+//                }
 //
-//    private void updateLobbyList() {
-//        runOnUiThread(() -> {
-//            lobbyAdapter.notifyDataSetChanged();
-//            if (lobbyNames.isEmpty()) {
-//                lobbyEmptyView.setVisibility(View.VISIBLE);
-//            } else {
-//                lobbyEmptyView.setVisibility(View.GONE);
+//                @Override public void onWebSocketClose(int code, String reason, boolean remote) {}
+//                @Override public void onWebSocketError(Exception ex) {}
+//            });
+//
+//            WebSocketManager_LobbyScreen.getInstance().connectWebSocket("ws://10.0.2.2:3001");
+//        });
+//
+//        joinLobbyBtn.setOnClickListener(v -> {
+//            String code = codeInput.getText().toString().trim();
+//            if (code.length() != 6) {
+//                Toast.makeText(this, "Enter a valid 6-digit code", Toast.LENGTH_SHORT).show();
+//                return;
 //            }
+//
+//            WebSocketManager_LobbyScreen.getInstance().setWebSocketListener(new WebSocketListener() {
+//                @Override
+//                public void onWebSocketOpen(ServerHandshake handshakedata) {
+//                    try {
+//                        JSONObject joinRequest = new JSONObject();
+//                        joinRequest.put("action", "join_lobby");
+//                        joinRequest.put("invitation_code", code);
+//                        joinRequest.put("username", username);
+//                        WebSocketManager_LobbyScreen.getInstance().sendMessage(joinRequest.toString());
+//                    } catch (Exception e) {
+//                        e.printStackTrace();
+//                    }
+//                }
+//
+//                @Override
+//                public void onWebSocketMessage(String message) {
+//                    runOnUiThread(() -> {
+//                        try {
+//                            Log.d(TAG, "Join message: " + message);
+//                            JSONObject response = new JSONObject(message);
+//                            if (response.has("error")) {
+//                                Toast.makeText(JoinLobbyScreen.this, response.getString("error"), Toast.LENGTH_SHORT).show();
+//                            } else if (response.optString("lobby_update").equals("player_joined")) {
+//                                WebSocketManager_LobbyScreen.getInstance().setWebSocketListener(null);
+//                                Intent intent = new Intent(JoinLobbyScreen.this, LobbyScreen.class);
+//                                intent.putExtra("username", username);
+//                                intent.putExtra("invitation_code", code);
+//                                startActivity(intent);
+//                                finish();
+//                            }
+//                        } catch (Exception e) {
+//                            e.printStackTrace();
+//                        }
+//                    });
+//                }
+//
+//                @Override public void onWebSocketClose(int code, String reason, boolean remote) {}
+//                @Override public void onWebSocketError(Exception ex) {}
+//            });
+//
+//            WebSocketManager_LobbyScreen.getInstance().connectWebSocket("ws://10.0.2.2:3001");
 //        });
 //    }
-//
-//    private void createLobby() {
-//        String url = "http://10.0.2.2:3001/lobby/create";
-//        StringRequest request = new StringRequest(Request.Method.POST, url,
-//                response -> {
-//                    Log.d("CreateLobby", "Lobby created: " + response);
-//                    Toast.makeText(this, "Lobby Created", Toast.LENGTH_SHORT).show();
-//                },
-//                error -> {
-//                    Log.e("CreateLobby", "Volley error: " + error.toString());
-//                    Toast.makeText(this, "Failed to create lobby", Toast.LENGTH_SHORT).show();
-//                }) {
-//
-//            @Override
-//            public byte[] getBody() throws AuthFailureError {
-//                String jsonBody = "{\"name\":\"Lobby from Android\"}";
-//                return jsonBody.getBytes();
-//            }
-//
-//            @Override
-//            public String getBodyContentType() {
-//                return "application/json";
-//            }
-//        };
-//
-//        VolleySingleton.getInstance(this).addToRequestQueue(request);
-//    }
-//
-//    private void joinLobby(int lobbyId) {
-//        Intent intent = new Intent(this, GameScreen.class);
-//        intent.putExtra("LOBBY_ID", lobbyId);
-//        startActivity(intent);
-//    }
-//
-//    private void connectWebSocket() {
-//        URI uri = URI.create(WEBSOCKET_URL);
-//        webSocketClient = new WebSocketClient(uri) {
-//            @Override
-//            public void onOpen(ServerHandshake handshakedata) {
-//                Log.i("WebSocket", "Connected to server");
-//            }
-//
-//            @Override
-//            public void onMessage(String message) {
-//                try {
-//                    JSONObject obj = new JSONObject(message);
-//                    String type = obj.getString("type");
-//
-//                    if (type.equals("LOBBY_CREATED")) {
-//                        String name = obj.getString("name");
-//                        int id = obj.getInt("id");
-//
-//                        lobbyNames.add(name);
-//                        lobbyNameToId.put(name, id);
-//                        updateLobbyList();
-//                    } else if (type.equals("LOBBY_STARTED")) {
-//                        String name = obj.getString("name");
-//                        lobbyNames.remove(name);
-//                        lobbyNameToId.remove(name);
-//                        updateLobbyList();
-//                    }
-//                } catch (JSONException e) {
-//                    e.printStackTrace();
-//                }
-//            }
-//
-//            @Override
-//            public void onClose(int code, String reason, boolean remote) {
-//                Log.i("WebSocket", "Closed: " + reason);
-//            }
-//
-//            @Override
-//            public void onError(Exception ex) {
-//                Log.e("WebSocket", "Error: " + ex.getMessage());
-//            }
-//        };
-//
-//        webSocketClient.connect();
-//    }
-//
-//    @Override
-//    protected void onDestroy() {
-//        super.onDestroy();
-//        if (webSocketClient != null) {
-//            webSocketClient.close();
-//        }
-//    }
 //}
-//

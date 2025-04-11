@@ -13,8 +13,6 @@ public class WebSocketManager_LobbyScreen {
     private MyWebSocketClient webSocketClient;
     private WebSocketListener webSocketListener;
 
-    private boolean isConnected = false;
-
     private WebSocketManager_LobbyScreen() {}
 
     public static synchronized WebSocketManager_LobbyScreen getInstance() {
@@ -33,17 +31,11 @@ public class WebSocketManager_LobbyScreen {
     }
 
     public void connectWebSocket(String serverUrl) {
-        if (webSocketClient != null && webSocketClient.isOpen()) {
-            Log.d("WebSocket", "Already connected.");
-            return;
-        }
-
         try {
             URI serverUri = URI.create(serverUrl);
             webSocketClient = new MyWebSocketClient(serverUri);
             webSocketClient.connect();
         } catch (Exception e) {
-            Log.e("WebSocket", "Connection failed: " + e.getMessage());
             e.printStackTrace();
         }
     }
@@ -51,21 +43,13 @@ public class WebSocketManager_LobbyScreen {
     public void sendMessage(String message) {
         if (webSocketClient != null && webSocketClient.isOpen()) {
             webSocketClient.send(message);
-            Log.d("WebSocket", "Sent message: " + message);
-        } else {
-            Log.w("WebSocket", "Cannot send message, socket is not open.");
         }
     }
 
     public void disconnectWebSocket() {
         if (webSocketClient != null) {
             webSocketClient.close();
-            isConnected = false;
         }
-    }
-
-    public boolean isWebSocketConnected() {
-        return isConnected;
     }
 
     private class MyWebSocketClient extends WebSocketClient {
@@ -76,8 +60,7 @@ public class WebSocketManager_LobbyScreen {
 
         @Override
         public void onOpen(ServerHandshake handshakedata) {
-            Log.d("WebSocket", "Connected to server.");
-            isConnected = true;
+            Log.d("WebSocket_Lobby", "Connected");
             if (webSocketListener != null) {
                 webSocketListener.onWebSocketOpen(handshakedata);
             }
@@ -85,7 +68,7 @@ public class WebSocketManager_LobbyScreen {
 
         @Override
         public void onMessage(String message) {
-            Log.d("WebSocket", "Received message: " + message);
+            Log.d("WebSocket_Lobby", "Received message: " + message);
             if (webSocketListener != null) {
                 webSocketListener.onWebSocketMessage(message);
             }
@@ -93,8 +76,7 @@ public class WebSocketManager_LobbyScreen {
 
         @Override
         public void onClose(int code, String reason, boolean remote) {
-            Log.d("WebSocket", "Connection closed. Reason: " + reason + " | Remote: " + remote);
-            isConnected = false;
+            Log.d("WebSocket_Lobby", "Closed");
             if (webSocketListener != null) {
                 webSocketListener.onWebSocketClose(code, reason, remote);
             }
@@ -102,7 +84,7 @@ public class WebSocketManager_LobbyScreen {
 
         @Override
         public void onError(Exception ex) {
-            Log.e("WebSocket", "Error: " + ex.getMessage());
+            Log.d("WebSocket_Lobby", "Error");
             if (webSocketListener != null) {
                 webSocketListener.onWebSocketError(ex);
             }

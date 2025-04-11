@@ -3,20 +3,15 @@ package com.example.androidexample;
 import java.util.List;
 
 public class Lobby {
-    private int id;
-    private String code;
-    private List<String> users;
-    private boolean active;
+    public int id;
+    public String lobby_update;
+    public String invitation_code;
+    public List<Player> players;
+    public String status;
 
-    public Lobby(int id, String code, List<String> users, boolean active) {
-        this.id = id;
-        this.code = code;
-        this.users = users;
-        this.active = active;
+    public static class Player {
+        public String username;
+        public boolean ready;
+        public boolean is_host;
     }
-
-    public int getId() { return id; }
-    public String getCode() { return code; }
-    public List<String> getUsers() { return users; }
-    public boolean isActive() { return active; }
 }

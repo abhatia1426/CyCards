@@ -51,7 +51,7 @@ public class LeaderboardActivity extends AppCompatActivity {
     }
 
     private void fetchLeaderboardData() {
-        String url = "http://10.0.2.2:3001/leaderboard"; // emulator localhost
+        String url = "http://10.0.2.2:3001/leaderboard"; // localhost
 
         JsonArrayRequest request = new JsonArrayRequest(Request.Method.GET, url, null,
                 response -> {
@@ -76,7 +76,7 @@ public class LeaderboardActivity extends AppCompatActivity {
                     Collections.sort(entries, (a, b) -> b.points - a.points);
                     adapter.notifyDataSetChanged();
 
-                    // 🎉 Display winner message
+                    // Display winner message
                     if (!entries.isEmpty() && entries.get(0).playerId != null && !entries.get(0).playerId.equals("-")) {
                         String winner = entries.get(0).playerId;
                         winnerMessage.setText("Congratulations " + winner + "! You're the UNO champion!");

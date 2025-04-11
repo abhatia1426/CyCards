@@ -16,7 +16,7 @@ import java.util.Iterator;
  * ChatActivity handles the chat interface where users can send and receive messages
  * using a WebSocket connection.
  */
-public class ChatActivity extends AppCompatActivity implements WebSocketListener{
+public class ChatActivity extends AppCompatActivity implements WebSocketListener {
 
     private Button sendBtn;
     private EditText msgEtx;
@@ -64,7 +64,7 @@ public class ChatActivity extends AppCompatActivity implements WebSocketListener
          */
         runOnUiThread(() -> {
             String s = msgTv.getText().toString();
-            msgTv.setText(s + "\n"+message);
+            msgTv.setText(s + "\n" + message);
         });
     }
 
@@ -85,9 +85,11 @@ public class ChatActivity extends AppCompatActivity implements WebSocketListener
     }
 
     @Override
-    public void onWebSocketOpen(ServerHandshake handshakedata) {}
+    public void onWebSocketOpen(ServerHandshake handshakedata) {
+    }
 
 
     @Override
-    public void onWebSocketError(Exception ex) {}
+    public void onWebSocketError(Exception ex) {
+    }
 }

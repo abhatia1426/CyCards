@@ -107,3 +107,152 @@ public class LobbyScreen extends AppCompatActivity {
         VolleySingleton.getInstance(this).addToRequestQueue(request);
     }
 }
+
+
+//package com.example.androidexample;
+//
+//import android.content.Intent;
+//import android.os.Bundle;
+//import android.util.Log;
+//import android.widget.Button;
+//import android.widget.TextView;
+//
+//import androidx.appcompat.app.AppCompatActivity;
+//import androidx.recyclerview.widget.LinearLayoutManager;
+//import androidx.recyclerview.widget.RecyclerView;
+//
+//import org.java_websocket.handshake.ServerHandshake;
+//import org.json.JSONArray;
+//import org.json.JSONObject;
+//
+//import java.util.ArrayList;
+//import java.util.List;
+//
+//public class LobbyScreen extends AppCompatActivity implements WebSocketListener {
+//
+//    private TextView statusText, lobbyCodeText;
+//    private Button startGameButton;
+//    private RecyclerView playerRecyclerView;
+//    private List<Player> playerList = new ArrayList<>();
+//    private PlayerAdapter playerAdapter;
+//    private String currentUsername;
+//    private String invitationCodeFromIntent;
+//
+//    private static final int MAX_PLAYERS = 4;
+//
+//    @Override
+//    protected void onCreate(Bundle savedInstanceState) {
+//        super.onCreate(savedInstanceState);
+//        setContentView(R.layout.activity_lobby);
+//
+//        currentUsername = getIntent().getStringExtra("username");
+//        invitationCodeFromIntent = getIntent().getStringExtra("invitation_code");
+//
+//        statusText = findViewById(R.id.statusText);
+//        lobbyCodeText = findViewById(R.id.lobbyCodeText);
+//        startGameButton = findViewById(R.id.startGameButton);
+//        playerRecyclerView = findViewById(R.id.playerRecyclerView);
+//
+//        if (invitationCodeFromIntent != null) {
+//            lobbyCodeText.setText("Lobby Code: " + invitationCodeFromIntent);
+//        }
+//
+//        playerAdapter = new PlayerAdapter(playerList, currentUsername, player -> {
+//            try {
+//                JSONObject readyMessage = new JSONObject();
+//                readyMessage.put("action", "player_ready");
+//                readyMessage.put("username", player.username);
+//                readyMessage.put("ready", player.ready);
+//                WebSocketManager_LobbyScreen.getInstance().sendMessage(readyMessage.toString());
+//            } catch (Exception e) {
+//                Log.e("LobbyScreen", "Ready message error: " + e.getMessage());
+//            }
+//        });
+//
+//        playerRecyclerView.setLayoutManager(new LinearLayoutManager(this));
+//        playerRecyclerView.setAdapter(playerAdapter);
+//
+//        WebSocketManager_LobbyScreen.getInstance().setWebSocketListener(this);
+//
+//        startGameButton.setOnClickListener(v -> {
+//            try {
+//                JSONObject startMsg = new JSONObject();
+//                startMsg.put("action", "start_game");
+//                startMsg.put("username", currentUsername);
+//                WebSocketManager_LobbyScreen.getInstance().sendMessage(startMsg.toString());
+//
+//                Intent intent = new Intent(LobbyScreen.this, GameScreen.class);
+//                startActivity(intent);
+//                finish();
+//            } catch (Exception e) {
+//                e.printStackTrace();
+//            }
+//        });
+//    }
+//
+//    @Override
+//    public void onWebSocketMessage(String message) {
+//        runOnUiThread(() -> {
+//            try {
+//                Log.d("LOBBY_RAW_MESSAGE", message);
+//
+//                JSONObject json = new JSONObject(message);
+//                String updateType = json.optString("lobby_update", "");
+//                String status = json.optString("status", "WAITING");
+//                String invitationCode = json.optString("invitation_code", "N/A");
+//
+//                statusText.setText("Status: " + status);
+//                lobbyCodeText.setText("Lobby Code: " + invitationCode);
+//
+//                switch (status) {
+//                    case "WAITING":
+//                        statusText.setTextColor(getResources().getColor(android.R.color.holo_orange_dark));
+//                        break;
+//                    case "IN_PROGRESS":
+//                        statusText.setTextColor(getResources().getColor(android.R.color.holo_green_dark));
+//                        break;
+//                    case "COMPLETED":
+//                        statusText.setTextColor(getResources().getColor(android.R.color.holo_blue_dark));
+//                        break;
+//                }
+//
+//                if (updateType.equals("player_joined") || updateType.equals("player_left")
+//                        || updateType.equals("player_ready") || updateType.equals("player_ready_toggled")
+//                        || updateType.equals("game_started")) {
+//
+//                    JSONArray playersArray = json.getJSONArray("players");
+//                    playerList.clear();
+//
+//                    int readyCount = 0;
+//                    for (int i = 0; i < playersArray.length(); i++) {
+//                        JSONObject p = playersArray.getJSONObject(i);
+//                        Player player = new Player(
+//                                p.getString("username"),
+//                                p.getBoolean("ready"),
+//                                p.getBoolean("is_host")
+//                        );
+//                        if (player.ready) readyCount++;
+//                        playerList.add(player);
+//                    }
+//
+//                    playerAdapter.notifyDataSetChanged();
+//                    startGameButton.setEnabled(playerList.size() == MAX_PLAYERS && readyCount == MAX_PLAYERS);
+//                }
+//
+//            } catch (Exception e) {
+//                Log.e("LobbyScreen", "Error parsing: " + e.getMessage());
+//            }
+//        });
+//    }
+//
+//    @Override protected void onDestroy() {
+//        WebSocketManager_LobbyScreen.getInstance().removeWebSocketListener();
+//        super.onDestroy();
+//    }
+//
+//    @Override public void onWebSocketOpen(ServerHandshake handshakedata) {}
+//    @Override public void onWebSocketClose(int code, String reason, boolean remote) {}
+//    @Override public void onWebSocketError(Exception ex) {
+//        Log.e("LobbyScreen", "WebSocket error", ex);
+//    }
+//}
