@@ -6,7 +6,6 @@ import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
-// Import SessionCreationPolicy
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -14,9 +13,9 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
-import org.springframework.security.config.Customizer; // Keep if needed elsewhere, not used here now
+// import org.springframework.security.config.Customizer; // Keep if needed elsewhere
 
-import java.util.List;
+import java.util.List; // Ensure List is imported
 
 @Configuration
 @EnableWebSecurity
@@ -25,22 +24,19 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
-                .cors(cors -> cors.configurationSource(corsConfigurationSource()))
+                .cors(cors -> cors.configurationSource(corsConfigurationSource())) // Apply CORS config
                 .csrf(csrf -> csrf.disable())
-                // *** Add explicit session management configuration ***
                 .sessionManagement(session -> session
-                        .sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED) // Explicitly state the default
+                        .sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED) // Use session-based auth
                 )
-                // *** End session management configuration ***
                 .authorizeHttpRequests(authorize -> authorize
-                        .requestMatchers("/api/users/register").permitAll()
-                        .requestMatchers("/api/users/login").permitAll()
-                        .requestMatchers("/lobby-updates/**").permitAll()
-                        .requestMatchers("/chat/**").permitAll()
-                        .requestMatchers("/game-updates/**").permitAll()
-                        .anyRequest().authenticated()
+                        .requestMatchers("/api/users/register").permitAll() // Allow registration
+                        .requestMatchers("/api/users/login").permitAll() // Allow login
+                        .requestMatchers("/lobby-updates/**").permitAll() // Allow WebSocket lobby updates
+                        .requestMatchers("/chat/**").permitAll() // Allow WebSocket chat
+                        .requestMatchers("/game-updates/**").permitAll() // Allow WebSocket game updates
+                        .anyRequest().authenticated() // Require auth for everything else
                 );
-        // httpBasic removed previously
 
         return http.build();
     }
@@ -48,11 +44,14 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
-        configuration.setAllowedOrigins(List.of("*"));
-        configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
-        configuration.setAllowedHeaders(List.of("*"));
+        configuration.setAllowedOrigins(List.of(
+                "http://10.0.2.2:8080"// Common Android emulator host address
+        ));
+        configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS")); // Common methods
+        configuration.setAllowedHeaders(List.of("*")); // Allow all standard headers
+        configuration.setAllowCredentials(true); // *** ADD THIS LINE - Crucial for cookies ***
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
-        source.registerCorsConfiguration("/**", configuration);
+        source.registerCorsConfiguration("/**", configuration); // Apply this config to all paths
         return source;
     }
 
