@@ -165,10 +165,11 @@ public class JoinLobbyScreen extends AppCompatActivity implements WebSocketListe
                     updateLobbyList();
 
                 } else if (type.equals("LOBBY_CREATED")) {
-                    Toast.makeText(this, "Lobby Created", Toast.LENGTH_SHORT).show();
+                    String code = obj.optString("invitation_code");
+                    Toast.makeText(this, "Lobby Created\nCode: " + code, Toast.LENGTH_LONG).show();
                     fetchLobbies();
-
-                } else if (type.equals("PLAYER_JOINED")) {
+                }
+                else if (type.equals("PLAYER_JOINED")) {
                     int lobbyId = obj.getInt("lobbyId");
                     String code = obj.optString("invitation_code");
 
