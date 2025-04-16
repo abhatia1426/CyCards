@@ -11,10 +11,6 @@ import android.widget.*;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.android.volley.*;
-import com.android.volley.toolbox.JsonArrayRequest;
-import com.android.volley.toolbox.StringRequest;
-
 import org.java_websocket.handshake.ServerHandshake;
 import org.json.*;
 
@@ -176,14 +172,14 @@ public class JoinLobbyScreen extends AppCompatActivity implements WebSocketListe
 
                 } else if (type.equals("LOBBY_CREATED")) {
                     String code = obj.optString("invitation_code");
-                    Log.d("JoinLobbyScreen", "Lobby created with code: " + code); // ✅ Add this line
+                    Log.d("JoinLobbyScreen", "Lobby created with code: " + code);
                     Toast.makeText(this, "Lobby Created\nCode: " + code, Toast.LENGTH_LONG).show();
                     fetchLobbies();
                 }
                 else if (type.equals("PLAYER_JOINED")) {
                     int lobbyId = obj.getInt("lobbyId");
                     String code = obj.optString("invitation_code");
-                    Log.d("JoinLobbyScreen", "Joining lobby with code: " + code); // ✅ Add this line
+                    Log.d("JoinLobbyScreen", "Joining lobby with code: " + code);
 
                     Intent intent = new Intent(this, LobbyScreen.class);
                     intent.putExtra("LOBBY_ID", lobbyId);
