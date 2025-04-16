@@ -82,7 +82,7 @@ public class Player1Screen extends AppCompatActivity {
     }
 
     private void startTimer() {
-        turnTimer = new CountDownTimer(20000, 1000) { //Just set to 2 minutes for now, can be adjusted as desired
+        turnTimer = new CountDownTimer(5000, 1000) { //Just set to 2 minutes for now, can be adjusted as desired
             public void onTick(long millisUntilFinished) {
                 turnTimerText.setText("Time Remaining: " + (millisUntilFinished / 1000));
             }
