@@ -1,55 +1,48 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/lobby_screen_layout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:padding="20dp"
-    android:gravity="center"
-    android:background="#164931">
+    android:gravity="center_horizontal">
 
     <TextView
-        android:id="@+id/lobby_code_text"
+        android:id="@+id/lobby_id_text"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Create or Join a Lobby"
-        android:textSize="20sp"
+        android:text="Lobby #"
+        android:textSize="24sp"
         android:textStyle="bold"
-        android:paddingBottom="20dp"
-        android:textColor="@android:color/white"
-        />
+        android:paddingBottom="16dp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Players in Lobby:"
+        android:textSize="18sp"
+        android:paddingBottom="8dp" />
+
+    <ListView
+        android:id="@+id/players_list"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:dividerHeight="1dp" />
 
     <Button
-        android:id="@+id/create_lobby_btn"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Create Lobby"
-        android:padding="10dp"
-        android:backgroundTint="@android:color/holo_blue_light"
-        android:textColor="@android:color/white"
-        android:textSize="18sp"
-        android:layout_marginBottom="20dp"/>
-
-    <EditText
-        android:id="@+id/lobby_code_input"
+        android:id="@+id/start_game_btn"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Enter 4-letter Lobby Code"
-        android:textSize="16sp"
-        android:padding="10dp"
-        android:background="@android:drawable/edit_text"
-        android:textAlignment="center"/>
+        android:text="Start Game"
+        android:layout_marginTop="12dp"
+        android:visibility="visible" />
 
     <Button
-        android:id="@+id/join_lobby_btn"
-        android:layout_width="wrap_content"
+        android:id="@+id/leave_lobby_btn"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Join Lobby"
-        android:padding="10dp"
-        android:backgroundTint="@android:color/holo_green_dark"
-        android:textColor="@android:color/white"
-        android:textSize="18sp"
-        android:layout_marginTop="20dp"/>
+        android:text="Leave Lobby"
+        android:layout_marginTop="8dp" />
 
 </LinearLayout>
-
-
