@@ -44,6 +44,7 @@ public class GameScreen extends AppCompatActivity {
     private TextView lastDrawnCardText;
     private JSONArray deckArray;
     private RequestQueue queue;
+    private String username; //TODO: Don't know if necessary
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -52,6 +53,8 @@ public class GameScreen extends AppCompatActivity {
 
         deckImageView = findViewById(R.id.deckImageView);
         lastDrawnCardText = findViewById(R.id.lastDrawnCardText);
+
+        username = getIntent().getStringExtra("USERNAME"); //TODO: Same as above
 
      //   Button deleteCardByIdButton = findViewById(R.id.deleteCardByIdButton);
      //   deleteCardByIdButton.setOnClickListener(v -> showDeleteCardDialog());
@@ -636,6 +639,7 @@ public class GameScreen extends AppCompatActivity {
 
     protected void gotoPlayerView() {
         Intent intent = new Intent(GameScreen.this, Player1Screen.class);
+        intent.putExtra("USERNAME", username);
         startActivity(intent);
     }
 }

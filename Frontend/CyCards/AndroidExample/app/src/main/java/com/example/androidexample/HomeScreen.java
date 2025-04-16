@@ -57,10 +57,11 @@ public class HomeScreen extends AppCompatActivity {
         // Navigate to LobbyScreen when home_lobby_btn is clicked
         createlobbyButton.setOnClickListener(new View.OnClickListener() {
             @Override
-            public void onClick(View v) {
-                Intent intent = new Intent(HomeScreen.this, JoinLobbyScreen.class); //TODO: Fix this when no longer testing
+            public void onClick(View v) { //TODO: Fix this when no longer testing
+                //Intent intent = new Intent(HomeScreen.this, LobbyScreen.class);
 
-//                Intent intent = new Intent(HomeScreen.this, GameScreen.class);
+                Intent intent = new Intent(HomeScreen.this, GameScreen.class);
+                intent.putExtra("USERNAME", sharedPreferences.getString("USERNAME", ""));
                 startActivity(intent);
             }
         });
