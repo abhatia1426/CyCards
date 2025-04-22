@@ -7,10 +7,10 @@ import java.util.Collections;
 import java.util.List;
 
 @Service
-public class HandsService {
+public class P1HandService {
 
     @Autowired
-    private HandsRepository handsRepository;
+    private P1HandRepository p1HandRepository;
     // Define the colors, values, and special cards
     private static final String[] COLORS = {"RED", "YELLOW", "GREEN", "BLUE"};
     private static final String[] VALUES = {"0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "SKIP", "REVERSE", "DRAW_TWO"};
