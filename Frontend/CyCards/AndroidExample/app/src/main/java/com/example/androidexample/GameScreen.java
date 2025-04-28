@@ -27,6 +27,8 @@ import org.json.JSONObject;
 
 import java.util.Arrays;
 
+
+
 public class GameScreen extends AppCompatActivity {
 
     private static final String CARDS_URL = "http://10.0.2.2:3003/cards";

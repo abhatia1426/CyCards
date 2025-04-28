@@ -1,5 +1,6 @@
 package com.example.androidexample;
 
+
 import android.graphics.Color;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -10,6 +11,8 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.List;
+
+
 
 public class LobbyAdapter extends RecyclerView.Adapter<LobbyAdapter.ViewHolder> {
     private final List<String> users;

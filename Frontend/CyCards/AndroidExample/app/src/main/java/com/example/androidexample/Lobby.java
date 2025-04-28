@@ -2,6 +2,7 @@ package com.example.androidexample;
 
 import java.util.List;
 
+
 public class Lobby {
     private int id;
     private String code;
