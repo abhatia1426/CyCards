@@ -1,0 +1,30 @@
+stages:
+  - mavenbuild
+  - maventest
+
+maven-build:
+  stage: mavenbuild
+  tags:
+    - springbootAB_tag    # <-- change to your runner's tag
+  script:
+    - cd springboot_example       # change 'Backend' to to where you have the pom.xml (do not add / in the beginning)
+    - mvn package
+  only:
+    refs:
+      - aadibhatia1_CICD
+    changes:
+      - springboot_example/**/*
+
+
+maven-test:
+  stage: maventest
+  tags:
+    - springbootAB_tag     # <-- change to your runner's tag
+  script:
+    - cd springboot_example       # change 'Backend' to to where you have the pom.xml (do not add / in the beginning)
+    - mvn test
+  only:
+    refs:
+      - aadibhatia1_CICD
+    changes:
+      - springboot_example/**/*
