@@ -11,7 +11,7 @@ maven-build:
     - mvn package
   only:
     refs:
-      - aadibhatia1_CICD
+      - abhatia1_CICD
     changes:
       - springboot_example/**/*
 
@@ -25,6 +25,6 @@ maven-test:
     - mvn test
   only:
     refs:
-      - aadibhatia1_CICD
+      - abhatia1_CICD
     changes:
       - springboot_example/**/*
