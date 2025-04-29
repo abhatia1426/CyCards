@@ -15,6 +15,7 @@ public class Lobby {
         this.users = users;
         this.active = active;
     }
+    // testing pipeline //
 
     public int getId() { return id; }
     public String getCode() { return code; }
