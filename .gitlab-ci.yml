@@ -1,3 +1,8 @@
+stages:             # these stages (jobs) forms the CICD pipeline
+  - androidbuild    # this is a JOB to build your Android application
+  - androidtest     # this is a JOB to run tests in your Android application (it's okay you don't have any test for now)
+
+
 android-build:
   image: afirefly/android-ci:java17
   stage: androidbuild
