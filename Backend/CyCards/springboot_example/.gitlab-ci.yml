@@ -13,7 +13,7 @@ maven-build:
     refs:
       - aadibhatia1_CICD
     changes:
-      - Backend/**/*
+      - springboot_example/**/*
 
 
 maven-test:
@@ -27,4 +27,4 @@ maven-test:
     refs:
       - aadibhatia1_CICD
     changes:
-      - Backend/**/*
+      - springboot_example/**/*
