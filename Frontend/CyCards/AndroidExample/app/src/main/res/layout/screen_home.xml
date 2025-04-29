@@ -16,7 +16,7 @@
         android:layout_marginTop="100dp"
         android:layout_marginBottom="170dp"
         android:textSize="30sp"
-        android:textColor="#000000">
+        android:textColor="#c8102e">
     </TextView>
 
     <LinearLayout
@@ -32,7 +32,7 @@
             android:layout_height="wrap_content"
             android:layout_marginLeft="10dp"
             android:backgroundTint="#c8102e"
-            android:text="PLAY"
+            android:text="Join a Game"
             android:textSize="20sp"
             android:textColor="#f1be48" />
 
@@ -46,7 +46,18 @@
             android:textSize="20sp"
             android:textColor="#f1be48" />
 
+
     </LinearLayout>
+
+    <Button
+        android:id="@+id/edit_user_btn"
+        android:layout_width="150dp"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="10dp"
+        android:backgroundTint="#c8102e"
+        android:text="Edit Users"
+        android:textSize="20sp"
+        android:textColor="#f1be48" />
 
 
 </androidx.appcompat.widget.LinearLayoutCompat>

@@ -8,6 +8,8 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 
+
+
 public class WelcomeScreen extends AppCompatActivity {
 
     private TextView messageText;   // define message textview variable
@@ -30,7 +32,9 @@ public class WelcomeScreen extends AppCompatActivity {
             public void onClick(View v) {
 
                 /* when login button is pressed, use intent to switch to Login Activity */
+             //   Intent intent = new Intent(WelcomeScreen.this, LoginScreen.class);
                 Intent intent = new Intent(WelcomeScreen.this, LoginScreen.class);
+
                 startActivity(intent);
             }
         });

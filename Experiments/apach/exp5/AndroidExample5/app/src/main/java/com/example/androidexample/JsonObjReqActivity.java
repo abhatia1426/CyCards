@@ -101,4 +101,7 @@ public class JsonObjReqActivity extends AppCompatActivity {
         // Adding request to request queue
         VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(jsonObjReq);
     }
+
+
+
 }
