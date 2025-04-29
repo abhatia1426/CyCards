@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>MainActivity.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=0;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">debug</a> &gt; <a href="index.source.html" class="el_package">com.cs309.testing.View</a> &gt; <span class="el_source">MainActivity.java</span></div><h1>MainActivity.java</h1><pre class="source lang-java linenums">package com.cs309.testing.View;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import android.content.Intent;
+import android.content.res.Resources;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.ProgressBar;
+import android.widget.RelativeLayout;
+import android.widget.Switch;
+import android.widget.TextView;
+
+import com.cs309.testing.Presenter.MainActivityPresenter;
+import com.cs309.testing.R;
+
+<span class="fc" id="L19">public class MainActivity extends AppCompatActivity implements TestingView {</span>
+
+<span class="fc" id="L21">    public String defaultString = &quot;default&quot;;</span>
+    public Switch aSwitch;
+
+    private MainActivityPresenter presenter;
+    private TextView myTextView;
+    private ProgressBar progressBar;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+<span class="fc" id="L30">        super.onCreate(savedInstanceState);</span>
+<span class="fc" id="L31">        setContentView(R.layout.activity_main);</span>
+
+<span class="fc" id="L33">        presenter = new MainActivityPresenter(this, getApplicationContext());</span>
+
+<span class="fc" id="L35">        aSwitch = findViewById(R.id.switch1);</span>
+
+<span class="fc" id="L37">        initProgressBar();</span>
+<span class="fc" id="L38">        myTextView = findViewById(R.id.myTextView);</span>
+<span class="fc" id="L39">        final EditText stringEntry = findViewById(R.id.stringEntry);</span>
+
+<span class="fc" id="L41">        Button reverseButton = findViewById(R.id.submit);</span>
+<span class="fc" id="L42">        reverseButton.setOnClickListener(new View.OnClickListener() {</span>
+            @Override
+            public void onClick(View v) {
+<span class="fc bfc" id="L45" title="All 2 branches covered.">                if (aSwitch.isChecked()){</span>
+<span class="fc" id="L46">                    presenter.revStr(defaultString);</span>
+                }
+                else{
+<span class="fc" id="L49">                    presenter.revStr(stringEntry.getText().toString());</span>
+                }
+<span class="fc" id="L51">            }</span>
+        });
+
+<span class="fc" id="L54">        Button capitalizeButton = findViewById(R.id.submit2);</span>
+<span class="fc" id="L55">        capitalizeButton.setOnClickListener(new View.OnClickListener() {</span>
+            @Override
+            public void onClick(View v) {
+<span class="fc bfc" id="L58" title="All 2 branches covered.">                if (aSwitch.isChecked()){</span>
+<span class="fc" id="L59">                    presenter.capStr(defaultString);</span>
+                }
+                else{
+<span class="fc" id="L62">                    presenter.capStr(stringEntry.getText().toString());</span>
+                }
+<span class="fc" id="L64">            }</span>
+        });
+
+<span class="fc" id="L67">        Button secondButton = findViewById(R.id.secondBtn);</span>
+<span class="fc" id="L68">        secondButton.setOnClickListener(new View.OnClickListener() {</span>
+            @Override
+            public void onClick(View v) {
+<span class="fc" id="L71">                Intent intent = new Intent(MainActivity.this, SecondActivity.class);</span>
+<span class="fc" id="L72">                startActivity(intent);</span>
+<span class="fc" id="L73">            }</span>
+        });
+<span class="fc" id="L75">    }</span>
+
+<span class="nc" id="L77">    public void test_setPresenter(MainActivityPresenter p) { this.presenter = p;}</span>
+<span class="nc" id="L78">    public MainActivityPresenter test_getPresenter() {return presenter;}</span>
+
+
+    private void initProgressBar() {
+<span class="fc" id="L82">        progressBar = new ProgressBar(this, null, android.R.attr.progressBarStyleSmall);</span>
+<span class="fc" id="L83">        progressBar.setIndeterminate(true);</span>
+<span class="fc" id="L84">        RelativeLayout.LayoutParams params</span>
+            = new RelativeLayout.LayoutParams(
+<span class="fc" id="L86">                Resources.getSystem().getDisplayMetrics().widthPixels, 250</span>
+              );
+<span class="fc" id="L88">        params.addRule(RelativeLayout.CENTER_IN_PARENT);</span>
+<span class="fc" id="L89">        this.addContentView(progressBar, params);</span>
+<span class="fc" id="L90">        hideProgressBar();</span>
+<span class="fc" id="L91">    }</span>
+
+    @Override
+    public void updateUserInfoTextView(String info) {
+<span class="fc" id="L95">        myTextView.setText(info);</span>
+<span class="fc" id="L96">    }</span>
+
+    @Override
+    public void showProgressBar() {
+<span class="fc" id="L100">        progressBar.setVisibility(View.VISIBLE);</span>
+<span class="fc" id="L101">    }</span>
+
+    @Override
+    public void hideProgressBar() {
+<span class="fc" id="L105">        progressBar.setVisibility(View.INVISIBLE);</span>
+<span class="fc" id="L106">    }</span>
+
+    @Override
+    public String getText(){
+<span class="nc" id="L110">        return myTextView.getText().toString();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span>Generated by the Android Gradle plugin 8.8.2</div></body></html>

@@ -1,0 +1,380 @@
+# 2025-04-21T03:43:12.430196Z:
+test_suite_meta_data {
+  scheduled_test_case_count: 7
+}
+test_status: PASSED
+test_result {
+  test_case {
+    test_class: "LexiPachonphaiSystemTest1"
+    test_package: "com.cs309.testing"
+    test_method: "capitalizeString"
+    start_time {
+      seconds: 1745206976
+      nanos: 548000000
+    }
+    end_time {
+      seconds: 1745206978
+      nanos: 785000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/Users/lexipach/Desktop/coms309/proj1/Experiments/apach/tutorials-testing2/Frontend/Testing/app/build/outputs/androidTest-results/connected/debug/Medium_Phone_API_35(AVD) - 15/logcat-com.cs309.testing.LexiPachonphaiSystemTest1-capitalizeString.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/Users/lexipach/Desktop/coms309/proj1/Experiments/apach/tutorials-testing2/Frontend/Testing/app/build/outputs/androidTest-results/connected/debug/Medium_Phone_API_35(AVD) - 15/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/Users/lexipach/Desktop/coms309/proj1/Experiments/apach/tutorials-testing2/Frontend/Testing/app/build/outputs/androidTest-results/connected/debug/Medium_Phone_API_35(AVD) - 15/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/Users/lexipach/Desktop/coms309/proj1/Experiments/apach/tutorials-testing2/Frontend/Testing/app/build/outputs/androidTest-results/connected/debug/Medium_Phone_API_35(AVD) - 15/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "LexiPachonphaiSystemTest1"
+    test_package: "com.cs309.testing"
+    test_method: "testSecondActivity"
+    start_time {
+      seconds: 1745206979
+      nanos: 474000000
+    }
+    end_time {
+      seconds: 1745206980
+      nanos: 208000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/Users/lexipach/Desktop/coms309/proj1/Experiments/apach/tutorials-testing2/Frontend/Testing/app/build/outputs/androidTest-results/connected/debug/Medium_Phone_API_35(AVD) - 15/logcat-com.cs309.testing.LexiPachonphaiSystemTest1-testSecondActivity.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/Users/lexipach/Desktop/coms309/proj1/Experiments/apach/tutorials-testing2/Frontend/Testing/app/build/outputs/androidTest-results/connected/debug/Medium_Phone_API_35(AVD) - 15/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/Users/lexipach/Desktop/coms309/proj1/Experiments/apach/tutorials-testing2/Frontend/Testing/app/build/outputs/androidTest-results/connected/debug/Medium_Phone_API_35(AVD) - 15/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/Users/lexipach/Desktop/coms309/proj1/Experiments/apach/tutorials-testing2/Frontend/Testing/app/build/outputs/androidTest-results/connected/debug/Medium_Phone_API_35(AVD) - 15/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "LexiPachonphaiSystemTest1"
+    test_package: "com.cs309.testing"
+    test_method: "reverseString"
+    start_time {
+      seconds: 1745206980
+      nanos: 894000000
+    }
+    end_time {
+      seconds: 1745206982
+      nanos: 774000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/Users/lexipach/Desktop/coms309/proj1/Experiments/apach/tutorials-testing2/Frontend/Testing/app/build/outputs/androidTest-results/connected/debug/Medium_Phone_API_35(AVD) - 15/logcat-com.cs309.testing.LexiPachonphaiSystemTest1-reverseString.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/Users/lexipach/Desktop/coms309/proj1/Experiments/apach/tutorials-testing2/Frontend/Testing/app/build/outputs/androidTest-results/connected/debug/Medium_Phone_API_35(AVD) - 15/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/Users/lexipach/Desktop/coms309/proj1/Experiments/apach/tutorials-testing2/Frontend/Testing/app/build/outputs/androidTest-results/connected/debug/Medium_Phone_API_35(AVD) - 15/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/Users/lexipach/Desktop/coms309/proj1/Experiments/apach/tutorials-testing2/Frontend/Testing/app/build/outputs/androidTest-results/connected/debug/Medium_Phone_API_35(AVD) - 15/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "LexiPachonphaiSystemTest2"
+    test_package: "com.cs309.testing"
+    test_method: "capitalizeDefaultString"
+    start_time {
+      seconds: 1745206983
+      nanos: 441000000
+    }
+    end_time {
+      seconds: 1745206985
+      nanos: 330000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/Users/lexipach/Desktop/coms309/proj1/Experiments/apach/tutorials-testing2/Frontend/Testing/app/build/outputs/androidTest-results/connected/debug/Medium_Phone_API_35(AVD) - 15/logcat-com.cs309.testing.LexiPachonphaiSystemTest2-capitalizeDefaultString.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/Users/lexipach/Desktop/coms309/proj1/Experiments/apach/tutorials-testing2/Frontend/Testing/app/build/outputs/androidTest-results/connected/debug/Medium_Phone_API_35(AVD) - 15/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/Users/lexipach/Desktop/coms309/proj1/Experiments/apach/tutorials-testing2/Frontend/Testing/app/build/outputs/androidTest-results/connected/debug/Medium_Phone_API_35(AVD) - 15/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/Users/lexipach/Desktop/coms309/proj1/Experiments/apach/tutorials-testing2/Frontend/Testing/app/build/outputs/androidTest-results/connected/debug/Medium_Phone_API_35(AVD) - 15/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "LexiPachonphaiSystemTest2"
+    test_package: "com.cs309.testing"
+    test_method: "capitalizeInputString"
+    start_time {
+      seconds: 1745206985
+      nanos: 341000000
+    }
+    end_time {
+      seconds: 1745206987
+      nanos: 800000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/Users/lexipach/Desktop/coms309/proj1/Experiments/apach/tutorials-testing2/Frontend/Testing/app/build/outputs/androidTest-results/connected/debug/Medium_Phone_API_35(AVD) - 15/logcat-com.cs309.testing.LexiPachonphaiSystemTest2-capitalizeInputString.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/Users/lexipach/Desktop/coms309/proj1/Experiments/apach/tutorials-testing2/Frontend/Testing/app/build/outputs/androidTest-results/connected/debug/Medium_Phone_API_35(AVD) - 15/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/Users/lexipach/Desktop/coms309/proj1/Experiments/apach/tutorials-testing2/Frontend/Testing/app/build/outputs/androidTest-results/connected/debug/Medium_Phone_API_35(AVD) - 15/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/Users/lexipach/Desktop/coms309/proj1/Experiments/apach/tutorials-testing2/Frontend/Testing/app/build/outputs/androidTest-results/connected/debug/Medium_Phone_API_35(AVD) - 15/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "LexiPachonphaiSystemTest2"
+    test_package: "com.cs309.testing"
+    test_method: "reverseInputString"
+    start_time {
+      seconds: 1745206987
+      nanos: 813000000
+    }
+    end_time {
+      seconds: 1745206989
+      nanos: 968000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/Users/lexipach/Desktop/coms309/proj1/Experiments/apach/tutorials-testing2/Frontend/Testing/app/build/outputs/androidTest-results/connected/debug/Medium_Phone_API_35(AVD) - 15/logcat-com.cs309.testing.LexiPachonphaiSystemTest2-reverseInputString.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/Users/lexipach/Desktop/coms309/proj1/Experiments/apach/tutorials-testing2/Frontend/Testing/app/build/outputs/androidTest-results/connected/debug/Medium_Phone_API_35(AVD) - 15/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/Users/lexipach/Desktop/coms309/proj1/Experiments/apach/tutorials-testing2/Frontend/Testing/app/build/outputs/androidTest-results/connected/debug/Medium_Phone_API_35(AVD) - 15/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/Users/lexipach/Desktop/coms309/proj1/Experiments/apach/tutorials-testing2/Frontend/Testing/app/build/outputs/androidTest-results/connected/debug/Medium_Phone_API_35(AVD) - 15/cpuinfo"
+    }
+  }
+}
+test_result {
+  test_case {
+    test_class: "LexiPachonphaiSystemTest2"
+    test_package: "com.cs309.testing"
+    test_method: "reverseDefaultString"
+    start_time {
+      seconds: 1745206989
+      nanos: 979000000
+    }
+    end_time {
+      seconds: 1745206991
+      nanos: 645000000
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/Users/lexipach/Desktop/coms309/proj1/Experiments/apach/tutorials-testing2/Frontend/Testing/app/build/outputs/androidTest-results/connected/debug/Medium_Phone_API_35(AVD) - 15/logcat-com.cs309.testing.LexiPachonphaiSystemTest2-reverseDefaultString.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/Users/lexipach/Desktop/coms309/proj1/Experiments/apach/tutorials-testing2/Frontend/Testing/app/build/outputs/androidTest-results/connected/debug/Medium_Phone_API_35(AVD) - 15/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/Users/lexipach/Desktop/coms309/proj1/Experiments/apach/tutorials-testing2/Frontend/Testing/app/build/outputs/androidTest-results/connected/debug/Medium_Phone_API_35(AVD) - 15/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/Users/lexipach/Desktop/coms309/proj1/Experiments/apach/tutorials-testing2/Frontend/Testing/app/build/outputs/androidTest-results/connected/debug/Medium_Phone_API_35(AVD) - 15/cpuinfo"
+    }
+  }
+}
+output_artifact {
+  label {
+    label: "test-results.log"
+    namespace: "com.google.testing.platform.runtime.android.driver.AndroidInstrumentationDriver"
+  }
+  source_path {
+    path: "/Users/lexipach/Desktop/coms309/proj1/Experiments/apach/tutorials-testing2/Frontend/Testing/app/build/outputs/androidTest-results/connected/debug/Medium_Phone_API_35(AVD) - 15/testlog/test-results.log"
+  }
+  type: TEST_DATA
+  mime_type: "text/plain"
+}

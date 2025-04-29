@@ -1,0 +1,162 @@
+04-20 22:43:00.923 18159 18173 I TestRunner: started: capitalizeDefaultString(com.cs309.testing.LexiPachonphaiSystemTest2)
+04-20 22:43:00.925 18159 18173 W Settings: Setting always_finish_activities has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+04-20 22:43:00.927   534  2291 V GrammaticalInflectionUtils: AttributionSource: android.content.AttributionSource@82750b77 does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+04-20 22:43:00.932  1031  1031 W SplitSelectStateCtor: Missing session instanceIds
+04-20 22:43:00.933  1031  1031 D StatsLog: LAUNCHER_SPLIT_SELECTION_EXIT_INTERRUPTED
+04-20 22:43:00.935  1031  1031 I TopTaskTracker: onTaskMovedToFront: (moved taskInfo to front) taskId=759, baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.example.androidexample/com.cs309.testing.View.MainActivity }
+04-20 22:43:00.935   386   386 I BpBinder: onLastStrongRef automatically unlinking death recipients:
+04-20 22:43:00.937   413 21085 W IPCThreadState: Sending oneway calls to frozen process.
+04-20 22:43:00.948 18159 18159 D LifecycleMonitor: Lifecycle status change: com.cs309.testing.View.MainActivity@2feeb14 in: PRE_ON_CREATE
+04-20 22:43:00.948 18159 18159 V ActivityScenario: Activity lifecycle changed event received but ignored because the reported transition was not ON_CREATE while the last known transition was PRE_ON_CREATE
+04-20 22:43:00.956 18159 18159 D LifecycleMonitor: Lifecycle status change: com.cs309.testing.View.MainActivity@2feeb14 in: CREATED
+04-20 22:43:00.956 18159 18159 V ActivityScenario: Update currentActivityStage to CREATED, currentActivity=com.cs309.testing.View.MainActivity@2feeb14
+04-20 22:43:00.957 18159 18159 D LifecycleMonitor: Lifecycle status change: com.cs309.testing.View.MainActivity@2feeb14 in: STARTED
+04-20 22:43:00.957 18159 18159 V ActivityScenario: Update currentActivityStage to STARTED, currentActivity=com.cs309.testing.View.MainActivity@2feeb14
+04-20 22:43:00.958 18159 18159 D LifecycleMonitor: Lifecycle status change: com.cs309.testing.View.MainActivity@2feeb14 in: RESUMED
+04-20 22:43:00.958 18159 18159 V ActivityScenario: Update currentActivityStage to RESUMED, currentActivity=com.cs309.testing.View.MainActivity@2feeb14
+04-20 22:43:00.990   534   553 W ziparchive: Unable to open '/data/app/~~GrUxVFjo4hu-JmsCsHr8bQ==/com.example.androidexample--3K6NDcxZlVQlJUFEH_LyA==/base.dm': No such file or directory
+04-20 22:43:00.993   534   553 I ActivityTaskManager: Displayed com.example.androidexample/com.cs309.testing.View.MainActivity for user 0: +58ms
+04-20 22:43:01.012   534   637 I ImeTracker: com.example.androidexample:cf3ecd90: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+04-20 22:43:01.012   534   637 I ImeTracker: com.example.androidexample:cf3ecd90: onCancelled at PHASE_SERVER_SHOULD_HIDE
+04-20 22:43:01.014  1251  1251 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():2090
+04-20 22:43:01.015  1251  1251 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatus():100 repeatCheckTimes = 0, locked = false
+04-20 22:43:01.015  1251  1251 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1357 onStartInput(EditorInfo{EditorInfo{packageName=com.example.androidexample, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+04-20 22:43:01.016  1251  1251 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatus():100 repeatCheckTimes = 1, locked = false
+04-20 22:43:01.045   766   900 D EGL_emulation: app_time_stats: avg=335.47ms min=14.41ms max=975.30ms count=3
+04-20 22:43:01.256   766   864 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda11@1cf8963
+04-20 22:43:01.257   534   741 W InputManager-JNI: Input channel object 'c3ee597 Splash Screen com.example.androidexample (client)' was disposed without first being removed with the input manager!
+04-20 22:43:01.259  1031  1031 D VRI[NexusLauncherActivity]: visibilityChanged oldVisibility=true newVisibility=false
+04-20 22:43:01.260   413 21085 W IPCThreadState: Sending oneway calls to frozen process.
+04-20 22:43:01.270 18159 18173 W SurfaceComposerClient: Sync transaction timed out waiting for commit callback.
+04-20 22:43:01.272  1031  1031 D NexusLauncherModelDelegate: notifySmartspaceEvent: SmartspaceTargetEvent{mSmartspaceTarget=null, mSmartspaceActionId='null', mEventType=7}
+04-20 22:43:01.278  1031  1031 D BaseDepthController: setSurface:
+04-20 22:43:01.278  1031  1031 D BaseDepthController: 	mWaitingOnSurfaceValidity: false
+04-20 22:43:01.278  1031  1031 D BaseDepthController: 	mSurface: null
+04-20 22:43:01.278  1031  1031 D BaseDepthController: mSurface is null and mCurrentBlur is: 0
+04-20 22:43:01.278  1031  1031 D StateManager: goToState - fromState: Normal, toState: Normal, partial trace:
+04-20 22:43:01.278  1031  1031 D StateManager: 	at com.android.launcher3.statemanager.StateManager.moveToRestState(go/retraceme 2855a437b73635ce9cad76b9289087e631bbb67fc90008a0da13d343a00e5041:4)
+04-20 22:43:01.278  1031  1031 D StateManager: 	at com.android.launcher3.statemanager.StateManager.moveToRestState(go/retraceme 2855a437b73635ce9cad76b9289087e631bbb67fc90008a0da13d343a00e5041:1)
+04-20 22:43:01.278  1031  1031 D StateManager: 	at com.android.launcher3.statemanager.StatefulActivity.onStop(go/retraceme 2855a437b73635ce9cad76b9289087e631bbb67fc90008a0da13d343a00e5041:34)
+04-20 22:43:01.278  1031  1031 D StatsLog: LAUNCHER_ONSTOP
+04-20 22:43:01.280  1031  1031 D StatsLog: LAUNCHER_GOOGLE_SEARCH_RESTORE_LIST_SIZE_AFTER_ACTIVITY_RESTART
+04-20 22:43:01.280  1031  1447 D OneSearchSuggestProvider: Shut down the binder channel
+04-20 22:43:01.281  1031  4682 I IPCThreadState: oneway function results for code 2 on binder at 0xb400006e6e0227e0 will be dropped but finished with status UNKNOWN_TRANSACTION
+04-20 22:43:01.291  1031  1393 D EGL_emulation: app_time_stats: avg=27.98ms min=8.83ms max=334.02ms count=36
+04-20 22:43:01.555 18159 18159 I ViewInteraction: Performing 'single click' action on view view.getId() is <2131231147/com.example.androidexample:id/submit2>
+04-20 22:43:01.598   373   602 D audioserver: logFgsApiBegin: FGS Logger Transaction failed, -129
+04-20 22:43:01.600   534   844 W AS.PlaybackActivityMon: No piid assigned for invalid/internal port id 15
+04-20 22:43:01.820   373   510 D audioserver: logFgsApiEnd: FGS Logger Transaction failed, -129
+04-20 22:43:02.007 18159 18176 D EGL_emulation: app_time_stats: avg=19.25ms min=13.47ms max=163.85ms count=53
+04-20 22:43:02.103   534   674 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+04-20 22:43:02.103   534   674 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+04-20 22:43:02.103   534   674 D InetDiagMessage: Destroyed live tcp sockets for uids={10101} in 1ms
+04-20 22:43:02.104   534   674 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+04-20 22:43:02.104   534   674 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+04-20 22:43:02.104   534   674 D InetDiagMessage: Destroyed live tcp sockets for uids={10191} in 1ms
+04-20 22:43:02.360 18159 18159 I ViewInteraction: Checking 'MatchesViewAssertion{viewMatcher=an instance of android.widget.TextView and view.getText() with or without transformation to match: a string ending with "DEFAULTSTRING"}' assertion on view view.getId() is <2131231018/com.example.androidexample:id/myTextView>
+04-20 22:43:02.366   534   844 V GrammaticalInflectionUtils: AttributionSource: android.content.AttributionSource@8429e416 does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+04-20 22:43:02.378 18159 18159 D LifecycleMonitor: Lifecycle status change: com.cs309.testing.View.MainActivity@2feeb14 in: PAUSED
+04-20 22:43:02.379 18159 18159 V ActivityScenario: Update currentActivityStage to PAUSED, currentActivity=com.cs309.testing.View.MainActivity@2feeb14
+04-20 22:43:02.381   534   556 V GrammaticalInflectionUtils: AttributionSource: android.content.AttributionSource@8429e416 does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+04-20 22:43:02.382  1031  1031 I TopTaskTracker: onTaskMovedToFront: (moved taskInfo to front) taskId=760, baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.example.androidexample.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity }
+04-20 22:43:02.385   386   386 I BpBinder: onLastStrongRef automatically unlinking death recipients:
+04-20 22:43:02.403   413 21085 W IPCThreadState: Sending oneway calls to frozen process.
+04-20 22:43:02.406   323   323 D Zygote  : Forked child process 18246
+04-20 22:43:02.412 18246 18246 I oidexample.test: Late-enabling -Xcheck:jni
+04-20 22:43:02.426 18246 18246 I oidexample.test: Using CollectorTypeCMC GC.
+04-20 22:43:02.429 18246 18246 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+04-20 22:43:02.430   390   409 I adbd    : jdwp connection from 18246
+04-20 22:43:02.457   766   900 D EGL_emulation: app_time_stats: avg=78.44ms min=10.39ms max=869.65ms count=18
+04-20 22:43:02.462 18246 18246 D CompatChangeReporter: Compat change id reported: 171979766; UID 10230; state: ENABLED
+04-20 22:43:02.467 18246 18246 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
+04-20 22:43:02.475 18246 18246 D nativeloader: Configuring clns-7 for other apk /system/framework/android.test.mock.jar. target_sdk_version=31, uses_libraries=ALL, library_path=/data/app/~~lDZuDtGTyWlTCvlDQmyscg==/com.example.androidexample.test-ONXouWSHKEjjoP6rqkbj5Q==/lib/arm64, permitted_path=/data:/mnt/expand:/data/user/0/com.example.androidexample.test
+04-20 22:43:02.476 18246 18246 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
+04-20 22:43:02.477 18246 18246 D nativeloader: Configuring clns-8 for other apk /system/framework/android.test.runner.jar. target_sdk_version=31, uses_libraries=ALL, library_path=/data/app/~~lDZuDtGTyWlTCvlDQmyscg==/com.example.androidexample.test-ONXouWSHKEjjoP6rqkbj5Q==/lib/arm64, permitted_path=/data:/mnt/expand:/data/user/0/com.example.androidexample.test
+04-20 22:43:02.477 18246 18246 W ziparchive: Unable to open '/data/app/~~lDZuDtGTyWlTCvlDQmyscg==/com.example.androidexample.test-ONXouWSHKEjjoP6rqkbj5Q==/base.dm': No such file or directory
+04-20 22:43:02.477 18246 18246 W ziparchive: Unable to open '/data/app/~~lDZuDtGTyWlTCvlDQmyscg==/com.example.androidexample.test-ONXouWSHKEjjoP6rqkbj5Q==/base.dm': No such file or directory
+04-20 22:43:02.525 18246 18246 D nativeloader: Configuring clns-9 for other apk /data/app/~~lDZuDtGTyWlTCvlDQmyscg==/com.example.androidexample.test-ONXouWSHKEjjoP6rqkbj5Q==/base.apk. target_sdk_version=31, uses_libraries=, library_path=/data/app/~~lDZuDtGTyWlTCvlDQmyscg==/com.example.androidexample.test-ONXouWSHKEjjoP6rqkbj5Q==/lib/arm64, permitted_path=/data:/mnt/expand:/data/user/0/com.example.androidexample.test
+04-20 22:43:02.529 18246 18246 V GraphicsEnvironment: Currently set values for:
+04-20 22:43:02.530 18246 18246 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+04-20 22:43:02.530 18246 18246 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+04-20 22:43:02.530 18246 18246 V GraphicsEnvironment: Global.Settings values are invalid: number of packages: 0, number of values: 0
+04-20 22:43:02.530 18246 18246 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+04-20 22:43:02.592 18246 18246 W HWUI    : Unknown dataspace 0
+04-20 22:43:02.608   386   452 W ServiceManagerCppClient: Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10230 pid=0
+04-20 22:43:02.608   386   452 D PermissionCache: checking android.permission.ACCESS_SURFACE_FLINGER for uid=10230 => denied (65 us)
+04-20 22:43:02.608   386   452 W ServiceManagerCppClient: Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10230 pid=0
+04-20 22:43:02.608   386   452 D PermissionCache: checking android.permission.ROTATE_SURFACE_FLINGER for uid=10230 => denied (226 us)
+04-20 22:43:02.608   386   452 W ServiceManagerCppClient: Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10230 pid=0
+04-20 22:43:02.608   386   452 D PermissionCache: checking android.permission.INTERNAL_SYSTEM_WINDOW for uid=10230 => denied (41 us)
+04-20 22:43:02.609 18246 18259 I EGL_emulation: Opening libGLESv1_CM_emulation.so
+04-20 22:43:02.609 18246 18259 I EGL_emulation: Opening libGLESv2_emulation.so
+04-20 22:43:02.613 18246 18259 W HWUI    : Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+04-20 22:43:02.613 18246 18259 W HWUI    : Failed to initialize 101010-2 format, error = EGL_SUCCESS
+04-20 22:43:02.618   128   128 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+04-20 22:43:02.618 18246 18259 I Gralloc4: mapper 4.x is not supported
+04-20 22:43:02.621  1031  1393 D EGL_emulation: app_time_stats: avg=166.12ms min=14.03ms max=1215.52ms count=8
+04-20 22:43:02.632   534   844 W ServiceManagerCppClient: Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10230 pid=0
+04-20 22:43:02.632   534   844 D PermissionCache: checking android.permission.ACCESS_SURFACE_FLINGER for uid=10230 => denied (54 us)
+04-20 22:43:02.632   534   844 W ServiceManagerCppClient: Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10230 pid=0
+04-20 22:43:02.632   534   844 D PermissionCache: checking android.permission.ROTATE_SURFACE_FLINGER for uid=10230 => denied (6 us)
+04-20 22:43:02.632   534   844 W ServiceManagerCppClient: Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10230 pid=0
+04-20 22:43:02.632   534   844 D PermissionCache: checking android.permission.INTERNAL_SYSTEM_WINDOW for uid=10230 => denied (5 us)
+04-20 22:43:02.634   534   553 W ziparchive: Unable to open '/data/app/~~lDZuDtGTyWlTCvlDQmyscg==/com.example.androidexample.test-ONXouWSHKEjjoP6rqkbj5Q==/base.dm': No such file or directory
+04-20 22:43:02.639  1031  1031 I TopTaskTracker: onTaskMovedToFront: (moved taskInfo to front) taskId=525, baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity }
+04-20 22:43:02.646  1031  1031 D StatsLog: LAUNCHER_ONRESUME
+04-20 22:43:02.647   534  1309 W AppSearchIcing: icing-search-engine.cc:321: Error: 5, Message: Document (com.google.android.googlequicksearchbox$OneSearchZeroStateGoogleSuggestions/default, zp) not found.
+04-20 22:43:02.648   534   553 I ActivityTaskManager: Displayed com.example.androidexample.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity for user 0: +271ms
+04-20 22:43:02.651  1031  1447 D OneSearchSuggestProvider: AppSearch 0-state cache not available, fallback to AGA
+04-20 22:43:02.651  1031  1447 D OneSearchSuggestProvider: java.util.concurrent.CompletionException: java.util.NoSuchElementException: No value present
+04-20 22:43:02.651  1031  1447 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture.encodeThrowable(CompletableFuture.java:308)
+04-20 22:43:02.651  1031  1447 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture.completeThrowable(CompletableFuture.java:323)
+04-20 22:43:02.651  1031  1447 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:684)
+04-20 22:43:02.651  1031  1447 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:486)
+04-20 22:43:02.651  1031  1447 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture.completeExceptionally(CompletableFuture.java:2138)
+04-20 22:43:02.651  1031  1447 D OneSearchSuggestProvider: 	at com.google.android.apps.nexuslauncher.allapps.E0.onResult(go/retraceme 2855a437b73635ce9cad76b9289087e631bbb67fc90008a0da13d343a00e5041:67)
+04-20 22:43:02.651  1031  1447 D OneSearchSuggestProvider: 	at android.app.appsearch.SearchSessionUtil$1.lambda$onResult$0(go/retraceme 64eee9e9f568ff45978879ad2ff83146f2618ee8a88278736fbdf5fae931976e:144)
+04-20 22:43:02.651  1031  1447 D OneSearchSuggestProvider: 	at android.app.appsearch.SearchSessionUtil$1.$r8$lambda$CEk3q8sDAQVhU3rQwVueB8FAj_M(go/retraceme 64eee9e9f568ff45978879ad2ff83146f2618ee8a88278736fbdf5fae931976e:1)
+04-20 22:43:02.651  1031  1447 D OneSearchSuggestProvider: 	at android.app.appsearch.SearchSessionUtil$1$$ExternalSyntheticLambda0.run(go/retraceme 64eee9e9f568ff45978879ad2ff83146f2618ee8a88278736fbdf5fae931976e:22)
+04-20 22:43:02.651  1031  1447 D OneSearchSuggestProvider: 	at android.os.Handler.handleCallback(Handler.java:959)
+04-20 22:43:02.651  1031  1447 D OneSearchSuggestProvider: 	at android.os.Handler.dispatchMessage(Handler.java:100)
+04-20 22:43:02.651  1031  1447 D OneSearchSuggestProvider: 	at android.os.Looper.loopOnce(Looper.java:232)
+04-20 22:43:02.651  1031  1447 D OneSearchSuggestProvider: 	at android.os.Looper.loop(Looper.java:317)
+04-20 22:43:02.651  1031  1447 D OneSearchSuggestProvider: 	at android.os.HandlerThread.run(HandlerThread.java:85)
+04-20 22:43:02.651  1031  1447 D OneSearchSuggestProvider: Caused by: java.util.NoSuchElementException: No value present
+04-20 22:43:02.651  1031  1447 D OneSearchSuggestProvider: 	at java.util.Optional.get(Optional.java:143)
+04-20 22:43:02.651  1031  1447 D OneSearchSuggestProvider: 	at com.google.android.apps.nexuslauncher.allapps.E0.onResult(go/retraceme 2855a437b73635ce9cad76b9289087e631bbb67fc90008a0da13d343a00e5041:28)
+04-20 22:43:02.651  1031  1447 D OneSearchSuggestProvider: 	... 8 more
+04-20 22:43:02.654  1031  1031 D NexusLauncherModelDelegate: notifySmartspaceEvent: SmartspaceTargetEvent{mSmartspaceTarget=null, mSmartspaceActionId='null', mEventType=6}
+04-20 22:43:02.654  1031  1060 D QuickstepModelDelegate: notifyAppTargetEvent action=1 launchLocation=workspace/0/[-1,-1]/[1,1]
+04-20 22:43:02.658  1031  1447 D OneSearchSuggestProvider: Created the binder channel successfully for end point service =com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService , mChannel=i1{delegate=f{logId=797, target=directaddress:///AndroidComponentAddress%5BIntent%20%7B%20act=grpc.io.action.BIND%20cmp=com.google.android.googlequicksearchbox/com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService%20%7D%5D}} , mOneSearchConnection=l2.Z@aa45145
+04-20 22:43:02.663 15270 15270 I folv    : (REDACTED) Created gRPC endpoint for service %s
+04-20 22:43:02.664  1031  1031 D BaseDepthController: setSurface:
+04-20 22:43:02.664  1031  1031 D BaseDepthController: 	mWaitingOnSurfaceValidity: false
+04-20 22:43:02.664  1031  1031 D BaseDepthController: 	mSurface: Surface(name=com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity)/@0xc25cc7f
+04-20 22:43:02.668  1257  1573 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+04-20 22:43:02.668  1257  1573 I AiAiEcho: EchoTargets:
+04-20 22:43:02.668  1257  1573 I AiAiEcho: Filtered by AiAi flag check:
+04-20 22:43:02.668  1257  1573 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+04-20 22:43:02.668  1257  1573 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+04-20 22:43:02.668  1257  1573 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+04-20 22:43:02.668  1257  1573 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+04-20 22:43:02.694  1031  1031 D SsBaseTemplateCard: No text view can be set up
+04-20 22:43:02.694  1031  1031 D SsBaseTemplateCard: Passed-in item info is null
+04-20 22:43:02.694  1031  1031 D SsBaseTemplateCard: Passed-in item info is null
+04-20 22:43:02.694  1031  1031 D SsBaseTemplateCard: Passed-in item info is null
+04-20 22:43:02.694  1031  1031 I SsBaseTemplateCard: Secondary card pane is null
+04-20 22:43:02.724 18159 18159 D VRI[MainActivity]: visibilityChanged oldVisibility=true newVisibility=false
+04-20 22:43:02.727  1031  1031 D StateManager: createAtomicAnimation - fromState: Background, toState: Normal, partial trace:
+04-20 22:43:02.727  1031  1031 D StateManager: 	at com.android.quickstep.util.WorkspaceRevealAnim.prepareToAnimate(go/retraceme 2855a437b73635ce9cad76b9289087e631bbb67fc90008a0da13d343a00e5041:22)
+04-20 22:43:02.727  1031  1031 D StateManager: 	at com.android.quickstep.util.WorkspaceRevealAnim.<init>(go/retraceme 2855a437b73635ce9cad76b9289087e631bbb67fc90008a0da13d343a00e5041:11)
+04-20 22:43:02.727  1031  1031 D StateManager: 	at com.android.launcher3.QuickstepTransitionManager.createWallpaperOpenAnimations(go/retraceme 2855a437b73635ce9cad76b9289087e631bbb67fc90008a0da13d343a00e5041:735)
+04-20 22:43:02.758   534   637 I ImeTracker: com.google.android.apps.nexuslauncher:cffb7ae3: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+04-20 22:43:02.758   534   637 I ImeTracker: com.google.android.apps.nexuslauncher:cffb7ae3: onCancelled at PHASE_SERVER_SHOULD_HIDE
+04-20 22:43:02.759  1251  1251 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():2090
+04-20 22:43:02.760  1251  1251 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatus():100 repeatCheckTimes = 0, locked = false
+04-20 22:43:02.760  1251  1251 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1357 onStartInput(EditorInfo{EditorInfo{packageName=com.google.android.apps.nexuslauncher, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+04-20 22:43:02.761 18159 18159 D LifecycleMonitor: Lifecycle status change: com.cs309.testing.View.MainActivity@2feeb14 in: STOPPED
+04-20 22:43:02.761 18159 18159 V ActivityScenario: Update currentActivityStage to STOPPED, currentActivity=com.cs309.testing.View.MainActivity@2feeb14
+04-20 22:43:02.765  1251  1251 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatus():100 repeatCheckTimes = 1, locked = false
+04-20 22:43:02.766 18159 18159 D LifecycleMonitor: Lifecycle status change: com.cs309.testing.View.MainActivity@2feeb14 in: DESTROYED
+04-20 22:43:02.766 18159 18159 V ActivityScenario: Update currentActivityStage to DESTROYED, currentActivity=null
+04-20 22:43:02.767 18159 18173 I TestRunner: finished: capitalizeDefaultString(com.cs309.testing.LexiPachonphaiSystemTest2)
