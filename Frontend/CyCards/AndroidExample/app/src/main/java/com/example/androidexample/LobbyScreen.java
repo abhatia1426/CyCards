@@ -1,109 +1,142 @@
 package com.example.androidexample;
 
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
+
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
-import android.widget.*;
+import android.widget.ArrayAdapter;
+import android.widget.Button;
+import android.widget.ListView;
+import android.widget.TextView;
+import android.widget.Toast;
 
-import androidx.appcompat.app.AppCompatActivity;
-
-import com.android.volley.*;
-import com.android.volley.toolbox.JsonArrayRequest;
-import com.android.volley.toolbox.StringRequest;
-
-import org.json.*;
+import org.java_websocket.handshake.ServerHandshake;
 
 import java.util.ArrayList;
-import java.util.List;
 
-public class LobbyScreen extends AppCompatActivity {
+public class LobbyScreen extends AppCompatActivity implements WebSocketListener {
 
-    private TextView lobbyIdText;
     private ListView playersListView;
-    private Button leaveButton;
     private Button startGameButton;
 
+    private TextView lobbyStatus;
+
+    private ArrayList<String> playersList;
     private ArrayAdapter<String> playersAdapter;
-    private List<String> playerNames = new ArrayList<>();
 
-    private int lobbyId;
-    private String playerName;
-
-    private final String GET_PLAYERS_URL_BASE = "http://10.0.2.2:3001/lobby";
-    private final String LEAVE_LOBBY_URL = "http://10.0.2.2:3001/lobby/leave";
+    private String username;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.screen_lobby);
+        setContentView(R.layout.screen_lobby); // Make sure you have this layout!
 
-        lobbyIdText = findViewById(R.id.lobby_id_text);
-        playersListView = findViewById(R.id.players_list);
-        leaveButton = findViewById(R.id.leave_lobby_btn);
-        startGameButton = findViewById(R.id.start_game_btn);
+        playersListView = findViewById(R.id.players_list_view);
+        startGameButton = findViewById(R.id.start_game_button);
+        lobbyStatus = findViewById(R.id.lobby_status);
 
-        playersAdapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, playerNames);
+
+        startGameButton.setEnabled(false); // Initially disabled
+
+        playersList = new ArrayList<>();
+        playersAdapter = new ArrayAdapter<>(this, R.layout.item_player, R.id.player_name, playersList);
         playersListView.setAdapter(playersAdapter);
 
-        lobbyId = getIntent().getIntExtra("LOBBY_ID", -1);
-        playerName = getIntent().getStringExtra("PLAYER_NAME");
+        // Set WebSocket listener
+        WebSocketManager_LobbyScreen.getInstance().setWebSocketListener(this);
 
-        lobbyIdText.setText("Lobby #" + lobbyId);
+        // Get username from SharedPreferences
+        username = getSharedPreferences("UserPrefs", MODE_PRIVATE).getString("USERNAME", "");
 
-        fetchPlayers();
+        if (username.isEmpty()) {
+            Toast.makeText(this, "No username found", Toast.LENGTH_SHORT).show();
+            finish();
+            return;
+        }
 
-        leaveButton.setOnClickListener(v -> leaveLobby());
+        // Connect to WebSocket server (lobby URL)
+        String websocketUrl = "ws://10.0.2.2:8080/lobby/" + username;
+        //  private static final String URL = "http://coms-3090-044.class.las.iastate.edu:8080/lobby/" + username;
+
+        WebSocketManager_LobbyScreen.getInstance().connectWebSocket(websocketUrl);
+
+        // Start game button logic
         startGameButton.setOnClickListener(v -> {
-            Toast.makeText(this, "Game starting... (Not implemented yet)", Toast.LENGTH_SHORT).show();
+            if (playersList.size() == 4) {
+                // Broadcast to all clients
+                WebSocketManager_LobbyScreen.getInstance().sendMessage("START_GAME");
+            }
+        });
+
+    }
+
+    @Override
+    public void onWebSocketMessage(String message) {
+        runOnUiThread(() -> {
+            Log.d("LobbyScreen", "WebSocket Message: " + message);
+
+            if (message.startsWith("LOBBY_PLAYERS:")) {
+                String list = message.replace("LOBBY_PLAYERS:", "").trim();
+                playersList.clear();
+                if (!list.isEmpty()) {
+                    String[] usernames = list.split(",");
+                    for (String name : usernames) {
+                        playersList.add(name.trim());
+                    }
+                }
+                playersAdapter.notifyDataSetChanged();
+                startGameButton.setEnabled(playersList.size() == 4);
+
+                if (playersList.size() == 4) {
+                    lobbyStatus.setText("Ready to start game!");
+                    lobbyStatus.setBackgroundResource(R.drawable.status_ready);
+                    lobbyStatus.setTextColor(ContextCompat.getColor(this, R.color.lobby_status_ready));
+
+                    startGameButton.setEnabled(true);
+                    startGameButton.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.start_enabled));
+                    startGameButton.setTextColor(ContextCompat.getColor(this, R.color.start_text_enabled));
+                } else {
+                    lobbyStatus.setText("Waiting for four players to join...");
+                    lobbyStatus.setBackgroundResource(R.drawable.status_waiting);
+                    lobbyStatus.setTextColor(ContextCompat.getColor(this, R.color.lobby_status_waiting));
+
+                    startGameButton.setEnabled(false);
+                    startGameButton.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.start_disabled));
+                    startGameButton.setTextColor(ContextCompat.getColor(this, R.color.start_text_disabled));
+                }
+            }
+
+            // Start game when message received
+            else if (message.equals("START_GAME")) {
+                Log.d("LobbyScreen", "Game starting!");
+                Intent intent = new Intent(LobbyScreen.this, GameScreen.class);
+                startActivity(intent);
+                finish();
+            }
         });
     }
 
-    private void fetchPlayers() {
-        String url = GET_PLAYERS_URL_BASE + "/" + lobbyId + "/players";
-        JsonArrayRequest request = new JsonArrayRequest(
-                Request.Method.GET,
-                url,
-                null,
-                response -> {
-                    playerNames.clear();
-                    for (int i = 0; i < response.length(); i++) {
-                        try {
-                            playerNames.add(response.getString(i));
-                        } catch (JSONException e) {
-                            e.printStackTrace();
-                        }
-                    }
-                    playersAdapter.notifyDataSetChanged();
-                },
-                error -> Log.e("LobbyScreen", "Error fetching players: " + error.toString())
-        );
-        VolleySingleton.getInstance(this).addToRequestQueue(request);
+    @Override
+    public void onWebSocketClose(int code, String reason, boolean remote) {
+        runOnUiThread(() -> Toast.makeText(LobbyScreen.this, "WebSocket closed: " + reason, Toast.LENGTH_SHORT).show());
     }
 
-    private void leaveLobby() {
-        StringRequest request = new StringRequest(Request.Method.POST, LEAVE_LOBBY_URL,
-                response -> {
-                    Toast.makeText(this, "Left lobby", Toast.LENGTH_SHORT).show();
-                    finish(); // go back to JoinLobbyScreen
-                },
-                error -> {
-                    Log.e("LeaveLobby", "Error: " + error.toString());
-                    Toast.makeText(this, "Error leaving lobby", Toast.LENGTH_SHORT).show();
-                }) {
+    @Override
+    public void onWebSocketOpen(ServerHandshake handshakedata) {
+        runOnUiThread(() -> Log.d("LobbyScreen", "WebSocket Opened"));
+    }
 
-            @Override
-            public byte[] getBody() throws AuthFailureError {
-                String jsonBody = String.format("{\"lobbyId\": %d, \"playerName\": \"%s\"}", lobbyId, playerName);
-                return jsonBody.getBytes();
-            }
+    @Override
+    public void onWebSocketError(Exception ex) {
+        runOnUiThread(() -> Toast.makeText(LobbyScreen.this, "WebSocket Error: " + ex.getMessage(), Toast.LENGTH_SHORT).show());
+    }
 
-            @Override
-            public String getBodyContentType() {
-                return "application/json";
-            }
-        };
-
-        VolleySingleton.getInstance(this).addToRequestQueue(request);
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        WebSocketManager_LobbyScreen.getInstance().removeWebSocketListener();
     }
 }

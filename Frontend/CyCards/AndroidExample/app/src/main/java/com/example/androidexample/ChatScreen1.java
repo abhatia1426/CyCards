@@ -1,5 +1,6 @@
 package com.example.androidexample;
 
+
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.os.Bundle;
@@ -11,6 +12,8 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import org.java_websocket.handshake.ServerHandshake;
+
+
 
 public class ChatScreen1 extends AppCompatActivity implements WebSocketListener {
     private Button sendBtn, backBtn;

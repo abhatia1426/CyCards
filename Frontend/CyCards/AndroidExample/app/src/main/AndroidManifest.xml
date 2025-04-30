@@ -31,13 +31,10 @@
             android:name=".EditUserDetailsActivity"
             android:exported="false" />
         <activity
-            android:name=".JoinLobbyScreen"
+            android:name=".GameScreen"
             android:exported="false" />
         <activity
             android:name=".LobbyScreen"
-            android:exported="false" />
-        <activity
-            android:name=".GameScreen"
             android:exported="false" />
         <activity
             android:name=".Player1Screen"

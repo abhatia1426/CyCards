@@ -1,5 +1,6 @@
 package com.example.androidexample;
 
+
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
@@ -26,6 +27,8 @@ import org.json.JSONObject;
 import java.io.UnsupportedEncodingException;
 import java.util.HashMap;
 import java.util.Map;
+
+
 
 public class EditUserDetailsActivity extends AppCompatActivity {
 
