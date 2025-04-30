@@ -77,29 +77,27 @@ public class LoginScreen extends AppCompatActivity {
                     response -> {
                         Log.d("Login", "Response: " + response.toString());
                         try {
-                            String message = response.getString("message");
+                            // Optional: extract more fields from the response
+                            String user = response.getString("username");
+                            String email = response.getString("email");
 
-                            if (message.equalsIgnoreCase("success")) {
-                                // Only proceed if message is "success"
-                                Intent intent = new Intent(LoginScreen.this, HomeScreen.class);
-                                intent.putExtra("USERNAME", username);
-                                startActivity(intent);
-                                finish();
-                            } else {
-                                // Show failure if message is not "success"
-                                Toast.makeText(LoginScreen.this, "Login failed. Please check your credentials.", Toast.LENGTH_SHORT).show();
-                            }
+                            Intent intent = new Intent(LoginScreen.this, HomeScreen.class);
+                            intent.putExtra("USERNAME", user);
+                            intent.putExtra("EMAIL", email);
+                            startActivity(intent);
+                            finish();
                         } catch (JSONException e) {
                             e.printStackTrace();
-                            Toast.makeText(LoginScreen.this, "Error parsing server response.", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(LoginScreen.this, "Error parsing user data.", Toast.LENGTH_SHORT).show();
                         }
                     },
                     error -> {
                         Log.e("Login", "Login failed: " + error.toString());
                         if (error.networkResponse != null) {
                             Log.e("Login", "Status Code: " + error.networkResponse.statusCode);
+                            Log.e("Login", "Response Data: " + new String(error.networkResponse.data));
                         }
-                        Toast.makeText(LoginScreen.this, "Login failed. Check server connection.", Toast.LENGTH_LONG).show();
+                        Toast.makeText(LoginScreen.this, "Login failed. Check credentials or server connection.", Toast.LENGTH_LONG).show();
                     }
             ) {
                 @Override
@@ -123,6 +121,67 @@ public class LoginScreen extends AppCompatActivity {
             Toast.makeText(LoginScreen.this, "Error creating login request.", Toast.LENGTH_SHORT).show();
         }
     }
+
+
+//    private void loginUser(String username, String password) {
+//        try {
+//            JSONObject body = new JSONObject();
+//            body.put("username", username);
+//            body.put("password", password);
+//
+//            JsonObjectRequest loginRequest = new JsonObjectRequest(
+//                    Request.Method.POST,
+//                    LOGIN_URL,
+//                    body,
+//                    response -> {
+//                        Log.d("Login", "Response: " + response.toString());
+//                        try {
+//                            String message = response.getString("message");
+//
+//                            if (message.equalsIgnoreCase("success")) {
+//                                // Only proceed if message is "success"
+//                                Intent intent = new Intent(LoginScreen.this, HomeScreen.class);
+//                                intent.putExtra("USERNAME", username);
+//                                startActivity(intent);
+//                                finish();
+//                            } else {
+//                                // Show failure if message is not "success"
+//                                Toast.makeText(LoginScreen.this, "Login failed. Please check your credentials.", Toast.LENGTH_SHORT).show();
+//                            }
+//                        } catch (JSONException e) {
+//                            e.printStackTrace();
+//                            Toast.makeText(LoginScreen.this, "Error parsing server response.", Toast.LENGTH_SHORT).show();
+//                        }
+//                    },
+//                    error -> {
+//                        Log.e("Login", "Login failed: " + error.toString());
+//                        if (error.networkResponse != null) {
+//                            Log.e("Login", "Status Code: " + error.networkResponse.statusCode);
+//                        }
+//                        Toast.makeText(LoginScreen.this, "Login failed. Check server connection.", Toast.LENGTH_LONG).show();
+//                    }
+//            ) {
+//                @Override
+//                public Map<String, String> getHeaders() throws AuthFailureError {
+//                    HashMap<String, String> headers = new HashMap<>();
+//                    headers.put("Content-Type", "application/json");
+//                    return headers;
+//                }
+//
+//                @Override
+//                protected Response<JSONObject> parseNetworkResponse(NetworkResponse response) {
+//                    Log.d("LoginResponseHeaders", "Headers: " + response.headers);
+//                    return super.parseNetworkResponse(response);
+//                }
+//            };
+//
+//            VolleySingleton.getInstance(this).addToRequestQueue(loginRequest);
+//
+//        } catch (JSONException e) {
+//            e.printStackTrace();
+//            Toast.makeText(LoginScreen.this, "Error creating login request.", Toast.LENGTH_SHORT).show();
+//        }
+//    }
 }
 
 
