@@ -4,26 +4,74 @@
     android:orientation="vertical"
     android:padding="24dp"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="#175135">
 
+    <!-- Header container for title and status -->
+    <LinearLayout
+        android:layout_width="304dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_marginBottom="16dp"
+        android:background="#0E2F1F"
+        android:elevation="4dp"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Title -->
+        <TextView
+            android:id="@+id/lobby_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:gravity="center"
+            android:text="Lobby"
+            android:textColor="#FFFFFF"
+            android:textSize="50sp"
+            android:textStyle="bold" />
+
+        <!-- Lobby status -->
+        <TextView
+            android:id="@+id/lobby_status"
+            android:layout_width="264dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:background="@drawable/status_waiting"
+            android:gravity="center"
+            android:padding="8dp"
+            android:text="Waiting for four players to join..."
+            android:textColor="@color/lobby_status_waiting"
+            android:textSize="16sp" />
+
+    </LinearLayout>
+
+    <!-- Player list -->
     <ListView
         android:id="@+id/players_list_view"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1"/>
+        android:layout_weight="1"
+        android:dividerHeight="8dp"/>
 
+    <!-- Start Game Button -->
     <Button
         android:id="@+id/start_game_button"
-        android:layout_width="match_parent"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="12dp"
+        android:backgroundTint="@color/start_disabled"
+        android:enabled="false"
         android:text="Start Game"
-        android:enabled="false"/>
+        android:textColor="@color/start_text_disabled" />
+
+
+    <!--    <Button-->
+<!--        android:id="@+id/start_game_button"-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:text="Start Game"-->
+<!--        android:enabled="false"-->
+<!--        android:layout_marginTop="12dp"/>-->
 </LinearLayout>
 
-
-    <!--<?xml version="1.0" encoding="utf-8"?>-->
-<!--<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"-->
-<!--    android:layout_width="match_parent"-->
-<!--    android:layout_height="match_parent">-->
-
-<!--</androidx.constraintlayout.widget.ConstraintLayout>-->

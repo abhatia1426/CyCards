@@ -1,6 +1,7 @@
 package com.example.androidexample;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -9,6 +10,7 @@ import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.ListView;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import org.java_websocket.handshake.ServerHandshake;
@@ -19,6 +21,8 @@ public class LobbyScreen extends AppCompatActivity implements WebSocketListener 
 
     private ListView playersListView;
     private Button startGameButton;
+
+    private TextView lobbyStatus;
 
     private ArrayList<String> playersList;
     private ArrayAdapter<String> playersAdapter;
@@ -32,11 +36,13 @@ public class LobbyScreen extends AppCompatActivity implements WebSocketListener 
 
         playersListView = findViewById(R.id.players_list_view);
         startGameButton = findViewById(R.id.start_game_button);
+        lobbyStatus = findViewById(R.id.lobby_status);
+
 
         startGameButton.setEnabled(false); // Initially disabled
 
         playersList = new ArrayList<>();
-        playersAdapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, playersList);
+        playersAdapter = new ArrayAdapter<>(this, R.layout.item_player, R.id.player_name, playersList);
         playersListView.setAdapter(playersAdapter);
 
         // Set WebSocket listener
@@ -52,18 +58,19 @@ public class LobbyScreen extends AppCompatActivity implements WebSocketListener 
         }
 
         // Connect to WebSocket server (lobby URL)
-        String websocketUrl = "ws://10.0.2.2:8080/chat/" + username;
+        String websocketUrl = "ws://10.0.2.2:8080/lobby/" + username;
+        //  private static final String URL = "http://coms-3090-044.class.las.iastate.edu:8080/lobby/" + username;
+
         WebSocketManager_LobbyScreen.getInstance().connectWebSocket(websocketUrl);
 
         // Start game button logic
         startGameButton.setOnClickListener(v -> {
-            // Start the game only if 4 players are there
             if (playersList.size() == 4) {
-                Intent intent = new Intent(LobbyScreen.this, GameScreen.class); // or your game screen
-                startActivity(intent);
-                finish();
+                // Broadcast to all clients
+                WebSocketManager_LobbyScreen.getInstance().sendMessage("START_GAME");
             }
         });
+
     }
 
     @Override
@@ -71,22 +78,44 @@ public class LobbyScreen extends AppCompatActivity implements WebSocketListener 
         runOnUiThread(() -> {
             Log.d("LobbyScreen", "WebSocket Message: " + message);
 
-            if (message.startsWith("User: ")) {
-                // Someone joined
-                String joinedUsername = message.replace("User: ", "").replace(" has Joined the Chat", "").trim();
-                if (!playersList.contains(joinedUsername)) {
-                    playersList.add(joinedUsername);
-                    playersAdapter.notifyDataSetChanged();
+            if (message.startsWith("LOBBY_PLAYERS:")) {
+                String list = message.replace("LOBBY_PLAYERS:", "").trim();
+                playersList.clear();
+                if (!list.isEmpty()) {
+                    String[] usernames = list.split(",");
+                    for (String name : usernames) {
+                        playersList.add(name.trim());
+                    }
                 }
-            } else if (message.endsWith("disconnected")) {
-                // Someone left
-                String disconnectedUsername = message.replace(" disconnected", "").trim();
-                playersList.remove(disconnectedUsername);
                 playersAdapter.notifyDataSetChanged();
+                startGameButton.setEnabled(playersList.size() == 4);
+
+                if (playersList.size() == 4) {
+                    lobbyStatus.setText("Ready to start game!");
+                    lobbyStatus.setBackgroundResource(R.drawable.status_ready);
+                    lobbyStatus.setTextColor(ContextCompat.getColor(this, R.color.lobby_status_ready));
+
+                    startGameButton.setEnabled(true);
+                    startGameButton.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.start_enabled));
+                    startGameButton.setTextColor(ContextCompat.getColor(this, R.color.start_text_enabled));
+                } else {
+                    lobbyStatus.setText("Waiting for four players to join...");
+                    lobbyStatus.setBackgroundResource(R.drawable.status_waiting);
+                    lobbyStatus.setTextColor(ContextCompat.getColor(this, R.color.lobby_status_waiting));
+
+                    startGameButton.setEnabled(false);
+                    startGameButton.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.start_disabled));
+                    startGameButton.setTextColor(ContextCompat.getColor(this, R.color.start_text_disabled));
+                }
             }
 
-            // Enable start button if exactly 4 players
-            startGameButton.setEnabled(playersList.size() == 4);
+            // Start game when message received
+            else if (message.equals("START_GAME")) {
+                Log.d("LobbyScreen", "Game starting!");
+                Intent intent = new Intent(LobbyScreen.this, GameScreen.class);
+                startActivity(intent);
+                finish();
+            }
         });
     }
 
