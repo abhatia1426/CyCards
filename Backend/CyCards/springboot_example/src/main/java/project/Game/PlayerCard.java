@@ -1,4 +1,4 @@
-package project.PlayerHands;
+package project.Game;
 import jakarta.persistence.*;
 
 

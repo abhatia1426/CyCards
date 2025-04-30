@@ -1,4 +1,4 @@
-package project.PlayerHands;
+package project.Game;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
