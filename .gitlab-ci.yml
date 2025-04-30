@@ -1,38 +1,17 @@
 stages:
-  - buildjar
   - androidbuild
-  - androidtest
-
-# Step 1: Build the JAR and move it into the Android project libs folder
-build-backend-jar:
-  stage: buildjar
-  tags:
-    - apach_tag
-  script:
-    - cd Backend/CyCards/springboot_example
-    - mvn package
-    - mkdir -p ../../../Frontend/CyCards/AndroidExample/libs
-    - cp target/CyCards-1.0.0.jar ../../../Frontend/CyCards/AndroidExample/libs/
-  artifacts:
-    paths:
-      - Frontend/CyCards/AndroidExample/libs/CyCards-1.0.0.jar
-  only:
-    refs:
-      - apach_CICD
-
-# Step 2: Android build
+  - androidtest 
+  
 android-build:
   image: afirefly/android-ci:java17
   stage: androidbuild
   tags:
-    - apach_tag
-  dependencies:
-    - build-backend-jar
-  before_script:
+   - apach_tag                   # <-- change to your runner's tag
+  before_script:                    # change 'Frontend' to where you have 'gradlew'
     - export GRADLE_USER_HOME=`pwd`/.gradle
     - chmod +x ./Frontend/CyCards/AndroidExample/gradlew
   script:
-    - cd Frontend/CyCards/AndroidExample
+    - cd Frontend/CyCards/AndroidExample                   # change 'Frontend' to where you have 'gradlew' (do not add / in the beginning)
     - ./gradlew build
   only:
     refs:
@@ -40,19 +19,16 @@ android-build:
     changes:
       - Frontend/**/*
 
-# Step 3: Android test
 android-test:
   image: afirefly/android-ci:java17
   stage: androidtest
   tags:
-    - apach_tag
-  dependencies:
-    - build-backend-jar
-  before_script:
+    - apach_tag                  # <-- change to your runner's tag
+  before_script:                   # change 'Frontend' to where you have 'gradlew'
     - export GRADLE_USER_HOME=`pwd`/.gradle
-    - chmod +x ./Frontend/CyCards/AndroidExample/gradlew
+    - chmod +x ./Frontend//CyCards/AndroidExamplegradlew
   script:
-    - cd Frontend/CyCards/AndroidExample
+    - cd Frontend/CyCards/AndroidExample                  # change 'Frontend' to where you have 'gradlew' (do not add / in the beginning)
     - ./gradlew test
   only:
     refs:
