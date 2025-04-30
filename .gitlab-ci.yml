@@ -10,11 +10,11 @@ maven-build:
   tags:                 # to specify which runner to execute this job
     - springboot_tag    # change to your runner's tag
   script:               # what to execute for this job
-    - cd Backend        # change 'Backend' to to where you have the pom.xml (do not add / in the beginning)
+    - cd Backend/CyCards/springboot_example        # change 'Backend' to to where you have the pom.xml (do not add / in the beginning)
     - mvn package       # maven package
   artifacts:            # where to output the packaged jar file, change 'Backend' to to where you have the pom.xml
     paths:
-    - Backend/target/*.jar # change 'Backend' to where you have 'target' (do not add a / in the beginning)
+    - Backend/CyCards/springboot_example/target/CyCards-1.0.0.jar # change 'Backend' to where you have 'target' (do not add a / in the beginning)
   only:
     refs:
       - main            # only to trigger the pipeline when changes are pushed to 'main'
@@ -26,7 +26,7 @@ maven-test:
   tags:
      - springboot_tag   # change to your runner's tag
   script:
-     - cd Backend       # change 'Backend' to to where you have the pom.xml (do not add / in the beginning)
+     - cd Backend/CyCards/springboot_example       # change 'Backend' to to where you have the pom.xml (do not add / in the beginning)
      - mvn test         # maven test
   only:
     refs:
@@ -39,8 +39,8 @@ auto-deploy:
   tags:
   - springboot_tag      # change to your runner's tag
   script:               # script to run the deployment service you created
-    - cd Backend        # change 'Backend' to to where you have the pom.xml (do not add / in the beginning)
-    - sudo mv target/*.jar /target/web-demo.jar 
+    - cd Backend/CyCards/springboot_example        # change 'Backend' to to where you have the pom.xml (do not add / in the beginning)
+    - sudo mv target/*.jar /target/CyCards-1.0.0.jar 
     - sudo systemctl stop system-web-demo
     - sudo systemctl start system-web-demo
   only:
@@ -49,11 +49,14 @@ auto-deploy:
     changes:
       - Backend/**/*    # more specifically - only when changes are made inside the 'Backend' folder
 
+
 android-build:
   image: afirefly/android-ci:java17
   stage: androidbuild
   tags:
     - android_tag
+  dependencies:
+    - maven-build
   before_script:
     - export GRADLE_USER_HOME=`pwd`/.gradle
     - chmod +x ./Frontend/CyCards/AndroidExample/gradlew
@@ -64,22 +67,22 @@ android-build:
     refs:
       - main
     changes:
-      - Frontend/CyCards/AndroidExample/**/*
+      - Frontend/**/*
+
 
 android-test:
   image: afirefly/android-ci:java17
-  stage: androidtest
+  stage: androidtest               # one of the stages listed above
   tags:
-    - android_tag
-  before_script:
-    - export GRADLE_USER_HOME=`pwd`/.gradle
-    - chmod +x ./Frontend/CyCards/AndroidExample/gradlew
+    - android_tag                   # change to your runner's tag
+  before_script:                   # enable gradlew, change 'Frontend' to where you have 'gradlew'
+     - export GRADLE_USER_HOME=`pwd`/.gradle
+     - chmod +x ./Frontend/CyCards/AndroidExample/gradlew
   script:
-    - cd Frontend/CyCards/AndroidExample
-    - ./gradlew test
+     - cd Frontend/CyCards/AndroidExample                  # change 'Frontend' to where you have 'gradlew' (do not add / in the beginning)
+     - ./gradlew test               # gradle test
   only:
     refs:
-      - main
+      - main          # only to trigger the pipeline when changes are pushed to 'main'
     changes:
-      - Frontend/CyCards/AndroidExample/**/*
-
+      - Frontend/**/*               # more specifically - only when changes are made inside the 'Frontend' folder
