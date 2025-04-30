@@ -1,11 +1,12 @@
 package com.example.androidexample;
-
 import android.util.Log;
 
 import org.java_websocket.client.WebSocketClient;
 import org.java_websocket.handshake.ServerHandshake;
 
 import java.net.URI;
+
+
 
 /**
  * Singleton WebSocketManager instance used for managing WebSocket connections

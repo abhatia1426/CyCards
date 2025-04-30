@@ -26,6 +26,8 @@ import java.io.UnsupportedEncodingException;
 import java.util.HashMap;
 import java.util.Map;
 
+
+
 public class SignupScreen extends AppCompatActivity {
 
     private EditText emailEditText;
@@ -37,8 +39,10 @@ public class SignupScreen extends AppCompatActivity {
     private String username;
     private String password;
 
+    private static final String Signup_Url = "http://10.0.2.2:8080/api/users/signup";
+
+
     //private static final String Signup_Url = "http://coms-3090-044.class.las.iastate.edu:8080/api/users/register";
-    private static final String Signup_Url = "https://31830d77-a633-4131-b0d4-a37f707edc94.mock.pstmn.io/signup"; //For postman testing
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

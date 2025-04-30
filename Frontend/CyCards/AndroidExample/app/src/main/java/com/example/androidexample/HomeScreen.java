@@ -1,5 +1,6 @@
 package com.example.androidexample;
 
+
 import androidx.appcompat.app.AppCompatActivity;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -7,6 +8,8 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
+
+
 
 public class HomeScreen extends AppCompatActivity {
 
@@ -58,9 +61,9 @@ public class HomeScreen extends AppCompatActivity {
         createlobbyButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) { //TODO: Fix this when no longer testing
-                //Intent intent = new Intent(HomeScreen.this, LobbyScreen.class);
+                Intent intent = new Intent(HomeScreen.this, LobbyScreen.class);
 
-                Intent intent = new Intent(HomeScreen.this, GameScreen.class);
+                //Intent intent = new Intent(HomeScreen.this, GameScreen.class);
                 intent.putExtra("USERNAME", sharedPreferences.getString("USERNAME", ""));
                 startActivity(intent);
             }

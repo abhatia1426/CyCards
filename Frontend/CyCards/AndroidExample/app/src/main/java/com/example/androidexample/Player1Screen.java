@@ -33,6 +33,8 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 
+
+
 public class Player1Screen extends AppCompatActivity {
     private static final String P1_URL = "http://coms-3090-044.class.las.iastate.edu:8080/api/p1hand"; //TODO: Update to /player1hand or whatever we call the table
     private static final String CARDS_URL = "http://coms-3090-044.class.las.iastate.edu:8080/api/cards";

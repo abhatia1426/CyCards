@@ -1,5 +1,6 @@
 package com.example.androidexample;
 
+
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
@@ -26,15 +27,20 @@ import org.json.JSONObject;
 import java.util.ArrayList;
 import java.util.List;
 
+
+
 public class EditUserScreen extends AppCompatActivity {
 
     private Button homeButton;
     private RecyclerView recyclerView;
     private UserAdapter userAdapter;
     private List<User> userList = new ArrayList<>();
-   private static final String URL = "http://10.0.2.2:3001/users";
 
- //  private static final String URL = "http://coms-3090-044.class.las.iastate.edu:8080/api/users"; // Update this with the correct API
+  // private static final String URL = "http://10.0.2.2:3001/users";
+
+    private static final String URL = "http://10.0.2.2:8080/api/users";
+
+    //  private static final String URL = "http://coms-3090-044.class.las.iastate.edu:8080/api/users"; // Update this with the correct API
 
 
 

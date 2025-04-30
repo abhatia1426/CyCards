@@ -15,6 +15,8 @@ import org.json.JSONObject;
 
 import java.util.Arrays;
 
+
+
 public class AddCardActivity extends AppCompatActivity {
 
     private EditText typeInput, colorInput, valueInput;

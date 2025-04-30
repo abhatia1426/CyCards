@@ -8,6 +8,8 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 
+
+
 public class WelcomeScreen extends AppCompatActivity {
 
     private TextView messageText;   // define message textview variable
