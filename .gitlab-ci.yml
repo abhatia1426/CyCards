@@ -1,31 +1,13 @@
 stages:
-  - mavenbuild
   - androidbuild
   - androidtest
 
-maven-build:
-  stage: mavenbuild
-  tags:
-    - apach_tag                  # <-- your backend runner tag
-  script:
-    - cd Backend/CyCards/springboot_example
-    - mvn package
-  artifacts:
-    paths:
-      - Backend/CyCards/springboot_example/target/CyCards-1.0.0.jar
-  only:
-    refs:
-      - apach_CICD
-    changes:
-      - Backend/**/*
 
 android-build:
   image: afirefly/android-ci:java17
   stage: androidbuild
   tags:
     - apach_tag                  # <-- your frontend runner tag
-  dependencies:
-    - maven-build                # <-- download the jar
   before_script:
     - export GRADLE_USER_HOME=`pwd`/.gradle
     - chmod +x ./Frontend/CyCards/AndroidExample/gradlew
