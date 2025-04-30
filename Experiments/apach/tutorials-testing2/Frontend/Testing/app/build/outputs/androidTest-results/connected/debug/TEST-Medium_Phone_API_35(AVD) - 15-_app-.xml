@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="com.cs309.testing.LexiPachonphaiSystemTest1" tests="7" failures="0" errors="0" skipped="0" time="15.813" timestamp="2025-04-21T03:43:12" hostname="localhost">
+  <properties>
+    <property name="device" value="Medium_Phone_API_35(AVD) - 15" />
+    <property name="flavor" value="" />
+    <property name="project" value=":app" />
+  </properties>
+  <testcase name="capitalizeString" classname="com.cs309.testing.LexiPachonphaiSystemTest1" time="2.193" />
+  <testcase name="testSecondActivity" classname="com.cs309.testing.LexiPachonphaiSystemTest1" time="0.706" />
+  <testcase name="reverseString" classname="com.cs309.testing.LexiPachonphaiSystemTest1" time="1.855" />
+  <testcase name="capitalizeDefaultString" classname="com.cs309.testing.LexiPachonphaiSystemTest2" time="1.856" />
+  <testcase name="capitalizeInputString" classname="com.cs309.testing.LexiPachonphaiSystemTest2" time="2.439" />
+  <testcase name="reverseInputString" classname="com.cs309.testing.LexiPachonphaiSystemTest2" time="2.129" />
+  <testcase name="reverseDefaultString" classname="com.cs309.testing.LexiPachonphaiSystemTest2" time="1.64" />
+</testsuite>

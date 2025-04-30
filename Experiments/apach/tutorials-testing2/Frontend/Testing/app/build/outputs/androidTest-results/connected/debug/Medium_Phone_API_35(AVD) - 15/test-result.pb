@@ -1,0 +1,104 @@
+
+í
+\
+LexiPachonphaiSystemTest1com.cs309.testingcapitalizeString2¿˝ñ¿Ä¢ßÖ:¬˝ñ¿¿Ã®ˆ"ê
+
+logcatandroid˙
+˜/Users/lexipach/Desktop/coms309/proj1/Experiments/apach/tutorials-testing2/Frontend/Testing/app/build/outputs/androidTest-results/connected/debug/Medium_Phone_API_35(AVD) - 15/logcat-com.cs309.testing.LexiPachonphaiSystemTest1-capitalizeString.txt"‹
+
+device-infoandroid¡
+æ/Users/lexipach/Desktop/coms309/proj1/Experiments/apach/tutorials-testing2/Frontend/Testing/app/build/outputs/androidTest-results/connected/debug/Medium_Phone_API_35(AVD) - 15/device-info.pb"›
+
+device-info.meminfoandroid∫
+∑/Users/lexipach/Desktop/coms309/proj1/Experiments/apach/tutorials-testing2/Frontend/Testing/app/build/outputs/androidTest-results/connected/debug/Medium_Phone_API_35(AVD) - 15/meminfo"›
+
+device-info.cpuinfoandroid∫
+∑/Users/lexipach/Desktop/coms309/proj1/Experiments/apach/tutorials-testing2/Frontend/Testing/app/build/outputs/androidTest-results/connected/debug/Medium_Phone_API_35(AVD) - 15/cpuinfoï
+]
+LexiPachonphaiSystemTest1com.cs309.testingtestSecondActivity2√˝ñ¿Ä’Ç‚:ƒ˝ñ¿Ä®óc"í
+
+logcatandroid¸
+˘/Users/lexipach/Desktop/coms309/proj1/Experiments/apach/tutorials-testing2/Frontend/Testing/app/build/outputs/androidTest-results/connected/debug/Medium_Phone_API_35(AVD) - 15/logcat-com.cs309.testing.LexiPachonphaiSystemTest1-testSecondActivity.txt"‹
+
+device-infoandroid¡
+æ/Users/lexipach/Desktop/coms309/proj1/Experiments/apach/tutorials-testing2/Frontend/Testing/app/build/outputs/androidTest-results/connected/debug/Medium_Phone_API_35(AVD) - 15/device-info.pb"›
+
+device-info.meminfoandroid∫
+∑/Users/lexipach/Desktop/coms309/proj1/Experiments/apach/tutorials-testing2/Frontend/Testing/app/build/outputs/androidTest-results/connected/debug/Medium_Phone_API_35(AVD) - 15/meminfo"›
+
+device-info.cpuinfoandroid∫
+∑/Users/lexipach/Desktop/coms309/proj1/Experiments/apach/tutorials-testing2/Frontend/Testing/app/build/outputs/androidTest-results/connected/debug/Medium_Phone_API_35(AVD) - 15/cpuinfoå
+Y
+LexiPachonphaiSystemTest1com.cs309.testingreverseString2ƒ˝ñ¿Ä∑•™:∆˝ñ¿ÄõâÒ"ç
+
+logcatandroid˜
+Ù/Users/lexipach/Desktop/coms309/proj1/Experiments/apach/tutorials-testing2/Frontend/Testing/app/build/outputs/androidTest-results/connected/debug/Medium_Phone_API_35(AVD) - 15/logcat-com.cs309.testing.LexiPachonphaiSystemTest1-reverseString.txt"‹
+
+device-infoandroid¡
+æ/Users/lexipach/Desktop/coms309/proj1/Experiments/apach/tutorials-testing2/Frontend/Testing/app/build/outputs/androidTest-results/connected/debug/Medium_Phone_API_35(AVD) - 15/device-info.pb"›
+
+device-info.meminfoandroid∫
+∑/Users/lexipach/Desktop/coms309/proj1/Experiments/apach/tutorials-testing2/Frontend/Testing/app/build/outputs/androidTest-results/connected/debug/Medium_Phone_API_35(AVD) - 15/meminfo"›
+
+device-info.cpuinfoandroid∫
+∑/Users/lexipach/Desktop/coms309/proj1/Experiments/apach/tutorials-testing2/Frontend/Testing/app/build/outputs/androidTest-results/connected/debug/Medium_Phone_API_35(AVD) - 15/cpuinfo†
+c
+LexiPachonphaiSystemTest2com.cs309.testingcapitalizeDefaultString2«˝ñ¿¿¿§“:…˝ñ¿ÄÕ≠ù"ó
+
+logcatandroidÅ
+˛/Users/lexipach/Desktop/coms309/proj1/Experiments/apach/tutorials-testing2/Frontend/Testing/app/build/outputs/androidTest-results/connected/debug/Medium_Phone_API_35(AVD) - 15/logcat-com.cs309.testing.LexiPachonphaiSystemTest2-capitalizeDefaultString.txt"‹
+
+device-infoandroid¡
+æ/Users/lexipach/Desktop/coms309/proj1/Experiments/apach/tutorials-testing2/Frontend/Testing/app/build/outputs/androidTest-results/connected/debug/Medium_Phone_API_35(AVD) - 15/device-info.pb"›
+
+device-info.meminfoandroid∫
+∑/Users/lexipach/Desktop/coms309/proj1/Experiments/apach/tutorials-testing2/Frontend/Testing/app/build/outputs/androidTest-results/connected/debug/Medium_Phone_API_35(AVD) - 15/meminfo"›
+
+device-info.cpuinfoandroid∫
+∑/Users/lexipach/Desktop/coms309/proj1/Experiments/apach/tutorials-testing2/Frontend/Testing/app/build/outputs/androidTest-results/connected/debug/Medium_Phone_API_35(AVD) - 15/cpuinfoú
+a
+LexiPachonphaiSystemTest2com.cs309.testingcapitalizeInputString2…˝ñ¿¿˛Ã¢:À˝ñ¿Äêº˝"ï
+
+logcatandroidˇ
+¸/Users/lexipach/Desktop/coms309/proj1/Experiments/apach/tutorials-testing2/Frontend/Testing/app/build/outputs/androidTest-results/connected/debug/Medium_Phone_API_35(AVD) - 15/logcat-com.cs309.testing.LexiPachonphaiSystemTest2-capitalizeInputString.txt"‹
+
+device-infoandroid¡
+æ/Users/lexipach/Desktop/coms309/proj1/Experiments/apach/tutorials-testing2/Frontend/Testing/app/build/outputs/androidTest-results/connected/debug/Medium_Phone_API_35(AVD) - 15/device-info.pb"›
+
+device-info.meminfoandroid∫
+∑/Users/lexipach/Desktop/coms309/proj1/Experiments/apach/tutorials-testing2/Frontend/Testing/app/build/outputs/androidTest-results/connected/debug/Medium_Phone_API_35(AVD) - 15/meminfo"›
+
+device-info.cpuinfoandroid∫
+∑/Users/lexipach/Desktop/coms309/proj1/Experiments/apach/tutorials-testing2/Frontend/Testing/app/build/outputs/androidTest-results/connected/debug/Medium_Phone_API_35(AVD) - 15/cpuinfoñ
+^
+LexiPachonphaiSystemTest2com.cs309.testingreverseInputString2À˝ñ¿¿ ’É:Õ˝ñ¿ÄÑ Õ"í
+
+logcatandroid¸
+˘/Users/lexipach/Desktop/coms309/proj1/Experiments/apach/tutorials-testing2/Frontend/Testing/app/build/outputs/androidTest-results/connected/debug/Medium_Phone_API_35(AVD) - 15/logcat-com.cs309.testing.LexiPachonphaiSystemTest2-reverseInputString.txt"‹
+
+device-infoandroid¡
+æ/Users/lexipach/Desktop/coms309/proj1/Experiments/apach/tutorials-testing2/Frontend/Testing/app/build/outputs/androidTest-results/connected/debug/Medium_Phone_API_35(AVD) - 15/device-info.pb"›
+
+device-info.meminfoandroid∫
+∑/Users/lexipach/Desktop/coms309/proj1/Experiments/apach/tutorials-testing2/Frontend/Testing/app/build/outputs/androidTest-results/connected/debug/Medium_Phone_API_35(AVD) - 15/meminfo"›
+
+device-info.cpuinfoandroid∫
+∑/Users/lexipach/Desktop/coms309/proj1/Experiments/apach/tutorials-testing2/Frontend/Testing/app/build/outputs/androidTest-results/connected/debug/Medium_Phone_API_35(AVD) - 15/cpuinfoö
+`
+LexiPachonphaiSystemTest2com.cs309.testingreverseDefaultString2Õ˝ñ¿¿µÈ“:œ˝ñ¿¿÷«≥"î
+
+logcatandroid˛
+˚/Users/lexipach/Desktop/coms309/proj1/Experiments/apach/tutorials-testing2/Frontend/Testing/app/build/outputs/androidTest-results/connected/debug/Medium_Phone_API_35(AVD) - 15/logcat-com.cs309.testing.LexiPachonphaiSystemTest2-reverseDefaultString.txt"‹
+
+device-infoandroid¡
+æ/Users/lexipach/Desktop/coms309/proj1/Experiments/apach/tutorials-testing2/Frontend/Testing/app/build/outputs/androidTest-results/connected/debug/Medium_Phone_API_35(AVD) - 15/device-info.pb"›
+
+device-info.meminfoandroid∫
+∑/Users/lexipach/Desktop/coms309/proj1/Experiments/apach/tutorials-testing2/Frontend/Testing/app/build/outputs/androidTest-results/connected/debug/Medium_Phone_API_35(AVD) - 15/meminfo"›
+
+device-info.cpuinfoandroid∫
+∑/Users/lexipach/Desktop/coms309/proj1/Experiments/apach/tutorials-testing2/Frontend/Testing/app/build/outputs/androidTest-results/connected/debug/Medium_Phone_API_35(AVD) - 15/cpuinfo*¡
+c
+test-results.logOcom.google.testing.platform.runtime.android.driver.AndroidInstrumentationDriverÀ
+»/Users/lexipach/Desktop/coms309/proj1/Experiments/apach/tutorials-testing2/Frontend/Testing/app/build/outputs/androidTest-results/connected/debug/Medium_Phone_API_35(AVD) - 15/testlog/test-results.log 2
+text/plain
