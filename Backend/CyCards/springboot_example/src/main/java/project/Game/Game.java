@@ -1,4 +1,4 @@
-package project.game;
+package project.Game;
 
 import jakarta.persistence.*;
 import project.user.User;
