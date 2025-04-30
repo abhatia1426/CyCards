@@ -32,7 +32,8 @@ public class SecurityConfig {
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers("/api/users/register").permitAll() // Allow registration
                         .requestMatchers("/api/users/login").permitAll() // Allow login
-                        .requestMatchers("/lobby-updates/**").permitAll() // Allow WebSocket lobby updates
+                        .requestMatchers("/lobby/**").permitAll() // Allow WebSocket LobbyServer
+                        .requestMatchers("/lobby-updates/**").permitAll() // (If used elsewhere)
                         .requestMatchers("/chat/**").permitAll() // Allow WebSocket chat
                         .requestMatchers("/game-updates/**").permitAll() // Allow WebSocket game updates
                         .anyRequest().authenticated() // Require auth for everything else
