@@ -1,13 +1,31 @@
 stages:
+  - buildjar
   - androidbuild
   - androidtest
 
+# 1. Build the Spring Boot JAR first (you depend on it)
+build-backend-jar:
+  stage: buildjar
+  tags:
+    - apach_tag     # <-- replace with your actual runner tag
+  script:
+    - cd Backend/CyCards/springboot_example
+    - mvn package
+  artifacts:
+    paths:
+      - Backend/CyCards/springboot_example/target/CyCards-1.0.0.jar
+  only:
+    refs:
+      - apach_CICD
 
+# 2. Android build
 android-build:
   image: afirefly/android-ci:java17
   stage: androidbuild
   tags:
-    - apach_tag                  # <-- your frontend runner tag
+    - apach_tag
+  dependencies:
+    - build-backend-jar
   before_script:
     - export GRADLE_USER_HOME=`pwd`/.gradle
     - chmod +x ./Frontend/CyCards/AndroidExample/gradlew
@@ -20,11 +38,14 @@ android-build:
     changes:
       - Frontend/**/*
 
+# 3. Android test
 android-test:
   image: afirefly/android-ci:java17
   stage: androidtest
   tags:
     - apach_tag
+  dependencies:
+    - build-backend-jar
   before_script:
     - export GRADLE_USER_HOME=`pwd`/.gradle
     - chmod +x ./Frontend/CyCards/AndroidExample/gradlew
