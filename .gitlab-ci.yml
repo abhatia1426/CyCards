@@ -55,11 +55,13 @@ android-build:
   tags:
     - android_tag
   dependencies:
-    - maven-build        # <- Add this line
+    - maven-build      # <-- this makes GitLab download the .jar file artifact
   before_script:
     - export GRADLE_USER_HOME=`pwd`/.gradle
     - chmod +x ./Frontend/CyCards/AndroidExample/gradlew
   script:
+    - mkdir -p Backend/CyCards/springboot_example/target
+    - cp CyCards-1.0.0.jar Backend/CyCards/springboot_example/target/  # Move the JAR to the expected location
     - cd Frontend/CyCards/AndroidExample
     - ./gradlew build
   only:
