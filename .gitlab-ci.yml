@@ -7,8 +7,6 @@ android-build:
   stage: androidbuild
   tags:
     - android_tag
-  dependencies:
-    - maven-build
   before_script:
     - export GRADLE_USER_HOME=`pwd`/.gradle
     - chmod +x ./Frontend/CyCards/AndroidExample/gradlew
