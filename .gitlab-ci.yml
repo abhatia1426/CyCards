@@ -26,7 +26,7 @@ android-test:
     - apach_tag                  # <-- change to your runner's tag
   before_script:                   # change 'Frontend' to where you have 'gradlew'
     - export GRADLE_USER_HOME=`pwd`/.gradle
-    - chmod +x ./Frontend/CyCards/AndroidExamplegradlew
+    - chmod +x ./Frontend/CyCards/AndroidExample/gradlew
   script:
     - cd Frontend/CyCards/AndroidExample                  # change 'Frontend' to where you have 'gradlew' (do not add / in the beginning)
     - ./gradlew test
