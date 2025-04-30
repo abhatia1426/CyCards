@@ -34,7 +34,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class Player1Screen extends AppCompatActivity {
-    private static final String P1_URL = "http://coms-3090-044.class.las.iastate.edu:8080/api/hands"; //TODO: Update to /player1hand or whatever we call the table
+    private static final String P1_URL = "http://coms-3090-044.class.las.iastate.edu:8080/api/p1hand"; //TODO: Update to /player1hand or whatever we call the table
     private static final String CARDS_URL = "http://coms-3090-044.class.las.iastate.edu:8080/api/cards";
     private static final String DISCARD_URL = "http://coms-3090-044.class.las.iastate.edu:8080/api/discard-piles"; //TODO: Make sure this table is created
     private static final String UNO_URL = "http://coms-3090-044.class.las.iastate.edu:8080/api/hands/game/1/call-uno";
@@ -82,7 +82,7 @@ public class Player1Screen extends AppCompatActivity {
     }
 
     private void startTimer() {
-        turnTimer = new CountDownTimer(5000, 1000) { //Just set to 2 minutes for now, can be adjusted as desired
+        turnTimer = new CountDownTimer(120000, 1000) { //Just set to 2 minutes for now, can be adjusted as desired
             public void onTick(long millisUntilFinished) {
                 turnTimerText.setText("Time Remaining: " + (millisUntilFinished / 1000));
             }
@@ -113,7 +113,7 @@ public class Player1Screen extends AppCompatActivity {
                 new Response.Listener<String>() {
                     @Override
                     public void onResponse(String response) {
-                        //updateHand(false); //TODO: Maybe remove or comment out if not working
+                        updateHand(false); //TODO: Maybe remove or comment out if not working
                     }
                 },
                 new Response.ErrorListener() {
