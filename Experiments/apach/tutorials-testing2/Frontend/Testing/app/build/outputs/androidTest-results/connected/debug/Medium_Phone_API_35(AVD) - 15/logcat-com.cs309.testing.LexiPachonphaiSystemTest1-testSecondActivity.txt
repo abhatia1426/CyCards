@@ -1,0 +1,66 @@
+04-20 22:42:56.949 18159 18173 I TestRunner: started: testSecondActivity(com.cs309.testing.LexiPachonphaiSystemTest1)
+04-20 22:42:56.950 18159 18173 W ActivityTestRule: getActivityIntent() returned null using default: Intent(Intent.ACTION_MAIN)
+04-20 22:42:56.953   534   838 V GrammaticalInflectionUtils: AttributionSource: android.content.AttributionSource@82750b77 does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+04-20 22:42:56.956   413 21085 W IPCThreadState: Sending oneway calls to frozen process.
+04-20 22:42:56.960  1031  1031 W SplitSelectStateCtor: Missing session instanceIds
+04-20 22:42:56.960  1031  1031 D StatsLog: LAUNCHER_SPLIT_SELECTION_EXIT_INTERRUPTED
+04-20 22:42:56.964  1031  1031 I TopTaskTracker: onTaskMovedToFront: (moved taskInfo to front) taskId=757, baseIntent=Intent { act=android.intent.action.MAIN flg=0x10000000 cmp=com.example.androidexample/com.cs309.testing.View.MainActivity }
+04-20 22:42:56.968   386   386 I BpBinder: onLastStrongRef automatically unlinking death recipients:
+04-20 22:42:56.972 18159 18159 D LifecycleMonitor: Lifecycle status change: com.cs309.testing.View.MainActivity@e8c10af in: PRE_ON_CREATE
+04-20 22:42:56.991 18159 18159 D LifecycleMonitor: Lifecycle status change: com.cs309.testing.View.MainActivity@e8c10af in: CREATED
+04-20 22:42:56.992 18159 18159 D LifecycleMonitor: Lifecycle status change: com.cs309.testing.View.MainActivity@e8c10af in: STARTED
+04-20 22:42:56.992 18159 18159 D LifecycleMonitor: Lifecycle status change: com.cs309.testing.View.MainActivity@e8c10af in: RESUMED
+04-20 22:42:57.027   766   900 D EGL_emulation: app_time_stats: avg=144.98ms min=5.06ms max=1972.10ms count=20
+04-20 22:42:57.029   534   553 W ziparchive: Unable to open '/data/app/~~GrUxVFjo4hu-JmsCsHr8bQ==/com.example.androidexample--3K6NDcxZlVQlJUFEH_LyA==/base.dm': No such file or directory
+04-20 22:42:57.029   534   553 I ActivityTaskManager: Displayed com.example.androidexample/com.cs309.testing.View.MainActivity for user 0: +77ms
+04-20 22:42:57.045   534   637 I ImeTracker: com.example.androidexample:3a989165: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+04-20 22:42:57.046   534   637 I ImeTracker: com.example.androidexample:3a989165: onCancelled at PHASE_SERVER_SHOULD_HIDE
+04-20 22:42:57.049  1251  1251 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():2090
+04-20 22:42:57.050  1251  1251 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatus():100 repeatCheckTimes = 0, locked = false
+04-20 22:42:57.050  1251  1251 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1357 onStartInput(EditorInfo{EditorInfo{packageName=com.example.androidexample, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+04-20 22:42:57.051  1251  1251 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatus():100 repeatCheckTimes = 1, locked = false
+04-20 22:42:57.100   534   674 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+04-20 22:42:57.100   534   674 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+04-20 22:42:57.100   534   674 D InetDiagMessage: Destroyed live tcp sockets for uids={10191} in 1ms
+04-20 22:42:57.100   534   674 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+04-20 22:42:57.101   534   674 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+04-20 22:42:57.101   534   674 D InetDiagMessage: Destroyed live tcp sockets for uids={20191} in 0ms
+04-20 22:42:57.289  1031  1031 D VRI[NexusLauncherActivity]: visibilityChanged oldVisibility=true newVisibility=false
+04-20 22:42:57.305  1031  1031 D NexusLauncherModelDelegate: notifySmartspaceEvent: SmartspaceTargetEvent{mSmartspaceTarget=null, mSmartspaceActionId='null', mEventType=7}
+04-20 22:42:57.306 18159 18159 I ViewInteraction: Performing 'single click' action on view view.getId() is <2131231105/com.example.androidexample:id/secondBtn>
+04-20 22:42:57.312   766   864 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda11@e0861
+04-20 22:42:57.313   534  2291 W InputManager-JNI: Input channel object 'f9bbf47 Splash Screen com.example.androidexample (client)' was disposed without first being removed with the input manager!
+04-20 22:42:57.314   413 21085 W IPCThreadState: Sending oneway calls to frozen process.
+04-20 22:42:57.316  1031  1393 D EGL_emulation: app_time_stats: avg=29.05ms min=7.27ms max=351.94ms count=35
+04-20 22:42:57.316  1031  1031 D BaseDepthController: setSurface:
+04-20 22:42:57.316  1031  1031 D BaseDepthController: 	mWaitingOnSurfaceValidity: false
+04-20 22:42:57.316  1031  1031 D BaseDepthController: 	mSurface: null
+04-20 22:42:57.317  1031  1031 D BaseDepthController: mSurface is null and mCurrentBlur is: 0
+04-20 22:42:57.317  1031  1031 D StateManager: goToState - fromState: Normal, toState: Normal, partial trace:
+04-20 22:42:57.317  1031  1031 D StateManager: 	at com.android.launcher3.statemanager.StateManager.moveToRestState(go/retraceme 2855a437b73635ce9cad76b9289087e631bbb67fc90008a0da13d343a00e5041:4)
+04-20 22:42:57.317  1031  1031 D StateManager: 	at com.android.launcher3.statemanager.StateManager.moveToRestState(go/retraceme 2855a437b73635ce9cad76b9289087e631bbb67fc90008a0da13d343a00e5041:1)
+04-20 22:42:57.317  1031  1031 D StateManager: 	at com.android.launcher3.statemanager.StatefulActivity.onStop(go/retraceme 2855a437b73635ce9cad76b9289087e631bbb67fc90008a0da13d343a00e5041:34)
+04-20 22:42:57.317  1031  1031 D StatsLog: LAUNCHER_ONSTOP
+04-20 22:42:57.318  1031  1031 D StatsLog: LAUNCHER_GOOGLE_SEARCH_RESTORE_LIST_SIZE_AFTER_ACTIVITY_RESTART
+04-20 22:42:57.320  1031  1447 D OneSearchSuggestProvider: Shut down the binder channel
+04-20 22:42:57.322  1031 24550 I IPCThreadState: oneway function results for code 2 on binder at 0xb400006e6e025a20 will be dropped but finished with status UNKNOWN_TRANSACTION
+04-20 22:42:57.360   534   838 V GrammaticalInflectionUtils: AttributionSource: android.content.AttributionSource@82750b77 does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+04-20 22:42:57.366 18159 18159 D LifecycleMonitor: Lifecycle status change: com.cs309.testing.View.MainActivity@e8c10af in: PAUSED
+04-20 22:42:57.368   386   386 I BpBinder: onLastStrongRef automatically unlinking death recipients:
+04-20 22:42:57.377   373   602 D audioserver: logFgsApiBegin: FGS Logger Transaction failed, -129
+04-20 22:42:57.377   534  1909 W AS.PlaybackActivityMon: No piid assigned for invalid/internal port id 15
+04-20 22:42:57.384 18159 18159 D LifecycleMonitor: Lifecycle status change: com.cs309.testing.View.SecondActivity@ec75299 in: PRE_ON_CREATE
+04-20 22:42:57.400   373   510 D AudioFlinger: mixer(0xb4000076754838e0) throttle end: throttle time(34)
+04-20 22:42:57.412 18159 18159 D LifecycleMonitor: Lifecycle status change: com.cs309.testing.View.SecondActivity@ec75299 in: CREATED
+04-20 22:42:57.412 18159 18159 D LifecycleMonitor: Lifecycle status change: com.cs309.testing.View.SecondActivity@ec75299 in: STARTED
+04-20 22:42:57.414 18159 18159 D LifecycleMonitor: Lifecycle status change: com.cs309.testing.View.SecondActivity@ec75299 in: RESUMED
+04-20 22:42:57.447   534   553 I ActivityTaskManager: Displayed com.example.androidexample/com.cs309.testing.View.SecondActivity for user 0: +72ms
+04-20 22:42:57.571   534   637 I ImeTracker: com.example.androidexample:5318e2a4: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+04-20 22:42:57.572   534   637 I ImeTracker: com.example.androidexample:5318e2a4: onCancelled at PHASE_SERVER_SHOULD_HIDE
+04-20 22:42:57.573  1251  1251 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():2090
+04-20 22:42:57.576  1251  1251 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatus():100 repeatCheckTimes = 0, locked = false
+04-20 22:42:57.576  1251  1251 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1357 onStartInput(EditorInfo{EditorInfo{packageName=com.example.androidexample, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+04-20 22:42:57.577  1251  1251 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatus():100 repeatCheckTimes = 1, locked = false
+04-20 22:42:57.604   373   510 D audioserver: logFgsApiEnd: FGS Logger Transaction failed, -129
+04-20 22:42:57.655 18159 18159 I ViewInteraction: Checking 'MatchesViewAssertion{viewMatcher=an instance of android.widget.TextView and view.getText() with or without transformation to match: is "This is for testing"}' assertion on view view.getId() is <2131231165/com.example.androidexample:id/testTv>
+04-20 22:42:57.658 18159 18173 I TestRunner: finished: testSecondActivity(com.cs309.testing.LexiPachonphaiSystemTest1)

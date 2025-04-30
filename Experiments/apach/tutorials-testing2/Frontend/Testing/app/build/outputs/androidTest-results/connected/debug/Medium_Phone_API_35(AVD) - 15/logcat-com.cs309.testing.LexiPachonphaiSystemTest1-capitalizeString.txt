@@ -1,0 +1,242 @@
+04-20 22:42:54.010 18159 18173 I TestRunner: started: capitalizeString(com.cs309.testing.LexiPachonphaiSystemTest1)
+04-20 22:42:54.012 18159 18173 W ActivityTestRule: getActivityIntent() returned null using default: Intent(Intent.ACTION_MAIN)
+04-20 22:42:54.015   534   838 V GrammaticalInflectionUtils: AttributionSource: android.content.AttributionSource@82750b77 does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+04-20 22:42:54.026   413 21085 W IPCThreadState: Sending oneway calls to frozen process.
+04-20 22:42:54.029  1031  1031 W SplitSelectStateCtor: Missing session instanceIds
+04-20 22:42:54.029  1031  1031 D StatsLog: LAUNCHER_SPLIT_SELECTION_EXIT_INTERRUPTED
+04-20 22:42:54.032  1031  1031 I TopTaskTracker: onTaskMovedToFront: (moved taskInfo to front) taskId=756, baseIntent=Intent { act=android.intent.action.MAIN flg=0x14000000 cmp=com.example.androidexample/com.cs309.testing.View.MainActivity }
+04-20 22:42:54.035   386   386 I BpBinder: onLastStrongRef automatically unlinking death recipients:
+04-20 22:42:54.079  1031  1393 D EGL_emulation: app_time_stats: avg=76.34ms min=3.21ms max=1592.54ms count=23
+04-20 22:42:54.093 18159 18159 D AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderService : Service not found
+04-20 22:42:54.115  1031  1393 D EGL_emulation: app_time_stats: avg=6426.27ms min=4.51ms max=121823.74ms count=19
+04-20 22:42:54.118   766   900 D EGL_emulation: app_time_stats: avg=45878.02ms min=45878.02ms max=45878.02ms count=1
+04-20 22:42:54.132 18159 18159 D LifecycleMonitor: Lifecycle status change: com.cs309.testing.View.MainActivity@cf50c28 in: PRE_ON_CREATE
+04-20 22:42:54.212  1257  2059 I AiAiTextClassifier: [VisualCortexAdapter]: provideRegistration: Registered Prominent Screen Entities for updates.
+04-20 22:42:54.215 18159 18159 W .androidexample: Accessing hidden method Landroid/view/View;->computeFitSystemWindows(Landroid/graphics/Rect;Landroid/graphics/Rect;)Z (unsupported, reflection, allowed)
+04-20 22:42:54.216 18159 18159 W .androidexample: Accessing hidden method Landroid/view/ViewGroup;->makeOptionalFitsSystemWindows()V (unsupported, reflection, allowed)
+04-20 22:42:54.262  1257  2059 I AiAiTextClassifier: [VisualCortexAdapter]: provideRegistration: Registered Prominent Screen Entities for updates.
+04-20 22:42:54.277  1257  2059 I AiAiTextClassifier: [VisualCortexAdapter]: provideRegistration: Registered Prominent Screen Entities for updates.
+04-20 22:42:54.277  1257  2059 I AiAiTextClassifier: [VisualCortexAdapter]: provideRegistration: Registered Prominent Screen Entities for updates.
+04-20 22:42:54.279  1257  2059 I AiAiTextClassifier: [VisualCortexAdapter]: provideRegistration: Registered Prominent Screen Entities for updates.
+04-20 22:42:54.280  1257  2059 I AiAiTextClassifier: [VisualCortexAdapter]: provideRegistration: Registered Prominent Screen Entities for updates.
+04-20 22:42:54.301 18159 18159 D LifecycleMonitor: Lifecycle status change: com.cs309.testing.View.MainActivity@cf50c28 in: CREATED
+04-20 22:42:54.305 18159 18159 D LifecycleMonitor: Lifecycle status change: com.cs309.testing.View.MainActivity@cf50c28 in: STARTED
+04-20 22:42:54.311 18159 18159 D LifecycleMonitor: Lifecycle status change: com.cs309.testing.View.MainActivity@cf50c28 in: RESUMED
+04-20 22:42:54.321 18159 18159 W HWUI    : Unknown dataspace 0
+04-20 22:42:54.380   386   452 W ServiceManagerCppClient: Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10229 pid=0
+04-20 22:42:54.380   386   452 D PermissionCache: checking android.permission.ACCESS_SURFACE_FLINGER for uid=10229 => denied (79 us)
+04-20 22:42:54.380   386   452 W ServiceManagerCppClient: Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10229 pid=0
+04-20 22:42:54.380   386   452 D PermissionCache: checking android.permission.ROTATE_SURFACE_FLINGER for uid=10229 => denied (24 us)
+04-20 22:42:54.380   386   452 W ServiceManagerCppClient: Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10229 pid=0
+04-20 22:42:54.380   386   452 D PermissionCache: checking android.permission.INTERNAL_SYSTEM_WINDOW for uid=10229 => denied (34 us)
+04-20 22:42:54.384 18159 18176 I EGL_emulation: Opening libGLESv1_CM_emulation.so
+04-20 22:42:54.384 18159 18176 I EGL_emulation: Opening libGLESv2_emulation.so
+04-20 22:42:54.389  1031  1031 D VRI[NexusLauncherActivity]: visibilityChanged oldVisibility=true newVisibility=false
+04-20 22:42:54.403  1031  1031 D NexusLauncherModelDelegate: notifySmartspaceEvent: SmartspaceTargetEvent{mSmartspaceTarget=null, mSmartspaceActionId='null', mEventType=7}
+04-20 22:42:54.408 18159 18176 W HWUI    : Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+04-20 22:42:54.408 18159 18176 W HWUI    : Failed to initialize 101010-2 format, error = EGL_SUCCESS
+04-20 22:42:54.416   128   128 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+04-20 22:42:54.416 18159 18176 I Gralloc4: mapper 4.x is not supported
+04-20 22:42:54.447   534  1909 W ServiceManagerCppClient: Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10229 pid=0
+04-20 22:42:54.447   534  1909 D PermissionCache: checking android.permission.ACCESS_SURFACE_FLINGER for uid=10229 => denied (249 us)
+04-20 22:42:54.447   534  1909 W ServiceManagerCppClient: Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10229 pid=0
+04-20 22:42:54.447   534  1909 D PermissionCache: checking android.permission.ROTATE_SURFACE_FLINGER for uid=10229 => denied (37 us)
+04-20 22:42:54.447   534  1909 W ServiceManagerCppClient: Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10229 pid=0
+04-20 22:42:54.447   534  1909 D PermissionCache: checking android.permission.INTERNAL_SYSTEM_WINDOW for uid=10229 => denied (6 us)
+04-20 22:42:54.449   534   553 W ziparchive: Unable to open '/data/app/~~GrUxVFjo4hu-JmsCsHr8bQ==/com.example.androidexample--3K6NDcxZlVQlJUFEH_LyA==/base.dm': No such file or directory
+04-20 22:42:54.451   534   553 I ActivityTaskManager: Displayed com.example.androidexample/com.cs309.testing.View.MainActivity for user 0: +434ms
+04-20 22:42:54.477  1031  1031 D BaseDepthController: setSurface:
+04-20 22:42:54.477  1031  1031 D BaseDepthController: 	mWaitingOnSurfaceValidity: false
+04-20 22:42:54.477  1031  1031 D BaseDepthController: 	mSurface: null
+04-20 22:42:54.477  1031  1031 D BaseDepthController: mSurface is null and mCurrentBlur is: 0
+04-20 22:42:54.478  1031  1031 D StateManager: goToState - fromState: Normal, toState: Normal, partial trace:
+04-20 22:42:54.478  1031  1031 D StateManager: 	at com.android.launcher3.statemanager.StateManager.moveToRestState(go/retraceme 2855a437b73635ce9cad76b9289087e631bbb67fc90008a0da13d343a00e5041:4)
+04-20 22:42:54.478  1031  1031 D StateManager: 	at com.android.launcher3.statemanager.StateManager.moveToRestState(go/retraceme 2855a437b73635ce9cad76b9289087e631bbb67fc90008a0da13d343a00e5041:1)
+04-20 22:42:54.478  1031  1031 D StateManager: 	at com.android.launcher3.statemanager.StatefulActivity.onStop(go/retraceme 2855a437b73635ce9cad76b9289087e631bbb67fc90008a0da13d343a00e5041:34)
+04-20 22:42:54.482  1031  1031 D StatsLog: LAUNCHER_ONSTOP
+04-20 22:42:54.484   534   637 I ImeTracker: com.example.androidexample:d06700a8: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+04-20 22:42:54.484   534   637 I ImeTracker: com.example.androidexample:d06700a8: onCancelled at PHASE_SERVER_SHOULD_HIDE
+04-20 22:42:54.489  1031  1031 D StatsLog: LAUNCHER_GOOGLE_SEARCH_RESTORE_LIST_SIZE_AFTER_ACTIVITY_RESTART
+04-20 22:42:54.489  1031  1447 D OneSearchSuggestProvider: Shut down the binder channel
+04-20 22:42:54.497  1251  1251 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():2090
+04-20 22:42:54.498  1251  1251 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatus():100 repeatCheckTimes = 0, locked = false
+04-20 22:42:54.498  1251  1251 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1357 onStartInput(EditorInfo{EditorInfo{packageName=com.example.androidexample, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+04-20 22:42:54.499  1251  1251 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatus():100 repeatCheckTimes = 1, locked = false
+04-20 22:42:54.606 18159 18173 W FileTestStorage: Output properties is not supported.
+04-20 22:42:54.608 18159 18173 I Tracing : Tracer added: class androidx.test.platform.tracing.AndroidXTracer
+04-20 22:42:54.610 18159 18173 D EventInjectionStrategy: Creating injection strategy with input manager.
+04-20 22:42:54.610 18159 18173 W .androidexample: Accessing hidden method Landroid/hardware/input/InputManager;->getInstance()Landroid/hardware/input/InputManager; (unsupported, reflection, allowed)
+04-20 22:42:54.610 18159 18173 W .androidexample: Accessing hidden method Landroid/hardware/input/InputManager;->injectInputEvent(Landroid/view/InputEvent;I)Z (unsupported, reflection, allowed)
+04-20 22:42:54.610 18159 18173 W .androidexample: Accessing hidden field Landroid/hardware/input/InputManager;->INJECT_INPUT_EVENT_MODE_WAIT_FOR_FINISH:I (unsupported, reflection, allowed)
+04-20 22:42:54.613 18159 18173 W .androidexample: Accessing hidden method Landroid/view/ViewConfiguration;->getDoubleTapMinTime()I (unsupported, reflection, allowed)
+04-20 22:42:54.615 18159 18159 W .androidexample: Accessing hidden method Landroid/os/MessageQueue;->next()Landroid/os/Message; (unsupported, reflection, allowed)
+04-20 22:42:54.615 18159 18159 W .androidexample: Accessing hidden field Landroid/os/MessageQueue;->mMessages:Landroid/os/Message; (unsupported, reflection, allowed)
+04-20 22:42:54.615 18159 18159 W .androidexample: Accessing hidden method Landroid/os/Message;->recycleUnchecked()V (unsupported, reflection, allowed)
+04-20 22:42:54.617 18159 18159 W .androidexample: Accessing hidden method Landroid/view/WindowManagerGlobal;->getInstance()Landroid/view/WindowManagerGlobal; (unsupported, reflection, allowed)
+04-20 22:42:54.617 18159 18159 W .androidexample: Accessing hidden field Landroid/view/WindowManagerGlobal;->mViews:Ljava/util/ArrayList; (unsupported, reflection, allowed)
+04-20 22:42:54.617 18159 18159 W .androidexample: Accessing hidden field Landroid/view/WindowManagerGlobal;->mParams:Ljava/util/ArrayList; (unsupported, reflection, allowed)
+04-20 22:42:54.618 18159 18159 I ViewInteraction: Performing 'type text(hello)' action on view view.getId() is <2131231144/com.example.androidexample:id/stringEntry>
+04-20 22:42:54.662  1299  1767 I BugleRcsEngine: Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=57 ]
+04-20 22:42:54.666  1299  2642 I BugleRcsEngine: handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[c708a1b1-8c94]>Handler" thread_id=67 ]
+04-20 22:42:54.666  2134  2920 D WM-NetworkStateTracker: Network capabilities changed: [ Transports: WIFI Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&VALIDATED&NOT_ROAMING&FOREGROUND&NOT_CONGESTED&NOT_SUSPENDED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED LinkUpBandwidth>=12000Kbps LinkDnBandwidth>=30000Kbps TransportInfo: <SSID: <unknown ssid>, BSSID: 02:00:00:00:00:00, MAC: 02:00:00:00:00:00, IP: /10.0.2.16, Security type: 0, Supplicant state: COMPLETED, Wi-Fi standard: legacy, RSSI: -50, Link speed: 2Mbps, Tx Link speed: 2Mbps, Max Supported Tx Link speed: 11Mbps, Rx Link speed: 2Mbps, Max Supported Rx Link speed: 11Mbps, Frequency: 2447MHz, Net ID: -1, Metered hint: false, score: 60, isUsable: true, CarrierMerged: false, SubscriptionId: -1, IsPrimary: -1, Trusted: true, Restricted: false, Ephemeral: false, OEM paid: false, OEM private: false, OSU AP: false, FQDN: <none>, Provider friendly name: <none>, Requesting package name: <none><none>MLO Information: , Is TID-To-Link negotiation supported by the AP: false, AP MLD Address: <none>, AP MLO Link Id: <none>, AP MLO Affiliated links: <none>, Vendor Data: <none>> SignalStrength: -50 UnderlyingNetworks: Null]
+04-20 22:42:54.670  1144  2127 I NullBinder: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+04-20 22:42:54.676   534   674 W IPCThreadState: Sending oneway calls to frozen process.
+04-20 22:42:54.676   534   674 W IPCThreadState: Sending oneway calls to frozen process.
+04-20 22:42:54.676   534   674 W IPCThreadState: Sending oneway calls to frozen process.
+04-20 22:42:54.677   534   674 W IPCThreadState: Sending oneway calls to frozen process.
+04-20 22:42:54.677   534   674 W IPCThreadState: Sending oneway calls to frozen process.
+04-20 22:42:54.677   534   674 W IPCThreadState: Sending oneway calls to frozen process.
+04-20 22:42:54.677   534   674 W IPCThreadState: Sending oneway calls to frozen process.
+04-20 22:42:54.677   534   674 W IPCThreadState: Sending oneway calls to frozen process.
+04-20 22:42:54.677  1144  2127 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+04-20 22:42:54.677   534   674 W IPCThreadState: Sending oneway calls to frozen process.
+04-20 22:42:54.678   534   674 W IPCThreadState: Sending oneway calls to frozen process.
+04-20 22:42:54.678   534   674 W IPCThreadState: Sending oneway calls to frozen process.
+04-20 22:42:54.680  1251  1251 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():2090
+04-20 22:42:54.680  1251  1251 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatus():100 repeatCheckTimes = 0, locked = false
+04-20 22:42:54.681  1251  1251 I DeviceIntelligenceExtension: DeviceIntelligenceExtension.getInlineSuggestionsRequest():281 Inline suggestions disabled in stylus mode or vertical PK/Voice toolbar
+04-20 22:42:54.681  1251  1251 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1357 onStartInput(EditorInfo{EditorInfo{packageName=com.example.androidexample, inputType=61, inputTypeString=PersonName[], enableLearning=true, autoCorrection=true, autoComplete=true, imeOptions=6, privateImeOptions=null, actionName=DONE, actionLabel=null, initialSelStart=0, initialSelEnd=0, initialCapsMode=0, label=null, fieldId=2131231144, fieldName=null, extras=Bundle[mParcelledData.dataSize=168], hintText=non-empty, hintLocales=[]}}, false)
+04-20 22:42:54.682  1299  2642 I BugleRcsEngine: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897] [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=67 ]
+04-20 22:42:54.682 18159 18159 I ImeTracker: com.example.androidexample:72d81035: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser true
+04-20 22:42:54.684 18159 18159 D InputMethodManager: showSoftInput() view=androidx.appcompat.widget.AppCompatEditText{761d3e9 VFED..CL. .F.P..ID 132,1142-946,1244 #7f0801a8 app:id/stringEntry aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+04-20 22:42:54.693 18159 18159 I AssistStructure: Flattened final assist data: 1980 bytes, containing 1 windows, 12 views
+04-20 22:42:54.697  1251  1251 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatus():100 repeatCheckTimes = 1, locked = false
+04-20 22:42:54.699  1251  1251 I StylusModule: StylusModule.onUpdateToolType():801 Update tool type = 2
+04-20 22:42:54.700  8783  8783 D BoundBrokerSvc: onBind: Intent { act=com.google.android.mdd.service.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsBoundBrokerService }
+04-20 22:42:54.700  1251  1251 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1454 onStartInputView(EditorInfo{EditorInfo{packageName=com.example.androidexample, inputType=61, inputTypeString=PersonName[], enableLearning=true, autoCorrection=true, autoComplete=true, imeOptions=6, privateImeOptions=null, actionName=DONE, actionLabel=null, initialSelStart=0, initialSelEnd=0, initialCapsMode=0, label=null, fieldId=2131231144, fieldName=null, extras=Bundle[{androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true}], hintText=non-empty, hintLocales=[]}}, false)
+04-20 22:42:54.700  8783  8783 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.mdd.service.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsBoundBrokerService }
+04-20 22:42:54.701  1251  1251 I KeyboardHeightUtil: KeyboardHeightUtil.getOemKeyboardHeightRatio():161 systemKeyboardHeightRatio:1.000000.
+04-20 22:42:54.707  1251  1251 I AndroidIME: InputBundleManager.loadActiveInputBundleId():483 loadActiveInputBundleId: en-US, ime_english_united_states
+04-20 22:42:54.707  1251  1251 I AndroidIME: AbstractIme.onActivate():90 LatinIme.onActivate() : EditorInfo = EditorInfo{packageName=com.example.androidexample, inputType=61, inputTypeString=PersonName[], enableLearning=true, autoCorrection=true, autoComplete=true, imeOptions=6, privateImeOptions=null, actionName=DONE, actionLabel=null, initialSelStart=0, initialSelEnd=0, initialCapsMode=0, label=null, fieldId=2131231144, fieldName=null, extras=Bundle[{androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true}], hintText=non-empty, hintLocales=[]}, IncognitoMode = false, DeviceLocked = false
+04-20 22:42:54.707  1251  1251 I InputBundle: InputBundle.consumeEvent():949 Skip consuming an event as keyboard status is 0
+04-20 22:42:54.708  1251  1251 I Delight5Facilitator: Delight5Facilitator.initializeForIme():729 initializeForIme() : Locale = [en_US], layout = qwerty
+04-20 22:42:54.710  1251  1251 I LatinIme: LatinIme.updateEnableInlineSuggestionsOnDecoderSideFlags():1245 inline flag updated to:false
+04-20 22:42:54.716  1251  1251 I LatinIme: LatinIme.updateEnableInlineSuggestionsOnDecoderSideFlags():1245 inline flag updated to:false
+04-20 22:42:54.724  1251  1251 I InputBundle: InputBundle.consumeEvent():949 Skip consuming an event as keyboard status is 0
+04-20 22:42:54.725   942   942 V InlineSuggestionRenderService: handleDestroySuggestionViews called for 0:299565922
+04-20 22:42:54.726  1251  1251 I InputBundle: InputBundle.consumeEvent():949 Skip consuming an event as keyboard status is 0
+04-20 22:42:54.726   413 21085 W IPCThreadState: Sending oneway calls to frozen process.
+04-20 22:42:54.730  1144  2127 I IPCThreadState: oneway function results for code 1 on binder at 0xb400006e6e053920 will be dropped but finished with status UNKNOWN_TRANSACTION and reply parcel size 80
+04-20 22:42:54.731   766   864 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda11@9e8de4
+04-20 22:42:54.732   534   838 W InputManager-JNI: Input channel object 'b5612d5 Splash Screen com.example.androidexample (client)' was disposed without first being removed with the input manager!
+04-20 22:42:54.732  1251  1251 I KeyboardWrapper: KeyboardWrapper.activateKeyboard():546 activateKeyboard(): type=accessory, status=0, imeDef=kxt{stringId=ime_english_united_states, language=en-US, languageTag=en-US, processedConditions={enable_number_row=false, device=phone}, className=com.google.android.libraries.inputmethod.ime.experiment.ExperimentImeWrapper, label=0, keyEventInterpreter=null, inlineComposing=true, autoCapital=true, announceAutoSelectedCandidate=true, statusIcon=0, primeKeyboardType=SOFT, indicatorIcon=0, indicatorLabel=US, displayAppCompletions=true, extraValues=kxl{#0x7f0b0218=TypedValue{t=0x3/d=0x0 "writing_helper_enable_by_word_revert=false"}, #0x7f0b021e=TypedValue{t=0x3/d=0x0 "com.google.android.apps.inputmethod.libs.latin5.LatinIme"}, #0x7f0b021f=TypedValue{t=0x3/d=0x0 "com.google.android.apps.inputmethod.libs.edittracker.EditTrackingImeWrapper"}, #0x7f0b0220=TypedValue{t=0x3/d=0x0 "com.google.android.apps.inputmethod.libs.latin5.LatinIme"}}, processors=kzm@426c259, unacceptableMetaKeys=4098, languageSpecificSettings=0, asciiCapable=true, alwaysShowSuggestions=false, useAsciiPasswordKeyboard=false, secondaryIme=null, keyboardGroupDef=kyv@6c1f437, phenotypeFlagId=0, localizationLanguageTag=null, supportsInlineSuggestion=true}
+04-20 22:42:54.733  1251  1251 I KeyboardManager: KeyboardManager.requestKeyboard():248 Creating keyboard accessory, imeId=ime_english_united_states, cacheKey=theme_!gsf_!pgsans_!pgsf_!use_system_font_BORDER=true_FLAVOR_DPI=10_KEYBOARD_WIDTH_CATEGORY=NORMAL_LIGHT_THEME=true_PHYSICAL_DIAGONAL=6.1297245_SCREEN_SHORTEST_WIDTH=411_SCREEN_SHORTEST_WIDTH_NO_SCALE=411_bottom4dp_enable_google_fonts_icons=true_enable_popup_on_keypress=true_keyboard_redesign_google_sans=true_noshadow_overlay_builtin_dynamic_color_light_base.binarypb:gm3-light-fffaf8ff-ff495d92-e193b79a50e130fc32bee4b104211b83_silkpopup_unify_function_key_color=true
+04-20 22:42:54.733  1251  1251 I KeyboardWrapper: KeyboardWrapper.onKeyboardReady():208 onKeyboardReady(): type=accessory(accessory), kb=com.google.android.libraries.inputmethod.keyboard.impl.Keyboard@7eaa63e
+04-20 22:42:54.733  1251  1251 I KeyboardWrapper: KeyboardWrapper.doActivateKeyboard():573 doActivateKeyboard(): accessory
+04-20 22:42:54.733  1251  1251 W Keyboard: Keyboard.getKeyboardViewHelper():597 null helper is returned: keyboardDef=kyo{processedConditions={}, globalConditions={}, className=com.google.android.libraries.inputmethod.keyboard.impl.Keyboard, resourceIds=[#0x7f170045], initialStates=0, keyboardViewDefs=[], persistentStates=0, persistentStatesPrefKey=null, popupBubbleLayoutId=0, recentKeyLayoutId=0, recentKeyPopupLayoutId=0, recentKeyType=null, rememberRecentKey=NONE, sessionStates=0}, type=HEADER, helpersCreated=[null, null, null, null], context.getResources().getConfiguration(): {1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h914dp 420dpi nrml long port finger qwerty/v/v dpad/v winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.8 fontWeightAdjustment=0}
+04-20 22:42:54.733  1251  1251 W Keyboard: Keyboard.getKeyboardViewHelper():597 null helper is returned: keyboardDef=kyo{processedConditions={}, globalConditions={}, className=com.google.android.libraries.inputmethod.keyboard.impl.Keyboard, resourceIds=[#0x7f170045], initialStates=0, keyboardViewDefs=[], persistentStates=0, persistentStatesPrefKey=null, popupBubbleLayoutId=0, recentKeyLayoutId=0, recentKeyPopupLayoutId=0, recentKeyType=null, rememberRecentKey=NONE, sessionStates=0}, type=BODY, helpersCreated=[null, null, null, null], context.getResources().getConfiguration(): {1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h914dp 420dpi nrml long port finger qwerty/v/v dpad/v winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.8 fontWeightAdjustment=0}
+04-20 22:42:54.734  1251  1251 I GlobeKeyExtension: GlobeKeyExtension.getKeyboardInitialStates():131
+04-20 22:42:54.734  1251  1251 W Keyboard: Keyboard.getKeyboardViewHelper():597 null helper is returned: keyboardDef=kyo{processedConditions={}, globalConditions={}, className=com.google.android.libraries.inputmethod.keyboard.impl.Keyboard, resourceIds=[#0x7f170045], initialStates=0, keyboardViewDefs=[], persistentStates=0, persistentStatesPrefKey=null, popupBubbleLayoutId=0, recentKeyLayoutId=0, recentKeyPopupLayoutId=0, recentKeyType=null, rememberRecentKey=NONE, sessionStates=0}, type=HEADER, helpersCreated=[null, null, null, null], context.getResources().getConfiguration(): {1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h914dp 420dpi nrml long port finger qwerty/v/v dpad/v winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.8 fontWeightAdjustment=0}
+04-20 22:42:54.734  1251  1251 W Keyboard: Keyboard.getKeyboardViewHelper():597 null helper is returned: keyboardDef=kyo{processedConditions={}, globalConditions={}, className=com.google.android.libraries.inputmethod.keyboard.impl.Keyboard, resourceIds=[#0x7f170045], initialStates=0, keyboardViewDefs=[], persistentStates=0, persistentStatesPrefKey=null, popupBubbleLayoutId=0, recentKeyLayoutId=0, recentKeyPopupLayoutId=0, recentKeyType=null, rememberRecentKey=NONE, sessionStates=0}, type=BODY, helpersCreated=[null, null, null, null], context.getResources().getConfiguration(): {1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h914dp 420dpi nrml long port finger qwerty/v/v dpad/v winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.8 fontWeightAdjustment=0}
+04-20 22:42:54.734  1251  1251 W Keyboard: Keyboard.getKeyboardViewHelper():597 null helper is returned: keyboardDef=kyo{processedConditions={}, globalConditions={}, className=com.google.android.libraries.inputmethod.keyboard.impl.Keyboard, resourceIds=[#0x7f170045], initialStates=0, keyboardViewDefs=[], persistentStates=0, persistentStatesPrefKey=null, popupBubbleLayoutId=0, recentKeyLayoutId=0, recentKeyPopupLayoutId=0, recentKeyType=null, rememberRecentKey=NONE, sessionStates=0}, type=FLOATING_CANDIDATES, helpersCreated=[null, null, null, null], context.getResources().getConfiguration(): {1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h914dp 420dpi nrml long port finger qwerty/v/v dpad/v winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.8 fontWeightAdjustment=0}
+04-20 22:42:54.734  1251  1251 W Keyboard: Keyboard.getKeyboardViewHelper():597 null helper is returned: keyboardDef=kyo{processedConditions={}, globalConditions={}, className=com.google.android.libraries.inputmethod.keyboard.impl.Keyboard, resourceIds=[#0x7f170045], initialStates=0, keyboardViewDefs=[], persistentStates=0, persistentStatesPrefKey=null, popupBubbleLayoutId=0, recentKeyLayoutId=0, recentKeyPopupLayoutId=0, recentKeyType=null, rememberRecentKey=NONE, sessionStates=0}, type=WIDGET, helpersCreated=[null, null, null, null], context.getResources().getConfiguration(): {1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h914dp 420dpi nrml long port finger qwerty/v/v dpad/v winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.8 fontWeightAdjustment=0}
+04-20 22:42:54.734  1251  1251 I KeyboardManager: KeyboardManager.requestKeyboard():248 Creating keyboard accessory_candidates_consumer, imeId=ime_english_united_states, cacheKey=theme_!gsf_!pgsans_!pgsf_!use_system_font_BORDER=true_FLAVOR_DPI=10_KEYBOARD_WIDTH_CATEGORY=NORMAL_LIGHT_THEME=true_PHYSICAL_DIAGONAL=6.1297245_SCREEN_SHORTEST_WIDTH=411_SCREEN_SHORTEST_WIDTH_NO_SCALE=411_bottom4dp_enable_google_fonts_icons=true_enable_popup_on_keypress=true_keyboard_redesign_google_sans=true_noshadow_overlay_builtin_dynamic_color_light_base.binarypb:gm3-light-fffaf8ff-ff495d92-e193b79a50e130fc32bee4b104211b83_silkpopup_unify_function_key_color=true
+04-20 22:42:54.740  1251  1251 I GlobeKeyExtension: GlobeKeyExtension.getKeyboardInitialStates():131
+04-20 22:42:54.741  1251  1251 W Keyboard: Keyboard.getKeyboardViewHelper():597 null helper is returned: keyboardDef=kyo{processedConditions={}, globalConditions={global_theme_key=theme_!gsf_!pgsans_!pgsf_!use_system_font_BORDER=true_FLAVOR_DPI=10_KEYBOARD_WIDTH_CATEGORY=NORMAL_LIGHT_THEME=true_PHYSICAL_DIAGONAL=6.1297245_SCREEN_SHORTEST_WIDTH=411_SCREEN_SHORTEST_WIDTH_NO_SCALE=411_bottom4dp_enable_google_fonts_icons=true_enable_popup_on_keypress=true_keyboard_redesign_google_sans=true_noshadow_overlay_builtin_dynamic_color_light_base.binarypb:gm3-light-fffaf8ff-ff495d92-e193b79a50e130fc32bee4b104211b83_silkpopup_unify_function_key_color=true, global_locale=en_US, global_density_dpi=420, global_orientation=1}, className=.latin.keyboard.AccessoryKeyboard, resourceIds=[#0x7f170044], initialStates=0, keyboardViewDefs=[kzd{direction=null, id=#0x7f0b0164, isScalable=false, layoutId=#0x7f0e002d, type=FLOATING_CANDIDATES, touchable=true, defaultShow=false}], persistentStates=0, persistentStatesPrefKey=null, popupBubbleLayoutId=#0x7f0e05cb, recentKeyLayoutId=0, recentKeyPopupLayoutId=0, recentKeyType=null, rememberRecentKey=NONE, sessionStates=0}, type=HEADER, helpersCreated=[null, null, kjv@1f29ddd, null], context.getResources().getConfiguration(): {1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h914dp 420dpi nrml long port finger qwerty/v/v dpad/v winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.8 fontWeightAdjustment=0}
+04-20 22:42:54.741  1251  1251 W Keyboard: Keyboard.getKeyboardViewHelper():597 null helper is returned: keyboardDef=kyo{processedConditions={}, globalConditions={global_theme_key=theme_!gsf_!pgsans_!pgsf_!use_system_font_BORDER=true_FLAVOR_DPI=10_KEYBOARD_WIDTH_CATEGORY=NORMAL_LIGHT_THEME=true_PHYSICAL_DIAGONAL=6.1297245_SCREEN_SHORTEST_WIDTH=411_SCREEN_SHORTEST_WIDTH_NO_SCALE=411_bottom4dp_enable_google_fonts_icons=true_enable_popup_on_keypress=true_keyboard_redesign_google_sans=true_noshadow_overlay_builtin_dynamic_color_light_base.binarypb:gm3-light-fffaf8ff-ff495d92-e193b79a50e130fc32bee4b104211b83_silkpopup_unify_function_key_color=true, global_locale=en_US, global_density_dpi=420, global_orientation=1}, className=.latin.keyboard.AccessoryKeyboard, resourceIds=[#0x7f170044], initialStates=0, keyboardViewDefs=[kzd{direction=null, id=#0x7f0b0164, isScalable=false, layoutId=#0x7f0e002d, type=FLOATING_CANDIDATES, touchable=true, defaultShow=false}], persistentStates=0, persistentStatesPrefKey=null, popupBubbleLayoutId=#0x7f0e05cb, recentKeyLayoutId=0, recentKeyPopupLayoutId=0, recentKeyType=null, rememberRecentKey=NONE, sessionStates=0}, type=BODY, helpersCreated=[null, null, kjv@1f29ddd, null], context.getResources().getConfiguration(): {1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h914dp 420dpi nrml long port finger qwerty/v/v dpad/v winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.8 fontWeightAdjustment=0}
+04-20 22:42:54.743  1251  1251 I AndroidIME: InputBundleManager.startInput():361 startInput() with kyz[keyboardType=accessory, payload=null]
+04-20 22:42:54.743  1251  1251 I GlobeKeyExtension: GlobeKeyExtension.onActivate():70
+04-20 22:42:54.745  1251  1251 W AutoPasteSuggestionHelper: AutoPasteSuggestionHelper.setMaxWidthOfChipTextView():1004 Failed to get the width of the proactive suggestion view holder in HEADER.
+04-20 22:42:54.745  1251  1251 W AutoPasteSuggestionHelper: AutoPasteSuggestionHelper.setMaxWidthOfChipTextView():1004 Failed to get the width of the proactive suggestion view holder in HEADER.
+04-20 22:42:54.746  1251  1251 W AutoPasteSuggestionHelper: AutoPasteSuggestionHelper.setMaxWidthOfChipTextView():1004 Failed to get the width of the proactive suggestion view holder in WIDGET.
+04-20 22:42:54.747  1251  1251 I ProactiveSuggestionsHolderManager: ProactiveSuggestionsHolderManager$2.display():216 Requesting to show proactive suggestions: CLIPBOARD PREEMPTIVE_WITH_SUPPRESSION in HEADER
+04-20 22:42:54.747  1251  1251 I ProactiveSuggestionsHolderManager: ProactiveSuggestionsHolderManager$2.display():216 Requesting to show proactive suggestions: CLIPBOARD PREEMPTIVE_WITH_SUPPRESSION in FLOATING_CANDIDATES
+04-20 22:42:54.747  1251  1251 I ProactiveSuggestionsHolderManager: ProactiveSuggestionsHolderManager$2.display():216 Requesting to show proactive suggestions: CLIPBOARD PREEMPTIVE_WITH_SUPPRESSION in WIDGET
+04-20 22:42:54.749  1251  1851 I Delight5Decoder: Delight5DecoderWrapper.setKeyboardLayout():521 setKeyboardLayout()
+04-20 22:42:54.751  1251  1251 I CrowdsourceExtension: CrowdsourceExtension.checkIfDefaultBrowserIsAllowed():109 Failed to get default browser. The default browser may be deactivated.
+04-20 22:42:54.755  1251  1251 I VoiceInputManagerWrapper: VoiceInputManagerWrapper.cancelShutdown():100 cancelShutdown()
+04-20 22:42:54.755  1251  1251 I VoiceInputManagerWrapper: VoiceInputManagerWrapper.syncLanguagePacks():112 syncLanguagePacks()
+04-20 22:42:54.755  1251  1251 I VoiceInputManager: VoiceInputManager.onKeyboardActivated():1027 onKeyboardActivated() [UD]
+04-20 22:42:54.756  1251  1251 I AccessoryInputModeManager: AccessoryInputModeManager.onModeStarted():322 Accessory input mode started: STYLUS
+04-20 22:42:54.757  1251  1251 W ExtensionWrapper: ExtensionWrapper.setAllowUpdateNavigationBarStyle():810 class ihw is not activate
+04-20 22:42:54.757  1251  1251 I WidgetViewShowingController: WidgetViewShowingController.showWidgetKeyboardInternal():524 Show companion widget
+04-20 22:42:54.759  1251  4310 I SpeechFactory: SpeechRecognitionFactory.maybeScheduleAutoPackDownloadForFallback():161 maybeScheduleAutoPackDownloadForFallback()
+04-20 22:42:54.759  1251  4310 I FallbackOnDeviceRecognitionProvider: FallbackOnDeviceRecognitionProvider.maybeScheduleAutoPackDownload():198 maybeScheduleAutoPackDownload() for language tag en-US
+04-20 22:42:54.759  1251  1251 W ExtensionWrapper: ExtensionWrapper.setAllowUpdateNavigationBarStyle():810 class ihw is not activate
+04-20 22:42:54.759  1251  1251 I WidgetViewShowingPositionHandler: WidgetViewShowingPositionHandler.updateAvailableArea():194 update available area Rect(21, 84 - 1059, 2333)
+04-20 22:42:54.760  1251  1251 I KeyboardModeManager: KeyboardModeManager.setSupportedKeyboardModes():1425 supportsSplitMode=true supportsOneHandedMode=true, needUpdateKeyboardMode=false
+04-20 22:42:54.760  1251  1251 I KeyboardHeightUtil: KeyboardHeightUtil.calculateMaxKeyboardBodyHeight():46 leave 281 height for app when ime window height:2274, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1877
+04-20 22:42:54.760  1251  1251 I KeyboardHeightUtil: KeyboardHeightUtil.calculateMaxKeyboardBodyHeight():46 leave 281 height for app when ime window height:2274, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1877
+04-20 22:42:54.761  1251  1251 W ExtensionWrapper: ExtensionWrapper.setExtensionViewVisibility():801 interface knk is not activate
+04-20 22:42:54.761  1251  1251 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatus():100 repeatCheckTimes = 1, locked = false
+04-20 22:42:54.761  1251  1251 I VoiceImeExtension: VoiceImeExtension.shouldStartVoiceInputAutomaticallyInCurrentInputBox():469 No private IME option set to start voice input.
+04-20 22:42:54.772  1251  1251 I WindowMetricsNotification: WindowMetricsNotification.notifyWithWindow():166
+04-20 22:42:54.772  1251  1251 I WindowMetricsNotification: WindowMetricsNotification.notify():159 mte[bounds=Rect(0, 63 - 1080, 2400), insets=Rect(0, 0 - 0, 63), densityDpi=420, smallestScreenWidthDp=411, displayWidth=1080, displayHeight=2400, xdpi=420.0, ydpi=420.0, isTrustable=true, displayId=0]; DisplayMetrics{density=2.625, width=1080, height=2400, scaledDensity=2.625, xdpi=420.0, ydpi=420.0}
+04-20 22:42:54.789  1251  1251 I GoogleInputMethodService: GoogleInputMethodService$1.onKeyboardViewShown():311 onKeyboardViewShown: keyboardType=accessory, keyboardViewType=HEADER keyboardView=null
+04-20 22:42:54.789  1251  1251 I GoogleInputMethodService: GoogleInputMethodService$1.onKeyboardViewShown():311 onKeyboardViewShown: keyboardType=accessory, keyboardViewType=BODY keyboardView=null
+04-20 22:42:54.798 18159 18159 D InsetsController: show(ime(), fromIme=true)
+04-20 22:42:54.798  8783  8783 D BoundBrokerSvc: onBind: Intent { act=com.google.firebase.dynamiclinks.service.START pkg=com.google.android.gms }
+04-20 22:42:54.799  8783  8783 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.firebase.dynamiclinks.service.START pkg=com.google.android.gms }
+04-20 22:42:54.815 18159 18193 W InteractionJankMonitor: Initializing without READ_DEVICE_CONFIG permission. enabled=false, interval=1, missedFrameThreshold=3, frameTimeThreshold=64, package=com.example.androidexample
+04-20 22:42:54.833 18159 18193 D InteractionJankMonitor: Build configuration failed!
+04-20 22:42:54.833 18159 18193 D InteractionJankMonitor: java.lang.IllegalArgumentException: Must pass in a valid surface control if only instrument surface;
+04-20 22:42:54.833 18159 18193 D InteractionJankMonitor: 	at com.android.internal.jank.InteractionJankMonitor$Configuration.validate(InteractionJankMonitor.java:833)
+04-20 22:42:54.833 18159 18193 D InteractionJankMonitor: 	at com.android.internal.jank.InteractionJankMonitor$Configuration.<init>(InteractionJankMonitor.java:774)
+04-20 22:42:54.833 18159 18193 D InteractionJankMonitor: 	at com.android.internal.jank.InteractionJankMonitor$Configuration.<init>(Unknown Source:0)
+04-20 22:42:54.833 18159 18193 D InteractionJankMonitor: 	at com.android.internal.jank.InteractionJankMonitor$Configuration$Builder.build(InteractionJankMonitor.java:753)
+04-20 22:42:54.833 18159 18193 D InteractionJankMonitor: 	at com.android.internal.jank.InteractionJankMonitor.begin(InteractionJankMonitor.java:333)
+04-20 22:42:54.833 18159 18193 D InteractionJankMonitor: 	at android.view.inputmethod.ImeTracker$ImeJankTracker.onRequestAnimation(ImeTracker.java:852)
+04-20 22:42:54.833 18159 18193 D InteractionJankMonitor: 	at android.view.InsetsController$InternalAnimationControlListener$1.onAnimationStart(InsetsController.java:442)
+04-20 22:42:54.833 18159 18193 D InteractionJankMonitor: 	at android.animation.Animator$AnimatorListener.onAnimationStart(Animator.java:692)
+04-20 22:42:54.833 18159 18193 D InteractionJankMonitor: 	at android.animation.Animator$AnimatorCaller$$ExternalSyntheticLambda0.call(D8$$SyntheticClass:0)
+04-20 22:42:54.833 18159 18193 D InteractionJankMonitor: 	at android.animation.Animator.callOnList(Animator.java:666)
+04-20 22:42:54.833 18159 18193 D InteractionJankMonitor: 	at android.animation.Animator.notifyListeners(Animator.java:609)
+04-20 22:42:54.833 18159 18193 D InteractionJankMonitor: 	at android.animation.Animator.notifyStartListeners(Animator.java:626)
+04-20 22:42:54.833 18159 18193 D InteractionJankMonitor: 	at android.animation.ValueAnimator.startAnimation(ValueAnimator.java:1334)
+04-20 22:42:54.833 18159 18193 D InteractionJankMonitor: 	at android.animation.ValueAnimator.start(ValueAnimator.java:1149)
+04-20 22:42:54.833 18159 18193 D InteractionJankMonitor: 	at android.animation.ValueAnimator.start(ValueAnimator.java:1173)
+04-20 22:42:54.833 18159 18193 D InteractionJankMonitor: 	at android.view.InsetsController$InternalAnimationControlListener.onReady(InsetsController.java:461)
+04-20 22:42:54.833 18159 18193 D InteractionJankMonitor: 	at android.view.InsetsAnimationThreadControlRunner.lambda$new$0(InsetsAnimationThreadControlRunner.java:129)
+04-20 22:42:54.833 18159 18193 D InteractionJankMonitor: 	at android.view.InsetsAnimationThreadControlRunner.$r8$lambda$DLuG7Ht_vy5T5uYr29Rzhu2CZeY(Unknown Source:0)
+04-20 22:42:54.833 18159 18193 D InteractionJankMonitor: 	at android.view.InsetsAnimationThreadControlRunner$$ExternalSyntheticLambda2.run(D8$$SyntheticClass:0)
+04-20 22:42:54.833 18159 18193 D InteractionJankMonitor: 	at android.os.Handler.handleCallback(Handler.java:959)
+04-20 22:42:54.833 18159 18193 D InteractionJankMonitor: 	at android.os.Handler.dispatchMessage(Handler.java:100)
+04-20 22:42:54.833 18159 18193 D InteractionJankMonitor: 	at android.os.Looper.loopOnce(Looper.java:232)
+04-20 22:42:54.833 18159 18193 D InteractionJankMonitor: 	at android.os.Looper.loop(Looper.java:317)
+04-20 22:42:54.833 18159 18193 D InteractionJankMonitor: 	at android.os.HandlerThread.run(HandlerThread.java:85)
+04-20 22:42:54.841  1144  2127 I FontLog : (REDACTED) Received query %s, URI %s
+04-20 22:42:54.841  1144  2127 I FontLog : (REDACTED) Query [%s] resolved to %s
+04-20 22:42:54.844  1144  2127 I FontLog : (REDACTED) Fetch %s end status %s
+04-20 22:42:54.848  1144  2127 I FontLog : (REDACTED) Pulling font file for id = %d, cache size = %d
+04-20 22:42:54.849  1144  2127 I FontLog : (REDACTED) Pulling font file for id = %d, cache size = %d
+04-20 22:42:54.934 18159 18159 D UiControllerImpl: Injecting string: "hello"
+04-20 22:42:54.940  1251  1251 I ProactiveSuggestionsHolderManager: ProactiveSuggestionsHolderManager$2.display():216 Requesting to show proactive suggestions: CLIPBOARD PREEMPTIVE in HEADER
+04-20 22:42:54.941  1251  1251 I ProactiveSuggestionsHolderManager: ProactiveSuggestionsHolderManager$2.display():216 Requesting to show proactive suggestions: CLIPBOARD PREEMPTIVE in FLOATING_CANDIDATES
+04-20 22:42:54.941  1251  1251 I ProactiveSuggestionsHolderManager: ProactiveSuggestionsHolderManager$2.display():216 Requesting to show proactive suggestions: CLIPBOARD PREEMPTIVE in WIDGET
+04-20 22:42:54.941  1251  1251 I Delight5Decoder: Delight5DecoderWrapper.setKeyboardLayout():521 setKeyboardLayout()
+04-20 22:42:54.943  1251  1251 W TooltipLifecycleManager: TooltipLifecycleManager.dismissTooltips():154 Tooltip with id spell_check_add_to_dictionary not found in tooltipManager.
+04-20 22:42:55.048 18159 18159 I ViewInteraction: Performing 'close keyboard' action on view view.getId() is <2131231144/com.example.androidexample:id/stringEntry>
+04-20 22:42:55.049 18159 18159 D IdlingRegistry: Registering idling resources: [androidx.test.espresso.action.CloseKeyboardAction$CloseKeyboardIdlingResult@58af3e8]
+04-20 22:42:55.051 18159 18159 I ImeTracker: com.example.androidexample:200530b7: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false
+04-20 22:42:55.057 18159 18159 I ImeTracker: com.example.androidexample:72d81035: onShown
+04-20 22:42:55.083  1251  1251 I GoogleInputMethodService: GoogleInputMethodService.onFinishInputView():1584
+04-20 22:42:55.084  1251  1251 I GlobeKeyExtension: GlobeKeyExtension.onDeactivate():104
+04-20 22:42:55.084  1251  1251 I VoiceInputManagerWrapper: VoiceInputManagerWrapper.shutdown():122 shutdown()
+04-20 22:42:55.085  1251  1251 W ExtensionWrapper: ExtensionWrapper.setAllowUpdateNavigationBarStyle():810 class ihw is not activate
+04-20 22:42:55.087  1251  1251 W ExtensionWrapper: ExtensionWrapper.setAllowUpdateNavigationBarStyle():810 class ihw is not activate
+04-20 22:42:55.088  1251  1251 W TooltipLifecycleManager: TooltipLifecycleManager.dismissTooltips():154 Tooltip with id spell_check_add_to_dictionary not found in tooltipManager.
+04-20 22:42:55.088  1251  1251 I InputBundle: InputBundle.consumeEvent():949 Skip consuming an event as keyboard status is 0
+04-20 22:42:55.091 18159 18159 D InsetsController: hide(ime(), fromIme=true)
+04-20 22:42:55.093  1251  1251 I AndroidIME: AbstractIme.onDeactivate():203 LatinIme.onDeactivate()
+04-20 22:42:55.159  1251  1851 I native  : I0000 00:00:1745206975.159485    1851 input-context-store.cc:268] Ignoring stale client request for FetchSuggestions
+04-20 22:42:55.160  1251  1851 I native  : I0000 00:00:1745206975.160337    1851 input-context-store.cc:191] Ignoring stale client request for OverrideDecodedCandidates
+04-20 22:42:55.160  1251  1251 W InputContextProxy: InputContextProxy.applyClientDiffInternal():957 Ignore [FetchSuggestions] diff due to stale request: 2862<2869, inputStateId=0, lastInputStateId=2250
+04-20 22:42:55.160  1251  1851 W Delight5Decoder: Delight5DecoderWrapper.shouldAbandonMessage():2263 Detected old [FetchSuggestions] request in background: 2868<2869
+04-20 22:42:55.304 18159 18159 I ImeTracker: com.example.androidexample:e7158209: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT_ON_ANIMATION_STATE_CHANGED fromUser false
+04-20 22:42:55.304 18159 18159 I ImeTracker: com.example.androidexample:200530b7: onHidden
+04-20 22:42:55.304   534   637 I ImeTracker: com.example.androidexample:e7158209: onCancelled at PHASE_SERVER_SHOULD_HIDE
+04-20 22:42:55.333 18159 18163 I .androidexample: Compiler allocated 4206KB to compile void android.widget.TextView.<init>(android.content.Context, android.util.AttributeSet, int, int)
+04-20 22:42:55.405 18159 18159 D IdlingRegistry: Unregistering idling resources: [androidx.test.espresso.action.CloseKeyboardAction$CloseKeyboardIdlingResult@58af3e8]
+04-20 22:42:55.406 18159 18159 I ViewInteraction: Performing 'single click' action on view view.getId() is <2131231147/com.example.androidexample:id/submit2>
+04-20 22:42:55.454   373   490 D audioserver: logFgsApiBegin: FGS Logger Transaction failed, -129
+04-20 22:42:55.455   534  2291 W AS.PlaybackActivityMon: No piid assigned for invalid/internal port id 15
+04-20 22:42:55.487 18159 18176 D EGL_emulation: app_time_stats: avg=41.07ms min=0.83ms max=385.20ms count=23
+04-20 22:42:55.494 18159 18163 I .androidexample: Compiler allocated 5250KB to compile void android.view.ViewRootImpl.performTraversals()
+04-20 22:42:55.518 18159 18199 D TrafficStats: tagSocket(128) with statsTag=0x1e7db229, statsUid=-1
+04-20 22:42:55.677   373   510 D audioserver: logFgsApiEnd: FGS Logger Transaction failed, -129
+04-20 22:42:56.224 18159 18159 I ViewInteraction: Checking 'MatchesViewAssertion{viewMatcher=an instance of android.widget.TextView and view.getText() with or without transformation to match: a string ending with "HELLO"}' assertion on view view.getId() is <2131231018/com.example.androidexample:id/myTextView>
+04-20 22:42:56.228  1031  1031 I TopTaskTracker: onTaskMovedToFront: (moved taskInfo to front) taskId=525, baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity }
+04-20 22:42:56.229 18159 18159 W .androidexample: Accessing hidden field Landroid/app/Activity;->mResultCode:I (unsupported, reflection, allowed)
+04-20 22:42:56.229 18159 18159 W .androidexample: Accessing hidden field Landroid/app/Activity;->mResultData:Landroid/content/Intent; (unsupported, reflection, allowed)
+04-20 22:42:56.230 18159 18159 D LifecycleMonitor: Lifecycle status change: com.cs309.testing.View.MainActivity@cf50c28 in: PAUSED
+04-20 22:42:56.232 18159 18173 I TestRunner: finished: capitalizeString(com.cs309.testing.LexiPachonphaiSystemTest1)
