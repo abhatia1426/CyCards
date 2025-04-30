@@ -1,4 +1,4 @@
-package project.Lobby;
+package project.websocket;
 
 import jakarta.websocket.OnClose;
 import jakarta.websocket.OnError;

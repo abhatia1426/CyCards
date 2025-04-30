@@ -1,10 +1,10 @@
 package project.PlayerHands;
 import jakarta.persistence.*;
-import project.Game.Card;
+import project.Game.PlayerCard;
 
 @Entity
 @Table(name = "p1hand")
-public class Player1Card extends Card {
+public class Player1Card extends PlayerCard {
 
     @Id
     @GeneratedValue(strategy = GenerationType.TABLE)
