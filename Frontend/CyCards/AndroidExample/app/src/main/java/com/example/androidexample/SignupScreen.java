@@ -39,7 +39,7 @@ public class SignupScreen extends AppCompatActivity {
     private String username;
     private String password;
 
-    private static final String Signup_Url = "http://10.0.2.2:8080/api/users/signup";
+    private static final String Signup_Url = "http://10.0.2.2:8080/api/users/register";
 
 
     //private static final String Signup_Url = "http://coms-3090-044.class.las.iastate.edu:8080/api/users/register";
