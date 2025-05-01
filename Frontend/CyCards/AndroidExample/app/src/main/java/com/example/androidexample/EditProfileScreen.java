@@ -18,15 +18,11 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 public class EditProfileScreen extends AppCompatActivity {
-
-    private EditText usernameEdit, emailEdit, passwordEdit;
-    private Button saveButton;
-
-    private Button backButton;
-
     private static final String URL = "http://10.0.2.2:8080/api/users";
-    private SharedPreferences sharedPreferences;
+    private EditText usernameEdit, emailEdit, passwordEdit;
     private int userId;  // Assume you store userId when user logs in
+    private Button saveButton, backButton;
+    private SharedPreferences sharedPreferences;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

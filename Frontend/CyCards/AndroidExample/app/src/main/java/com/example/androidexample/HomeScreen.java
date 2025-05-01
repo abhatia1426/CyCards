@@ -16,7 +16,6 @@ public class HomeScreen extends AppCompatActivity {
     private TextView homeText;
     private Button usersettingsButton;
     private Button createlobbyButton;
-    private Button editUsersButton;
     private Button adminButton;
     private  Button editProfileButton;
 
@@ -62,13 +61,6 @@ public class HomeScreen extends AppCompatActivity {
             intent.putExtra("USERNAME", finalUsername);
             startActivity(intent);
         });
-
-//        // Old EditUser screen (now AdminScreen)
-//        editUsersButton.setOnClickListener(v -> {
-//            Intent intent = new Intent(HomeScreen.this, AdminScreen.class);
-//            intent.putExtra("LOGGED_IN_USER", finalUsername);
-//            startActivity(intent);
-//        });
 
         // Lobby screen
         createlobbyButton.setOnClickListener(v -> {

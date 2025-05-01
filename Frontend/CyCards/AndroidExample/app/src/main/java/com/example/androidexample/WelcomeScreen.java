@@ -22,7 +22,7 @@ public class WelcomeScreen extends AppCompatActivity {
         setContentView(R.layout.screen_welcome);             // link to Main activity XML
 
         /* initialize UI elements */
-        messageText = findViewById(R.id.main_msg_txt);      // link to message textview in the Main activity XML
+      // messageText = findViewById(R.id.main_msg_txt);      // link to message textview in the Main activity XML
         loginButton = findViewById(R.id.main_login_btn);    // link to login button in the Main activity XML
         signupButton = findViewById(R.id.main_signup_btn);  // link to signup button in the Main activity XML
 
