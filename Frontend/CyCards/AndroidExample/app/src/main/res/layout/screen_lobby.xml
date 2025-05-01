@@ -57,23 +57,26 @@
     <Button
         android:id="@+id/start_game_button"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_height="40dp"
         android:layout_gravity="center_horizontal"
         android:layout_marginTop="12dp"
         android:backgroundTint="@color/start_disabled"
         android:enabled="false"
         android:text="Start Game"
-        android:textColor="@color/start_text_disabled" />
+        android:textColor="@color/start_text_disabled"
+        android:textSize="17sp"/>
 
     <!-- Back Button -->
     <Button
         android:id="@+id/back_button"
-        android:layout_width="match_parent"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="5dp"
+        android:backgroundTint="#0E2F1F"
         android:text="Back"
-        android:layout_marginTop="8dp"
-        android:backgroundTint="#B71C1C"
-        android:textColor="#FFFFFF"/>
+        android:textColor="#FFFFFF"
+        android:textSize="17sp" />
 
 
 

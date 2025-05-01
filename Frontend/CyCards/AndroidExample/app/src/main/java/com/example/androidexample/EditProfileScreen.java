@@ -22,6 +22,8 @@ public class EditProfileScreen extends AppCompatActivity {
     private EditText usernameEdit, emailEdit, passwordEdit;
     private Button saveButton;
 
+    private Button backButton;
+
     private static final String URL = "http://10.0.2.2:8080/api/users";
     private SharedPreferences sharedPreferences;
     private int userId;  // Assume you store userId when user logs in
@@ -45,6 +47,12 @@ public class EditProfileScreen extends AppCompatActivity {
         passwordEdit.setText(sharedPreferences.getString("PASSWORD", ""));  // Optional if stored
 
         saveButton.setOnClickListener(v -> saveChanges());
+
+        backButton = findViewById(R.id.edit_profile_back_btn);
+        backButton.setOnClickListener(v -> {
+            finish(); // Ends the current activity and goes back to HomeScreen
+        });
+
     }
 
     private void saveChanges() {

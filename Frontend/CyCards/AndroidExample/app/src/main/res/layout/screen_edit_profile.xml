@@ -50,50 +50,14 @@
         android:textColor="#FFFFFF"
         android:textStyle="bold"
         android:padding="12dp" />
+
+    <Button
+        android:id="@+id/edit_profile_back_btn"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Back"
+        android:backgroundTint="#9E9E9E"
+        android:textColor="#FFFFFF"
+        android:layout_marginBottom="12dp"
+        android:padding="12dp" />
 </LinearLayout>
-
-
-    <!--<?xml version="1.0" encoding="utf-8"?>-->
-<!--<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"-->
-<!--    android:orientation="vertical"-->
-<!--    android:padding="24dp"-->
-<!--    android:layout_width="match_parent"-->
-<!--    android:layout_height="match_parent"-->
-<!--    android:background="#FAFAFA">-->
-
-<!--    <EditText-->
-<!--        android:id="@+id/edit_username"-->
-<!--        android:layout_width="match_parent"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:hint="Username"-->
-<!--        android:inputType="textPersonName"-->
-<!--        android:padding="12dp"-->
-<!--        android:layout_marginBottom="12dp" />-->
-
-<!--    <EditText-->
-<!--        android:id="@+id/edit_email"-->
-<!--        android:layout_width="match_parent"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:hint="Email"-->
-<!--        android:inputType="textEmailAddress"-->
-<!--        android:padding="12dp"-->
-<!--        android:layout_marginBottom="12dp" />-->
-
-<!--    <EditText-->
-<!--        android:id="@+id/edit_password"-->
-<!--        android:layout_width="match_parent"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:hint="Password"-->
-<!--        android:inputType="textPassword"-->
-<!--        android:padding="12dp"-->
-<!--        android:layout_marginBottom="16dp" />-->
-
-<!--    <Button-->
-<!--        android:id="@+id/save_button"-->
-<!--        android:layout_width="match_parent"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:text="Save Changes"-->
-<!--        android:backgroundTint="#4CAF50"-->
-<!--        android:textColor="#FFFFFF"-->
-<!--        android:padding="12dp" />-->
-<!--</LinearLayout>-->
