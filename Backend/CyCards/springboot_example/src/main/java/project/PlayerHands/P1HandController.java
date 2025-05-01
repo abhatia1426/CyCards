@@ -72,11 +72,11 @@ public class P1HandController {
 
         try {
             if (updateRequest.getType() != null && !updateRequest.getType().trim().isEmpty()) {
-                existingCard.setType(CardType.valueOf(updateRequest.getType().toUpperCase()));
+                existingCard.setType(updateRequest.getType());
 
             }
             if (updateRequest.getColor() != null) {
-                existingCard.setColor(CardColor.valueOf(updateRequest.getColor().toUpperCase()));
+                existingCard.setColor(updateRequest.getColor());
                 ;
             }
             if (updateRequest.getValue() != null && !updateRequest.getValue().trim().isEmpty()) {
