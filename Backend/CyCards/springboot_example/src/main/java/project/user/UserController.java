@@ -1,15 +1,23 @@
 package project.user;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.HttpStatus;
+import project.websocket.UserUpdateServer;
 
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.logging.Logger;
+
+/*\
+
+Websocket Server for the AdminScreen
+
+ */
 
 @RestController
 @RequestMapping("/api/users")
@@ -114,6 +122,21 @@ public class UserController {
 
         userRepository.save(user);
         LOGGER.info("User updated");
+
+        // Add to the bottom of updateUser()
+        Map<String, Object> updatePayload = new HashMap<>();
+        updatePayload.put("type", "USER_UPDATED");
+        updatePayload.put("userId", user.getId());
+        updatePayload.put("username", user.getUsername());
+        updatePayload.put("email", user.getEmail());
+
+        try {
+            String json = new ObjectMapper().writeValueAsString(updatePayload);
+            UserUpdateServer.broadcastUpdate(json);
+        } catch (Exception e) {
+            LOGGER.warning("Failed to send websocket update: " + e.getMessage());
+        }
+
         return ResponseEntity.ok(Map.of("message", "success"));
     }
 
@@ -132,4 +155,6 @@ public class UserController {
         LOGGER.info("User deleted");
         return ResponseEntity.ok(Map.of("message", "success"));
     }
+
+
 }
