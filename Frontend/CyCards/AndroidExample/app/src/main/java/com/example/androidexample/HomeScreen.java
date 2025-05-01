@@ -17,6 +17,9 @@ public class HomeScreen extends AppCompatActivity {
     private Button usersettingsButton;
     private Button createlobbyButton;
     private Button editUsersButton;
+    private Button adminButton;
+    private  Button editProfileButton;
+
     private SharedPreferences sharedPreferences;  // To store username persistently
 
     @Override
@@ -40,9 +43,9 @@ public class HomeScreen extends AppCompatActivity {
         homeText = findViewById(R.id.home_screen_txt);
         usersettingsButton = findViewById(R.id.home_settings_btn);
         createlobbyButton = findViewById(R.id.home_lobby_btn);
-        editUsersButton = findViewById(R.id.edit_user_btn);
-        Button adminButton = findViewById(R.id.admin_btn);
-        Button editProfileButton = findViewById(R.id.edit_profile_btn);
+      //  editUsersButton = findViewById(R.id.edit_user_btn);
+        adminButton = findViewById(R.id.admin_btn);
+        editProfileButton = findViewById(R.id.edit_profile_btn);
 
         // Welcome text
         homeText.setText(finalUsername.isEmpty() ? "Welcome!" : "Welcome, " + finalUsername);
@@ -60,12 +63,12 @@ public class HomeScreen extends AppCompatActivity {
             startActivity(intent);
         });
 
-        // Old EditUser screen (now AdminScreen)
-        editUsersButton.setOnClickListener(v -> {
-            Intent intent = new Intent(HomeScreen.this, AdminScreen.class);
-            intent.putExtra("LOGGED_IN_USER", finalUsername);
-            startActivity(intent);
-        });
+//        // Old EditUser screen (now AdminScreen)
+//        editUsersButton.setOnClickListener(v -> {
+//            Intent intent = new Intent(HomeScreen.this, AdminScreen.class);
+//            intent.putExtra("LOGGED_IN_USER", finalUsername);
+//            startActivity(intent);
+//        });
 
         // Lobby screen
         createlobbyButton.setOnClickListener(v -> {
