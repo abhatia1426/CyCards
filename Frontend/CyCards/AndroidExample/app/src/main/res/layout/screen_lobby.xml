@@ -65,13 +65,17 @@
         android:text="Start Game"
         android:textColor="@color/start_text_disabled" />
 
+    <!-- Back Button -->
+    <Button
+        android:id="@+id/back_button"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Back"
+        android:layout_marginTop="8dp"
+        android:backgroundTint="#B71C1C"
+        android:textColor="#FFFFFF"/>
 
-    <!--    <Button-->
-<!--        android:id="@+id/start_game_button"-->
-<!--        android:layout_width="match_parent"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:text="Start Game"-->
-<!--        android:enabled="false"-->
-<!--        android:layout_marginTop="12dp"/>-->
+
+
 </LinearLayout>
 

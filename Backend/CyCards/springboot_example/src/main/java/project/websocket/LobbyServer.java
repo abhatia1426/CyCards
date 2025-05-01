@@ -53,6 +53,7 @@ public class LobbyServer {
         broadcastPlayerList();
     }
 
+
     @OnMessage
     public void onMessage(Session session, String message) throws IOException {
         String username = sessionUsernameMap.get(session);
@@ -61,9 +62,26 @@ public class LobbyServer {
         if ("START_GAME".equals(message)) {
             logger.info("[Lobby] Start game triggered by " + username);
             broadcast("START_GAME");
+        } else if ("LEAVE_LOBBY".equals(message)) {
+            logger.info("[Lobby] " + username + " is leaving the lobby manually");
+            sessionUsernameMap.remove(session);
+            usernameSessionMap.remove(username);
+            broadcastPlayerList();
         }
-        // (Optionally: handle other messages here)
     }
+
+
+//    @OnMessage
+//    public void onMessage(Session session, String message) throws IOException {
+//        String username = sessionUsernameMap.get(session);
+//        logger.info("[Lobby onMessage] " + username + ": " + message);
+//
+//        if ("START_GAME".equals(message)) {
+//            logger.info("[Lobby] Start game triggered by " + username);
+//            broadcast("START_GAME");
+//        }
+//        // (Optionally: handle other messages here)
+//    }
 
 
     @OnClose
