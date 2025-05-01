@@ -50,7 +50,7 @@ public class LoginScreen extends AppCompatActivity {
 
         // Initially disable the login button and set default color
         loginButton.setEnabled(false);
-        loginButton.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor("#0E2F1F"))); // dark green
+        loginButton.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor("#233d30"))); // dark green
         loginButton.setTextColor(Color.parseColor("#89b3a0")); // makes text unreadable initially
 
         TextWatcher inputWatcher = new TextWatcher() {
@@ -72,13 +72,13 @@ public class LoginScreen extends AppCompatActivity {
                 if (enable && !loginButton.isEnabled()) {
                     // Enable and style the button
                     loginButton.setEnabled(true);
-                    loginButton.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor("#f1be48"))); // bright yellow
-                    loginButton.setTextColor(Color.parseColor("#0E2F1F")); // dark green text
+                    loginButton.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor("#89b3a0"))); // bright yellow
+                    loginButton.setTextColor(Color.parseColor("#233d30")); // dark green text
                 } else if (!enable && loginButton.isEnabled()) {
                     // Disable and revert style
                     loginButton.setEnabled(false);
-                    loginButton.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor("#0E2F1F"))); // dark green background
-                    loginButton.setTextColor(Color.parseColor("#89b3a0")); // muted green text
+                    loginButton.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor("#233d30"))); // dark green background
+                    loginButton.setTextColor(Color.parseColor("#89b3a0")); //
                 }
             }
 

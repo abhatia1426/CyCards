@@ -14,7 +14,7 @@
         android:id="@+id/logo_image"
         android:layout_width="200dp"
         android:layout_height="200dp"
-        android:layout_marginTop="100dp"
+        android:layout_marginTop="150dp"
         android:src="@drawable/cycards_logo"
         android:contentDescription="CyCards logo"
         android:scaleType="fitCenter" />
