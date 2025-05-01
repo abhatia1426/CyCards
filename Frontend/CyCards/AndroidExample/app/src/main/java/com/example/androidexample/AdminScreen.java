@@ -215,7 +215,6 @@ public class AdminScreen extends AppCompatActivity implements UserAdapter.OnUser
                     JsonObjectRequest request = new JsonObjectRequest(Request.Method.PUT, putUrl, jsonBody,
                             response -> {
                                 Toast.makeText(this, "User updated!", Toast.LENGTH_SHORT).show();
-                                // Manually update user locally (WebSocket will also cover this)
                                 user.setUsername(updatedUsername);
                                 user.setEmail(updatedEmail);
                                 userAdapter.notifyDataSetChanged();
@@ -227,21 +226,29 @@ public class AdminScreen extends AppCompatActivity implements UserAdapter.OnUser
 
                     Volley.newRequestQueue(this).add(request);
                 })
+                .setNeutralButton("Delete", (dialog, which) -> {
+                    String deleteUrl = URL + "/" + user.getId();
+                    JsonObjectRequest deleteRequest = new JsonObjectRequest(Request.Method.DELETE, deleteUrl, null,
+                            response -> {
+                                Toast.makeText(this, "User deleted", Toast.LENGTH_SHORT).show();
+                                userList.remove(user);
+                                fullUserList.remove(user);
+                                userAdapter.notifyDataSetChanged();
+                            },
+                            error -> {
+                                Log.e("DELETE_ERROR", error.toString());
+                                Toast.makeText(this, "Failed to delete user", Toast.LENGTH_SHORT).show();
+                            });
+                    Volley.newRequestQueue(this).add(deleteRequest);
+                })
                 .setNegativeButton("Cancel", null)
                 .show();
+
     }
 
 
-//    @Override
-//    public void onUserClick(User user) {
-//        sharedPreferences.edit()
-//                .putInt("EDIT_USER_ID", user.getId())
-//                .putString("EDIT_USERNAME", user.getUsername())
-//                .putString("EDIT_EMAIL", user.getEmail())
-//                .putString("EDIT_PASSWORD", user.getPassword())
-//                .apply();
-//
-//        startActivity(new Intent(this, AdminEditUsersScreen.class));
-//    }
+
+
+
 }
 

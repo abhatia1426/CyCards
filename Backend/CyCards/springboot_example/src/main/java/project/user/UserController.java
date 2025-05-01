@@ -151,10 +151,29 @@ public class UserController {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("message", "User not found"));
         }
 
+        // Clear the user_roles first to prevent FK constraint violation
+        user.getRoles().clear();
+        userRepository.save(user);  // persist the cleared roles
+
         userRepository.deleteById(id);
         LOGGER.info("User deleted");
         return ResponseEntity.ok(Map.of("message", "success"));
     }
+
+//    @DeleteMapping("/{id}")
+//    public ResponseEntity<?> deleteUser(@PathVariable int id) {
+//        LOGGER.info("Deleting user with ID: " + id);
+//
+//        User user = userRepository.findById(id);
+//        if (user == null) {
+//            LOGGER.warning("User not found");
+//            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("message", "User not found"));
+//        }
+//
+//        userRepository.deleteById(id);
+//        LOGGER.info("User deleted");
+//        return ResponseEntity.ok(Map.of("message", "success"));
+//    }
 
 
 }
