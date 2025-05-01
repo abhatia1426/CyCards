@@ -4,7 +4,11 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.res.ColorStateList;
+import android.graphics.Color;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
@@ -35,7 +39,7 @@ public class SignupScreen extends AppCompatActivity {
     private EditText usernameEditText;  // define username edittext variable
     private EditText passwordEditText;  // define password edittext variable
     private EditText confirmEditText;   // define confirm edittext variable
-    private Button signupButton;        // define signup button variable
+    private Button signupButton, backButton;
     private String email;
     private String username;
     private String password;
@@ -56,6 +60,12 @@ public class SignupScreen extends AppCompatActivity {
         passwordEditText = findViewById(R.id.signup_password_edt);  // link to password edtext in the Signup activity XML
         confirmEditText = findViewById(R.id.signup_confirm_edt);    // link to confirm edtext in the Signup activity XML
         signupButton = findViewById(R.id.signup_signup_btn);  // link to signup button in the Signup activity XML
+
+
+        backButton = findViewById(R.id.back_to_welcome_btn);
+        backButton.setOnClickListener(v -> {
+            finish(); // Optional: so user can’t return with back press
+        });
 
         /* click listener on signup button pressed */
         signupButton.setOnClickListener(new View.OnClickListener() {
@@ -86,6 +96,43 @@ public class SignupScreen extends AppCompatActivity {
                 }
             }
         });
+
+
+        signupButton.setEnabled(false);
+        signupButton.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor("#233d30")));
+        signupButton.setTextColor(Color.parseColor("#89b3a0"));
+
+        TextWatcher watcher = new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {}
+
+            @Override
+            public void afterTextChanged(Editable s) {
+                String email = emailEditText.getText().toString().trim();
+                String username = usernameEditText.getText().toString().trim();
+                String password = passwordEditText.getText().toString().trim();
+                String confirm = confirmEditText.getText().toString().trim();
+
+                boolean enable = !email.isEmpty() && !username.isEmpty() && !password.isEmpty()
+                        && password.equals(confirm);
+
+                if (enable && !signupButton.isEnabled()) {
+                    signupButton.setEnabled(true);
+                    signupButton.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor("#89b3a0")));
+                    signupButton.setTextColor(Color.parseColor("#233d30"));
+                } else if (!enable && signupButton.isEnabled()) {
+                    signupButton.setEnabled(false);
+                    signupButton.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor("#233d30")));
+                    signupButton.setTextColor(Color.parseColor("#89b3a0"));
+                }
+            }
+        };
+
+        emailEditText.addTextChangedListener(watcher);
+        usernameEditText.addTextChangedListener(watcher);
+        passwordEditText.addTextChangedListener(watcher);
+        confirmEditText.addTextChangedListener(watcher);
+
     }
 
     private void makePostRequest(JSONObject jsonBody) {
