@@ -8,6 +8,10 @@ import java.util.Set;
 @Table(name = "users")
 public class User {
 
+    @Column(name = "profile_image", nullable = false)
+    private String profileImage = "pfp_cy";  // Default image
+
+
     public enum Role {
         PLAYER, SPECTATOR, ADMIN
     }
@@ -35,6 +39,7 @@ public class User {
         this.email = email;
         this.password = password;
         this.isActive = true;
+        this.profileImage = "pfp_cy";
     }
 
     // Getters and Setters
@@ -85,4 +90,13 @@ public class User {
     public void setRoles(Set<Role> roles) {
         this.roles = roles;
     }
+
+    public String getProfileImage() {
+        return profileImage;
+    }
+
+    public void setProfileImage(String profileImage) {
+        this.profileImage = profileImage;
+    }
+
 }
