@@ -14,7 +14,7 @@
         android:id="@+id/logo_image"
         android:layout_width="200dp"
         android:layout_height="200dp"
-        android:layout_marginTop="150dp"
+        android:layout_marginTop="120dp"
         android:src="@drawable/cycards_logo"
         android:contentDescription="CyCards logo"
         android:scaleType="fitCenter" />
@@ -49,14 +49,30 @@
     <!-- Login Button -->
     <Button
         android:id="@+id/login_login_btn"
-        android:layout_width="107dp"
-        android:layout_height="50dp"
+        android:layout_width="134dp"
+        android:layout_height="68dp"
+        android:backgroundTint="#233d30"
+        android:elevation="4dp"
         android:enabled="false"
-        android:backgroundTint="#0E2F1F"
         android:text="Login"
         android:textColor="#89b3a0"
-        android:textStyle="bold"
-        android:elevation="4dp" />
+        android:textSize="25dp"
+        android:textStyle="bold" />
+
+    <!-- Back Button -->
+    <Button
+        android:id="@+id/back_to_welcome_btn"
+        android:layout_width="wrap_content"
+        android:layout_height="53dp"
+        android:layout_gravity="start"
+        android:layout_marginTop="40dp"
+        android:backgroundTint="#89b3a0"
+        android:elevation="4dp"
+        android:text="Back"
+        android:textColor="#233d30"
+        android:textSize="20dp"
+        android:textStyle="bold" />
+
 
 
 </LinearLayout>

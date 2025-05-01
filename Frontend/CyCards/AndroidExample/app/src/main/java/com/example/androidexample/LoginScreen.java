@@ -31,7 +31,7 @@ import java.util.Map;
 
 public class LoginScreen extends AppCompatActivity {
 
-    private Button loginButton;
+    private Button loginButton, backButton;
     private EditText usernameEntered, passwordEntered;
 
     private String LOGIN_URL = "http://10.0.2.2:8080/api/users/login";
@@ -47,6 +47,11 @@ public class LoginScreen extends AppCompatActivity {
         usernameEntered = findViewById(R.id.login_username_edt);
         passwordEntered = findViewById(R.id.login_password_edt);
         loginButton = findViewById(R.id.login_login_btn);
+
+        backButton = findViewById(R.id.back_to_welcome_btn);
+        backButton.setOnClickListener(v -> {
+            finish(); // Optional: so user can’t return with back press
+        });
 
         // Initially disable the login button and set default color
         loginButton.setEnabled(false);
