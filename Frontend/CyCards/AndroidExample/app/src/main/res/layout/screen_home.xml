@@ -46,8 +46,25 @@
             android:textSize="20sp"
             android:textColor="#f1be48" />
 
+        <Button
+            android:id="@+id/admin_btn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Admin"
+            android:layout_marginTop="16dp" />
+
+
+
+
 
     </LinearLayout>
+
+    <Button
+        android:id="@+id/edit_profile_btn"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Edit Profile"
+        android:layout_marginTop="8dp" />
 
     <Button
         android:id="@+id/edit_user_btn"
@@ -58,6 +75,8 @@
         android:text="Edit Users"
         android:textSize="20sp"
         android:textColor="#f1be48" />
+
+
 
 
 </androidx.appcompat.widget.LinearLayoutCompat>
