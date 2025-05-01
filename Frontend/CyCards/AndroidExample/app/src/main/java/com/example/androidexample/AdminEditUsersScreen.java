@@ -2,6 +2,7 @@ package com.example.androidexample;
 
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.util.Log;
 import android.widget.Button;
@@ -13,149 +14,75 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.android.volley.Request;
-import com.android.volley.RequestQueue;
-import com.android.volley.Response;
-import com.android.volley.VolleyError;
 import com.android.volley.toolbox.JsonObjectRequest;
 import com.android.volley.toolbox.Volley;
 
 import org.json.JSONException;
 import org.json.JSONObject;
 
-
 public class AdminEditUsersScreen extends AppCompatActivity {
 
-    private EditText usernameEdit, emailEdit, passwordEdit, deleteEdit;
-    private Switch activeSwitch, deleteSwitch;
-    private Button saveButton, deleteButton;
+    private EditText usernameEdit, emailEdit, passwordEdit;
+    private Switch activeSwitch;
+    private Button saveButton, backButton;
     private int userId;
-    private static final String URL = "http://10.0.2.2:3001/users"; // Update this with the correct API
 
- //   private static final String URL = "http://coms-3090-044.class.las.iastate.edu:8080/api/users"; // Update this with the correct API
+    private SharedPreferences sharedPreferences;
 
+    private static final String URL = "http://10.0.2.2:8080/api/users"; // Make sure port is correct
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.screen_admin_edit_users);
+        setContentView(R.layout.screen_admin_edit_users); // Use updated XML
 
-        usernameEdit = findViewById(R.id.edit_username);
-        emailEdit = findViewById(R.id.edit_email);
-        passwordEdit = findViewById(R.id.edit_password);
-        deleteEdit = findViewById(R.id.edit_delete);
-        activeSwitch = findViewById(R.id.switch_active);
-        deleteSwitch = findViewById(R.id.switch_delete);
-        deleteButton = findViewById(R.id.delete_button);
-        saveButton = findViewById(R.id.save_button);
 
-        // Get user data from Intent
+        sharedPreferences = getSharedPreferences("UserPrefs", MODE_PRIVATE);
+        int loggedInUserId = sharedPreferences.getInt("USER_ID", -1);
+        String loggedInUsername = sharedPreferences.getString("USERNAME", "");
+
+        usernameEdit = findViewById(R.id.edit_profile_username);
+        emailEdit = findViewById(R.id.edit_profile_email);
+        passwordEdit = findViewById(R.id.edit_profile_password);
+        saveButton = findViewById(R.id.edit_profile_save_btn);
+        backButton = findViewById(R.id.edit_profile_back_btn);
+        activeSwitch = findViewById(R.id.edit_user_active_switch); // Add this to XML
+
+        // Get user data from intent (passed from AdminScreen)
         Intent intent = getIntent();
         userId = intent.getIntExtra("id", -1);
-        String username = intent.getStringExtra("username");
-        String email = intent.getStringExtra("email");
-        String password = intent.getStringExtra("password");
-        boolean isActive = intent.getBooleanExtra("active", false);
+        usernameEdit.setText(intent.getStringExtra("username"));
+        emailEdit.setText(intent.getStringExtra("email"));
+        passwordEdit.setText(intent.getStringExtra("password"));
+        activeSwitch.setChecked(intent.getBooleanExtra("active", false));
 
-        // Populate fields
-        usernameEdit.setText(username);
-        emailEdit.setText(email);
-        passwordEdit.setText(password);
-        activeSwitch.setChecked(isActive);
-
-        // Save button click
         saveButton.setOnClickListener(v -> saveChanges());
-
-        // Delete button click
-        deleteButton.setOnClickListener(v -> deleteUser());
-
-        Button backButton = findViewById(R.id.back_button);
-        backButton.setOnClickListener(v -> {
-            finish(); // Closes the current activity and returns to EditUserScreen
-        });
-
+        backButton.setOnClickListener(v -> finish());
     }
 
-
     private void saveChanges() {
-        String updatedUsername = usernameEdit.getText().toString();
-        String updatedEmail = emailEdit.getText().toString();
-        String updatedPassword = passwordEdit.getText().toString();
-        boolean updatedActive = activeSwitch.isChecked();
-
-
-
-        // Create JSON object for the request body
         JSONObject jsonBody = new JSONObject();
         try {
-            jsonBody.put("id", userId);  // Include ID in request body
-            jsonBody.put("username", updatedUsername);
-            jsonBody.put("email", updatedEmail);
-            jsonBody.put("password", updatedPassword);
-            jsonBody.put("active", updatedActive);
+            jsonBody.put("username", usernameEdit.getText().toString());
+            jsonBody.put("email", emailEdit.getText().toString());
+            jsonBody.put("password", passwordEdit.getText().toString());
+            jsonBody.put("active", activeSwitch.isChecked());
         } catch (JSONException e) {
             e.printStackTrace();
         }
 
-        // Append user ID to the URL
         String putUrl = URL + "/" + userId;
 
-
-        Log.d("PUT_REQUEST", "URL: " + putUrl);
-        Log.d("PUT_REQUEST", "Body: " + jsonBody.toString());
-
-        // Send the PUT request using Volley
-        RequestQueue queue = Volley.newRequestQueue(this);
         JsonObjectRequest request = new JsonObjectRequest(Request.Method.PUT, putUrl, jsonBody,
-                new Response.Listener<JSONObject>() {
-                    @Override
-                    public void onResponse(JSONObject response) {
-                        Toast.makeText(AdminEditUsersScreen.this, "User updated successfully!", Toast.LENGTH_SHORT).show();
-                        finish();  // Close activity after saving
-                    }
+                response -> {
+                    Toast.makeText(this, "User updated!", Toast.LENGTH_SHORT).show();
+                    finish();
                 },
-                new Response.ErrorListener() {
-                    @Override
-                    public void onErrorResponse(VolleyError error) {
-                        Toast.makeText(AdminEditUsersScreen.this, "Error updating user: " + error.toString(), Toast.LENGTH_SHORT).show();
-                    }
+                error -> {
+                    Log.e("ADMIN_EDIT_ERROR", error.toString());
+                    Toast.makeText(this, "Failed to update", Toast.LENGTH_SHORT).show();
                 });
 
-        queue.add(request);
-    }
-
-    private void deleteUser() {
-        String deleteUserID = deleteEdit.getText().toString();
-        String deleteURL = URL + "/" + deleteUserID;
-        boolean deleteEnable = deleteSwitch.isChecked();
-
-        RequestQueue queue = Volley.newRequestQueue(this);
-
-        JsonObjectRequest deleteRequest = new JsonObjectRequest(
-                Request.Method.DELETE,
-                deleteURL,
-                null,
-                new Response.Listener<JSONObject>() {
-                    @Override
-                    public void onResponse(JSONObject response) {
-                        Toast.makeText(getApplicationContext(), "Deletion successful", Toast.LENGTH_LONG).show();
-                        finish();
-                    }
-                },
-                new Response.ErrorListener() {
-                    @Override
-                    public void onErrorResponse(VolleyError error) {
-                        Toast.makeText(AdminEditUsersScreen.this, "Error removing user: " + error.toString(), Toast.LENGTH_SHORT).show();
-                    }
-                }){
-
-            //@Override
-            //public Map<String, String> getHeaders() throws AuthFailureError {
-                //HashMap<String, String> headers = new HashMap<String, String>();
-                //headers.put("Content-Type", "application/json");
-                //return headers;
-            //}
-        };
-
-        queue.add(deleteRequest);
+        Volley.newRequestQueue(this).add(request);
     }
 }

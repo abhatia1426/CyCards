@@ -1,6 +1,7 @@
 package com.example.androidexample;
 
 
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.util.Log;
 import android.widget.Button;
@@ -34,7 +35,10 @@ public class AdminScreen extends AppCompatActivity {
     private UserAdapter userAdapter;
     private List<User> userList = new ArrayList<>();
 
-  // private static final String URL = "http://10.0.2.2:3001/users";
+    private SharedPreferences sharedPreferences;
+
+
+    // private static final String URL = "http://10.0.2.2:3001/users";
 
     private static final String URL = "http://10.0.2.2:8080/api/users";
 
@@ -46,6 +50,12 @@ public class AdminScreen extends AppCompatActivity {
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.screen_admin);
+
+        sharedPreferences = getSharedPreferences("UserPrefs", MODE_PRIVATE);
+        int loggedInUserId = sharedPreferences.getInt("USER_ID", -1);
+        String loggedInUsername = sharedPreferences.getString("USERNAME", "");
+        Log.d("ADMIN_SCREEN", "Logged in as: " + loggedInUsername + " (ID: " + loggedInUserId + ")");
+
 
         homeButton = findViewById(R.id.home_btn);
         recyclerView = findViewById(R.id.recyclerView);
