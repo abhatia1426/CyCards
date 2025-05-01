@@ -8,12 +8,11 @@ public class User {
     private boolean active;
 
     // Constructor
-    public User(int id, String username, String email, String password, boolean active) {
+    public User(int id, String username, String email, String password) {
         this.id = id;
         this.username = username;
         this.email = email;
         this.password = password;
-        this.active = active;
     }
 
     // Getters
@@ -33,7 +32,4 @@ public class User {
         return password;
     }
 
-    public boolean isActive() {
-        return active;
-    }
 }

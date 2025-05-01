@@ -1,51 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    tools:context=".AdminScreen"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="16dp"
-    android:background="#164931" >
+    android:orientation="vertical"
+    android:padding="16dp">
 
-    <!-- Header TextView -->
+    <!-- Title for the screen -->
     <TextView
-        android:id="@+id/header_text"
+        android:id="@+id/admin_title"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Edit Users"
-        android:textSize="24sp"
+        android:text="Admin - All Users"
+        android:textSize="20sp"
         android:textStyle="bold"
-        android:textColor="#FF0000"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="20dp"/>
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="16dp" />
 
-    <!-- RecyclerView (User List) -->
+    <!-- RecyclerView for displaying all users -->
     <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/recyclerView"
+        android:id="@+id/recyclerViewUsers"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        app:layout_constraintTop_toBottomOf="@id/header_text"
-        app:layout_constraintBottom_toTopOf="@id/home_btn"
-        android:layout_marginTop="10dp"
-        android:padding="8dp"/>
+        android:layout_weight="1"
+        android:scrollbars="vertical" />
 
-    <!-- Home Button -->
+    <!-- Optional: Back button to go home -->
     <Button
-        android:id="@+id/home_btn"
-        android:layout_width="150dp"
+        android:id="@+id/back_button_admin"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:backgroundTint="#c8102e"
-        android:text="Home"
-        android:textSize="20sp"
-        android:textColor="#f1be48"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginBottom="20dp"/>
-
-</androidx.constraintlayout.widget.ConstraintLayout>
-
+        android:text="Back to Home" />
+</LinearLayout>
