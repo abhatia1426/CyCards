@@ -7,6 +7,7 @@ import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 
@@ -14,12 +15,11 @@ import android.widget.TextView;
 public class HomeScreen extends AppCompatActivity {
 
     private TextView homeText;
-    private Button usersettingsButton;
-    private Button createlobbyButton;
-    private Button adminButton;
-    private  Button editProfileButton;
+    private Button usersettingsButton, createlobbyButton, adminButton, editProfileButton;
 
     private SharedPreferences sharedPreferences;  // To store username persistently
+
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -37,6 +37,19 @@ public class HomeScreen extends AppCompatActivity {
             sharedPreferences.edit().putString("USERNAME", username).apply();
         }
         final String finalUsername = username; // Make it effectively final for lambdas
+
+        ImageView profileImageView = findViewById(R.id.home_profile_pfp);
+
+        // Load selected profile image from SharedPreferences
+        String profileImage = sharedPreferences.getString("PROFILE_IMAGE", "pfp_cy");
+
+        // Convert string to drawable resource ID
+        int pfpResId = getResources().getIdentifier(profileImage, "drawable", getPackageName());
+
+// Set the image
+        profileImageView.setImageResource(pfpResId);
+
+
 
         // UI elements
         homeText = findViewById(R.id.home_screen_txt);
@@ -69,5 +82,29 @@ public class HomeScreen extends AppCompatActivity {
             startActivity(intent);
         });
     }
+
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+
+        // Refresh profile picture and username from SharedPreferences
+        sharedPreferences = getSharedPreferences("UserPrefs", MODE_PRIVATE);
+
+        String username = sharedPreferences.getString("USERNAME", "");
+        String profileImage = sharedPreferences.getString("PROFILE_IMAGE", "pfp_cy");
+
+        // Update welcome text
+        homeText.setText(username.isEmpty() ? "Welcome!" : "Welcome, " + username);
+
+        // Update profile picture
+        ImageView profileImageView = findViewById(R.id.home_profile_pfp);
+        int pfpResId = getResources().getIdentifier(profileImage, "drawable", getPackageName());
+        profileImageView.setImageResource(pfpResId);
+    }
+
+
+
+
 
 }
