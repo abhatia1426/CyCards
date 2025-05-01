@@ -3,6 +3,7 @@ package com.example.androidexample;
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -96,12 +97,32 @@ public class SignupScreen extends AppCompatActivity {
                     @Override
                     public void onResponse(JSONObject response) {
                         Toast.makeText(getApplicationContext(), "Signup successful", Toast.LENGTH_LONG).show();
-                        Intent intent = new Intent(SignupScreen.this, HomeScreen.class);
-                        intent.putExtra("EMAIL", email);  // Key-values to pass to the Home Screen
-                        intent.putExtra("USERNAME", username);
-                        intent.putExtra("PASSWORD", password);
-                        startActivity(intent);  // go to Home Screen with the key-value data
+
+                        try {
+                            int userId = response.getInt("userId");  // 👈 must be returned from backend
+                            String returnedUsername = response.getString("username");
+                            String returnedEmail = response.getString("email");
+
+                            // 🔐 Save to SharedPreferences
+                            SharedPreferences sharedPreferences = getSharedPreferences("UserPrefs", MODE_PRIVATE);
+                            SharedPreferences.Editor editor = sharedPreferences.edit();
+                            editor.putInt("USER_ID", userId);
+                            editor.putString("USERNAME", returnedUsername);
+                            editor.putString("EMAIL", returnedEmail);
+                            editor.putString("PASSWORD", password);  // already have it
+                            editor.apply();
+
+                            // 🎯 Launch HomeScreen with username
+                            Intent intent = new Intent(SignupScreen.this, HomeScreen.class);
+                            intent.putExtra("USERNAME", returnedUsername);
+                            startActivity(intent);
+
+                        } catch (JSONException e) {
+                            e.printStackTrace();
+                            Toast.makeText(SignupScreen.this, "Signup succeeded but parsing failed.", Toast.LENGTH_LONG).show();
+                        }
                     }
+
                 },
                 new Response.ErrorListener() {
                     @Override

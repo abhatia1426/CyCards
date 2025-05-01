@@ -65,8 +65,16 @@ public class UserController {
         userRepository.save(user);
         LOGGER.info("User registered successfully");
 
-        return ResponseEntity.status(HttpStatus.CREATED).body(Map.of("message", "success"));
+        // Include ID + data for frontend SharedPreferences
+        Map<String, Object> response = new HashMap<>();
+        response.put("message", "success");
+        response.put("userId", user.getId());
+        response.put("username", user.getUsername());
+        response.put("email", user.getEmail());
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
+
 
     // POST /login
     @PostMapping("/login")
