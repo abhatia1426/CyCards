@@ -36,6 +36,7 @@ public class SecurityConfig {
                         .requestMatchers("/lobby-updates/**").permitAll() // (If used elsewhere)
                         .requestMatchers("/chat/**").permitAll() // Allow WebSocket chat
                         .requestMatchers("/game-updates/**").permitAll() // Allow WebSocket game updates
+                        .requestMatchers("/api/users/**").permitAll()
                         .anyRequest().authenticated() // Require auth for everything else
                 );
 

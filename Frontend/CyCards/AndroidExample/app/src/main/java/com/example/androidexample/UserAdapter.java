@@ -45,7 +45,7 @@ public class UserAdapter extends RecyclerView.Adapter<UserAdapter.UserViewHolder
 
         // Handle click event to open the edit screen
         holder.itemView.setOnClickListener(v -> {
-            Intent intent = new Intent(context, EditUserDetailsActivity.class);
+            Intent intent = new Intent(context, AdminEditUsersScreen.class);
             intent.putExtra("id", user.getId());
             intent.putExtra("username", user.getUsername());
             intent.putExtra("email", user.getEmail());

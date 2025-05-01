@@ -2,6 +2,7 @@ package com.example.androidexample;
 
 import androidx.appcompat.app.AppCompatActivity;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.util.Log;
 import android.widget.Button;
@@ -80,7 +81,17 @@ public class LoginScreen extends AppCompatActivity {
                             // Optional: extract more fields from the response
                             String user = response.getString("username");
                             String email = response.getString("email");
+                            int userId = response.getInt("userId");
 
+                            SharedPreferences sharedPreferences = getSharedPreferences("UserPrefs", MODE_PRIVATE);
+                            sharedPreferences.edit()
+                                    .putInt("USER_ID", userId)
+                                    .putString("USERNAME", user)
+                                    .putString("EMAIL", email)
+                                    .putString("PASSWORD", password) // optional
+                                    .apply();
+
+                            // go to home screen
                             Intent intent = new Intent(LoginScreen.this, HomeScreen.class);
                             intent.putExtra("USERNAME", user);
                             intent.putExtra("EMAIL", email);

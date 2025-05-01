@@ -17,6 +17,9 @@ public class HomeScreen extends AppCompatActivity {
     private Button usersettingsButton;
     private Button createlobbyButton;
     private Button editUsersButton;
+    private Button adminButton;
+    private  Button editProfileButton;
+
     private SharedPreferences sharedPreferences;  // To store username persistently
 
     @Override
@@ -24,49 +27,55 @@ public class HomeScreen extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.screen_home);
 
-        // Initialize UI elements
-        homeText = findViewById(R.id.home_screen_txt);
-        usersettingsButton = findViewById(R.id.home_settings_btn);
-        createlobbyButton = findViewById(R.id.home_lobby_btn);
-        editUsersButton = findViewById(R.id.edit_user_btn);
-
         // SharedPreferences for saving the username
         sharedPreferences = getSharedPreferences("UserPrefs", MODE_PRIVATE);
 
         // Retrieve username from Intent or SharedPreferences
         String username = getIntent().getStringExtra("USERNAME");
         if (username == null || username.isEmpty()) {
-            username = sharedPreferences.getString("USERNAME", ""); // Default to empty if not found
+            username = sharedPreferences.getString("USERNAME", "");
         } else {
-            // Save username to SharedPreferences
             sharedPreferences.edit().putString("USERNAME", username).apply();
         }
+        final String finalUsername = username; // Make it effectively final for lambdas
 
-        // Update welcome text
-        homeText.setText(username.isEmpty() ? "Welcome!" : "Welcome, " + username);
+        // UI elements
+        homeText = findViewById(R.id.home_screen_txt);
+        usersettingsButton = findViewById(R.id.home_settings_btn);
+        createlobbyButton = findViewById(R.id.home_lobby_btn);
+      //  editUsersButton = findViewById(R.id.edit_user_btn);
+        adminButton = findViewById(R.id.admin_btn);
+        editProfileButton = findViewById(R.id.edit_profile_btn);
 
-        // Open Edit Users screen and pass the saved username
-        String finalUsername = username;
-        editUsersButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent intent = new Intent(HomeScreen.this, EditUserScreen.class);
-                intent.putExtra("LOGGED_IN_USER", finalUsername);  // Send username to EditUserScreen
-                startActivity(intent);
-            }
+        // Welcome text
+        homeText.setText(finalUsername.isEmpty() ? "Welcome!" : "Welcome, " + finalUsername);
+
+        // Admin screen
+        adminButton.setOnClickListener(v -> {
+            Intent intent = new Intent(HomeScreen.this, AdminScreen.class);
+            startActivity(intent);
         });
 
+        // Edit profile screen
+        editProfileButton.setOnClickListener(v -> {
+            Intent intent = new Intent(HomeScreen.this, EditProfileScreen.class);
+            intent.putExtra("USERNAME", finalUsername);
+            startActivity(intent);
+        });
 
-        // Navigate to LobbyScreen when home_lobby_btn is clicked
-        createlobbyButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) { //TODO: Fix this when no longer testing
-                Intent intent = new Intent(HomeScreen.this, LobbyScreen.class);
+//        // Old EditUser screen (now AdminScreen)
+//        editUsersButton.setOnClickListener(v -> {
+//            Intent intent = new Intent(HomeScreen.this, AdminScreen.class);
+//            intent.putExtra("LOGGED_IN_USER", finalUsername);
+//            startActivity(intent);
+//        });
 
-                //Intent intent = new Intent(HomeScreen.this, GameScreen.class);
-                intent.putExtra("USERNAME", sharedPreferences.getString("USERNAME", ""));
-                startActivity(intent);
-            }
+        // Lobby screen
+        createlobbyButton.setOnClickListener(v -> {
+            Intent intent = new Intent(HomeScreen.this, LobbyScreen.class);
+            intent.putExtra("USERNAME", finalUsername);
+            startActivity(intent);
         });
     }
+
 }

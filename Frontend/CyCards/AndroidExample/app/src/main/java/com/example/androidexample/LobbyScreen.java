@@ -71,6 +71,17 @@ public class LobbyScreen extends AppCompatActivity implements WebSocketListener 
             }
         });
 
+        Button backButton = findViewById(R.id.back_button);
+
+        backButton.setOnClickListener(v -> {
+            // Notify server you're leaving (if needed)
+            WebSocketManager_LobbyScreen.getInstance().sendMessage("LEAVE_LOBBY");
+            WebSocketManager_LobbyScreen.getInstance().disconnectWebSocket();
+
+            // Just go back to the previous screen (e.g., HomeScreen)
+            finish();
+        });
+
     }
 
     @Override
@@ -121,7 +132,8 @@ public class LobbyScreen extends AppCompatActivity implements WebSocketListener 
 
     @Override
     public void onWebSocketClose(int code, String reason, boolean remote) {
-        runOnUiThread(() -> Toast.makeText(LobbyScreen.this, "WebSocket closed: " + reason, Toast.LENGTH_SHORT).show());
+        // Websocket Closed
+        runOnUiThread(() -> Toast.makeText(LobbyScreen.this, "Left Lobby!" + reason, Toast.LENGTH_SHORT).show());
     }
 
     @Override

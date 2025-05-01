@@ -25,10 +25,13 @@
             android:name=".LoginScreen"
             android:exported="false" />
         <activity
-            android:name=".EditUserScreen"
+            android:name=".AdminScreen"
             android:exported="false" />
         <activity
-            android:name=".EditUserDetailsActivity"
+            android:name=".EditProfileScreen"
+            android:exported="false" />
+        <activity
+            android:name=".AdminEditUsersScreen"
             android:exported="false" />
         <activity
             android:name=".GameScreen"

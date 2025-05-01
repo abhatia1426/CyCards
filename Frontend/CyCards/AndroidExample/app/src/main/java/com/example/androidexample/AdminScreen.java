@@ -1,10 +1,8 @@
 package com.example.androidexample;
 
 
-import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
-import android.view.View;
 import android.widget.Button;
 import android.widget.Toast;
 
@@ -29,7 +27,7 @@ import java.util.List;
 
 
 
-public class EditUserScreen extends AppCompatActivity {
+public class AdminScreen extends AppCompatActivity {
 
     private Button homeButton;
     private RecyclerView recyclerView;
@@ -47,7 +45,7 @@ public class EditUserScreen extends AppCompatActivity {
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.screen_edit_user);
+        setContentView(R.layout.screen_admin);
 
         homeButton = findViewById(R.id.home_btn);
         recyclerView = findViewById(R.id.recyclerView);
@@ -93,7 +91,7 @@ public class EditUserScreen extends AppCompatActivity {
                             }
 
                             if (userList.isEmpty()) {
-                                Toast.makeText(EditUserScreen.this, "No users found", Toast.LENGTH_SHORT).show();
+                                Toast.makeText(AdminScreen.this, "No users found", Toast.LENGTH_SHORT).show();
                             } else {
                                 Log.d("FETCH_USERS", "Users fetched: " + userList.size());
                             }
@@ -101,14 +99,14 @@ public class EditUserScreen extends AppCompatActivity {
                             userAdapter.notifyDataSetChanged(); // Force UI update
                         } catch (JSONException e) {
                             e.printStackTrace();
-                            Toast.makeText(EditUserScreen.this, "JSON parsing error", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(AdminScreen.this, "JSON parsing error", Toast.LENGTH_SHORT).show();
                         }
                     }
                 },
                 new Response.ErrorListener() {
                     @Override
                     public void onErrorResponse(VolleyError error) {
-                        Toast.makeText(EditUserScreen.this, "Error fetching data!", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(AdminScreen.this, "Error fetching data!", Toast.LENGTH_SHORT).show();
                     }
                 });
 

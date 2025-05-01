@@ -4,7 +4,6 @@ package com.example.androidexample;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
-import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Switch;
@@ -13,7 +12,6 @@ import android.widget.Toast;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.android.volley.AuthFailureError;
 import com.android.volley.Request;
 import com.android.volley.RequestQueue;
 import com.android.volley.Response;
@@ -24,13 +22,8 @@ import com.android.volley.toolbox.Volley;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import java.io.UnsupportedEncodingException;
-import java.util.HashMap;
-import java.util.Map;
 
-
-
-public class EditUserDetailsActivity extends AppCompatActivity {
+public class AdminEditUsersScreen extends AppCompatActivity {
 
     private EditText usernameEdit, emailEdit, passwordEdit, deleteEdit;
     private Switch activeSwitch, deleteSwitch;
@@ -44,7 +37,7 @@ public class EditUserDetailsActivity extends AppCompatActivity {
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_edit_user);
+        setContentView(R.layout.screen_admin_edit_users);
 
         usernameEdit = findViewById(R.id.edit_username);
         emailEdit = findViewById(R.id.edit_email);
@@ -116,14 +109,14 @@ public class EditUserDetailsActivity extends AppCompatActivity {
                 new Response.Listener<JSONObject>() {
                     @Override
                     public void onResponse(JSONObject response) {
-                        Toast.makeText(EditUserDetailsActivity.this, "User updated successfully!", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(AdminEditUsersScreen.this, "User updated successfully!", Toast.LENGTH_SHORT).show();
                         finish();  // Close activity after saving
                     }
                 },
                 new Response.ErrorListener() {
                     @Override
                     public void onErrorResponse(VolleyError error) {
-                        Toast.makeText(EditUserDetailsActivity.this, "Error updating user: " + error.toString(), Toast.LENGTH_SHORT).show();
+                        Toast.makeText(AdminEditUsersScreen.this, "Error updating user: " + error.toString(), Toast.LENGTH_SHORT).show();
                     }
                 });
 
@@ -151,7 +144,7 @@ public class EditUserDetailsActivity extends AppCompatActivity {
                 new Response.ErrorListener() {
                     @Override
                     public void onErrorResponse(VolleyError error) {
-                        Toast.makeText(EditUserDetailsActivity.this, "Error removing user: " + error.toString(), Toast.LENGTH_SHORT).show();
+                        Toast.makeText(AdminEditUsersScreen.this, "Error removing user: " + error.toString(), Toast.LENGTH_SHORT).show();
                     }
                 }){
 
