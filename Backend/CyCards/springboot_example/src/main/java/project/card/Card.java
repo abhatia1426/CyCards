@@ -7,6 +7,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
  * Entity representing a card in the UNO card game.
  */
 @Entity
+@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
 @Table(name = "cards")
 public class Card {
 
