@@ -82,19 +82,6 @@ public class LobbyScreen extends AppCompatActivity implements WebSocketListener 
             finish();
         });
 
-//
-//        backButton.setOnClickListener(v -> {
-//            // Notify server of user exit
-//            WebSocketManager_LobbyScreen.getInstance().sendMessage("LEAVE_LOBBY");
-//
-//            // Disconnect WebSocket and go back to HomeScreen
-//            WebSocketManager_LobbyScreen.getInstance().disconnectWebSocket();
-//            Intent intent = new Intent(LobbyScreen.this, HomeScreen.class);
-//            startActivity(intent);
-//            finish();
-//        });
-
-
     }
 
     @Override
