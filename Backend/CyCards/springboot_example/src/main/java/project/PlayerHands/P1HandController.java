@@ -6,6 +6,9 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
+import project.card.CardColor;
+import project.card.CardType;
+
 import java.util.List;
 import java.util.logging.Logger;
 
@@ -69,10 +72,12 @@ public class P1HandController {
 
         try {
             if (updateRequest.getType() != null && !updateRequest.getType().trim().isEmpty()) {
-                existingCard.setType(updateRequest.getType());
+                existingCard.setType(CardType.valueOf(updateRequest.getType().toUpperCase()));
+
             }
             if (updateRequest.getColor() != null) {
-                existingCard.setColor(updateRequest.getColor());
+                existingCard.setColor(CardColor.valueOf(updateRequest.getColor().toUpperCase()));
+                ;
             }
             if (updateRequest.getValue() != null && !updateRequest.getValue().trim().isEmpty()) {
                 existingCard.setValue(updateRequest.getValue());

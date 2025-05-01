@@ -1,6 +1,6 @@
 package project.PlayerHands;
 import jakarta.persistence.*;
-import project.Game.Card;
+import project.card.Card;
 
 @Entity
 @Table(name = "p1hand")
