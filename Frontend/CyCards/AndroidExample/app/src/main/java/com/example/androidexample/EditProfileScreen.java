@@ -115,6 +115,7 @@ public class EditProfileScreen extends AppCompatActivity {
                             .putString("EMAIL", updatedEmail)
                             .putString("PASSWORD", updatedPassword)
                             .putString("PROFILE_IMAGE", selectedPfp)
+                            .putBoolean("NEEDS_REFRESH", true)
                             .apply();
 
                 },

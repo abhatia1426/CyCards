@@ -1,8 +1,11 @@
 package com.example.androidexample;
 
+import android.content.Context;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -37,6 +40,18 @@ public class UserAdapter extends RecyclerView.Adapter<UserAdapter.UserViewHolder
         User user = users.get(position);
         holder.usernameText.setText(user.getUsername());
         holder.emailText.setText(user.getEmail());
+
+        int resId = holder.itemView.getContext().getResources()
+                .getIdentifier(user.getProfileImage(), "drawable", holder.itemView.getContext().getPackageName());
+
+        if (resId == 0) {
+            resId = holder.itemView.getContext().getResources()
+                    .getIdentifier("pfp_cy", "drawable", holder.itemView.getContext().getPackageName());
+            Log.w("UserAdapter", "Missing pfp for: " + user.getProfileImage() + ", using default.");
+        }
+
+        holder.pfpImage.setImageResource(resId);
+
         holder.itemView.setOnClickListener(v -> listener.onUserClick(user));
     }
 
@@ -47,11 +62,13 @@ public class UserAdapter extends RecyclerView.Adapter<UserAdapter.UserViewHolder
 
     static class UserViewHolder extends RecyclerView.ViewHolder {
         TextView usernameText, emailText;
+        ImageView pfpImage;
 
         public UserViewHolder(@NonNull View itemView) {
             super(itemView);
             usernameText = itemView.findViewById(R.id.text_username);
             emailText = itemView.findViewById(R.id.text_email);
+            pfpImage = itemView.findViewById(R.id.user_pfp);
         }
     }
 }

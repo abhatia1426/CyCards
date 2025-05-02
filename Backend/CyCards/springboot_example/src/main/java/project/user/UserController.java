@@ -129,6 +129,8 @@ public class UserController {
         updatePayload.put("userId", user.getId());
         updatePayload.put("username", user.getUsername());
         updatePayload.put("email", user.getEmail());
+        updatePayload.put("profileImage", user.getProfileImage());
+
 
         try {
             String json = new ObjectMapper().writeValueAsString(updatePayload);

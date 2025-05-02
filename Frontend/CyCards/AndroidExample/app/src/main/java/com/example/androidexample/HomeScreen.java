@@ -15,7 +15,8 @@ import android.widget.TextView;
 public class HomeScreen extends AppCompatActivity {
 
     private TextView homeText;
-    private Button usersettingsButton, createlobbyButton, adminButton, editProfileButton;
+    private Button usersettingsButton, createlobbyButton, adminButton, editProfileButton, logoutButton;
+
 
     private SharedPreferences sharedPreferences;  // To store username persistently
 
@@ -81,29 +82,36 @@ public class HomeScreen extends AppCompatActivity {
             intent.putExtra("USERNAME", finalUsername);
             startActivity(intent);
         });
+
+
+
+        logoutButton = findViewById(R.id.logout_btn);
+
+        logoutButton.setOnClickListener(v -> {
+            // Clear all user data
+            sharedPreferences.edit().clear().apply();
+
+            // Navigate back to Login screen
+            Intent intent = new Intent(HomeScreen.this, LoginScreen.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK); // Prevent back button returning
+            startActivity(intent);
+            finish(); // Kill current activity
+        });
+
     }
+
 
 
     @Override
     protected void onResume() {
         super.onResume();
-
-        // Refresh profile picture and username from SharedPreferences
-        sharedPreferences = getSharedPreferences("UserPrefs", MODE_PRIVATE);
-
-        String username = sharedPreferences.getString("USERNAME", "");
         String profileImage = sharedPreferences.getString("PROFILE_IMAGE", "pfp_cy");
-
-        // Update welcome text
-        homeText.setText(username.isEmpty() ? "Welcome!" : "Welcome, " + username);
-
-        // Update profile picture
+        int resId = getResources().getIdentifier(profileImage, "drawable", getPackageName());
         ImageView profileImageView = findViewById(R.id.home_profile_pfp);
-        int pfpResId = getResources().getIdentifier(profileImage, "drawable", getPackageName());
-        profileImageView.setImageResource(pfpResId);
+        profileImageView.setImageResource(resId);
     }
 
-
+    
 
 
 
