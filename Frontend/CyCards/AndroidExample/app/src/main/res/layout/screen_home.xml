@@ -69,6 +69,19 @@
         android:textColor="#0E2F1F"
         android:textSize="20sp" />
 
+    <Button
+        android:id="@+id/view_users_btn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:backgroundTint="#89b3a0"
+        android:text="View All Users"
+        android:textColor="#0E2F1F"
+        android:textSize="16sp"
+        android:layout_marginTop="12dp"
+        />
+
+
     <!-- Spacer -->
     <Space
         android:layout_width="match_parent"

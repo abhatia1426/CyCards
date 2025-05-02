@@ -2,10 +2,10 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    <color name="start_disabled">#0F3321</color>
-    <color name="start_enabled">#239B61</color>
-    <color name="start_text_disabled">#0C2217</color>
-    <color name="start_text_enabled">#FFFFFF</color>
+    <color name="start_disabled">#233d30</color>
+    <color name="start_enabled">#89b3a0</color>
+    <color name="start_text_disabled">#89b3a0</color>
+    <color name="start_text_enabled">#233d30</color>
     <color name="lobby_status_waiting">#562222</color>
     <color name="lobby_status_ready">#0F3321</color>
 

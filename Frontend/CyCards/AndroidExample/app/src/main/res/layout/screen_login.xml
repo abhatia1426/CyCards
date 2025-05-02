@@ -51,10 +51,10 @@
         android:id="@+id/login_login_btn"
         android:layout_width="134dp"
         android:layout_height="68dp"
-        android:backgroundTint="#233d30"
         android:elevation="4dp"
         android:enabled="false"
         android:text="Login"
+        android:backgroundTint="#233d30"
         android:textColor="#89b3a0"
         android:textSize="25dp"
         android:textStyle="bold" />
@@ -66,9 +66,9 @@
         android:layout_height="53dp"
         android:layout_gravity="start"
         android:layout_marginTop="40dp"
-        android:backgroundTint="#89b3a0"
         android:elevation="4dp"
         android:text="Back"
+        android:backgroundTint="#89b3a0"
         android:textColor="#233d30"
         android:textSize="20dp"
         android:textStyle="bold" />

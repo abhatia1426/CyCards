@@ -5,7 +5,7 @@
     android:padding="24dp"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#175135">
+    android:background="#0E2F1F">
 
     <!-- Header container for title and status -->
     <LinearLayout
@@ -26,7 +26,7 @@
             android:layout_marginBottom="8dp"
             android:gravity="center"
             android:text="Lobby"
-            android:textColor="#FFFFFF"
+            android:textColor="#89b3a0"
             android:textSize="50sp"
             android:textStyle="bold" />
 
@@ -73,9 +73,9 @@
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"
         android:layout_marginTop="5dp"
-        android:backgroundTint="#0E2F1F"
+        android:backgroundTint="#89b3a0"
         android:text="Back"
-        android:textColor="#FFFFFF"
+        android:textColor="#0E2F1F"
         android:textSize="17sp" />
 
 
