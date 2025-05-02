@@ -1,6 +1,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="vertical"
     android:background="#0E2F1F"
     android:padding="24dp">
@@ -17,15 +18,27 @@
         android:gravity="center"
         android:layout_marginBottom="16dp" />
 
-    <!-- Search -->
-    <SearchView
-        android:id="@+id/search_view"
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/search_card"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:queryHint="Search by username..."
-        android:layout_marginBottom="16dp"
-        android:backgroundTint="#233d30"
-        android:elevation="4dp" />
+        android:layout_height="49dp"
+        android:layout_marginStart="0dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="0dp"
+        app:cardBackgroundColor="#89b3a0"
+        app:cardCornerRadius="12dp"
+        app:cardElevation="4dp">
+        <SearchView
+            android:id="@+id/search_view"
+            android:layout_width="match_parent"
+            android:layout_height="49dp"
+            android:layout_marginBottom="16dp"
+            android:backgroundTint="#89b3a0"
+            android:elevation="4dp"
+            android:queryHint="Search by username..." />
+
+    </androidx.cardview.widget.CardView>
 
     <!-- RecyclerView -->
     <androidx.recyclerview.widget.RecyclerView
@@ -33,62 +46,22 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
+        android:layout_marginTop="20dp"
         android:scrollbars="vertical"
         android:background="#122d1f" />
 
     <!-- Back Button -->
     <Button
         android:id="@+id/back_button_admin"
-        android:layout_width="match_parent"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="12dp"
+        android:backgroundTint="#89b3a0"
         android:text="Back"
         android:textColor="#233d30"
         android:textSize="18sp"
-        android:textStyle="bold"
-        android:backgroundTint="#89b3a0"
-        android:layout_marginTop="12dp" />
+        android:textStyle="bold" />
 </LinearLayout>
 
 
-
-    <!--<?xml version="1.0" encoding="utf-8"?>-->
-<!--<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"-->
-<!--    android:layout_width="match_parent"-->
-<!--    android:layout_height="match_parent"-->
-<!--    android:orientation="vertical"-->
-<!--    android:padding="16dp">-->
-
-<!--    &lt;!&ndash; Title for the screen &ndash;&gt;-->
-<!--    <TextView-->
-<!--        android:id="@+id/admin_title"-->
-<!--        android:layout_width="wrap_content"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:text="Admin Edit Users"-->
-<!--        android:textSize="20sp"-->
-<!--        android:textStyle="bold"-->
-<!--        android:layout_gravity="center_horizontal"-->
-<!--        android:layout_marginBottom="16dp" />-->
-
-<!--    <SearchView-->
-<!--        android:id="@+id/search_view"-->
-<!--        android:layout_width="match_parent"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:iconifiedByDefault="false"-->
-<!--        android:queryHint="Search by username..." />-->
-
-
-<!--    &lt;!&ndash; RecyclerView for displaying all users &ndash;&gt;-->
-<!--    <androidx.recyclerview.widget.RecyclerView-->
-<!--        android:id="@+id/recyclerViewUsers"-->
-<!--        android:layout_width="match_parent"-->
-<!--        android:layout_height="0dp"-->
-<!--        android:layout_weight="1"-->
-<!--        android:scrollbars="vertical" />-->
-
-<!--    &lt;!&ndash; Optional: Back button to go home &ndash;&gt;-->
-<!--    <Button-->
-<!--        android:id="@+id/back_button_admin"-->
-<!--        android:layout_width="match_parent"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:text="Back" />-->
-<!--</LinearLayout>-->

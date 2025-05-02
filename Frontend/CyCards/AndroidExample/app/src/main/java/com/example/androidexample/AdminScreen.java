@@ -16,6 +16,7 @@ import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.cardview.widget.CardView;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -71,6 +72,15 @@ public class AdminScreen extends AppCompatActivity implements UserAdapter.OnUser
         sharedPreferences = getSharedPreferences("UserPrefs", MODE_PRIVATE);
 
         fetchUsers();
+
+
+        CardView cardView = findViewById(R.id.search_card); // Add an ID to your CardView in XML
+
+        cardView.setOnClickListener(v -> {
+            searchView.requestFocus();
+            searchView.setIconified(false); // Expand the search view
+        });
+
 
         searchView = findViewById(R.id.search_view);
         searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
