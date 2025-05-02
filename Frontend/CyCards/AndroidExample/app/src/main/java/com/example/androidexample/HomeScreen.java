@@ -5,8 +5,10 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.util.Log;
+import android.view.Gravity;
 import android.widget.Button;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import com.android.volley.Request;
@@ -68,6 +70,10 @@ public class HomeScreen extends AppCompatActivity {
             Intent intent = new Intent(this, ViewUsersScreen.class);
             startActivity(intent);
         });
+
+        profileImageView.setOnClickListener(v -> showUserInfoDialog());
+        homeUsernameView.setOnClickListener(v -> showUserInfoDialog());
+
 
 
         // Initial profile load
@@ -183,4 +189,71 @@ public class HomeScreen extends AppCompatActivity {
 
         Volley.newRequestQueue(this).add(request);
     }
+
+    private void showUserInfoDialog() {
+        String username = sharedPreferences.getString("USERNAME", "");
+        String profileImage = sharedPreferences.getString("PROFILE_IMAGE", "pfp_cy");
+
+        // Create horizontal row for pfp + username
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setPadding(32, 32, 32, 32);
+        row.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
+
+        // Profile Image
+        ImageView profilePic = new ImageView(this);
+        int resId = getResources().getIdentifier(profileImage, "drawable", getPackageName());
+        profilePic.setImageResource(resId);
+        LinearLayout.LayoutParams imageParams = new LinearLayout.LayoutParams(150, 150);
+        imageParams.setMarginEnd(24);
+        profilePic.setLayoutParams(imageParams);
+
+        // Username
+        TextView usernameText = new TextView(this);
+        usernameText.setText("@" + username);
+        usernameText.setTextSize(20);
+        usernameText.setTextColor(getResources().getColor(android.R.color.black));
+
+        // Add views to layout
+        row.addView(profilePic);
+        row.addView(usernameText);
+
+        new android.app.AlertDialog.Builder(this)
+                .setView(row)
+                .setPositiveButton("Close", null)
+                .show();
+    }
+
+
+//    private void showUserInfoDialog() {
+//        String username = sharedPreferences.getString("USERNAME", "");
+//        String profileImage = sharedPreferences.getString("PROFILE_IMAGE", "pfp_cy");
+//
+//        // Profile picture
+//        ImageView profilePic = new ImageView(this);
+//        int resId = getResources().getIdentifier(profileImage, "drawable", getPackageName());
+//        profilePic.setImageResource(resId);
+//        profilePic.setLayoutParams(new LinearLayout.LayoutParams(160, 160));
+//        profilePic.setScaleType(ImageView.ScaleType.CENTER_CROP);
+//
+//        // Username
+//        TextView usernameText = new TextView(this);
+//        usernameText.setText("@" + username);
+//        usernameText.setTextSize(18);
+//        usernameText.setTextColor(getResources().getColor(android.R.color.black));
+//        usernameText.setPadding(16, 0, 0, 0);
+//
+//        // Horizontal row with profile + username
+//        LinearLayout rowLayout = new LinearLayout(this);
+//        rowLayout.setOrientation(LinearLayout.HORIZONTAL);
+//        rowLayout.setPadding(24, 24, 24, 24);
+//        rowLayout.addView(profilePic);
+//        rowLayout.addView(usernameText);
+//
+//        new android.app.AlertDialog.Builder(this)
+//                .setView(rowLayout)
+//                .setPositiveButton("Close", null)
+//                .show();
+//    }
+
 }

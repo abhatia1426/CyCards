@@ -143,31 +143,4 @@ public class ViewUsersScreen extends AppCompatActivity {
                 .setPositiveButton("Close", null)
                 .show();
     }
-
-
-//    private void showUserProfile(User user) {
-//        ImageView profilePic = new ImageView(this);
-//        int resId = getResources().getIdentifier(user.getProfileImage(), "drawable", getPackageName());
-//        profilePic.setImageResource(resId);
-//        profilePic.setLayoutParams(new LinearLayout.LayoutParams(250, 250));
-//
-//        TextView usernameText = new TextView(this);
-//        usernameText.setText(user.getUsername());
-//        usernameText.setTextSize(20);
-//        usernameText.setTextColor(Color.parseColor("#89b3a0"));
-//        usernameText.setPadding(0, 24, 0, 0);
-//
-//        LinearLayout layout = new LinearLayout(this);
-//        layout.setOrientation(LinearLayout.VERTICAL);
-//        layout.setGravity(Gravity.CENTER);
-//        layout.addView(profilePic);
-//        layout.addView(usernameText);
-//
-//        new AlertDialog.Builder(this)
-//                .setTitle("Player Info")
-//                .setView(layout)
-//                .setPositiveButton("Close", null)
-//                .show();
-//    }
 }
-
