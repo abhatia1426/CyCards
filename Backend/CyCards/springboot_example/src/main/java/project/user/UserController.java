@@ -119,6 +119,7 @@ public class UserController {
         if (updatedUser.getUsername() != null) user.setUsername(updatedUser.getUsername());
         if (updatedUser.getEmail() != null) user.setEmail(updatedUser.getEmail());
         if (updatedUser.getPassword() != null) user.setPassword(passwordEncoder.encode(updatedUser.getPassword()));
+        if (updatedUser.getProfileImage() != null) user.setProfileImage(updatedUser.getProfileImage()); // ✅ ADD THIS
 
         userRepository.save(user);
         LOGGER.info("User updated");
