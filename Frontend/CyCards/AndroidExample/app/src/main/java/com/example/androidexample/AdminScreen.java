@@ -5,9 +5,13 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.util.Log;
+import android.view.View;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.Spinner;
 import android.widget.Toast;
 
 import androidx.annotation.Nullable;
@@ -98,11 +102,13 @@ public class AdminScreen extends AppCompatActivity implements UserAdapter.OnUser
                             int userId = json.getInt("userId");
                             String username = json.getString("username");
                             String email = json.getString("email");
+                            String profileImage = json.optString("profileImage", "pfp_cy");
 
                             for (User user : fullUserList) {
                                 if (user.getId() == userId) {
                                     user.setUsername(username);
                                     user.setEmail(email);
+                                    user.setProfileImage(profileImage);
                                     break;
                                 }
                             }
@@ -143,12 +149,29 @@ public class AdminScreen extends AppCompatActivity implements UserAdapter.OnUser
                     for (int i = 0; i < response.length(); i++) {
                         try {
                             JSONObject userJson = response.getJSONObject(i);
+                            String profileImage = "pfp_cy"; // fallback
+                            if (userJson.has("profileImage")) {
+                                profileImage = userJson.getString("profileImage");
+                            }
+
+                            String password = userJson.optString("password", ""); // Optional: use "" as fallback
+
                             User user = new User(
                                     userJson.getInt("id"),
                                     userJson.getString("username"),
                                     userJson.getString("email"),
-                                    ""
+                                    password,
+                                    profileImage
                             );
+
+
+//                            User user = new User(
+//                                    userJson.getInt("id"),
+//                                    userJson.getString("username"),
+//                                    userJson.getString("email"),
+//                                    "",
+//                                    userJson.optString("profileImage", "pfp_cy") // fallback to default
+//                            );
                             userList.add(user);
                             fullUserList.add(user);
                         } catch (JSONException e) {
@@ -167,7 +190,7 @@ public class AdminScreen extends AppCompatActivity implements UserAdapter.OnUser
 
     @Override
     public void onUserClick(User user) {
-        // Create custom layout for the popup
+        // Create UI elements
         final EditText usernameInput = new EditText(this);
         usernameInput.setText(user.getUsername());
         usernameInput.setHint("Username");
@@ -179,12 +202,46 @@ public class AdminScreen extends AppCompatActivity implements UserAdapter.OnUser
         final EditText passwordInput = new EditText(this);
         passwordInput.setHint("New Password");
 
+        final Spinner pfpSpinner = new Spinner(this);
+        final ImageView pfpPreview = new ImageView(this);
+
+        // Setup profile pic options
+        String[] profilePics = {"pfp_cy", "pfp_duck", "pfp_gojo", "pfp_mike", "pfp_mitra", "pfp_walter"};
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, profilePics);
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        pfpSpinner.setAdapter(adapter);
+
+        // Set initial selected image
+        String initialPfp = user.getProfileImage();
+        int selectedIndex = adapter.getPosition(initialPfp);
+        if (selectedIndex == -1) selectedIndex = 0;
+        pfpSpinner.setSelection(selectedIndex);
+        int previewResId = getResources().getIdentifier(initialPfp, "drawable", getPackageName());
+        pfpPreview.setImageResource(previewResId);
+        pfpPreview.setLayoutParams(new LinearLayout.LayoutParams(150, 150));
+
+        // Spinner change listener
+        pfpSpinner.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(android.widget.AdapterView<?> parent, View view, int position, long id) {
+                String selected = profilePics[position];
+                int resId = getResources().getIdentifier(selected, "drawable", getPackageName());
+                pfpPreview.setImageResource(resId);
+            }
+
+            @Override
+            public void onNothingSelected(android.widget.AdapterView<?> parent) {}
+        });
+
+        // Create the layout
         LinearLayout layout = new LinearLayout(this);
         layout.setOrientation(LinearLayout.VERTICAL);
         layout.setPadding(50, 40, 50, 10);
         layout.addView(usernameInput);
         layout.addView(emailInput);
         layout.addView(passwordInput);
+        layout.addView(pfpSpinner);
+        layout.addView(pfpPreview);
 
         new AlertDialog.Builder(this)
                 .setTitle("Edit User")
@@ -193,18 +250,20 @@ public class AdminScreen extends AppCompatActivity implements UserAdapter.OnUser
                     String updatedUsername = usernameInput.getText().toString().trim();
                     String updatedEmail = emailInput.getText().toString().trim();
                     String updatedPassword = passwordInput.getText().toString().trim();
+                    String selectedProfileImage = profilePics[pfpSpinner.getSelectedItemPosition()];
 
                     if (updatedUsername.isEmpty() || updatedEmail.isEmpty() || updatedPassword.isEmpty()) {
                         Toast.makeText(this, "Fields cannot be empty", Toast.LENGTH_SHORT).show();
                         return;
                     }
 
-                    // Build JSON body
+                    // Build JSON
                     JSONObject jsonBody = new JSONObject();
                     try {
                         jsonBody.put("username", updatedUsername);
                         jsonBody.put("email", updatedEmail);
                         jsonBody.put("password", updatedPassword);
+                        jsonBody.put("profileImage", selectedProfileImage);
                     } catch (JSONException e) {
                         e.printStackTrace();
                         return;
@@ -217,7 +276,10 @@ public class AdminScreen extends AppCompatActivity implements UserAdapter.OnUser
                                 Toast.makeText(this, "User updated!", Toast.LENGTH_SHORT).show();
                                 user.setUsername(updatedUsername);
                                 user.setEmail(updatedEmail);
+                                user.setProfileImage(selectedProfileImage);
                                 userAdapter.notifyDataSetChanged();
+                                fetchUsers();
+
                             },
                             error -> {
                                 Log.e("UPDATE_ERROR", error.toString());
@@ -243,12 +305,7 @@ public class AdminScreen extends AppCompatActivity implements UserAdapter.OnUser
                 })
                 .setNegativeButton("Cancel", null)
                 .show();
-
     }
-
-
-
-
 
 }
 

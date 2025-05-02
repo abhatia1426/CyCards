@@ -118,11 +118,13 @@ public class LoginScreen extends AppCompatActivity {
                             int userId = response.getInt("userId");
 
                             SharedPreferences sharedPreferences = getSharedPreferences("UserPrefs", MODE_PRIVATE);
+                            Log.d("EditProfile", "Updating userId = " + userId);
+
                             sharedPreferences.edit()
                                     .putInt("USER_ID", userId)
                                     .putString("USERNAME", user)
                                     .putString("EMAIL", email)
-                                    .putString("PASSWORD", password) // optional
+                                    .putString("PASSWORD", password)
                                     .apply();
 
                             // go to home screen

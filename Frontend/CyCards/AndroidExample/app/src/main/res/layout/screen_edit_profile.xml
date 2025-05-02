@@ -17,6 +17,21 @@
         android:gravity="center"
         android:layout_marginBottom="24dp" />
 
+    <ImageView
+        android:id="@+id/edit_profile_pfp_preview"
+        android:layout_width="100dp"
+        android:layout_height="100dp"
+        android:layout_gravity="center"
+        android:layout_marginBottom="12dp"
+        android:scaleType="centerCrop"
+        android:background="@drawable/circle_background" />
+
+    <Spinner
+        android:id="@+id/edit_profile_pfp_spinner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="24dp"/>
+
     <EditText
         android:id="@+id/edit_profile_username"
         android:layout_width="match_parent"
@@ -40,6 +55,7 @@
         android:hint="Password"
         android:inputType="textPassword"
         android:layout_marginBottom="24dp" />
+
 
     <Button
         android:id="@+id/edit_profile_save_btn"
