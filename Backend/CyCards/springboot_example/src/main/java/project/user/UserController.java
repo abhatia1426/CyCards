@@ -170,7 +170,7 @@ public class UserController {
     // GET user by username
     @GetMapping("/username/{username}")
     public ResponseEntity<?> getUserByUsername(@PathVariable String username) {
-        LOGGER.info("Fetching user with username: " + username);
+        LOGGER.info("Fetching user @" + username);
         User user = userRepository.findByUsername(username);
         if (user == null) {
             LOGGER.warning("User not found: " + username);
