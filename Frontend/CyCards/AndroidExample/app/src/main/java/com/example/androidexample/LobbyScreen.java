@@ -29,6 +29,16 @@ public class LobbyScreen extends AppCompatActivity implements WebSocketListener 
 
     private String username;
 
+    //---------------------- LINKS  ----------------------//
+
+//     //LINKS TO USE ON MAIN //
+//     private static final String WS_URL = "ws://coms-3090-044.class.las.iastate.edu:8080/lobby/";
+
+    // LINKS FOR TESTING //
+    private static final String WS_URL = "ws://10.0.2.2:8080/lobby/";
+
+    //---------------------- LINKS  ----------------------//
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -58,8 +68,7 @@ public class LobbyScreen extends AppCompatActivity implements WebSocketListener 
         }
 
         // Connect to WebSocket server (lobby URL)
-        String websocketUrl = "ws://10.0.2.2:8080/lobby/" + username;
-        //  private static final String URL = "http://coms-3090-044.class.las.iastate.edu:8080/lobby/" + username;
+        String websocketUrl = WS_URL + username;
 
         WebSocketManager_LobbyScreen.getInstance().connectWebSocket(websocketUrl);
 
