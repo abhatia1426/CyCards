@@ -23,7 +23,7 @@ public class HomeScreen extends AppCompatActivity {
 
     private TextView homeUsernameView;
 
-    private Button usersettingsButton, createlobbyButton, editProfileButton;
+    private Button usersettingsButton, createlobbyButton, editProfileButton, viewUsersButton;
     private ImageView profileImageView;
     private SharedPreferences sharedPreferences;
 
@@ -62,6 +62,13 @@ public class HomeScreen extends AppCompatActivity {
         usersettingsButton = findViewById(R.id.home_settings_btn);
         createlobbyButton = findViewById(R.id.home_lobby_btn);
         editProfileButton = findViewById(R.id.edit_profile_btn);
+        viewUsersButton = findViewById(R.id.view_users_btn);
+
+        viewUsersButton.setOnClickListener(v -> {
+            Intent intent = new Intent(this, ViewUsersScreen.class);
+            startActivity(intent);
+        });
+
 
         // Initial profile load
         updateProfileUI();

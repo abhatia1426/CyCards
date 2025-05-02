@@ -42,7 +42,7 @@ public class AdminScreen extends AppCompatActivity implements UserAdapter.OnUser
     private ArrayList<User> fullUserList = new ArrayList<>();
     private SharedPreferences sharedPreferences;
     private SearchView searchView;
-
+    CardView cardView;
 
     //---------------------- LINKS  ----------------------//
 
@@ -74,7 +74,7 @@ public class AdminScreen extends AppCompatActivity implements UserAdapter.OnUser
         fetchUsers();
 
 
-        CardView cardView = findViewById(R.id.search_card); // Add an ID to your CardView in XML
+        cardView = findViewById(R.id.search_card); // Add an ID to your CardView in XML
 
         cardView.setOnClickListener(v -> {
             searchView.requestFocus();
