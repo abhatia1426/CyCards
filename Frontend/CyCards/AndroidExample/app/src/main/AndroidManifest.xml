@@ -37,6 +37,9 @@
             android:name=".GameScreen"
             android:exported="false" />
         <activity
+            android:name=".SettingsScreen"
+            android:exported="false" />
+        <activity
             android:name=".LobbyScreen"
             android:exported="false" />
         <activity

@@ -42,7 +42,21 @@ public class AdminScreen extends AppCompatActivity implements UserAdapter.OnUser
     private SharedPreferences sharedPreferences;
     private SearchView searchView;
 
-    private static final String URL = "http://10.0.2.2:8080/api/users";
+
+    //---------------------- LINKS  ----------------------//
+
+//     //LINKS TO USE ON MAIN //
+//     private static final String USERS_URL = "http://coms-3090-044.class.las.iastate.edu:8080/api/users";
+//     private static final String WS_URL = "ws://coms-3090-044.class.las.iastate.edu:8080/user-updates";
+
+
+    // LINKS FOR TESTING //
+    private static final String USERS_URL = "http://10.0.2.2:8080/api/users";
+    private static final String WS_URL = "ws://10.0.2.2:8080/user-updates";
+
+    //---------------------- LINKS  ----------------------//
+
+
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -70,21 +84,25 @@ public class AdminScreen extends AppCompatActivity implements UserAdapter.OnUser
         Button backButton = findViewById(R.id.back_button_admin);
         backButton.setOnClickListener(v -> finish());
 
-        // ✅ Connect WebSocket
         setupWebSocket();
-        WebSocketManager_AdminUpdates.getInstance().connectWebSocket("ws://10.0.2.2:8080/user-updates");
+        WebSocketManager_AdminUpdates.getInstance().connectWebSocket(WS_URL);
     }
 
 
     @Override
     protected void onResume() {
         super.onResume();
+
+        // Re-register listener so AdminScreen can receive updates again
+        setupWebSocket();
+
         boolean needsRefresh = sharedPreferences.getBoolean("NEEDS_REFRESH", false);
         if (needsRefresh) {
             fetchUsers();
             sharedPreferences.edit().putBoolean("NEEDS_REFRESH", false).apply();
         }
     }
+
 
     private void setupWebSocket() {
         WebSocketManager_AdminUpdates.getInstance().setWebSocketListener(new WebSocketListener() {
@@ -142,7 +160,7 @@ public class AdminScreen extends AppCompatActivity implements UserAdapter.OnUser
     }
 
     private void fetchUsers() {
-        JsonArrayRequest request = new JsonArrayRequest(Request.Method.GET, URL, null,
+        JsonArrayRequest request = new JsonArrayRequest(Request.Method.GET, USERS_URL, null,
                 response -> {
                     userList.clear();
                     fullUserList.clear();
@@ -164,14 +182,6 @@ public class AdminScreen extends AppCompatActivity implements UserAdapter.OnUser
                                     profileImage
                             );
 
-
-//                            User user = new User(
-//                                    userJson.getInt("id"),
-//                                    userJson.getString("username"),
-//                                    userJson.getString("email"),
-//                                    "",
-//                                    userJson.optString("profileImage", "pfp_cy") // fallback to default
-//                            );
                             userList.add(user);
                             fullUserList.add(user);
                         } catch (JSONException e) {
@@ -269,7 +279,7 @@ public class AdminScreen extends AppCompatActivity implements UserAdapter.OnUser
                         return;
                     }
 
-                    String putUrl = URL + "/" + user.getId();
+                    String putUrl = USERS_URL + "/" + user.getId();
 
                     JsonObjectRequest request = new JsonObjectRequest(Request.Method.PUT, putUrl, jsonBody,
                             response -> {
@@ -289,7 +299,7 @@ public class AdminScreen extends AppCompatActivity implements UserAdapter.OnUser
                     Volley.newRequestQueue(this).add(request);
                 })
                 .setNeutralButton("Delete", (dialog, which) -> {
-                    String deleteUrl = URL + "/" + user.getId();
+                    String deleteUrl = USERS_URL + "/" + user.getId();
                     JsonObjectRequest deleteRequest = new JsonObjectRequest(Request.Method.DELETE, deleteUrl, null,
                             response -> {
                                 Toast.makeText(this, "User deleted", Toast.LENGTH_SHORT).show();

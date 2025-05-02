@@ -1,118 +1,179 @@
 package com.example.androidexample;
 
-
 import androidx.appcompat.app.AppCompatActivity;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
-import android.view.View;
+import android.util.Log;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+import com.android.volley.Request;
+import com.android.volley.toolbox.JsonObjectRequest;
+import com.android.volley.toolbox.Volley;
 
+import org.java_websocket.handshake.ServerHandshake;
+import org.json.JSONException;
+import org.json.JSONObject;
 
 public class HomeScreen extends AppCompatActivity {
 
-    private TextView homeText;
-    private Button usersettingsButton, createlobbyButton, adminButton, editProfileButton, logoutButton;
+  //  private TextView homeText;
 
+    private TextView homeUsernameView;
 
-    private SharedPreferences sharedPreferences;  // To store username persistently
+    private Button usersettingsButton, createlobbyButton, editProfileButton;
+    private ImageView profileImageView;
+    private SharedPreferences sharedPreferences;
 
+    //---------------------- LINKS  ----------------------//
 
+//     //LINKS TO USE ON MAIN //
+//     private static final String USERS_URL = "http://coms-3090-044.class.las.iastate.edu:8080/api/users/username/";
+//     private static final String WS_URL = "ws://coms-3090-044.class.las.iastate.edu:8080/user-updates";
+
+    // LINKS FOR TESTING //
+    private static final String USERS_URL = "http://10.0.2.2:8080/api/users/username/";
+    private static final String WS_URL = "ws://10.0.2.2:8080/user-updates";
+
+    //---------------------- LINKS  ----------------------//
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.screen_home);
 
-        // SharedPreferences for saving the username
+        homeUsernameView = findViewById(R.id.home_screen_username);
+
+
         sharedPreferences = getSharedPreferences("UserPrefs", MODE_PRIVATE);
 
-        // Retrieve username from Intent or SharedPreferences
+        // Get current user
         String username = getIntent().getStringExtra("USERNAME");
         if (username == null || username.isEmpty()) {
             username = sharedPreferences.getString("USERNAME", "");
         } else {
             sharedPreferences.edit().putString("USERNAME", username).apply();
         }
-        final String finalUsername = username; // Make it effectively final for lambdas
+        final String finalUsername = username;
 
-        ImageView profileImageView = findViewById(R.id.home_profile_pfp);
-
-        // Load selected profile image from SharedPreferences
-        String profileImage = sharedPreferences.getString("PROFILE_IMAGE", "pfp_cy");
-
-        // Convert string to drawable resource ID
-        int pfpResId = getResources().getIdentifier(profileImage, "drawable", getPackageName());
-
-// Set the image
-        profileImageView.setImageResource(pfpResId);
-
-
-
-        // UI elements
-        homeText = findViewById(R.id.home_screen_txt);
+        profileImageView = findViewById(R.id.home_profile_pfp);
         usersettingsButton = findViewById(R.id.home_settings_btn);
         createlobbyButton = findViewById(R.id.home_lobby_btn);
-      //  editUsersButton = findViewById(R.id.edit_user_btn);
-        adminButton = findViewById(R.id.admin_btn);
         editProfileButton = findViewById(R.id.edit_profile_btn);
 
-        // Welcome text
-        homeText.setText(finalUsername.isEmpty() ? "Welcome!" : "Welcome, " + finalUsername);
+        // Initial profile load
+        updateProfileUI();
 
-        // Admin screen
-        adminButton.setOnClickListener(v -> {
-            Intent intent = new Intent(HomeScreen.this, AdminScreen.class);
-            startActivity(intent);
+      //  homeText.setText(finalUsername.isEmpty() ? "Welcome!" : "Welcome, " + finalUsername);
+
+        // WebSocket setup for shared updates
+        WebSocketManager_AdminUpdates.getInstance().setWebSocketListener(new WebSocketListener() {
+            @Override
+            public void onWebSocketOpen(ServerHandshake handshake) {
+                Log.d("UserUpdatesWS", "Connected");
+            }
+
+            @Override
+            public void onWebSocketMessage(String message) {
+                try {
+                    JSONObject json = new JSONObject(message);
+                    if (!"USER_UPDATED".equals(json.optString("type"))) return;
+
+                    String updatedUsername = json.getString("username");
+                    String updatedEmail = json.optString("email", "");
+                    String updatedPassword = json.optString("password", "");
+                    String updatedProfileImage = json.getString("profileImage");
+
+                    String currentUsername = sharedPreferences.getString("USERNAME", "");
+                    if (updatedUsername.equals(currentUsername)) {
+                        runOnUiThread(() -> {
+                            // ✅ Move this inside UI thread
+                            homeUsernameView.setText("@" + updatedUsername);
+
+                            int updatedResId = getResources().getIdentifier(updatedProfileImage, "drawable", getPackageName());
+                            profileImageView.setImageResource(updatedResId);
+
+                            SharedPreferences.Editor editor = sharedPreferences.edit();
+                            editor.putString("USERNAME", updatedUsername);
+                            editor.putString("EMAIL", updatedEmail);
+                            editor.putString("PASSWORD", updatedPassword);
+                            editor.putString("PROFILE_IMAGE", updatedProfileImage);
+                            editor.apply();
+                        });
+                    }
+                } catch (JSONException e) {
+                    Log.e("UserUpdatesWS", "Invalid JSON", e);
+                }
+            }
+
+            @Override public void onWebSocketClose(int code, String reason, boolean remote) {}
+            @Override public void onWebSocketError(Exception ex) {
+                Log.e("UserUpdatesWS", "WebSocket error", ex);
+            }
         });
 
-        // Edit profile screen
+        WebSocketManager_AdminUpdates.getInstance().connectWebSocket(WS_URL);
+
         editProfileButton.setOnClickListener(v -> {
-            Intent intent = new Intent(HomeScreen.this, EditProfileScreen.class);
+            Intent intent = new Intent(this, EditProfileScreen.class);
             intent.putExtra("USERNAME", finalUsername);
             startActivity(intent);
         });
 
-        // Lobby screen
         createlobbyButton.setOnClickListener(v -> {
-            Intent intent = new Intent(HomeScreen.this, LobbyScreen.class);
+            Intent intent = new Intent(this, LobbyScreen.class);
             intent.putExtra("USERNAME", finalUsername);
             startActivity(intent);
         });
 
-
-
-        logoutButton = findViewById(R.id.logout_btn);
-
-        logoutButton.setOnClickListener(v -> {
-            // Clear all user data
-            sharedPreferences.edit().clear().apply();
-
-            // Navigate back to Login screen
-            Intent intent = new Intent(HomeScreen.this, LoginScreen.class);
-            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK); // Prevent back button returning
+        usersettingsButton.setOnClickListener(v -> {
+            Intent intent = new Intent(this, SettingsScreen.class);
             startActivity(intent);
-            finish(); // Kill current activity
         });
+
 
     }
 
-
+    private void updateProfileUI() {
+        String profileImage = sharedPreferences.getString("PROFILE_IMAGE", "pfp_cy");
+        int resId = getResources().getIdentifier(profileImage, "drawable", getPackageName());
+        profileImageView.setImageResource(resId);
+    }
 
     @Override
     protected void onResume() {
         super.onResume();
-        String profileImage = sharedPreferences.getString("PROFILE_IMAGE", "pfp_cy");
-        int resId = getResources().getIdentifier(profileImage, "drawable", getPackageName());
-        ImageView profileImageView = findViewById(R.id.home_profile_pfp);
-        profileImageView.setImageResource(resId);
+
+        // Load current username (in case it was changed)
+        String currentUsername = sharedPreferences.getString("USERNAME", "");
+        String url = USERS_URL + currentUsername;
+
+        JsonObjectRequest request = new JsonObjectRequest(Request.Method.GET, url, null,
+                response -> {
+                    try {
+                        String updatedUsername = response.getString("username");
+                        String updatedEmail = response.getString("email");
+                        String updatedProfileImage = response.getString("profileImage");
+                        homeUsernameView.setText("@" + updatedUsername);
+
+                        // Apply profile image
+                        int resId = getResources().getIdentifier(updatedProfileImage, "drawable", getPackageName());
+                        profileImageView.setImageResource(resId);
+
+                        sharedPreferences.edit()
+                                .putString("USERNAME", updatedUsername)
+                                .putString("EMAIL", updatedEmail)
+                                .putString("PROFILE_IMAGE", updatedProfileImage)
+                                .apply();
+                    } catch (JSONException e) {
+                        Log.e("HomeScreen", "Failed to parse user JSON", e);
+                    }
+                },
+                error -> Log.e("HomeScreen", "Failed to fetch user data", error)
+        );
+
+        Volley.newRequestQueue(this).add(request);
     }
-
-
-
-
-
 }

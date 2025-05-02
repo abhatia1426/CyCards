@@ -37,5 +37,5 @@
         android:id="@+id/back_button_admin"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Back to Home" />
+        android:text="Back" />
 </LinearLayout>

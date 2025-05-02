@@ -34,8 +34,15 @@ public class LoginScreen extends AppCompatActivity {
     private Button loginButton, backButton;
     private EditText usernameEntered, passwordEntered;
 
-    private String LOGIN_URL = "http://10.0.2.2:8080/api/users/login";
-    //private String LOGIN_URL = "http://coms-3090-044.class.las.iastate.edu:8080/api/users/login";
+    //---------------------- LINKS  ----------------------//
+
+//     //LINKS TO USE ON MAIN //
+//     private static final String LOGIN_URL = "http://coms-3090-044.class.las.iastate.edu:8080/api/users/login";
+
+    // LINKS FOR TESTING //
+    private final String LOGIN_URL = "http://10.0.2.2:8080/api/users/login";
+
+    //---------------------- LINKS  ----------------------//
 
 
     @Override
@@ -116,6 +123,8 @@ public class LoginScreen extends AppCompatActivity {
                             String user = response.getString("username");
                             String email = response.getString("email");
                             int userId = response.getInt("userId");
+                            String profileImage = response.optString("profileImage", "pfp_cy");  // fallback if null
+
 
                             SharedPreferences sharedPreferences = getSharedPreferences("UserPrefs", MODE_PRIVATE);
                             Log.d("EditProfile", "Updating userId = " + userId);
@@ -125,6 +134,7 @@ public class LoginScreen extends AppCompatActivity {
                                     .putString("USERNAME", user)
                                     .putString("EMAIL", email)
                                     .putString("PASSWORD", password)
+                                    .putString("PROFILE_IMAGE", profileImage)
                                     .apply();
 
                             // go to home screen

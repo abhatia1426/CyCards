@@ -23,7 +23,6 @@ import android.widget.ArrayAdapter;
 
 
 public class EditProfileScreen extends AppCompatActivity {
-    private static final String URL = "http://10.0.2.2:8080/api/users";
     private EditText usernameEdit, emailEdit, passwordEdit;
     private int userId;  // Assume you store userId when user logs in
     private Button saveButton, backButton;
@@ -33,6 +32,16 @@ public class EditProfileScreen extends AppCompatActivity {
     private ImageView pfpPreview;
     private String selectedPfp = "pfp_cy"; // default
 
+    //---------------------- LINKS  ----------------------//
+
+//     //LINKS TO USE ON MAIN //
+//     private static final String USERS_URL = "http://coms-3090-044.class.las.iastate.edu:8080/api/users";
+
+    // LINKS FOR TESTING //
+    private static final String USERS_URL = "http://10.0.2.2:8080/api/users";
+
+    //---------------------- LINKS  ----------------------//
+
 
 
 
@@ -41,7 +50,7 @@ public class EditProfileScreen extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.screen_edit_profile);
 
-        // ✅ Initialize SharedPreferences first
+        // Initialize SharedPreferences first
         sharedPreferences = getSharedPreferences("UserPrefs", MODE_PRIVATE);
         userId = sharedPreferences.getInt("USER_ID", -1);
         selectedPfp = sharedPreferences.getString("PROFILE_IMAGE", "pfp_cy");
@@ -103,7 +112,7 @@ public class EditProfileScreen extends AppCompatActivity {
             e.printStackTrace();
         }
 
-        String putUrl = URL + "/" + userId;
+        String putUrl = USERS_URL + "/" + userId;
 
         JsonObjectRequest request = new JsonObjectRequest(Request.Method.PUT, putUrl, jsonBody,
                 response -> {

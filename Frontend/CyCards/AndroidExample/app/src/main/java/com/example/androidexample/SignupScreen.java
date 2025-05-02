@@ -44,10 +44,18 @@ public class SignupScreen extends AppCompatActivity {
     private String username;
     private String password;
 
-    private static final String Signup_Url = "http://10.0.2.2:8080/api/users/register";
+    //---------------------- LINKS  ----------------------//
+
+//     //LINKS TO USE ON MAIN //
+//     private static final String SIGNUP_URL = "http://coms-3090-044.class.las.iastate.edu:8080/api/users/register"";
+
+    // LINKS FOR TESTING //
+    private static final String SIGNUP_URL = "http://10.0.2.2:8080/api/users/register";
+
+    //---------------------- LINKS  ----------------------//
 
 
-    //private static final String Signup_Url = "http://coms-3090-044.class.las.iastate.edu:8080/api/users/register";
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -138,7 +146,7 @@ public class SignupScreen extends AppCompatActivity {
     private void makePostRequest(JSONObject jsonBody) {
         JsonObjectRequest newUserRequest = new JsonObjectRequest(
                 Request.Method.POST,
-                Signup_Url,
+                SIGNUP_URL,
                 jsonBody,
                 new Response.Listener<JSONObject>() {
                     @Override
