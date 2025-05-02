@@ -6,6 +6,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.HttpStatus;
+import project.websocket.HomeScreenServer;
 import project.websocket.UserUpdateServer;
 
 import java.util.HashMap;
@@ -79,6 +80,8 @@ public class UserController {
         response.put("userId", user.getId());
         response.put("username", user.getUsername());
         response.put("email", user.getEmail());
+        response.put("profileImage", user.getProfileImage());
+
 
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
@@ -101,6 +104,8 @@ public class UserController {
         response.put("username", user.getUsername());
         response.put("email", user.getEmail());
         response.put("userId", user.getId());
+        response.put("profileImage", user.getProfileImage());
+
 
         return ResponseEntity.ok(response);
     }
@@ -119,11 +124,11 @@ public class UserController {
         if (updatedUser.getUsername() != null) user.setUsername(updatedUser.getUsername());
         if (updatedUser.getEmail() != null) user.setEmail(updatedUser.getEmail());
         if (updatedUser.getPassword() != null) user.setPassword(passwordEncoder.encode(updatedUser.getPassword()));
+        if (updatedUser.getProfileImage() != null) user.setProfileImage(updatedUser.getProfileImage());  // ✅ ADD THIS LINE
 
         userRepository.save(user);
         LOGGER.info("User updated");
 
-        // Add to the bottom of updateUser()
         Map<String, Object> updatePayload = new HashMap<>();
         updatePayload.put("type", "USER_UPDATED");
         updatePayload.put("userId", user.getId());
@@ -131,10 +136,10 @@ public class UserController {
         updatePayload.put("email", user.getEmail());
         updatePayload.put("profileImage", user.getProfileImage());
 
-
         try {
             String json = new ObjectMapper().writeValueAsString(updatePayload);
             UserUpdateServer.broadcastUpdate(json);
+            HomeScreenServer.sendUpdateToUser(user.getUsername(), json);
         } catch (Exception e) {
             LOGGER.warning("Failed to send websocket update: " + e.getMessage());
         }

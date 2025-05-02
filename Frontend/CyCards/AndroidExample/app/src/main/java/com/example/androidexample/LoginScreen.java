@@ -116,6 +116,8 @@ public class LoginScreen extends AppCompatActivity {
                             String user = response.getString("username");
                             String email = response.getString("email");
                             int userId = response.getInt("userId");
+                            String profileImage = response.optString("profileImage", "pfp_cy");  // fallback if null
+
 
                             SharedPreferences sharedPreferences = getSharedPreferences("UserPrefs", MODE_PRIVATE);
                             Log.d("EditProfile", "Updating userId = " + userId);
@@ -125,6 +127,7 @@ public class LoginScreen extends AppCompatActivity {
                                     .putString("USERNAME", user)
                                     .putString("EMAIL", email)
                                     .putString("PASSWORD", password)
+                                    .putString("PROFILE_IMAGE", profileImage)
                                     .apply();
 
                             // go to home screen

@@ -70,7 +70,6 @@ public class AdminScreen extends AppCompatActivity implements UserAdapter.OnUser
         Button backButton = findViewById(R.id.back_button_admin);
         backButton.setOnClickListener(v -> finish());
 
-        // ✅ Connect WebSocket
         setupWebSocket();
         WebSocketManager_AdminUpdates.getInstance().connectWebSocket("ws://10.0.2.2:8080/user-updates");
     }
@@ -79,12 +78,17 @@ public class AdminScreen extends AppCompatActivity implements UserAdapter.OnUser
     @Override
     protected void onResume() {
         super.onResume();
+
+        // Re-register listener so AdminScreen can receive updates again
+        setupWebSocket();
+
         boolean needsRefresh = sharedPreferences.getBoolean("NEEDS_REFRESH", false);
         if (needsRefresh) {
             fetchUsers();
             sharedPreferences.edit().putBoolean("NEEDS_REFRESH", false).apply();
         }
     }
+
 
     private void setupWebSocket() {
         WebSocketManager_AdminUpdates.getInstance().setWebSocketListener(new WebSocketListener() {
@@ -164,14 +168,6 @@ public class AdminScreen extends AppCompatActivity implements UserAdapter.OnUser
                                     profileImage
                             );
 
-
-//                            User user = new User(
-//                                    userJson.getInt("id"),
-//                                    userJson.getString("username"),
-//                                    userJson.getString("email"),
-//                                    "",
-//                                    userJson.optString("profileImage", "pfp_cy") // fallback to default
-//                            );
                             userList.add(user);
                             fullUserList.add(user);
                         } catch (JSONException e) {

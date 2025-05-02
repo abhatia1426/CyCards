@@ -41,7 +41,7 @@ public class EditProfileScreen extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.screen_edit_profile);
 
-        // ✅ Initialize SharedPreferences first
+        // Initialize SharedPreferences first
         sharedPreferences = getSharedPreferences("UserPrefs", MODE_PRIVATE);
         userId = sharedPreferences.getInt("USER_ID", -1);
         selectedPfp = sharedPreferences.getString("PROFILE_IMAGE", "pfp_cy");

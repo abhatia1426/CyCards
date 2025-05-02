@@ -26,45 +26,73 @@ public class WebSocketManager_AdminUpdates {
         this.webSocketListener = listener;
     }
 
+    public void removeWebSocketListener() {
+        this.webSocketListener = null;
+    }
+
     public void connectWebSocket(String serverUrl) {
+        if (webSocketClient != null && webSocketClient.isOpen()) {
+            Log.d("AdminWS", "WebSocket already connected.");
+            return;
+        }
+
         try {
             URI uri = URI.create(serverUrl);
             webSocketClient = new WebSocketClient(uri) {
                 @Override
                 public void onOpen(ServerHandshake handshakedata) {
-                    Log.d("AdminWS", "Connected");
-                    if (webSocketListener != null) webSocketListener.onWebSocketOpen(handshakedata);
+                    Log.d("AdminWS", "WebSocket connected");
+                    if (webSocketListener != null) {
+                        webSocketListener.onWebSocketOpen(handshakedata);
+                    }
                 }
 
                 @Override
                 public void onMessage(String message) {
-                    Log.d("AdminWS", "Message: " + message);
-                    if (webSocketListener != null) webSocketListener.onWebSocketMessage(message);
+                    Log.d("AdminWS", "Received: " + message);
+                    if (webSocketListener != null) {
+                        webSocketListener.onWebSocketMessage(message);
+                    }
                 }
 
                 @Override
                 public void onClose(int code, String reason, boolean remote) {
                     Log.d("AdminWS", "Closed: " + reason);
-                    if (webSocketListener != null) webSocketListener.onWebSocketClose(code, reason, remote);
+                    if (webSocketListener != null) {
+                        webSocketListener.onWebSocketClose(code, reason, remote);
+                    }
                 }
 
                 @Override
                 public void onError(Exception ex) {
-                    Log.e("AdminWS", "Error: ", ex);
-                    if (webSocketListener != null) webSocketListener.onWebSocketError(ex);
+                    Log.e("AdminWS", "WebSocket error", ex);
+                    if (webSocketListener != null) {
+                        webSocketListener.onWebSocketError(ex);
+                    }
                 }
             };
+
             webSocketClient.connect();
         } catch (Exception e) {
-            Log.e("AdminWS", "WebSocket error", e);
+            Log.e("AdminWS", "Failed to connect WebSocket", e);
         }
     }
 
-    public void disconnect() {
-        if (webSocketClient != null) webSocketClient.close();
+    public void disconnectWebSocket() {
+        if (webSocketClient != null && webSocketClient.isOpen()) {
+            webSocketClient.close();
+        }
     }
 
     public boolean isConnected() {
         return webSocketClient != null && webSocketClient.isOpen();
+    }
+
+    public void sendMessage(String message) {
+        if (isConnected()) {
+            webSocketClient.send(message);
+        } else {
+            Log.w("AdminWS", "Attempted to send message while WebSocket was not open.");
+        }
     }
 }
