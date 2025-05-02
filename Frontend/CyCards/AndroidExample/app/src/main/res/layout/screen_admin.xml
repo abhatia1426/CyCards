@@ -1,41 +1,94 @@
-<?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="16dp">
+    android:background="#0E2F1F"
+    android:padding="24dp">
 
-    <!-- Title for the screen -->
+    <!-- Title -->
     <TextView
         android:id="@+id/admin_title"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Admin - All Users"
-        android:textSize="20sp"
+        android:text="Admin Edit Users"
+        android:textColor="#89b3a0"
+        android:textSize="26sp"
         android:textStyle="bold"
-        android:layout_gravity="center_horizontal"
+        android:gravity="center"
         android:layout_marginBottom="16dp" />
 
+    <!-- Search -->
     <SearchView
         android:id="@+id/search_view"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:iconifiedByDefault="false"
-        android:queryHint="Search by username..." />
+        android:queryHint="Search by username..."
+        android:layout_marginBottom="16dp"
+        android:backgroundTint="#233d30"
+        android:elevation="4dp" />
 
-
-    <!-- RecyclerView for displaying all users -->
+    <!-- RecyclerView -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerViewUsers"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:scrollbars="vertical" />
+        android:scrollbars="vertical"
+        android:background="#122d1f" />
 
-    <!-- Optional: Back button to go home -->
+    <!-- Back Button -->
     <Button
         android:id="@+id/back_button_admin"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Back" />
+        android:text="Back"
+        android:textColor="#233d30"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:backgroundTint="#89b3a0"
+        android:layout_marginTop="12dp" />
 </LinearLayout>
+
+
+
+    <!--<?xml version="1.0" encoding="utf-8"?>-->
+<!--<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"-->
+<!--    android:layout_width="match_parent"-->
+<!--    android:layout_height="match_parent"-->
+<!--    android:orientation="vertical"-->
+<!--    android:padding="16dp">-->
+
+<!--    &lt;!&ndash; Title for the screen &ndash;&gt;-->
+<!--    <TextView-->
+<!--        android:id="@+id/admin_title"-->
+<!--        android:layout_width="wrap_content"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:text="Admin Edit Users"-->
+<!--        android:textSize="20sp"-->
+<!--        android:textStyle="bold"-->
+<!--        android:layout_gravity="center_horizontal"-->
+<!--        android:layout_marginBottom="16dp" />-->
+
+<!--    <SearchView-->
+<!--        android:id="@+id/search_view"-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:iconifiedByDefault="false"-->
+<!--        android:queryHint="Search by username..." />-->
+
+
+<!--    &lt;!&ndash; RecyclerView for displaying all users &ndash;&gt;-->
+<!--    <androidx.recyclerview.widget.RecyclerView-->
+<!--        android:id="@+id/recyclerViewUsers"-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="0dp"-->
+<!--        android:layout_weight="1"-->
+<!--        android:scrollbars="vertical" />-->
+
+<!--    &lt;!&ndash; Optional: Back button to go home &ndash;&gt;-->
+<!--    <Button-->
+<!--        android:id="@+id/back_button_admin"-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:text="Back" />-->
+<!--</LinearLayout>-->

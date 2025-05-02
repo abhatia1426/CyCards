@@ -321,4 +321,3 @@ public class AdminScreen extends AppCompatActivity implements UserAdapter.OnUser
     }
 
 }
-
