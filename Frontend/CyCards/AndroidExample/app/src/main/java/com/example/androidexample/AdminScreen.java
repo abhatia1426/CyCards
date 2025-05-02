@@ -216,8 +216,11 @@ public class AdminScreen extends AppCompatActivity implements UserAdapter.OnUser
         final ImageView pfpPreview = new ImageView(this);
 
         // Setup profile pic options
-        String[] profilePics = {"pfp_cy", "pfp_duck", "pfp_gojo", "pfp_mike", "pfp_mitra", "pfp_walter"};
-        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, profilePics);
+        String[] profilePicValues = {"pfp_cy", "pfp_duck", "pfp_gojo", "pfp_mike", "pfp_mitra", "pfp_walter"};
+        String[] profilePicLabels = {"Cy Cardinal, the OG", "Cutesy lil Duck", "Satoru Gojo in the flesh", "Mike Wazowski: Two eyes edition", "Our Beloved Mitra", "Star Wars Walter Doggo"};
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, profilePicLabels);
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        pfpSpinner.setAdapter(adapter);
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         pfpSpinner.setAdapter(adapter);
 
@@ -234,7 +237,7 @@ public class AdminScreen extends AppCompatActivity implements UserAdapter.OnUser
         pfpSpinner.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(android.widget.AdapterView<?> parent, View view, int position, long id) {
-                String selected = profilePics[position];
+                String selected = profilePicValues[position];
                 int resId = getResources().getIdentifier(selected, "drawable", getPackageName());
                 pfpPreview.setImageResource(resId);
             }
@@ -260,7 +263,7 @@ public class AdminScreen extends AppCompatActivity implements UserAdapter.OnUser
                     String updatedUsername = usernameInput.getText().toString().trim();
                     String updatedEmail = emailInput.getText().toString().trim();
                     String updatedPassword = passwordInput.getText().toString().trim();
-                    String selectedProfileImage = profilePics[pfpSpinner.getSelectedItemPosition()];
+                    String selectedProfileImage = profilePicValues[pfpSpinner.getSelectedItemPosition()];
 
                     if (updatedUsername.isEmpty() || updatedEmail.isEmpty() || updatedPassword.isEmpty()) {
                         Toast.makeText(this, "Fields cannot be empty", Toast.LENGTH_SHORT).show();
