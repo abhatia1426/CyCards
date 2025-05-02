@@ -5,62 +5,77 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:padding="16dp"
-    android:background="@drawable/home">
+    android:background="#0E2F1F">
 
-    <!-- Header with PFP and @username -->
-    <LinearLayout
+    <!-- Top container to position PFP/username left and Cy logo right -->
+
+    <!-- Spacer -->
+    <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="start|center_vertical"
-        android:paddingTop="32dp"
-        android:paddingStart="8dp"
-        android:paddingEnd="8dp"
-        android:layout_marginBottom="24dp">
+        android:layout_marginBottom="24dp"
+        android:paddingTop="32dp">
 
-        <ImageView
-            android:id="@+id/home_profile_pfp"
-            android:layout_width="64dp"
-            android:layout_height="64dp"
-            android:background="@drawable/circle_background"
-            android:scaleType="centerCrop"
-            android:src="@drawable/pfp_cy" />
-
-        <TextView
-            android:id="@+id/home_screen_username"
+        <!-- Left-aligned profile + username -->
+        <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text=""
-            android:textColor="#ffffff"
-            android:textSize="20sp"
-            android:layout_marginStart="12dp"
-            android:layout_gravity="center_vertical"/>
-    </LinearLayout>
+            android:layout_alignParentStart="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
-    <!-- Spacer to push button to center -->
+            <ImageView
+                android:id="@+id/home_profile_pfp"
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:background="@drawable/circle_background"
+                android:scaleType="centerCrop"
+                android:src="@drawable/pfp_cy" />
+
+            <TextView
+                android:id="@+id/home_screen_username"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:text=""
+                android:textColor="#89b3a0"
+                android:textSize="20sp" />
+        </LinearLayout>
+
+        <!-- Right-aligned Cy logo -->
+        <ImageView
+            android:id="@+id/cy_logo_top_right"
+            android:layout_width="100dp"
+            android:layout_height="100dp"
+            android:layout_alignParentEnd="true"
+            android:layout_marginEnd="2dp"
+            android:contentDescription="Cy Logo"
+            android:src="@drawable/cycards_logo" />
+    </RelativeLayout>
+
     <Space
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1" />
 
-    <!-- Join Game Button centered -->
+    <!-- Join Game Button -->
     <Button
         android:id="@+id/home_lobby_btn"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
-        android:backgroundTint="#751515"
+        android:backgroundTint="#89b3a0"
         android:text="Join a Game"
-        android:textColor="#eb8383"
+        android:textColor="#0E2F1F"
         android:textSize="20sp" />
 
-    <!-- Spacer to push bottom buttons down -->
+    <!-- Spacer -->
     <Space
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1" />
 
-    <!-- Bottom Row Buttons -->
+    <!-- Bottom Buttons -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -72,21 +87,20 @@
             android:id="@+id/edit_profile_btn"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:backgroundTint="#0b4d0f"
+            android:backgroundTint="#233d30"
             android:text="Edit Profile"
-            android:textColor="#a8e3ac"
+            android:textColor="#89b3a0"
             android:textSize="16sp" />
 
         <Button
             android:id="@+id/home_settings_btn"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="16dp"
-            android:backgroundTint="#997a28"
+            android:layout_marginStart="12dp"
+            android:backgroundTint="#233d30"
             android:text="Settings"
-            android:textColor="#d6ce76"
+            android:textColor="#89b3a0"
             android:textSize="16sp" />
-
     </LinearLayout>
 
 </LinearLayout>

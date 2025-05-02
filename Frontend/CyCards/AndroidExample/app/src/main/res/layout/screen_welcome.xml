@@ -6,7 +6,7 @@
     android:layout_height="match_parent"
     android:layout_width="match_parent"
     android:orientation="vertical"
-    android:background="@drawable/welcome"
+    android:background="#0E2F1F"
     android:gravity="center_horizontal">
 
     <!-- CyCards Logo -->
@@ -25,7 +25,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="An UNO inspired card game, GO CYCLONES!"
-        android:textColor="#f1be48"
+        android:textColor="#89b3a0"
         android:textSize="16sp"
         android:textStyle="italic"
         android:layout_marginTop="12dp"
@@ -40,8 +40,8 @@
         android:layout_marginBottom="3dp"
         android:text="Login"
         android:textSize="18sp"
-        android:textColor="#89b3a0"
-        android:backgroundTint="#0E2F1F"
+        android:textColor="#0E2F1F"
+        android:backgroundTint="#89b3a0"
         />
 
     <!-- Sign Up -->
