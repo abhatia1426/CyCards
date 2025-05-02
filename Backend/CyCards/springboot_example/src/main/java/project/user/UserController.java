@@ -166,4 +166,19 @@ public class UserController {
         LOGGER.info("User deleted");
         return ResponseEntity.ok(Map.of("message", "success"));
     }
+
+    // GET user by username
+    @GetMapping("/username/{username}")
+    public ResponseEntity<?> getUserByUsername(@PathVariable String username) {
+        LOGGER.info("Fetching user with username: " + username);
+        User user = userRepository.findByUsername(username);
+        if (user == null) {
+            LOGGER.warning("User not found: " + username);
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("error", "User not found"));
+        }
+
+        user.setPassword(null); // Hide password
+        return ResponseEntity.ok(user);
+    }
+
 }

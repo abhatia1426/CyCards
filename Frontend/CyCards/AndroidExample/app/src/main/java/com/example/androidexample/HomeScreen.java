@@ -9,6 +9,10 @@ import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+import com.android.volley.Request;
+import com.android.volley.toolbox.JsonObjectRequest;
+import com.android.volley.toolbox.Volley;
+
 import org.java_websocket.handshake.ServerHandshake;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -123,8 +127,32 @@ public class HomeScreen extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
+
+        // Always update from shared preferences first
         updateProfileUI();
+
+        // Fallback: fetch fresh data from backend
+        String currentUsername = sharedPreferences.getString("USERNAME", "");
+        String url = "http://10.0.2.2:8080/api/users/username/" + currentUsername;
+
+        JsonObjectRequest request = new JsonObjectRequest(Request.Method.GET, url, null,
+                response -> {
+                    try {
+                        String profileImage = response.getString("profileImage");
+                        int resId = getResources().getIdentifier(profileImage, "drawable", getPackageName());
+                        profileImageView.setImageResource(resId);
+
+                        sharedPreferences.edit().putString("PROFILE_IMAGE", profileImage).apply();
+                    } catch (JSONException e) {
+                        Log.e("HomeScreen", "Failed to parse user JSON", e);
+                    }
+                },
+                error -> Log.e("HomeScreen", "Failed to fetch user data", error)
+        );
+
+        Volley.newRequestQueue(this).add(request);
     }
+
 }
 
 
