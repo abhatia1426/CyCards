@@ -31,9 +31,6 @@
             android:name=".EditProfileScreen"
             android:exported="false" />
         <activity
-            android:name=".AdminEditUsersScreen"
-            android:exported="false" />
-        <activity
             android:name=".GameScreen"
             android:exported="false" />
         <activity
