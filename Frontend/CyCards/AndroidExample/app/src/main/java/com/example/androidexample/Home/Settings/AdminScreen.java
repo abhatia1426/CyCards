@@ -34,6 +34,8 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
 
 import android.widget.SearchView;
 
@@ -281,18 +283,19 @@ public class AdminScreen extends AppCompatActivity implements UserAdapter.OnUser
         layout.setOrientation(LinearLayout.VERTICAL);
         layout.setPadding(50, 40, 50, 10);
 
-        layout.addView(new TextView(this) {{ setText("Username"); }});
+        layout.addView(new androidx.appcompat.widget.AppCompatTextView(this) {{ setText("Username"); }});
         layout.addView(usernameInput);
-        layout.addView(new TextView(this) {{ setText("Email"); }});
+        layout.addView(new androidx.appcompat.widget.AppCompatTextView(this) {{ setText("Email"); }});
         layout.addView(emailInput);
-        layout.addView(new TextView(this) {{ setText("New Password"); }});
+        layout.addView(new androidx.appcompat.widget.AppCompatTextView(this) {{ setText("New Password"); }});
         layout.addView(passwordInput);
-        layout.addView(new TextView(this) {{ setText("Games Won"); }});
+        layout.addView(new androidx.appcompat.widget.AppCompatTextView(this) {{ setText("Games Won"); }});
         layout.addView(winsInput);
-        layout.addView(new TextView(this) {{ setText("Status"); }});
+        layout.addView(new androidx.appcompat.widget.AppCompatTextView(this) {{ setText("Status"); }});
         layout.addView(statusSpinner);
-        layout.addView(new TextView(this) {{ setText("Profile Picture"); }});
+        layout.addView(new androidx.appcompat.widget.AppCompatTextView(this) {{ setText("Profile Picture"); }});
         layout.addView(pfpSpinner);
+
         layout.addView(pfpPreview);
 
         AlertDialog dialog = new AlertDialog.Builder(this)
@@ -376,12 +379,23 @@ public class AdminScreen extends AppCompatActivity implements UserAdapter.OnUser
                         user.setGamesWon(updatedWins);
                         userAdapter.notifyDataSetChanged();
                         fetchUsers();
+
+                        Toast.makeText(this, "User updated!", Toast.LENGTH_SHORT).show();
+
                         dialog.dismiss(); // only dismiss after successful update
                     },
                     error -> {
                         Log.e("UPDATE_ERROR", error.toString());
                         emailInput.setError("Update failed. Try again.");
-                    });
+                    }) {
+                @Override
+                public Map<String, String> getHeaders() {
+                    Map<String, String> headers = new HashMap<>();
+                    headers.put("Content-Type", "application/json");
+                    return headers;
+                }
+            };
+
             Volley.newRequestQueue(this).add(request);
         });
     }
