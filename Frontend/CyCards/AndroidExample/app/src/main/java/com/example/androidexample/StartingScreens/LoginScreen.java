@@ -1,4 +1,4 @@
-package com.example.androidexample;
+package com.example.androidexample.StartingScreens;
 
 import androidx.appcompat.app.AppCompatActivity;
 import android.content.Intent;
@@ -17,15 +17,14 @@ import com.android.volley.AuthFailureError;
 import com.android.volley.NetworkResponse;
 import com.android.volley.Request;
 import com.android.volley.Response;
-import com.android.volley.VolleyError;
 import com.android.volley.toolbox.JsonObjectRequest;
+import com.example.androidexample.Home.HomeScreen;
+import com.example.androidexample.R;
+import com.example.androidexample.VolleySingleton;
 
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import java.net.CookieHandler;
-import java.net.CookieManager;
-import java.net.CookiePolicy;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -37,7 +36,7 @@ public class LoginScreen extends AppCompatActivity {
     //---------------------- LINKS  ----------------------//
 
 //     //LINKS TO USE ON MAIN //
-//     private static final String LOGIN_URL = "http://coms-3090-044.class.las.iastate.edu:8080/api/users/login";
+ //    private static final String LOGIN_URL = "http://coms-3090-044.class.las.iastate.edu:8080/api/users/login";
 
     // LINKS FOR TESTING //
     private final String LOGIN_URL = "http://10.0.2.2:8080/api/users/login";

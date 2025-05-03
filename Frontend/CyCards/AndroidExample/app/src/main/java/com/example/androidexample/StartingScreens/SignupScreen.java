@@ -1,4 +1,4 @@
-package com.example.androidexample;
+package com.example.androidexample.StartingScreens;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -15,19 +15,17 @@ import android.widget.EditText;
 import android.widget.Toast;
 
 import com.android.volley.AuthFailureError;
-import com.android.volley.NetworkResponse;
 import com.android.volley.Request;
 import com.android.volley.Response;
 import com.android.volley.VolleyError;
-import com.android.volley.VolleyLog;
-import com.android.volley.toolbox.HttpHeaderParser;
 import com.android.volley.toolbox.JsonObjectRequest;
-import com.android.volley.toolbox.StringRequest;
+import com.example.androidexample.Home.HomeScreen;
+import com.example.androidexample.R;
+import com.example.androidexample.VolleySingleton;
 
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import java.io.UnsupportedEncodingException;
 import java.util.HashMap;
 import java.util.Map;
 

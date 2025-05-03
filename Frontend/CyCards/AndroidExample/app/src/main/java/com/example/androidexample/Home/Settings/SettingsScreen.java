@@ -1,4 +1,4 @@
-package com.example.androidexample;
+package com.example.androidexample.Home.Settings;
 
 import android.app.AlertDialog;
 import android.content.Intent;
@@ -15,6 +15,9 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.android.volley.Request;
 import com.android.volley.toolbox.JsonObjectRequest;
 import com.android.volley.toolbox.Volley;
+import com.example.androidexample.R;
+import com.example.androidexample.Websockets.WebSocketManager_AdminUpdates;
+import com.example.androidexample.StartingScreens.WelcomeScreen;
 
 public class SettingsScreen extends AppCompatActivity {
 

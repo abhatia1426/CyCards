@@ -1,4 +1,4 @@
-package com.example.androidexample;
+package com.example.androidexample.Home.Lobby;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
@@ -8,7 +8,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
-import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -16,6 +15,10 @@ import android.widget.Toast;
 import com.android.volley.Request;
 import com.android.volley.toolbox.JsonObjectRequest;
 import com.android.volley.toolbox.Volley;
+import com.example.androidexample.Home.Game.GameScreen;
+import com.example.androidexample.R;
+import com.example.androidexample.Websockets.WebSocketListener;
+import com.example.androidexample.Websockets.WebSocketManager_LobbyScreen;
 
 import org.java_websocket.handshake.ServerHandshake;
 
@@ -35,11 +38,25 @@ public class LobbyScreen extends AppCompatActivity implements WebSocketListener 
 
 
     private ArrayList<String> playersList;
-    private ArrayAdapter<String> playersAdapter;
 
     private String username;
 
+    //---------------------- LINKS  ----------------------//
+
+
+//     //LINKS TO USE ON MAIN //
+//     private static final String USERS_URL = "http://coms-3090-044.class.las.iastate.edu:8080/api/users/username/";
+//     private static final String WS_URL = "ws://coms-3090-044.class.las.iastate.edu:8080/lobby/";
+//
+
+
+    // LINKS FOR TESTING //
+    private static final String USERS_URL = "http://10.0.2.2:8080/api/users/username/";
+
     private static final String WS_URL = "ws://10.0.2.2:8080/lobby/";
+
+    //---------------------- LINKS  ----------------------//
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -50,7 +67,6 @@ public class LobbyScreen extends AppCompatActivity implements WebSocketListener 
         lobbyStatus = findViewById(R.id.lobby_status);
 
         playersList = new ArrayList<>();
-        playersAdapter = new ArrayAdapter<>(this, R.layout.item_player, R.id.player_name, playersList);
 
         usernameToPfp = new HashMap<>();
         gridAdapter = new PlayerGridAdapter(playersList, usernameToPfp);
@@ -59,6 +75,10 @@ public class LobbyScreen extends AppCompatActivity implements WebSocketListener 
         playersGrid = findViewById(R.id.players_grid);
         playersGrid.setLayoutManager(new GridLayoutManager(this, 2));
         playersGrid.setAdapter(gridAdapter);
+
+        int spacingInPixels = getResources().getDimensionPixelSize(R.dimen.grid_spacing);
+        playersGrid.addItemDecoration(new GridSpacingItemDecoration(spacingInPixels));
+
 
         startGameButton.setEnabled(false);
 
@@ -89,7 +109,7 @@ public class LobbyScreen extends AppCompatActivity implements WebSocketListener 
     }
 
     private void fetchProfileImageForUser(String username) {
-        String url = "http://10.0.2.2:8080/api/users/username/" + username;
+        String url = USERS_URL + username;
 
         Volley.newRequestQueue(this).add(new JsonObjectRequest(
                 Request.Method.GET, url, null,

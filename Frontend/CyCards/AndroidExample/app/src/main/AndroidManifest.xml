@@ -16,43 +16,46 @@
         android:theme="@style/Theme.AndroidExample"
         tools:targetApi="31">
         <activity
-            android:name=".HomeScreen"
+            android:name=".Home.HomeScreen"
             android:exported="false" />
         <activity
-            android:name=".SignupScreen"
+            android:name=".StartingScreens.SignupScreen"
             android:exported="false" />
         <activity
-            android:name=".LoginScreen"
+            android:name=".StartingScreens.LoginScreen"
             android:exported="false" />
         <activity
-            android:name=".AdminScreen"
+            android:name=".Home.Settings.AdminScreen"
             android:exported="false" />
         <activity
-            android:name=".EditProfileScreen"
+            android:name=".Home.Users.EditProfileScreen"
             android:exported="false" />
         <activity
-            android:name=".GameScreen"
+            android:name=".Home.Game.GameScreen"
             android:exported="false" />
         <activity
-            android:name=".SettingsScreen"
+            android:name=".Home.Settings.SettingsScreen"
             android:exported="false" />
         <activity
-            android:name=".ViewUsersScreen"
+            android:name=".Home.Leaderboard.LeaderboardScreen"
             android:exported="false" />
         <activity
-            android:name=".LobbyScreen"
+            android:name=".Home.Users.ViewUsersScreen"
             android:exported="false" />
         <activity
-            android:name=".Player1Screen"
+            android:name=".Home.Lobby.LobbyScreen"
             android:exported="false" />
         <activity
-            android:name=".ChatScreen1"
+            android:name=".Home.Game.Player1Screen"
             android:exported="false" />
         <activity
-            android:name=".AddCardActivity"
+            android:name=".Home.Game.ChatScreen1"
             android:exported="false" />
         <activity
-            android:name=".WelcomeScreen"
+            android:name=".Home.Game.AddCardActivity"
+            android:exported="false" />
+        <activity
+            android:name=".StartingScreens.WelcomeScreen"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

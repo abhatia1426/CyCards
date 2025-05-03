@@ -1,4 +1,4 @@
-package com.example.androidexample;
+package com.example.androidexample.Home;
 
 import androidx.appcompat.app.AppCompatActivity;
 import android.content.Intent;
@@ -14,18 +14,23 @@ import android.widget.TextView;
 import com.android.volley.Request;
 import com.android.volley.toolbox.JsonObjectRequest;
 import com.android.volley.toolbox.Volley;
+import com.example.androidexample.Home.Leaderboard.LeaderboardScreen;
+import com.example.androidexample.Home.Lobby.LobbyScreen;
+import com.example.androidexample.Home.Users.EditProfileScreen;
+import com.example.androidexample.Home.Users.ViewUsersScreen;
+import com.example.androidexample.R;
+import com.example.androidexample.Home.Settings.SettingsScreen;
+import com.example.androidexample.Websockets.WebSocketListener;
+import com.example.androidexample.Websockets.WebSocketManager_AdminUpdates;
 
 import org.java_websocket.handshake.ServerHandshake;
 import org.json.JSONException;
 import org.json.JSONObject;
 
 public class HomeScreen extends AppCompatActivity {
-
-  //  private TextView homeText;
-
     private TextView homeUsernameView;
 
-    private Button usersettingsButton, createlobbyButton, editProfileButton, viewUsersButton;
+    private Button usersettingsButton, createlobbyButton, editProfileButton, viewUsersButton, leaderboardButton;
     private ImageView profileImageView;
     private SharedPreferences sharedPreferences;
 
@@ -48,7 +53,6 @@ public class HomeScreen extends AppCompatActivity {
 
         homeUsernameView = findViewById(R.id.home_screen_username);
 
-
         sharedPreferences = getSharedPreferences("UserPrefs", MODE_PRIVATE);
 
         // Get current user
@@ -65,21 +69,25 @@ public class HomeScreen extends AppCompatActivity {
         createlobbyButton = findViewById(R.id.home_lobby_btn);
         editProfileButton = findViewById(R.id.edit_profile_btn);
         viewUsersButton = findViewById(R.id.view_users_btn);
+        leaderboardButton = findViewById(R.id.leaderboard_btn);
+
+
 
         viewUsersButton.setOnClickListener(v -> {
             Intent intent = new Intent(this, ViewUsersScreen.class);
             startActivity(intent);
         });
 
+        leaderboardButton.setOnClickListener(v -> {
+            Intent intent = new Intent(this, LeaderboardScreen.class);
+            startActivity(intent);
+        });
+
         profileImageView.setOnClickListener(v -> showUserInfoDialog());
         homeUsernameView.setOnClickListener(v -> showUserInfoDialog());
 
-
-
         // Initial profile load
         updateProfileUI();
-
-      //  homeText.setText(finalUsername.isEmpty() ? "Welcome!" : "Welcome, " + finalUsername);
 
         // WebSocket setup for shared updates
         WebSocketManager_AdminUpdates.getInstance().setWebSocketListener(new WebSocketListener() {
@@ -102,7 +110,6 @@ public class HomeScreen extends AppCompatActivity {
                     String currentUsername = sharedPreferences.getString("USERNAME", "");
                     if (updatedUsername.equals(currentUsername)) {
                         runOnUiThread(() -> {
-                            // ✅ Move this inside UI thread
                             homeUsernameView.setText("@" + updatedUsername);
 
                             int updatedResId = getResources().getIdentifier(updatedProfileImage, "drawable", getPackageName());
@@ -145,8 +152,6 @@ public class HomeScreen extends AppCompatActivity {
             Intent intent = new Intent(this, SettingsScreen.class);
             startActivity(intent);
         });
-
-
     }
 
     private void updateProfileUI() {
@@ -223,37 +228,4 @@ public class HomeScreen extends AppCompatActivity {
                 .setPositiveButton("Close", null)
                 .show();
     }
-
-
-//    private void showUserInfoDialog() {
-//        String username = sharedPreferences.getString("USERNAME", "");
-//        String profileImage = sharedPreferences.getString("PROFILE_IMAGE", "pfp_cy");
-//
-//        // Profile picture
-//        ImageView profilePic = new ImageView(this);
-//        int resId = getResources().getIdentifier(profileImage, "drawable", getPackageName());
-//        profilePic.setImageResource(resId);
-//        profilePic.setLayoutParams(new LinearLayout.LayoutParams(160, 160));
-//        profilePic.setScaleType(ImageView.ScaleType.CENTER_CROP);
-//
-//        // Username
-//        TextView usernameText = new TextView(this);
-//        usernameText.setText("@" + username);
-//        usernameText.setTextSize(18);
-//        usernameText.setTextColor(getResources().getColor(android.R.color.black));
-//        usernameText.setPadding(16, 0, 0, 0);
-//
-//        // Horizontal row with profile + username
-//        LinearLayout rowLayout = new LinearLayout(this);
-//        rowLayout.setOrientation(LinearLayout.HORIZONTAL);
-//        rowLayout.setPadding(24, 24, 24, 24);
-//        rowLayout.addView(profilePic);
-//        rowLayout.addView(usernameText);
-//
-//        new android.app.AlertDialog.Builder(this)
-//                .setView(rowLayout)
-//                .setPositiveButton("Close", null)
-//                .show();
-//    }
-
 }

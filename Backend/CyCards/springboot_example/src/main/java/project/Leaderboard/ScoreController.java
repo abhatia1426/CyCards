@@ -4,7 +4,11 @@ package project.Leaderboard;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.logging.Logger;
 
 @RestController
@@ -104,4 +108,5 @@ public class ScoreController {
         LOGGER.info("Score with ID " + id + " deleted successfully");
         return ResponseEntity.ok("{\"message\":\"success\"}");
     }
+
 }

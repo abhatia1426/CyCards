@@ -7,7 +7,7 @@
     android:padding="24dp"
     android:gravity="center_horizontal"
     android:background="#0E2F1F"
-    tools:context=".LoginScreen">
+    tools:context=".StartingScreens.LoginScreen">
 
     <!-- CyCards Logo -->
     <ImageView

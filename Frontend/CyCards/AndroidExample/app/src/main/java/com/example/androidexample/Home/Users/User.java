@@ -1,9 +1,12 @@
-package com.example.androidexample;
+package com.example.androidexample.Home.Users;
 
 public class User {
     private int id;
     private String username, email, password, profileImage;
     private boolean active;
+    private Integer gamesWon;
+
+
 
     //private String profileImage = "pfp_cy"; // default
 
@@ -35,6 +38,16 @@ public class User {
     public String getPassword() {
         return password;
     }
+
+
+    public Integer getGamesWon() {
+        return gamesWon;
+    }
+
+    public void setGamesWon(int gamesWon) {
+        this.gamesWon = gamesWon;
+    }
+
 
     public void setUsername(String username) {
         this.username = username;
