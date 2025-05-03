@@ -1,0 +1,62 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:background="#0E2F1F"
+    android:padding="24dp">
+
+    <TextView
+        android:id="@+id/view_users_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Registered Players"
+        android:textColor="#89b3a0"
+        android:textSize="26sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:layout_marginBottom="16dp" />
+
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/search_card"
+        android:layout_width="match_parent"
+        android:layout_height="49dp"
+        android:layout_marginStart="0dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="0dp"
+        app:cardBackgroundColor="#89b3a0"
+        app:cardCornerRadius="12dp"
+        app:cardElevation="4dp">
+        <SearchView
+            android:id="@+id/search_view_users"
+            android:layout_width="match_parent"
+            android:layout_height="49dp"
+            android:layout_marginBottom="16dp"
+            android:backgroundTint="#89b3a0"
+            android:elevation="4dp"
+            android:queryHint="Search players..." />
+
+    </androidx.cardview.widget.CardView>
+
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerViewViewUsers"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="20dp"
+        android:background="#122d1f"
+        android:scrollbars="vertical" />
+
+    <Button
+        android:id="@+id/back_button_view_users"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Back"
+        android:textColor="#233d30"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:backgroundTint="#89b3a0"
+        android:layout_marginTop="12dp" />
+</LinearLayout>
