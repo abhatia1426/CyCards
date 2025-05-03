@@ -5,10 +5,9 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.util.Log;
-import android.view.Gravity;
+import android.view.View;
 import android.widget.Button;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import com.android.volley.Request;
@@ -30,7 +29,7 @@ import org.json.JSONObject;
 public class HomeScreen extends AppCompatActivity {
     private TextView homeUsernameView;
 
-    private Button usersettingsButton, createlobbyButton, editProfileButton, viewUsersButton, leaderboardButton;
+    private Button usersettingsButton, createlobbyButton, viewUsersButton, leaderboardButton;
     private ImageView profileImageView;
     private SharedPreferences sharedPreferences;
 
@@ -67,7 +66,6 @@ public class HomeScreen extends AppCompatActivity {
         profileImageView = findViewById(R.id.home_profile_pfp);
         usersettingsButton = findViewById(R.id.home_settings_btn);
         createlobbyButton = findViewById(R.id.home_lobby_btn);
-        editProfileButton = findViewById(R.id.edit_profile_btn);
         viewUsersButton = findViewById(R.id.view_users_btn);
         leaderboardButton = findViewById(R.id.leaderboard_btn);
 
@@ -83,8 +81,19 @@ public class HomeScreen extends AppCompatActivity {
             startActivity(intent);
         });
 
-        profileImageView.setOnClickListener(v -> showUserInfoDialog());
-        homeUsernameView.setOnClickListener(v -> showUserInfoDialog());
+        View profileClickArea = findViewById(R.id.profile_click_area);
+        TextView editHint = findViewById(R.id.edit_profile_hint);
+
+        View.OnClickListener goToEditProfile = v -> {
+            Intent intent = new Intent(this, EditProfileScreen.class);
+            intent.putExtra("USERNAME", finalUsername);
+            startActivity(intent);
+        };
+
+        profileImageView.setOnClickListener(goToEditProfile);
+        homeUsernameView.setOnClickListener(goToEditProfile);
+        editHint.setOnClickListener(goToEditProfile);
+        profileClickArea.setOnClickListener(goToEditProfile);
 
         // Initial profile load
         updateProfileUI();
@@ -110,7 +119,7 @@ public class HomeScreen extends AppCompatActivity {
                     String currentUsername = sharedPreferences.getString("USERNAME", "");
                     if (updatedUsername.equals(currentUsername)) {
                         runOnUiThread(() -> {
-                            homeUsernameView.setText("@" + updatedUsername);
+                            homeUsernameView.setText("@ " + updatedUsername);
 
                             int updatedResId = getResources().getIdentifier(updatedProfileImage, "drawable", getPackageName());
                             profileImageView.setImageResource(updatedResId);
@@ -136,11 +145,6 @@ public class HomeScreen extends AppCompatActivity {
 
         WebSocketManager_AdminUpdates.getInstance().connectWebSocket(WS_URL);
 
-        editProfileButton.setOnClickListener(v -> {
-            Intent intent = new Intent(this, EditProfileScreen.class);
-            intent.putExtra("USERNAME", finalUsername);
-            startActivity(intent);
-        });
 
         createlobbyButton.setOnClickListener(v -> {
             Intent intent = new Intent(this, LobbyScreen.class);
@@ -193,39 +197,5 @@ public class HomeScreen extends AppCompatActivity {
         );
 
         Volley.newRequestQueue(this).add(request);
-    }
-
-    private void showUserInfoDialog() {
-        String username = sharedPreferences.getString("USERNAME", "");
-        String profileImage = sharedPreferences.getString("PROFILE_IMAGE", "pfp_cy");
-
-        // Create horizontal row for pfp + username
-        LinearLayout row = new LinearLayout(this);
-        row.setOrientation(LinearLayout.HORIZONTAL);
-        row.setPadding(32, 32, 32, 32);
-        row.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
-
-        // Profile Image
-        ImageView profilePic = new ImageView(this);
-        int resId = getResources().getIdentifier(profileImage, "drawable", getPackageName());
-        profilePic.setImageResource(resId);
-        LinearLayout.LayoutParams imageParams = new LinearLayout.LayoutParams(150, 150);
-        imageParams.setMarginEnd(24);
-        profilePic.setLayoutParams(imageParams);
-
-        // Username
-        TextView usernameText = new TextView(this);
-        usernameText.setText("@" + username);
-        usernameText.setTextSize(20);
-        usernameText.setTextColor(getResources().getColor(android.R.color.black));
-
-        // Add views to layout
-        row.addView(profilePic);
-        row.addView(usernameText);
-
-        new android.app.AlertDialog.Builder(this)
-                .setView(row)
-                .setPositiveButton("Close", null)
-                .show();
     }
 }

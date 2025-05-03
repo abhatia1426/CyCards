@@ -18,6 +18,7 @@
 
         <!-- Left-aligned profile + username -->
         <LinearLayout
+            android:id="@+id/profile_click_area"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_alignParentStart="true"
@@ -32,51 +33,83 @@
                 android:scaleType="centerCrop"
                 android:src="@drawable/pfp_cy" />
 
-            <TextView
-                android:id="@+id/home_screen_username"
+            <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="12dp"
-                android:text=""
-                android:textColor="#89b3a0"
-                android:textSize="20sp" />
+                android:orientation="vertical"
+                android:layout_marginStart="12dp">
+
+                <TextView
+                    android:id="@+id/home_screen_username"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="#89b3a0"
+                    android:textSize="20sp"
+                    android:textStyle="bold"/>
+
+                <TextView
+                    android:id="@+id/edit_profile_hint"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Edit Profile"
+                    android:textColor="#89b3a0"
+                    android:textSize="14sp"
+                    android:textStyle="italic" />
+            </LinearLayout>
         </LinearLayout>
+
 
         <!-- Right-aligned Cy logo -->
         <ImageView
             android:id="@+id/cy_logo_top_right"
-            android:layout_width="100dp"
-            android:layout_height="100dp"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
             android:layout_alignParentEnd="true"
-            android:layout_marginEnd="2dp"
             android:contentDescription="Cy Logo"
             android:src="@drawable/cycards_logo" />
     </RelativeLayout>
 
-    <Space
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1" />
+
+
+    <ImageView
+        android:id="@+id/cycard_logo_text"
+        android:layout_width="277dp"
+        android:layout_height="83dp"
+        android:layout_gravity="center"
+        android:contentDescription="Cy Card Logo Text"
+        android:src="@drawable/cycard_logo_text" />
+
+
+    <!-- Cy Home Image Above Join Button -->
+    <ImageView
+        android:id="@+id/cy_home_image"
+        android:layout_width="181dp"
+        android:layout_height="97dp"
+        android:layout_gravity="center"
+        android:layout_marginTop="120dp"
+        android:contentDescription="Home Cy"
+        android:src="@drawable/cy_home" />
+
 
     <!-- Join Game Button -->
     <Button
         android:id="@+id/home_lobby_btn"
-        android:layout_width="wrap_content"
+        android:layout_width="170dp"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
         android:backgroundTint="#89b3a0"
         android:text="Join a Game"
         android:textColor="#0E2F1F"
-        android:textSize="20sp" />
+        android:textSize="16sp" />
 
-    <!-- View All Users Button -->
+    <!-- View Users Button -->
     <Button
         android:id="@+id/view_users_btn"
-        android:layout_width="wrap_content"
+        android:layout_width="170dp"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
         android:backgroundTint="#89b3a0"
-        android:text="View All Users"
+        android:text="View Users"
         android:textColor="#0E2F1F"
         android:textSize="16sp"
         android:layout_marginTop="12dp"
@@ -84,7 +117,7 @@
     <!-- Leaderboard Button -->
     <Button
         android:id="@+id/leaderboard_btn"
-        android:layout_width="wrap_content"
+        android:layout_width="170dp"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
         android:backgroundTint="#89b3a0"
@@ -108,15 +141,6 @@
         android:orientation="horizontal"
         android:gravity="center"
         android:layout_marginTop="16dp">
-
-        <Button
-            android:id="@+id/edit_profile_btn"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:backgroundTint="#233d30"
-            android:text="Edit Profile"
-            android:textColor="#89b3a0"
-            android:textSize="16sp" />
 
         <Button
             android:id="@+id/home_settings_btn"
