@@ -29,7 +29,7 @@ import org.json.JSONObject;
 public class HomeScreen extends AppCompatActivity {
     private TextView homeUsernameView;
 
-    private Button usersettingsButton, createlobbyButton, editProfileButton, viewUsersButton, leaderboardButton;
+    private Button usersettingsButton, createlobbyButton, viewUsersButton, leaderboardButton;
     private ImageView profileImageView;
     private SharedPreferences sharedPreferences;
 
@@ -145,11 +145,6 @@ public class HomeScreen extends AppCompatActivity {
 
         WebSocketManager_AdminUpdates.getInstance().connectWebSocket(WS_URL);
 
-        editProfileButton.setOnClickListener(v -> {
-            Intent intent = new Intent(this, EditProfileScreen.class);
-            intent.putExtra("USERNAME", finalUsername);
-            startActivity(intent);
-        });
 
         createlobbyButton.setOnClickListener(v -> {
             Intent intent = new Intent(this, LobbyScreen.class);
