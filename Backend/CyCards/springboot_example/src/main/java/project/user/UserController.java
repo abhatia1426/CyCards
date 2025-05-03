@@ -161,6 +161,7 @@ public class UserController {
         if (updatedUser.getEmail() != null) user.setEmail(updatedUser.getEmail());
         if (updatedUser.getPassword() != null) user.setPassword(passwordEncoder.encode(updatedUser.getPassword()));
         if (updatedUser.getProfileImage() != null) user.setProfileImage(updatedUser.getProfileImage());  // ✅ ADD THIS LINE
+        if (updatedUser.getGamesWon() != null) user.setGamesWon(updatedUser.getGamesWon());
         user.setActive(updatedUser.isActive());
 
 

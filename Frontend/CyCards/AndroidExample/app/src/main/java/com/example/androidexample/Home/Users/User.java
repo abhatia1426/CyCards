@@ -4,7 +4,7 @@ public class User {
     private int id;
     private String username, email, password, profileImage;
     private boolean active;
-    private int gamesWon;
+    private Integer gamesWon;
 
 
 
@@ -40,7 +40,13 @@ public class User {
     }
 
 
-    public int getGamesWon() { return gamesWon; }
+    public Integer getGamesWon() {
+        return gamesWon;
+    }
+
+    public void setGamesWon(int gamesWon) {
+        this.gamesWon = gamesWon;
+    }
 
 
     public void setUsername(String username) {
