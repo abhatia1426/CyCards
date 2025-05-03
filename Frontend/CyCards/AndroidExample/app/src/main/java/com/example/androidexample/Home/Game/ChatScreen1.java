@@ -1,4 +1,4 @@
-package com.example.androidexample;
+package com.example.androidexample.Home.Game;
 
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -10,6 +10,10 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
+
+import com.example.androidexample.R;
+import com.example.androidexample.Websockets.WebSocketListener;
+import com.example.androidexample.Websockets.WebSocketManagerChat1;
 
 import org.java_websocket.handshake.ServerHandshake;
 

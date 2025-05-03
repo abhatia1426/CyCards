@@ -1,7 +1,6 @@
-package com.example.androidexample;
+package com.example.androidexample.Home.Settings;
 
 import android.app.AlertDialog;
-import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.util.Log;
@@ -25,9 +24,12 @@ import com.android.volley.Request;
 import com.android.volley.toolbox.JsonArrayRequest;
 import com.android.volley.toolbox.JsonObjectRequest;
 import com.android.volley.toolbox.Volley;
+import com.example.androidexample.R;
+import com.example.androidexample.Home.Users.User;
+import com.example.androidexample.Home.Users.UserAdapter;
+import com.example.androidexample.Websockets.WebSocketListener;
+import com.example.androidexample.Websockets.WebSocketManager_AdminUpdates;
 
-import org.java_websocket.WebSocket;
-import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 

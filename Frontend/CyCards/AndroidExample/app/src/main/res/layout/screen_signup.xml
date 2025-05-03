@@ -6,7 +6,7 @@
     android:gravity="center_horizontal"
     android:orientation="vertical"
     android:padding="24dp"
-    tools:context=".SignupScreen">
+    tools:context=".StartingScreens.SignupScreen">
 
     <!-- CyCards Logo -->
     <ImageView

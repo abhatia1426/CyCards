@@ -1,4 +1,4 @@
-package com.example.androidexample;
+package com.example.androidexample.Home.Leaderboard;
 
 public class LeaderboardItem {
     private final String username;

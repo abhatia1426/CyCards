@@ -1,4 +1,4 @@
-package com.example.androidexample;
+package com.example.androidexample.Home.Game;
 
 import android.app.AlertDialog;
 import android.content.Intent;
@@ -20,6 +20,7 @@ import com.android.volley.toolbox.JsonArrayRequest;
 import com.android.volley.toolbox.JsonObjectRequest;
 import com.android.volley.toolbox.StringRequest;
 import com.android.volley.toolbox.Volley;
+import com.example.androidexample.R;
 
 import org.json.JSONArray;
 import org.json.JSONException;

@@ -1,4 +1,4 @@
-package com.example.androidexample;
+package com.example.androidexample.Home.Game;
 
 import android.app.AlertDialog;
 import android.content.Intent;
@@ -7,13 +7,11 @@ import android.text.InputType;
 import android.util.Log;
 import android.widget.Button;
 import android.widget.EditText;
-import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.android.volley.AuthFailureError;
 import com.android.volley.Request;
 import com.android.volley.RequestQueue;
 import com.android.volley.Response;
@@ -22,17 +20,14 @@ import com.android.volley.toolbox.JsonArrayRequest;
 import com.android.volley.toolbox.JsonObjectRequest;
 import com.android.volley.toolbox.StringRequest;
 import com.android.volley.toolbox.Volley;
+import com.example.androidexample.R;
 
 import org.json.JSONArray;
-import org.json.JSONException;
 import org.json.JSONObject;
 
 import android.os.CountDownTimer;
 
 import java.util.Arrays;
-import java.util.HashMap;
-import java.util.Map;
-
 
 
 public class Player1Screen extends AppCompatActivity {

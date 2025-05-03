@@ -1,4 +1,4 @@
-package com.example.androidexample;
+package com.example.androidexample.Home;
 
 import androidx.appcompat.app.AppCompatActivity;
 import android.content.Intent;
@@ -14,6 +14,14 @@ import android.widget.TextView;
 import com.android.volley.Request;
 import com.android.volley.toolbox.JsonObjectRequest;
 import com.android.volley.toolbox.Volley;
+import com.example.androidexample.Home.Leaderboard.Leaderboard;
+import com.example.androidexample.Home.Lobby.LobbyScreen;
+import com.example.androidexample.Home.Users.EditProfileScreen;
+import com.example.androidexample.Home.Users.ViewUsersScreen;
+import com.example.androidexample.R;
+import com.example.androidexample.Home.Settings.SettingsScreen;
+import com.example.androidexample.Websockets.WebSocketListener;
+import com.example.androidexample.Websockets.WebSocketManager_AdminUpdates;
 
 import org.java_websocket.handshake.ServerHandshake;
 import org.json.JSONException;

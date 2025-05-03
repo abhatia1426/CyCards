@@ -1,4 +1,4 @@
-package com.example.androidexample;
+package com.example.androidexample.Websockets;
 
 import org.java_websocket.handshake.ServerHandshake;
 

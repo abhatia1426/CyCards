@@ -1,4 +1,4 @@
-package com.example.androidexample;
+package com.example.androidexample.Websockets;
 import android.util.Log;
 
 import org.java_websocket.client.WebSocketClient;

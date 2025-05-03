@@ -1,4 +1,4 @@
-package com.example.androidexample;
+package com.example.androidexample.Home.Leaderboard;
 
 import android.os.Bundle;
 import android.util.Log;
@@ -10,8 +10,8 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.android.volley.Request;
 import com.android.volley.toolbox.JsonArrayRequest;
 import com.android.volley.toolbox.Volley;
+import com.example.androidexample.R;
 
-import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 

@@ -1,4 +1,4 @@
-package com.example.androidexample;
+package com.example.androidexample.Home.Users;
 
 public class User {
     private int id;
