@@ -221,5 +221,21 @@ public class UserController {
         return ResponseEntity.ok(user);
     }
 
+
+
+    @GetMapping("/leaderboard/top5")
+    public List<Map<String, Object>> getTop5Leaderboard() {
+        List<User> topUsers = userRepository.findTop5ByOrderByGamesWonDesc();
+
+        return topUsers.stream().map(user -> {
+            Map<String, Object> dto = new HashMap<>();
+            dto.put("username", user.getUsername());
+            dto.put("gamesWon", user.getGamesWon());
+            dto.put("profileImage", user.getProfileImage());
+            return dto;
+        }).toList();
+    }
+
+
 }
 

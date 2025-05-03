@@ -4,6 +4,9 @@ public class User {
     private int id;
     private String username, email, password, profileImage;
     private boolean active;
+    private int gamesWon;
+
+
 
     //private String profileImage = "pfp_cy"; // default
 
@@ -35,6 +38,10 @@ public class User {
     public String getPassword() {
         return password;
     }
+
+
+    public int getGamesWon() { return gamesWon; }
+
 
     public void setUsername(String username) {
         this.username = username;

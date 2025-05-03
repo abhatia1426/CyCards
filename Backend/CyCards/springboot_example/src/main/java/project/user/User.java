@@ -11,6 +11,8 @@ public class User {
     @Column(name = "profile_image", nullable = false)
     private String profileImage = "pfp_cy";  // Default image
 
+    @Column(name = "games_won")
+    private Integer gamesWon = 0;  // Changed from int to Integer to allow nulls
 
     public enum Role {
         PLAYER, SPECTATOR, ADMIN
@@ -19,7 +21,6 @@ public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
-
     private String username;
     private String email;
     private String password;
@@ -42,7 +43,14 @@ public class User {
         this.profileImage = "pfp_cy";
     }
 
-    // Getters and Setters
+    public Integer getGamesWon() {
+        return gamesWon;
+    }
+
+    public void setGamesWon(Integer gamesWon) {
+        this.gamesWon = gamesWon;
+    }
+
     public int getId() {
         return id;
     }
@@ -98,5 +106,4 @@ public class User {
     public void setProfileImage(String profileImage) {
         this.profileImage = profileImage;
     }
-
 }
