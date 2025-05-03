@@ -70,20 +70,6 @@ public class LobbyServer {
         }
     }
 
-
-//    @OnMessage
-//    public void onMessage(Session session, String message) throws IOException {
-//        String username = sessionUsernameMap.get(session);
-//        logger.info("[Lobby onMessage] " + username + ": " + message);
-//
-//        if ("START_GAME".equals(message)) {
-//            logger.info("[Lobby] Start game triggered by " + username);
-//            broadcast("START_GAME");
-//        }
-//        // (Optionally: handle other messages here)
-//    }
-
-
     @OnClose
     public void onClose(Session session) throws IOException {
         String username = sessionUsernameMap.get(session);

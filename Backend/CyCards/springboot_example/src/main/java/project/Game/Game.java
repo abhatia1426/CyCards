@@ -13,8 +13,9 @@ package project.Game;
 //@Entity
 //@Table(name = "games")
 public class Game {
-
 }
+//
+//
 //
 //    public enum Status {
 //        WAITING, IN_PROGRESS, COMPLETED

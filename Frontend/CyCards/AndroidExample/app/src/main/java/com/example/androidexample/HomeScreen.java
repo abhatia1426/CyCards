@@ -22,7 +22,7 @@ import org.json.JSONObject;
 public class HomeScreen extends AppCompatActivity {
     private TextView homeUsernameView;
 
-    private Button usersettingsButton, createlobbyButton, editProfileButton, viewUsersButton;
+    private Button usersettingsButton, createlobbyButton, editProfileButton, viewUsersButton, leaderboardButton;
     private ImageView profileImageView;
     private SharedPreferences sharedPreferences;
 
@@ -45,7 +45,6 @@ public class HomeScreen extends AppCompatActivity {
 
         homeUsernameView = findViewById(R.id.home_screen_username);
 
-
         sharedPreferences = getSharedPreferences("UserPrefs", MODE_PRIVATE);
 
         // Get current user
@@ -62,21 +61,25 @@ public class HomeScreen extends AppCompatActivity {
         createlobbyButton = findViewById(R.id.home_lobby_btn);
         editProfileButton = findViewById(R.id.edit_profile_btn);
         viewUsersButton = findViewById(R.id.view_users_btn);
+        leaderboardButton = findViewById(R.id.leaderboard_btn);
+
+
 
         viewUsersButton.setOnClickListener(v -> {
             Intent intent = new Intent(this, ViewUsersScreen.class);
             startActivity(intent);
         });
 
+        leaderboardButton.setOnClickListener(v -> {
+            Intent intent = new Intent(this, Leaderboard.class);
+            startActivity(intent);
+        });
+
         profileImageView.setOnClickListener(v -> showUserInfoDialog());
         homeUsernameView.setOnClickListener(v -> showUserInfoDialog());
 
-
-
         // Initial profile load
         updateProfileUI();
-
-      //  homeText.setText(finalUsername.isEmpty() ? "Welcome!" : "Welcome, " + finalUsername);
 
         // WebSocket setup for shared updates
         WebSocketManager_AdminUpdates.getInstance().setWebSocketListener(new WebSocketListener() {
