@@ -4,8 +4,7 @@ public class LeaderboardItem {
     private final String username;
     private final String profileImage;
     private final int gamesWon;
-    private final int rank;  // new field
-
+    private final int rank;
     public LeaderboardItem(String username, String profileImage, int gamesWon, int rank) {
         this.username = username;
         this.profileImage = profileImage;

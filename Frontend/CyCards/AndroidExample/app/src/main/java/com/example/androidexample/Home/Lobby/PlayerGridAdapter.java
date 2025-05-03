@@ -27,7 +27,7 @@ public class PlayerGridAdapter extends RecyclerView.Adapter<PlayerGridAdapter.Pl
     @NonNull
     @Override
     public PlayerViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_player_grid, parent, false);
+        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_lobby_player_grid, parent, false);
         return new PlayerViewHolder(view);
     }
 

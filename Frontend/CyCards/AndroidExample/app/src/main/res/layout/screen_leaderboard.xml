@@ -33,10 +33,10 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Top five players"
-        android:textColor="#FFFFFF"
+        android:text="Top Five Players"
+        android:textColor="#89b3a0"
         android:textSize="18sp"
-        android:textStyle="bold"
+        android:textStyle="bold|italic"
         android:layout_marginBottom="8dp"
         android:layout_gravity="start" />
 
@@ -54,16 +54,16 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Your Current Rank"
-        android:textColor="#FFFFFF"
+        android:textColor="#89b3a0"
         android:textSize="18sp"
-        android:textStyle="bold"
+        android:textStyle="bold|italic"
         android:layout_marginTop="8dp"
         android:layout_marginBottom="4dp"
         android:layout_gravity="start" />
 
-    <!-- Logged-in player summary -->
+    <!-- Logged-in player rank summary -->
     <LinearLayout
-        android:id="@+id/current_user_section"
+        android:id="@+id/current_rank_container"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
@@ -71,35 +71,46 @@
         android:padding="12dp"
         android:background="#1e4c3c">
 
+        <TextView
+            android:id="@+id/current_rank_number"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="1"
+            android:textStyle="bold"
+            android:textColor="#ffffff"
+            android:textSize="18sp"
+            android:layout_marginEnd="12dp" />
+
         <ImageView
-            android:id="@+id/current_user_pfp"
+            android:id="@+id/current_rank_pfp"
             android:layout_width="60dp"
             android:layout_height="60dp"
             android:src="@drawable/pfp_cy"
             android:background="@drawable/circle_background"
-            android:scaleType="centerCrop" />
+            android:scaleType="centerCrop"
+            android:layout_marginEnd="12dp" />
 
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="12dp"
-            android:orientation="vertical"
-            android:layout_weight="1">
+            android:layout_weight="1"
+            android:orientation="vertical">
 
             <TextView
-                android:id="@+id/current_user_name"
+                android:id="@+id/current_rank_username"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textColor="#ffffff"
                 android:textSize="18sp"
-                android:textStyle="bold"/>
+                android:textStyle="bold" />
 
             <TextView
-                android:id="@+id/current_user_wins"
+                android:id="@+id/current_rank_wins"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:text="Wins: 0"
                 android:textColor="#b2dfdb"
-                android:textSize="14sp"/>
+                android:textSize="14sp" />
         </LinearLayout>
     </LinearLayout>
 

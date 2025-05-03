@@ -36,7 +36,7 @@ public class LoginScreen extends AppCompatActivity {
     //---------------------- LINKS  ----------------------//
 
 //     //LINKS TO USE ON MAIN //
-//     private static final String LOGIN_URL = "http://coms-3090-044.class.las.iastate.edu:8080/api/users/login";
+ //    private static final String LOGIN_URL = "http://coms-3090-044.class.las.iastate.edu:8080/api/users/login";
 
     // LINKS FOR TESTING //
     private final String LOGIN_URL = "http://10.0.2.2:8080/api/users/login";

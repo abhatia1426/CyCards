@@ -39,6 +39,10 @@ public class LeaderboardAdapter extends RecyclerView.Adapter<LeaderboardAdapter.
         holder.usernameText.setText("@" + item.getUsername());
         holder.winsText.setText("Wins: " + item.getGamesWon());
 
+        // Set the correct rank
+        holder.rankTextView.setText(String.valueOf(item.getRank()));
+
+
         int resId = context.getResources().getIdentifier(
                 item.getProfileImage(), "drawable", context.getPackageName()
         );

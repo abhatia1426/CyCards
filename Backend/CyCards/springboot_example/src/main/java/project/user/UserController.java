@@ -9,6 +9,7 @@ import org.springframework.http.HttpStatus;
 import project.websocket.HomeScreenServer;
 import project.websocket.UserUpdateServer;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -160,7 +161,7 @@ public class UserController {
         if (updatedUser.getUsername() != null) user.setUsername(updatedUser.getUsername());
         if (updatedUser.getEmail() != null) user.setEmail(updatedUser.getEmail());
         if (updatedUser.getPassword() != null) user.setPassword(passwordEncoder.encode(updatedUser.getPassword()));
-        if (updatedUser.getProfileImage() != null) user.setProfileImage(updatedUser.getProfileImage());  // ✅ ADD THIS LINE
+        if (updatedUser.getProfileImage() != null) user.setProfileImage(updatedUser.getProfileImage());
         if (updatedUser.getGamesWon() != null) user.setGamesWon(updatedUser.getGamesWon());
         user.setActive(updatedUser.isActive());
 
@@ -228,14 +229,53 @@ public class UserController {
     public List<Map<String, Object>> getTop5Leaderboard() {
         List<User> topUsers = userRepository.findTop5ByOrderByGamesWonDesc();
 
-        return topUsers.stream().map(user -> {
+        List<Map<String, Object>> leaderboard = new ArrayList<>();
+        int lastWins = -1;
+        int rank = 0;
+        int position = 1;
+
+        for (User user : topUsers) {
+            if (user.getGamesWon() != lastWins) {
+                rank = position;
+                lastWins = user.getGamesWon();
+            }
+
             Map<String, Object> dto = new HashMap<>();
             dto.put("username", user.getUsername());
             dto.put("gamesWon", user.getGamesWon());
             dto.put("profileImage", user.getProfileImage());
-            return dto;
-        }).toList();
+            dto.put("rank", rank); 
+
+            leaderboard.add(dto);
+            position++;
+        }
+
+        return leaderboard;
     }
+
+
+    @GetMapping("/leaderboard/rank/{username}")
+    public ResponseEntity<?> getUserRank(@PathVariable String username) {
+        LOGGER.info("Calculating rank for @" + username);
+        User user = userRepository.findByUsername(username);
+
+        if (user == null) {
+            LOGGER.warning("User not found for rank calculation: " + username);
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("error", "User not found"));
+        }
+
+        // Count how many users have more wins
+        int higherRankCount = userRepository.countByGamesWonGreaterThan(user.getGamesWon());
+
+        Map<String, Object> response = new HashMap<>();
+        response.put("rank", higherRankCount + 1); // Rank is 1-indexed
+        response.put("username", user.getUsername());
+        response.put("gamesWon", user.getGamesWon());
+        response.put("profileImage", user.getProfileImage());
+
+        return ResponseEntity.ok(response);
+    }
+
 
 
 }
