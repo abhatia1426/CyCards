@@ -39,7 +39,11 @@ public class UserAdapter extends RecyclerView.Adapter<UserAdapter.UserViewHolder
     public void onBindViewHolder(@NonNull UserViewHolder holder, int position) {
         User user = users.get(position);
         holder.usernameText.setText(user.getUsername());
-        holder.emailText.setText(user.getEmail());
+
+        String status = user.isActive() ? "active" : "offline";
+        holder.emailText.setText(status);
+        holder.emailText.setTypeface(null, android.graphics.Typeface.ITALIC);
+
 
         int resId = holder.itemView.getContext().getResources()
                 .getIdentifier(user.getProfileImage(), "drawable", holder.itemView.getContext().getPackageName());

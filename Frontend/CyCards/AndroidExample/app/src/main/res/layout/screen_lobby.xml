@@ -13,8 +13,8 @@
         android:layout_height="wrap_content"
         android:layout_gravity="center"
         android:layout_marginBottom="16dp"
-        android:background="#0E2F1F"
-        android:elevation="4dp"
+        android:background="@color/start_disabled"
+        android:elevation="10dp"
         android:orientation="vertical"
         android:padding="16dp">
 
@@ -46,12 +46,15 @@
     </LinearLayout>
 
     <!-- Player list -->
-    <ListView
-        android:id="@+id/players_list_view"
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/players_grid"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:dividerHeight="8dp"/>
+        android:padding="12dp"
+        android:clipToPadding="false"
+        android:scrollbars="vertical" />
+
 
     <!-- Start Game Button -->
     <Button

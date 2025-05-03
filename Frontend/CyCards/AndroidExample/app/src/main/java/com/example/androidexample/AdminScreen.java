@@ -12,6 +12,7 @@ import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.Spinner;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.Nullable;
@@ -43,6 +44,10 @@ public class AdminScreen extends AppCompatActivity implements UserAdapter.OnUser
     private SharedPreferences sharedPreferences;
     private SearchView searchView;
     CardView cardView;
+
+    boolean updatedStatus;
+
+    TextView usernameLabel, emailLabel, passwordLabel, statusLabel, pfpLabel;
 
     //---------------------- LINKS  ----------------------//
 
@@ -189,7 +194,8 @@ public class AdminScreen extends AppCompatActivity implements UserAdapter.OnUser
                                     userJson.getString("username"),
                                     userJson.getString("email"),
                                     password,
-                                    profileImage
+                                    profileImage,
+                                    userJson.optBoolean("active", false)
                             );
 
                             userList.add(user);
@@ -224,6 +230,19 @@ public class AdminScreen extends AppCompatActivity implements UserAdapter.OnUser
 
         final Spinner pfpSpinner = new Spinner(this);
         final ImageView pfpPreview = new ImageView(this);
+
+        // Status Spinner
+        final Spinner statusSpinner = new Spinner(this);
+        String[] statusOptions = {"active", "offline"};
+        ArrayAdapter<String> statusAdapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, statusOptions);
+        statusAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        statusSpinner.setAdapter(statusAdapter);
+
+        // Set current user status
+        statusSpinner.setSelection(user.isActive() ? 0 : 1);
+
+
+
 
         // Setup profile pic options
         String[] profilePicValues = {"pfp_cy", "pfp_duck", "pfp_gojo", "pfp_mike", "pfp_mitra", "pfp_walter"};
@@ -260,11 +279,39 @@ public class AdminScreen extends AppCompatActivity implements UserAdapter.OnUser
         LinearLayout layout = new LinearLayout(this);
         layout.setOrientation(LinearLayout.VERTICAL);
         layout.setPadding(50, 40, 50, 10);
+
+        // Username label + input
+        usernameLabel = new TextView(this);
+        usernameLabel.setText("Username");
+        layout.addView(usernameLabel);
         layout.addView(usernameInput);
+
+// Email label + input
+        emailLabel = new TextView(this);
+        emailLabel.setText("Email");
+        layout.addView(emailLabel);
         layout.addView(emailInput);
+
+// Password label + input
+        passwordLabel = new TextView(this);
+        passwordLabel.setText("New Password");
+        layout.addView(passwordLabel);
         layout.addView(passwordInput);
+
+// Status label + spinner
+        statusLabel = new TextView(this);
+        statusLabel.setText("Status");
+        layout.addView(statusLabel);
+        layout.addView(statusSpinner);
+
+// Profile picture label + spinner
+        pfpLabel = new TextView(this);
+        pfpLabel.setText("Profile Picture");
+        layout.addView(pfpLabel);
         layout.addView(pfpSpinner);
         layout.addView(pfpPreview);
+
+
 
         new AlertDialog.Builder(this)
                 .setTitle("Edit User")
@@ -287,6 +334,8 @@ public class AdminScreen extends AppCompatActivity implements UserAdapter.OnUser
                         jsonBody.put("email", updatedEmail);
                         jsonBody.put("password", updatedPassword);
                         jsonBody.put("profileImage", selectedProfileImage);
+                        updatedStatus = statusSpinner.getSelectedItem().toString().equals("active");
+                        jsonBody.put("active", updatedStatus);
                     } catch (JSONException e) {
                         e.printStackTrace();
                         return;
@@ -301,6 +350,7 @@ public class AdminScreen extends AppCompatActivity implements UserAdapter.OnUser
                                 user.setEmail(updatedEmail);
                                 user.setProfileImage(selectedProfileImage);
                                 userAdapter.notifyDataSetChanged();
+                                user.setActive(updatedStatus);  // <-- Add this line
                                 fetchUsers();
 
                             },

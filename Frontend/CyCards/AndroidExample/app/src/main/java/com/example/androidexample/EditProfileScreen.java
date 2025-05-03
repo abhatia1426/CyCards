@@ -9,6 +9,7 @@ import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -26,8 +27,10 @@ public class EditProfileScreen extends AppCompatActivity {
     private int userId;
     private Button saveButton, backButton;
     private SharedPreferences sharedPreferences;
-
     private ImageView pfpPreview;
+    private TextView tapToChangeText;
+
+
     private String selectedPfp = "pfp_cy"; // default
 
         //---------------------- LINKS  ----------------------//
@@ -55,7 +58,7 @@ public class EditProfileScreen extends AppCompatActivity {
         saveButton = findViewById(R.id.edit_profile_save_btn);
         backButton = findViewById(R.id.edit_profile_back_btn);
         pfpPreview = findViewById(R.id.edit_profile_pfp_preview);
-
+        tapToChangeText = findViewById(R.id.pfp_hint_text);
         // Animation: Fade-in for all layout children
         ViewGroup rootLayout = findViewById(android.R.id.content);
         View content = rootLayout.getChildAt(0);
@@ -84,6 +87,23 @@ public class EditProfileScreen extends AppCompatActivity {
 
         // Tap profile pic to choose from dialog
         pfpPreview.setOnClickListener(v -> {
+            new AlertDialog.Builder(EditProfileScreen.this)
+                    .setTitle("Choose Profile Picture")
+                    .setItems(profilePicLabels, (dialog, which) -> {
+                        selectedPfp = profilePicValues[which];
+                        int resId = getResources().getIdentifier(selectedPfp, "drawable", getPackageName());
+                        pfpPreview.setImageResource(resId);
+
+                        // Animate the profile image
+                        pfpPreview.setScaleX(0.9f);
+                        pfpPreview.setScaleY(0.9f);
+                        pfpPreview.animate().scaleX(1f).scaleY(1f).setDuration(300).start();
+                    })
+                    .show();
+        });
+
+        // Tap "Tap to Change" Text to choose from dialog
+        tapToChangeText.setOnClickListener(v -> {
             new AlertDialog.Builder(EditProfileScreen.this)
                     .setTitle("Choose Profile Picture")
                     .setItems(profilePicLabels, (dialog, which) -> {

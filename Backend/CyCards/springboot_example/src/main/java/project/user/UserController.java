@@ -98,6 +98,26 @@ public class UserController {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("message", "failure"));
         }
 
+        // sets user as active
+        user.setActive(true);
+        userRepository.save(user);
+
+        Map<String, Object> updatePayload = new HashMap<>();
+        updatePayload.put("type", "USER_UPDATED");
+        updatePayload.put("userId", user.getId());
+        updatePayload.put("username", user.getUsername());
+        updatePayload.put("email", user.getEmail());
+        updatePayload.put("profileImage", user.getProfileImage());
+        updatePayload.put("active", true);
+
+        try {
+            String json = new ObjectMapper().writeValueAsString(updatePayload);
+            UserUpdateServer.broadcastUpdate(json);
+        } catch (Exception e) {
+            LOGGER.warning("Failed to send login websocket update: " + e.getMessage());
+        }
+
+
         LOGGER.info("Login successful for: " + user.getUsername());
         Map<String, Object> response = new HashMap<>();
         response.put("message", "success");
@@ -109,6 +129,22 @@ public class UserController {
 
         return ResponseEntity.ok(response);
     }
+
+    // logout a user -> used to check the status of a user
+// PUT /logout/{username}
+    @PutMapping("/logout/{username}")
+    public ResponseEntity<?> logoutUser(@PathVariable String username) {
+        LOGGER.info("Logging out user @" + username);
+        User user = userRepository.findByUsername(username);
+        if (user == null) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("error", "User not found"));
+        }
+
+        user.setActive(false);
+        userRepository.save(user);
+        return ResponseEntity.ok(Map.of("message", "logout success"));
+    }
+
 
     // PUT /{id}
     @PutMapping("/{id}")
@@ -125,6 +161,8 @@ public class UserController {
         if (updatedUser.getEmail() != null) user.setEmail(updatedUser.getEmail());
         if (updatedUser.getPassword() != null) user.setPassword(passwordEncoder.encode(updatedUser.getPassword()));
         if (updatedUser.getProfileImage() != null) user.setProfileImage(updatedUser.getProfileImage());  // ✅ ADD THIS LINE
+        user.setActive(updatedUser.isActive());
+
 
         userRepository.save(user);
         LOGGER.info("User updated");
@@ -135,6 +173,8 @@ public class UserController {
         updatePayload.put("username", user.getUsername());
         updatePayload.put("email", user.getEmail());
         updatePayload.put("profileImage", user.getProfileImage());
+        updatePayload.put("active", user.isActive());
+
 
         try {
             String json = new ObjectMapper().writeValueAsString(updatePayload);

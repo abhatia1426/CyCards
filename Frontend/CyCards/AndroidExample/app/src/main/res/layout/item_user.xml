@@ -37,55 +37,9 @@
                     android:id="@+id/text_email"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Email"
+                    android:text="active"
                     android:textSize="14sp"
                     android:textColor="#5d8e77" />
+
         </LinearLayout>
 </LinearLayout>
-
-
-    <!--<LinearLayout-->
-<!--    xmlns:android="http://schemas.android.com/apk/res/android"-->
-<!--    android:orientation="horizontal"-->
-<!--    android:layout_width="match_parent"-->
-<!--    android:layout_height="wrap_content"-->
-<!--    android:padding="12dp"-->
-<!--    android:gravity="center_vertical"-->
-<!--    android:background="?android:attr/selectableItemBackground"-->
-<!--    android:clickable="true"-->
-<!--    android:focusable="true"-->
-<!--    >-->
-
-
-<!--<ImageView-->
-<!--            android:id="@+id/user_pfp"-->
-<!--            android:layout_width="48dp"-->
-<!--            android:layout_height="48dp"-->
-<!--            android:layout_marginEnd="12dp"-->
-<!--            android:scaleType="centerCrop"-->
-<!--            android:src="@drawable/pfp_cy" />-->
-
-<!--        <LinearLayout-->
-<!--            android:layout_width="0dp"-->
-<!--            android:layout_weight="1"-->
-<!--            android:layout_height="wrap_content"-->
-<!--            android:orientation="vertical">-->
-
-<!--                <TextView-->
-<!--                    android:id="@+id/text_username"-->
-<!--                    android:layout_width="wrap_content"-->
-<!--                    android:layout_height="wrap_content"-->
-<!--                    android:text="Username"-->
-<!--                    android:textStyle="bold"-->
-<!--                    android:textSize="16sp" />-->
-
-<!--                <TextView-->
-<!--                    android:id="@+id/text_email"-->
-<!--                    android:layout_width="wrap_content"-->
-<!--                    android:layout_height="wrap_content"-->
-<!--                    android:text="Email"-->
-<!--                    android:textSize="14sp"-->
-<!--                    android:textColor="@android:color/darker_gray" />-->
-<!--        </LinearLayout>-->
-<!--</LinearLayout>-->
-
