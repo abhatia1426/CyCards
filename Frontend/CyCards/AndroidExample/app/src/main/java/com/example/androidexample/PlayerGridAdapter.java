@@ -9,15 +9,17 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
-import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 public class PlayerGridAdapter extends RecyclerView.Adapter<PlayerGridAdapter.PlayerViewHolder> {
 
     private List<String> playerNames;
+    private Map<String, String> usernameToPfp;
 
-    public PlayerGridAdapter(List<String> playerNames) {
-        this.playerNames = (playerNames != null) ? playerNames : new ArrayList<>();
+    public PlayerGridAdapter(List<String> playerNames, Map<String, String> usernameToPfp) {
+        this.playerNames = playerNames;
+        this.usernameToPfp = usernameToPfp;
     }
 
     @NonNull
@@ -31,12 +33,21 @@ public class PlayerGridAdapter extends RecyclerView.Adapter<PlayerGridAdapter.Pl
     public void onBindViewHolder(@NonNull PlayerViewHolder holder, int position) {
         String username = playerNames.get(position);
         holder.playerName.setText("@" + username);
-        holder.playerPfp.setImageResource(R.drawable.pfp_cy);
+
+        String imageName = usernameToPfp.getOrDefault(username, "pfp_cy");
+        int resId = holder.itemView.getContext().getResources()
+                .getIdentifier(imageName, "drawable", holder.itemView.getContext().getPackageName());
+
+        if (resId == 0) {
+            resId = R.drawable.pfp_cy;
+        }
+
+        holder.playerPfp.setImageResource(resId);
     }
 
     @Override
     public int getItemCount() {
-        return playerNames != null ? playerNames.size() : 0;
+        return playerNames.size();
     }
 
     static class PlayerViewHolder extends RecyclerView.ViewHolder {
@@ -52,7 +63,6 @@ public class PlayerGridAdapter extends RecyclerView.Adapter<PlayerGridAdapter.Pl
 }
 
 
-
 //package com.example.androidexample;
 //
 //import android.view.LayoutInflater;
@@ -64,14 +74,18 @@ public class PlayerGridAdapter extends RecyclerView.Adapter<PlayerGridAdapter.Pl
 //import androidx.annotation.NonNull;
 //import androidx.recyclerview.widget.RecyclerView;
 //
+//import java.util.ArrayList;
 //import java.util.List;
+//import java.util.Map;
 //
 //public class PlayerGridAdapter extends RecyclerView.Adapter<PlayerGridAdapter.PlayerViewHolder> {
 //
 //    private List<String> playerNames;
+//    private Map<String, String> usernameToPfp;
 //
-//    public PlayerGridAdapter(List<String> playerNames) {
+//    public PlayerGridAdapter(List<String> playerNames, Map<String, String> usernameToPfp) {
 //        this.playerNames = playerNames;
+//        this.usernameToPfp = usernameToPfp;
 //    }
 //
 //    @NonNull
@@ -85,7 +99,16 @@ public class PlayerGridAdapter extends RecyclerView.Adapter<PlayerGridAdapter.Pl
 //    public void onBindViewHolder(@NonNull PlayerViewHolder holder, int position) {
 //        String username = playerNames.get(position);
 //        holder.playerName.setText("@" + username);
-//        holder.playerPfp.setImageResource(R.drawable.pfp_cy); // or set different pfp logic if needed
+//
+//        String imageName = usernameToPfp.getOrDefault(username, "pfp_cy");
+//        int resId = holder.itemView.getContext().getResources()
+//                .getIdentifier(imageName, "drawable", holder.itemView.getContext().getPackageName());
+//
+//        if (resId == 0) {
+//            resId = R.drawable.pfp_cy;
+//        }
+//
+//        holder.playerPfp.setImageResource(resId);
 //    }
 //
 //    @Override

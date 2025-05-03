@@ -13,8 +13,8 @@
         android:layout_height="wrap_content"
         android:layout_gravity="center"
         android:layout_marginBottom="16dp"
-        android:background="#0E2F1F"
-        android:elevation="4dp"
+        android:background="@color/start_disabled"
+        android:elevation="10dp"
         android:orientation="vertical"
         android:padding="16dp">
 
