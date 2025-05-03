@@ -14,7 +14,7 @@ import android.widget.TextView;
 import com.android.volley.Request;
 import com.android.volley.toolbox.JsonObjectRequest;
 import com.android.volley.toolbox.Volley;
-import com.example.androidexample.Home.Leaderboard.Leaderboard;
+import com.example.androidexample.Home.Leaderboard.LeaderboardScreen;
 import com.example.androidexample.Home.Lobby.LobbyScreen;
 import com.example.androidexample.Home.Users.EditProfileScreen;
 import com.example.androidexample.Home.Users.ViewUsersScreen;
@@ -79,7 +79,7 @@ public class HomeScreen extends AppCompatActivity {
         });
 
         leaderboardButton.setOnClickListener(v -> {
-            Intent intent = new Intent(this, Leaderboard.class);
+            Intent intent = new Intent(this, LeaderboardScreen.class);
             startActivity(intent);
         });
 

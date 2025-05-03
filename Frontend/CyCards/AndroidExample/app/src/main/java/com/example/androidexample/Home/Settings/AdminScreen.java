@@ -288,25 +288,25 @@ public class AdminScreen extends AppCompatActivity implements UserAdapter.OnUser
         layout.addView(usernameLabel);
         layout.addView(usernameInput);
 
-// Email label + input
+        // Email label + input
         emailLabel = new TextView(this);
         emailLabel.setText("Email");
         layout.addView(emailLabel);
         layout.addView(emailInput);
 
-// Password label + input
+        // Password label + input
         passwordLabel = new TextView(this);
         passwordLabel.setText("New Password");
         layout.addView(passwordLabel);
         layout.addView(passwordInput);
 
-// Status label + spinner
+        // Status label + spinner
         statusLabel = new TextView(this);
         statusLabel.setText("Status");
         layout.addView(statusLabel);
         layout.addView(statusSpinner);
 
-// Profile picture label + spinner
+        // Profile picture label + spinner
         pfpLabel = new TextView(this);
         pfpLabel.setText("Profile Picture");
         layout.addView(pfpLabel);

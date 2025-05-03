@@ -19,6 +19,7 @@ public class LeaderboardAdapter extends RecyclerView.Adapter<LeaderboardAdapter.
     private List<LeaderboardItem> leaderboardItems;
     private Context context;
 
+
     public LeaderboardAdapter(List<LeaderboardItem> leaderboardItems, Context context) {
         this.leaderboardItems = leaderboardItems;
         this.context = context;
@@ -53,12 +54,14 @@ public class LeaderboardAdapter extends RecyclerView.Adapter<LeaderboardAdapter.
         ImageView profileImage;
         TextView usernameText;
         TextView winsText;
+        TextView rankTextView;
 
         public ViewHolder(@NonNull View itemView) {
             super(itemView);
             profileImage = itemView.findViewById(R.id.leaderboard_pfp);
             usernameText = itemView.findViewById(R.id.leaderboard_username);
             winsText = itemView.findViewById(R.id.leaderboard_wins);
+            rankTextView = itemView.findViewById(R.id.leaderboard_rank);
         }
     }
 }

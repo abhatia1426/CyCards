@@ -37,7 +37,7 @@
             android:name=".Home.Settings.SettingsScreen"
             android:exported="false" />
         <activity
-            android:name=".Home.Leaderboard.Leaderboard"
+            android:name=".Home.Leaderboard.LeaderboardScreen"
             android:exported="false" />
         <activity
             android:name=".Home.Users.ViewUsersScreen"

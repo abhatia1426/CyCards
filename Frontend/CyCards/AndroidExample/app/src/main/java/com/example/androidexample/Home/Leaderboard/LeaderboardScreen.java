@@ -2,6 +2,7 @@ package com.example.androidexample.Home.Leaderboard;
 
 import android.os.Bundle;
 import android.util.Log;
+import android.widget.Button;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -18,11 +19,12 @@ import org.json.JSONObject;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Leaderboard extends AppCompatActivity {
+public class LeaderboardScreen extends AppCompatActivity {
 
     private RecyclerView recyclerView;
     private LeaderboardAdapter adapter;
     private List<LeaderboardItem> topPlayers;
+    private Button backButton;
 
     private static final String URL = "http://10.0.2.2:8080/api/users/leaderboard/top5";
 
@@ -30,6 +32,9 @@ public class Leaderboard extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.screen_leaderboard);
+
+        backButton = findViewById(R.id.back_button);
+        backButton.setOnClickListener(v -> finish());
 
         recyclerView = findViewById(R.id.leaderboardRecycler);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
@@ -52,7 +57,8 @@ public class Leaderboard extends AppCompatActivity {
                             int gamesWon = obj.getInt("gamesWon");
                             String profileImage = obj.optString("profileImage", "pfp_cy");
 
-                            topPlayers.add(new LeaderboardItem(username, profileImage, gamesWon));
+                            // Pass rank as i + 1
+                            topPlayers.add(new LeaderboardItem(username, profileImage, gamesWon, i + 1));
                         } catch (JSONException e) {
                             Log.e("Leaderboard", "JSON Parse Error", e);
                         }
