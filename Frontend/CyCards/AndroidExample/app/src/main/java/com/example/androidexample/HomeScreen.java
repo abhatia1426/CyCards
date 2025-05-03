@@ -20,9 +20,6 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 public class HomeScreen extends AppCompatActivity {
-
-  //  private TextView homeText;
-
     private TextView homeUsernameView;
 
     private Button usersettingsButton, createlobbyButton, editProfileButton, viewUsersButton;
@@ -102,7 +99,6 @@ public class HomeScreen extends AppCompatActivity {
                     String currentUsername = sharedPreferences.getString("USERNAME", "");
                     if (updatedUsername.equals(currentUsername)) {
                         runOnUiThread(() -> {
-                            // ✅ Move this inside UI thread
                             homeUsernameView.setText("@" + updatedUsername);
 
                             int updatedResId = getResources().getIdentifier(updatedProfileImage, "drawable", getPackageName());
@@ -145,8 +141,6 @@ public class HomeScreen extends AppCompatActivity {
             Intent intent = new Intent(this, SettingsScreen.class);
             startActivity(intent);
         });
-
-
     }
 
     private void updateProfileUI() {
@@ -223,37 +217,4 @@ public class HomeScreen extends AppCompatActivity {
                 .setPositiveButton("Close", null)
                 .show();
     }
-
-
-//    private void showUserInfoDialog() {
-//        String username = sharedPreferences.getString("USERNAME", "");
-//        String profileImage = sharedPreferences.getString("PROFILE_IMAGE", "pfp_cy");
-//
-//        // Profile picture
-//        ImageView profilePic = new ImageView(this);
-//        int resId = getResources().getIdentifier(profileImage, "drawable", getPackageName());
-//        profilePic.setImageResource(resId);
-//        profilePic.setLayoutParams(new LinearLayout.LayoutParams(160, 160));
-//        profilePic.setScaleType(ImageView.ScaleType.CENTER_CROP);
-//
-//        // Username
-//        TextView usernameText = new TextView(this);
-//        usernameText.setText("@" + username);
-//        usernameText.setTextSize(18);
-//        usernameText.setTextColor(getResources().getColor(android.R.color.black));
-//        usernameText.setPadding(16, 0, 0, 0);
-//
-//        // Horizontal row with profile + username
-//        LinearLayout rowLayout = new LinearLayout(this);
-//        rowLayout.setOrientation(LinearLayout.HORIZONTAL);
-//        rowLayout.setPadding(24, 24, 24, 24);
-//        rowLayout.addView(profilePic);
-//        rowLayout.addView(usernameText);
-//
-//        new android.app.AlertDialog.Builder(this)
-//                .setView(rowLayout)
-//                .setPositiveButton("Close", null)
-//                .show();
-//    }
-
 }

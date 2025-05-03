@@ -35,11 +35,25 @@ public class LobbyScreen extends AppCompatActivity implements WebSocketListener 
 
 
     private ArrayList<String> playersList;
-    private ArrayAdapter<String> playersAdapter;
 
     private String username;
 
+    //---------------------- LINKS  ----------------------//
+
+
+//     //LINKS TO USE ON MAIN //
+//     private static final String USERS_URL = "http://coms-3090-044.class.las.iastate.edu:8080/api/users/username/";
+//     private static final String WS_URL = "ws://coms-3090-044.class.las.iastate.edu:8080/lobby/";
+//
+
+
+    // LINKS FOR TESTING //
+    private static final String USERS_URL = "http://10.0.2.2:8080/api/users/username/";
+
     private static final String WS_URL = "ws://10.0.2.2:8080/lobby/";
+
+    //---------------------- LINKS  ----------------------//
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -50,7 +64,6 @@ public class LobbyScreen extends AppCompatActivity implements WebSocketListener 
         lobbyStatus = findViewById(R.id.lobby_status);
 
         playersList = new ArrayList<>();
-        playersAdapter = new ArrayAdapter<>(this, R.layout.item_player, R.id.player_name, playersList);
 
         usernameToPfp = new HashMap<>();
         gridAdapter = new PlayerGridAdapter(playersList, usernameToPfp);
@@ -89,7 +102,7 @@ public class LobbyScreen extends AppCompatActivity implements WebSocketListener 
     }
 
     private void fetchProfileImageForUser(String username) {
-        String url = "http://10.0.2.2:8080/api/users/username/" + username;
+        String url = USERS_URL + username;
 
         Volley.newRequestQueue(this).add(new JsonObjectRequest(
                 Request.Method.GET, url, null,

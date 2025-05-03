@@ -69,6 +69,7 @@
         android:textColor="#0E2F1F"
         android:textSize="20sp" />
 
+    <!-- View All Users Button -->
     <Button
         android:id="@+id/view_users_btn"
         android:layout_width="wrap_content"
@@ -76,6 +77,18 @@
         android:layout_gravity="center"
         android:backgroundTint="#89b3a0"
         android:text="View All Users"
+        android:textColor="#0E2F1F"
+        android:textSize="16sp"
+        android:layout_marginTop="12dp"
+        />
+    <!-- Leaderboard Button -->
+    <Button
+        android:id="@+id/leaderboard_btn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:backgroundTint="#89b3a0"
+        android:text="Leaderboard"
         android:textColor="#0E2F1F"
         android:textSize="16sp"
         android:layout_marginTop="12dp"
