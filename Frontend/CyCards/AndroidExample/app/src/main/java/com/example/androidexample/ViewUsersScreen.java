@@ -1,10 +1,7 @@
 package com.example.androidexample;
 
-
 import android.app.AlertDialog;
-import android.graphics.Color;
 import android.os.Bundle;
-import android.view.Gravity;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.SearchView;
@@ -22,6 +19,7 @@ import com.android.volley.toolbox.Volley;
 
 import org.json.JSONException;
 import org.json.JSONObject;
+import org.java_websocket.handshake.ServerHandshake;
 
 import java.util.ArrayList;
 
@@ -32,11 +30,10 @@ public class ViewUsersScreen extends AppCompatActivity {
     private ArrayList<User> userList = new ArrayList<>();
     private ArrayList<User> fullUserList = new ArrayList<>();
     private SearchView searchView;
-
-    CardView cardView;
-
+    private CardView cardView;
 
     private static final String USERS_URL = "http://10.0.2.2:8080/api/users";
+    private static final String WS_URL = "ws://10.0.2.2:8080/user-updates";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -45,18 +42,17 @@ public class ViewUsersScreen extends AppCompatActivity {
 
         recyclerView = findViewById(R.id.recyclerViewViewUsers);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
-        userAdapter = new UserAdapter(userList, user -> showUserProfile(user));  // Click handler
+        userAdapter = new UserAdapter(userList, this::showUserProfile);
         recyclerView.setAdapter(userAdapter);
 
+        WebSocketManager_ViewUsers.getInstance().connectWebSocket(WS_URL);
+        setupWebSocket();
 
-
-        cardView = findViewById(R.id.search_card); // Add an ID to your CardView in XML
-
+        cardView = findViewById(R.id.search_card);
         cardView.setOnClickListener(v -> {
             searchView.requestFocus();
-            searchView.setIconified(false); // Expand the search view
+            searchView.setIconified(false);
         });
-
 
         searchView = findViewById(R.id.search_view_users);
         searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
@@ -72,6 +68,56 @@ public class ViewUsersScreen extends AppCompatActivity {
         fetchUsers();
     }
 
+    private void setupWebSocket() {
+        WebSocketManager_ViewUsers.getInstance().setWebSocketListener(new WebSocketListener() {
+            @Override
+            public void onWebSocketOpen(ServerHandshake handshake) {
+                // Optional logging or UI update
+            }
+
+            @Override
+            public void onWebSocketMessage(String message) {
+                runOnUiThread(() -> {
+                    try {
+                        JSONObject json = new JSONObject(message);
+                        if (json.getString("type").equals("USER_UPDATED")) {
+                            int userId = json.getInt("userId");
+                            String username = json.getString("username");
+                            String email = json.getString("email");
+                            String profileImage = json.optString("profileImage", "pfp_cy");
+                            boolean active = json.optBoolean("active", false);
+
+                            for (User user : fullUserList) {
+                                if (user.getId() == userId) {
+                                    user.setUsername(username);
+                                    user.setEmail(email);
+                                    user.setProfileImage(profileImage);
+                                    user.setActive(active);
+                                    break;
+                                }
+                            }
+                            filterUsers(searchView.getQuery().toString());
+                            userAdapter.notifyDataSetChanged();
+
+                        }
+                    } catch (JSONException e) {
+                        e.printStackTrace();
+                    }
+                });
+            }
+
+            @Override
+            public void onWebSocketClose(int code, String reason, boolean remote) {
+                // Optional logging
+            }
+
+            @Override
+            public void onWebSocketError(Exception ex) {
+                ex.printStackTrace();
+            }
+        });
+    }
+
     private void fetchUsers() {
         JsonArrayRequest request = new JsonArrayRequest(Request.Method.GET, USERS_URL, null,
                 response -> {
@@ -85,8 +131,9 @@ public class ViewUsersScreen extends AppCompatActivity {
                                     userJson.getInt("id"),
                                     userJson.getString("username"),
                                     userJson.getString("email"),
-                                    "",  // No password needed
-                                    profileImage
+                                    "",  // No password
+                                    profileImage,
+                                    userJson.optBoolean("active", false)
                             );
                             userList.add(user);
                             fullUserList.add(user);
@@ -114,13 +161,13 @@ public class ViewUsersScreen extends AppCompatActivity {
     }
 
     private void showUserProfile(User user) {
-        // Create a horizontal container for pfp + username
+        LinearLayout column = new LinearLayout(this);
+        column.setOrientation(LinearLayout.VERTICAL);
+        column.setPadding(32, 32, 32, 32);
+
         LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.HORIZONTAL);
-        row.setPadding(32, 32, 32, 32);
-        row.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
 
-        // Profile Image
         ImageView profilePic = new ImageView(this);
         int resId = getResources().getIdentifier(user.getProfileImage(), "drawable", getPackageName());
         profilePic.setImageResource(resId);
@@ -128,18 +175,30 @@ public class ViewUsersScreen extends AppCompatActivity {
         imageParams.setMarginEnd(24);
         profilePic.setLayoutParams(imageParams);
 
-        // Username
         TextView usernameText = new TextView(this);
         usernameText.setText("@" + user.getUsername());
         usernameText.setTextSize(20);
-        usernameText.setTextColor(Color.parseColor("#0E2F1F"));
+        usernameText.setPadding(0, 40, 0, 0);
 
-        // Add views to layout
         row.addView(profilePic);
         row.addView(usernameText);
 
+        TextView emailText = new TextView(this);
+        emailText.setText("Email: " + user.getEmail());
+        emailText.setTextSize(16);
+        emailText.setPadding(0, 16, 0, 0);
+
+        TextView statusText = new TextView(this);
+        statusText.setText("Status: " + (user.isActive() ? "Active" : "Offline"));
+        statusText.setTextSize(16);
+        statusText.setPadding(0, 8, 0, 0);
+
+        column.addView(row);
+        column.addView(emailText);
+        column.addView(statusText);
+
         new AlertDialog.Builder(this)
-                .setView(row)
+                .setView(column)
                 .setPositiveButton("Close", null)
                 .show();
     }

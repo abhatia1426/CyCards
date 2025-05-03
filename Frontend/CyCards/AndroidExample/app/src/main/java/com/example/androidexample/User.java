@@ -9,14 +9,15 @@ public class User {
 
 
     // Constructor
-    public User(int id, String username, String email, String password, String profileImage) {
+    public User(int id, String username, String email, String password, String profileImage, boolean active) {
         this.id = id;
         this.username = username;
         this.email = email;
         this.password = password;
         this.profileImage = profileImage;
-
+        this.active = active;
     }
+
 
     // Getters
     public int getId() {
@@ -35,7 +36,6 @@ public class User {
         return password;
     }
 
-    // ✅ Add these setters
     public void setUsername(String username) {
         this.username = username;
     }

@@ -40,14 +40,14 @@
     </androidx.cardview.widget.CardView>
 
 
-
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerViewViewUsers"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:scrollbars="vertical"
-        android:background="#122d1f" />
+        android:layout_marginTop="20dp"
+        android:background="#122d1f"
+        android:scrollbars="vertical" />
 
     <Button
         android:id="@+id/back_button_view_users"
