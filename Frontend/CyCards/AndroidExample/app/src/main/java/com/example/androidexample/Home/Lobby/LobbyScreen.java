@@ -76,6 +76,10 @@ public class LobbyScreen extends AppCompatActivity implements WebSocketListener 
         playersGrid.setLayoutManager(new GridLayoutManager(this, 2));
         playersGrid.setAdapter(gridAdapter);
 
+        int spacingInPixels = getResources().getDimensionPixelSize(R.dimen.grid_spacing);
+        playersGrid.addItemDecoration(new GridSpacingItemDecoration(spacingInPixels));
+
+
         startGameButton.setEnabled(false);
 
         WebSocketManager_LobbyScreen.getInstance().setWebSocketListener(this);
