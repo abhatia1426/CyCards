@@ -28,7 +28,6 @@ import org.json.JSONObject;
 
 public class HomeScreen extends AppCompatActivity {
     private TextView homeUsernameView;
-
     private Button usersettingsButton, createlobbyButton, viewUsersButton, leaderboardButton;
     private ImageView profileImageView;
     private SharedPreferences sharedPreferences;
