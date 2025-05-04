@@ -31,6 +31,9 @@
             android:name=".Home.Users.EditProfileScreen"
             android:exported="false" />
         <activity
+            android:name=".Home.Badges.BadgesScreen"
+            android:exported="false" />
+        <activity
             android:name=".Home.Game.GameScreen"
             android:exported="false" />
         <activity

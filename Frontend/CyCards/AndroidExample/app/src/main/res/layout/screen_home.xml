@@ -9,7 +9,6 @@
 
     <!-- Top container to position PFP/username left and Cy logo right -->
 
-
     <ImageView
         android:id="@+id/cycard_logo_text"
         android:layout_width="277dp"
@@ -77,28 +76,10 @@
             android:src="@drawable/cycards_logo" />
     </RelativeLayout>
 
-
-    <!--    &lt;!&ndash; Cy Home Image Above Join Button &ndash;&gt;-->
-<!--    <ImageView-->
-<!--        android:id="@+id/cy_home_image"-->
-<!--        android:layout_width="181dp"-->
-<!--        android:layout_height="97dp"-->
-<!--        android:layout_gravity="center"-->
-<!--        android:layout_marginTop="120dp"-->
-<!--        android:contentDescription="Home Cy"-->
-<!--        android:src="@drawable/cy_home" />-->
-
-
-
-
     <Space
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1" />
-
-
-
-
 
     <!-- Background Badge -->
     <androidx.cardview.widget.CardView

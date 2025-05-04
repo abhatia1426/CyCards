@@ -13,6 +13,7 @@ import android.widget.TextView;
 import com.android.volley.Request;
 import com.android.volley.toolbox.JsonObjectRequest;
 import com.android.volley.toolbox.Volley;
+import com.example.androidexample.Home.Badges.BadgesScreen;
 import com.example.androidexample.Home.Leaderboard.LeaderboardScreen;
 import com.example.androidexample.Home.Lobby.LobbyScreen;
 import com.example.androidexample.Home.Users.EditProfileScreen;
@@ -29,7 +30,7 @@ import org.json.JSONObject;
 public class HomeScreen extends AppCompatActivity {
     private TextView homeUsernameView;
     private Button usersettingsButton, createlobbyButton, viewUsersButton, leaderboardButton;
-    private ImageView profileImageView;
+    private ImageView profileImageView, cyLogo;
     private SharedPreferences sharedPreferences;
 
     //---------------------- LINKS  ----------------------//
@@ -63,11 +64,17 @@ public class HomeScreen extends AppCompatActivity {
         final String finalUsername = username;
 
         profileImageView = findViewById(R.id.home_profile_pfp);
+        cyLogo = findViewById(R.id.cy_logo_top_right);
         usersettingsButton = findViewById(R.id.home_settings_btn);
         createlobbyButton = findViewById(R.id.home_lobby_btn);
         viewUsersButton = findViewById(R.id.view_users_btn);
         leaderboardButton = findViewById(R.id.leaderboard_btn);
 
+
+        cyLogo.setOnClickListener(v -> {
+            Intent intent = new Intent(this, BadgesScreen.class);
+            startActivity(intent);
+        });
 
 
         viewUsersButton.setOnClickListener(v -> {
