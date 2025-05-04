@@ -68,6 +68,33 @@ public class EditProfileScreen extends AppCompatActivity {
         pfpPreview = findViewById(R.id.edit_profile_pfp_preview);
         tapToChangeText = findViewById(R.id.pfp_hint_text);
 
+
+        String[] badgeImageNames = {
+                "badge_1", "badge_2", "badge_3", "badge_4", "badge_5",
+                "badge_6", "badge_7", "badge_8", "badge_9", "badge_10"
+        };
+
+        String[] badgeLabels = {
+                "Custom", "Cy", "Plant", "Fish", "Bunny",
+                "Dog", "Cat", "Gojo", "Roblox", "Golden Cy"
+        };
+
+        View badgeSelect = findViewById(R.id.select_badge_area);
+        badgeSelect.setOnClickListener(v -> {
+            new AlertDialog.Builder(EditProfileScreen.this)
+                    .setTitle("Choose Badge to Display")
+                    .setItems(badgeLabels, (dialog, which) -> {
+                        String selectedBadge = badgeImageNames[which];
+                        sharedPreferences.edit().putString("CURRENT_BADGE_IMAGE", selectedBadge)
+                                .putString("CURRENT_BADGE_NAME", badgeLabels[which])
+                                .apply();
+                        Toast.makeText(this, "Selected: " + badgeLabels[which], Toast.LENGTH_SHORT).show();
+                    })
+                    .show();
+        });
+
+
+
         // Initially disable the Save button and style it like the login screen
         saveButton.setEnabled(false);
         saveButton.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor("#233d30"))); // dark green
@@ -181,12 +208,25 @@ public class EditProfileScreen extends AppCompatActivity {
         String updatedEmail = emailEdit.getText().toString();
         String updatedPassword = passwordEdit.getText().toString();
 
+        // 🔥 These were missing before:
+        String badgeDrawable = sharedPreferences.getString("CURRENT_BADGE_IMAGE", "badge_1");
+        String badgeName = sharedPreferences.getString("CURRENT_BADGE_NAME", "Custom");
+
+        int badgeNumber = 1;
+        if (badgeDrawable.startsWith("badge_")) {
+            try {
+                badgeNumber = Integer.parseInt(badgeDrawable.substring(6));
+            } catch (NumberFormatException ignored) {}
+        }
+
         JSONObject jsonBody = new JSONObject();
         try {
             jsonBody.put("username", updatedUsername);
             jsonBody.put("email", updatedEmail);
             jsonBody.put("password", updatedPassword);
             jsonBody.put("profileImage", selectedPfp);
+            jsonBody.put("badgeName", badgeName);
+            jsonBody.put("badgeNumber", badgeNumber);  // ✅ now included
         } catch (JSONException e) {
             e.printStackTrace();
         }
@@ -212,5 +252,6 @@ public class EditProfileScreen extends AppCompatActivity {
         RequestQueue queue = Volley.newRequestQueue(this);
         queue.add(request);
     }
+
 }
 

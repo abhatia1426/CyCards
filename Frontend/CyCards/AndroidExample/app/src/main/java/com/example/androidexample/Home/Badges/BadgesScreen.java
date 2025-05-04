@@ -4,8 +4,10 @@ import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.os.Bundle;
+import android.text.InputFilter;
 import android.util.Log;
 import android.view.Gravity;
+import android.widget.EditText;
 import android.widget.GridLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -16,8 +18,17 @@ import com.android.volley.toolbox.JsonObjectRequest;
 import com.android.volley.toolbox.Volley;
 import com.example.androidexample.R;
 
+import android.content.Intent;
+import android.widget.Button;
+import android.widget.Toast;
+
+import com.example.androidexample.Home.HomeScreen;
+
+
 import org.json.JSONException;
 import org.json.JSONObject;
+
+import java.util.Locale;
 
 public class BadgesScreen extends AppCompatActivity {
 
@@ -36,6 +47,7 @@ public class BadgesScreen extends AppCompatActivity {
 
     private GridLayout badgeGrid;
     private TextView winCountView;
+    private Button backBtn;
 
     private static final String RANK_URL_BASE = "http://10.0.2.2:8080/api/users/leaderboard/rank/";
 
@@ -46,6 +58,12 @@ public class BadgesScreen extends AppCompatActivity {
 
         badgeGrid = findViewById(R.id.badge_grid);
         winCountView = findViewById(R.id.badge_win_count);
+
+        backBtn = findViewById(R.id.badge_back_btn);
+        backBtn.setOnClickListener(v -> {
+            finish();
+        });
+
 
         SharedPreferences prefs = getSharedPreferences("UserPrefs", MODE_PRIVATE);
         String username = prefs.getString("USERNAME", "");
@@ -64,7 +82,7 @@ public class BadgesScreen extends AppCompatActivity {
                 response -> {
                     try {
                         int wins = response.getInt("gamesWon");
-                        winCountView.setText("You have " + wins + " wins");
+                        winCountView.setText("You currently have " + wins + " wins!");
                         renderBadges(wins);
                     } catch (JSONException e) {
                         Log.e("BadgesScreen", "JSON Parse Error", e);
@@ -91,7 +109,49 @@ public class BadgesScreen extends AppCompatActivity {
             LinearLayout badgeContainer = new LinearLayout(this);
             badgeContainer.setOrientation(LinearLayout.VERTICAL);
             badgeContainer.setPadding(20, 20, 20, 20);
-            badgeContainer.setLayoutParams(new GridLayout.LayoutParams());
+
+
+            if (index == 0 && wins >= requiredWins[0]) {  // Custom badge logic
+                badgeContainer.setOnClickListener(v -> {
+                    // Prompt user to name the badge
+                    android.app.AlertDialog.Builder inputDialog = new android.app.AlertDialog.Builder(BadgesScreen.this);
+                    inputDialog.setTitle("Name Your Custom Badge");
+
+                    final EditText input = new EditText(BadgesScreen.this);
+                    input.setHint("Enter 3 letters");
+                    input.setFilters(new InputFilter[]{new InputFilter.LengthFilter(3)});
+                    input.setGravity(Gravity.CENTER);
+
+                    inputDialog.setView(input);
+
+                    inputDialog.setPositiveButton("OK", (dialog, which) -> {
+                        String inputText = input.getText().toString().toUpperCase(Locale.ROOT).trim();
+
+                        if (inputText.length() == 3) {
+                            SharedPreferences.Editor editor = getSharedPreferences("UserPrefs", MODE_PRIVATE).edit();
+                            editor.putString("CUSTOM_BADGE_NAME", inputText);
+                            editor.apply();
+
+                            Toast.makeText(BadgesScreen.this, "Badge named: " + inputText, Toast.LENGTH_SHORT).show();
+                            renderBadges(wins); // refresh to show updated name
+                        } else {
+                            Toast.makeText(BadgesScreen.this, "Badge name must be 3 letters", Toast.LENGTH_SHORT).show();
+                        }
+                    });
+
+                    inputDialog.setNegativeButton("Cancel", null);
+                    inputDialog.show();
+                });
+            }
+
+
+
+            // Center "Golden Cy" (index 9) in column 1 of the 3-column layout
+            GridLayout.LayoutParams gridParams = new GridLayout.LayoutParams();
+            if (i == 9) {
+                gridParams.columnSpec = GridLayout.spec(1); // center column in 0,1,2
+            }
+            badgeContainer.setLayoutParams(gridParams);
 
             // Badge image
             ImageView badge = new ImageView(this);
@@ -109,38 +169,76 @@ public class BadgesScreen extends AppCompatActivity {
 
             // Badge name
             TextView name = new TextView(this);
+
+            if (i == 0) {
+                SharedPreferences prefs = getSharedPreferences("UserPrefs", MODE_PRIVATE);
+                String customName = prefs.getString("CUSTOM_BADGE_NAME", "ISU");
+                name.setText(customName);
+            } else {
+                name.setText(badgeNames[i]);
+            }
+
             name.setText(badgeNames[i]);
             name.setTextColor(getResources().getColor(android.R.color.darker_gray));
             name.setTextAlignment(TextView.TEXT_ALIGNMENT_CENTER);
             badgeContainer.addView(name);
 
             // Show alert when badge is tapped
-                badgeContainer.setOnClickListener(v -> {
+            badgeContainer.setOnClickListener(v -> {
+                if (index == 0 && wins >= requiredWins[0]) {
+                    // Prompt user to name the badge
+                    android.app.AlertDialog.Builder inputDialog = new android.app.AlertDialog.Builder(BadgesScreen.this);
+                    inputDialog.setTitle("Name Your Custom Badge");
+
+                    final EditText input = new EditText(BadgesScreen.this);
+                    input.setHint("Enter 3 letters");
+                    input.setFilters(new InputFilter[]{new InputFilter.LengthFilter(3)});
+                    input.setGravity(Gravity.CENTER);
+
+                    inputDialog.setView(input);
+
+                    inputDialog.setPositiveButton("OK", (dialog, which) -> {
+                        String inputText = input.getText().toString().toUpperCase(Locale.ROOT).trim();
+
+                        if (inputText.length() == 3) {
+                            SharedPreferences.Editor editor = getSharedPreferences("UserPrefs", MODE_PRIVATE).edit();
+                            editor.putString("CUSTOM_BADGE_NAME", inputText);
+                            editor.apply();
+
+                            Toast.makeText(BadgesScreen.this, "Badge named: " + inputText, Toast.LENGTH_SHORT).show();
+                            renderBadges(wins); // refresh to show updated name
+                        } else {
+                            Toast.makeText(BadgesScreen.this, "Badge name must be 3 letters", Toast.LENGTH_SHORT).show();
+                        }
+                    });
+
+                    inputDialog.setNegativeButton("Cancel", null);
+                    inputDialog.show();
+                    return;
+                }
+
+                // Generic badge info popup (for all badges)
                 android.app.AlertDialog.Builder builder = new android.app.AlertDialog.Builder(BadgesScreen.this);
 
-                // Custom layout with image and text, all centered
                 LinearLayout layout = new LinearLayout(BadgesScreen.this);
                 layout.setOrientation(LinearLayout.VERTICAL);
                 layout.setPadding(32, 32, 32, 32);
-                layout.setGravity(Gravity.CENTER_HORIZONTAL); // <-- Center horizontally
+                layout.setGravity(Gravity.CENTER_HORIZONTAL);
 
-                // Badge title
                 TextView title = new TextView(BadgesScreen.this);
                 title.setText(badgeNames[index]);
-                title.setTextSize(20);
+                title.setTextSize(25);
                 title.setTypeface(null, Typeface.BOLD);
                 title.setTextColor(Color.BLACK);
-                title.setGravity(Gravity.CENTER); // <-- Center title
+                title.setGravity(Gravity.CENTER);
                 layout.addView(title);
 
-                // Badge image
                 ImageView bigBadge = new ImageView(BadgesScreen.this);
                 bigBadge.setImageResource(badgeImages[index]);
-                bigBadge.setLayoutParams(new LinearLayout.LayoutParams(300, 300));
+                bigBadge.setLayoutParams(new LinearLayout.LayoutParams(600, 600));
                 bigBadge.setAlpha(isUnlocked ? 1.0f : 0.3f);
                 layout.addView(bigBadge);
 
-                // Unlock message
                 TextView message = new TextView(BadgesScreen.this);
                 message.setText("Requires " + requiredWins[index] + " wins to unlock.");
                 message.setPadding(0, 24, 0, 0);
@@ -152,7 +250,6 @@ public class BadgesScreen extends AppCompatActivity {
                 builder.setPositiveButton("OK", null);
                 builder.show();
             });
-
 
             badgeGrid.addView(badgeContainer);
         }

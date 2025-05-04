@@ -71,6 +71,18 @@ public class HomeScreen extends AppCompatActivity {
         leaderboardButton = findViewById(R.id.leaderboard_btn);
 
 
+        ImageView badgeImage = findViewById(R.id.background_badges);
+        TextView badgeName = findViewById(R.id.current_badge_name);
+
+        String badgeDrawable = sharedPreferences.getString("CURRENT_BADGE_IMAGE", "background_badges");
+        String badgeTitle = sharedPreferences.getString("CURRENT_BADGE_NAME", "Win to Earn Badges!");
+
+        int badgeResId = getResources().getIdentifier(badgeDrawable, "drawable", getPackageName());
+        badgeImage.setImageResource(badgeResId);
+        badgeName.setText(badgeTitle);
+
+
+
         cyLogo.setOnClickListener(v -> {
             Intent intent = new Intent(this, BadgesScreen.class);
             startActivity(intent);
@@ -113,33 +125,58 @@ public class HomeScreen extends AppCompatActivity {
 
             @Override
             public void onWebSocketMessage(String message) {
+                Log.d("UserUpdatesWS", "Received message: " + message);
+
                 try {
                     JSONObject json = new JSONObject(message);
-                    if (!"USER_UPDATED".equals(json.optString("type"))) return;
 
-                    String updatedUsername = json.getString("username");
-                    String updatedEmail = json.optString("email", "");
-                    String updatedPassword = json.optString("password", "");
-                    String updatedProfileImage = json.getString("profileImage");
-
-                    String currentUsername = sharedPreferences.getString("USERNAME", "");
-                    if (updatedUsername.equals(currentUsername)) {
-                        runOnUiThread(() -> {
-                            homeUsernameView.setText("@ " + updatedUsername);
-
-                            int updatedResId = getResources().getIdentifier(updatedProfileImage, "drawable", getPackageName());
-                            profileImageView.setImageResource(updatedResId);
-
-                            SharedPreferences.Editor editor = sharedPreferences.edit();
-                            editor.putString("USERNAME", updatedUsername);
-                            editor.putString("EMAIL", updatedEmail);
-                            editor.putString("PASSWORD", updatedPassword);
-                            editor.putString("PROFILE_IMAGE", updatedProfileImage);
-                            editor.apply();
-                        });
+                    if (!"USER_UPDATED".equals(json.optString("type"))) {
+                        Log.d("UserUpdatesWS", "Ignored non-user update message.");
+                        return;
                     }
+
+                    String updatedUsername = json.optString("username", "");
+                    String currentUsername = sharedPreferences.getString("USERNAME", "");
+
+                    if (!updatedUsername.equals(currentUsername)) {
+                        Log.d("UserUpdatesWS", "Update is not for current user: " + currentUsername);
+                        return;
+                    }
+
+                    Log.d("UserUpdatesWS", "Applying updates to: " + currentUsername);
+
+                    String updatedEmail = json.optString("email", "");
+                    String updatedProfileImage = json.optString("profileImage", "pfp_cy");
+                    String badgeNameWS = json.optString("badgeName", "Win to Earn Badges!");
+                    int badgeNumberWS = json.optInt("badgeNumber", 1);
+                    String badgeDrawableWS = "badge_" + badgeNumberWS;
+
+                    runOnUiThread(() -> {
+                        homeUsernameView.setText("@" + updatedUsername);
+
+                        int updatedResId = getResources().getIdentifier(updatedProfileImage, "drawable", getPackageName());
+                        profileImageView.setImageResource(updatedResId);
+
+                        int badgeResId = getResources().getIdentifier(badgeDrawableWS, "drawable", getPackageName());
+                        ImageView badgeImage = findViewById(R.id.background_badges);
+                        TextView badgeName = findViewById(R.id.current_badge_name);
+                        badgeImage.setImageResource(badgeResId);
+                        badgeName.setText(badgeNameWS);
+
+                        SharedPreferences.Editor editor = sharedPreferences.edit();
+                        editor.putString("USERNAME", updatedUsername);
+                        editor.putString("EMAIL", updatedEmail);
+                        editor.putString("PROFILE_IMAGE", updatedProfileImage);
+                        editor.putString("CURRENT_BADGE_IMAGE", badgeDrawableWS);
+                        editor.putString("CURRENT_BADGE_NAME", badgeNameWS);
+                        editor.putBoolean("NEEDS_REFRESH", true); // optional
+                        editor.apply();
+
+                        Log.d("UserUpdatesWS", "SharedPreferences updated.");
+                    });
+
                 } catch (JSONException e) {
-                    Log.e("UserUpdatesWS", "Invalid JSON", e);
+                    Log.e("UserUpdatesWS", "Invalid JSON received", e);
                 }
             }
 
@@ -147,6 +184,8 @@ public class HomeScreen extends AppCompatActivity {
             @Override public void onWebSocketError(Exception ex) {
                 Log.e("UserUpdatesWS", "WebSocket error", ex);
             }
+
+
         });
 
         WebSocketManager_AdminUpdates.getInstance().connectWebSocket(WS_URL);
@@ -173,6 +212,11 @@ public class HomeScreen extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
+
+        if (sharedPreferences.getBoolean("NEEDS_REFRESH", false)) {
+            sharedPreferences.edit().putBoolean("NEEDS_REFRESH", false).apply();
+            recreate(); // Full refresh of UI
+        }
 
         // Load current username (in case it was changed)
         String currentUsername = sharedPreferences.getString("USERNAME", "");

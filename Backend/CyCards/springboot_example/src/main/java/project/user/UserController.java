@@ -163,6 +163,8 @@ public class UserController {
         if (updatedUser.getPassword() != null) user.setPassword(passwordEncoder.encode(updatedUser.getPassword()));
         if (updatedUser.getProfileImage() != null) user.setProfileImage(updatedUser.getProfileImage());
         if (updatedUser.getGamesWon() != null) user.setGamesWon(updatedUser.getGamesWon());
+
+        LOGGER.info("Incoming badge name: " + updatedUser.getBadgeName());
         if (updatedUser.getBadgeNumber() != null) user.setBadgeNumber(updatedUser.getBadgeNumber());
         if (updatedUser.getBadgeName() != null) user.setBadgeName(updatedUser.getBadgeName());
         user.setActive(updatedUser.isActive());

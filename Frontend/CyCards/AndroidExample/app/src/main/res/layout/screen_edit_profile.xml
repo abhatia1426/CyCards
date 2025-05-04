@@ -77,6 +77,16 @@
         android:paddingHorizontal="16dp"
         android:layout_marginBottom="32dp" />
 
+    <TextView
+        android:id="@+id/select_badge_area"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Tap to select badge"
+        android:textColor="#89b3a0"
+        android:textStyle="italic"
+        android:layout_marginBottom="24dp" />
+
+
     <!-- Save Button -->
     <Button
         android:id="@+id/edit_profile_save_btn"

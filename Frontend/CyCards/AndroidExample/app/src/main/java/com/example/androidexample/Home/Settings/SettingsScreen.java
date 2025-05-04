@@ -57,7 +57,7 @@ public class SettingsScreen extends AppCompatActivity {
                     .setTitle("Admin Access")
                     .setMessage("Please enter the admin password.")
                     .setView(input)
-                    .setPositiveButton("Submit", (dialog, which) -> {
+                    .setPositiveButton("ENTER", (dialog, which) -> {
                         String enteredPassword = input.getText().toString().trim();
                         if (enteredPassword.equals(storedPassword)) {
                             startActivity(new Intent(this, AdminScreen.class));
@@ -65,7 +65,7 @@ public class SettingsScreen extends AppCompatActivity {
                             Toast.makeText(this, "Incorrect password", Toast.LENGTH_SHORT).show();
                         }
                     })
-                    .setNegativeButton("Cancel", null)
+                    .setNegativeButton("CANCEL", null)
                     .show();
         });
 
