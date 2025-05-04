@@ -24,6 +24,12 @@ import com.example.androidexample.R;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import android.content.res.ColorStateList;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.graphics.Color;
+
+
 public class EditProfileScreen extends AppCompatActivity {
     private EditText usernameEdit, emailEdit, passwordEdit;
     private int userId;
@@ -61,6 +67,46 @@ public class EditProfileScreen extends AppCompatActivity {
         backButton = findViewById(R.id.edit_profile_back_btn);
         pfpPreview = findViewById(R.id.edit_profile_pfp_preview);
         tapToChangeText = findViewById(R.id.pfp_hint_text);
+
+        // Initially disable the Save button and style it like the login screen
+        saveButton.setEnabled(false);
+        saveButton.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor("#233d30"))); // dark green
+        saveButton.setTextColor(Color.parseColor("#89b3a0")); // muted text color
+
+        TextWatcher fieldWatcher = new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {}
+
+            @Override
+            public void afterTextChanged(Editable s) {
+                String username = usernameEdit.getText().toString().trim();
+                String email = emailEdit.getText().toString().trim();
+                String password = passwordEdit.getText().toString().trim();
+
+                boolean enable = !username.isEmpty() && !email.isEmpty() && !password.isEmpty();
+
+                if (enable && !saveButton.isEnabled()) {
+                    saveButton.setEnabled(true);
+                    saveButton.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor("#89b3a0"))); // active green
+                    saveButton.setTextColor(Color.parseColor("#233d30")); // dark text
+                } else if (!enable && saveButton.isEnabled()) {
+                    saveButton.setEnabled(false);
+                    saveButton.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor("#233d30"))); // dark green
+                    saveButton.setTextColor(Color.parseColor("#89b3a0")); // muted
+                }
+            }
+        };
+
+// Attach the watcher
+        usernameEdit.addTextChangedListener(fieldWatcher);
+        emailEdit.addTextChangedListener(fieldWatcher);
+        passwordEdit.addTextChangedListener(fieldWatcher);
+
+
+
         // Animation: Fade-in for all layout children
         ViewGroup rootLayout = findViewById(android.R.id.content);
         View content = rootLayout.getChildAt(0);
