@@ -311,9 +311,9 @@ public class AdminScreen extends AppCompatActivity implements UserAdapter.OnUser
         };
 
         String[] badgeLabels = {
-                "Win CyCards to collect Badges!",      // user wants no badge
+                "No Badge",      // user wants no badge
                 "Custom", "Cy", "Plant", "Fish", "Bunny",
-                "Dog", "Cat", "Gojo", "Jerry", "Golden Cy"
+                "Dog", "Cat", "Gojo", "Roblox", "Golden Cy"
         };
 
 
