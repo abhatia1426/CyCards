@@ -51,7 +51,6 @@ public class HomeScreen extends AppCompatActivity {
         setContentView(R.layout.screen_home);
 
         homeUsernameView = findViewById(R.id.home_screen_username);
-
         sharedPreferences = getSharedPreferences("UserPrefs", MODE_PRIVATE);
 
         // Get current user
@@ -70,33 +69,41 @@ public class HomeScreen extends AppCompatActivity {
         viewUsersButton = findViewById(R.id.view_users_btn);
         leaderboardButton = findViewById(R.id.leaderboard_btn);
 
-
-        ImageView badgeImage = findViewById(R.id.background_badges);
+        // Badge UI elements
+        ImageView badgeImage = findViewById(R.id.background_badges); // background circle
+        ImageView badgeOverlay = findViewById(R.id.current_badge_icon); // overlayed badge
         TextView badgeName = findViewById(R.id.current_badge_name);
 
+        // Load badge from preferences
         String badgeDrawable = sharedPreferences.getString("CURRENT_BADGE_IMAGE", "background_badges");
-        String badgeTitle = sharedPreferences.getString("CURRENT_BADGE_NAME", "Win to Earn Badges!");
+        String badgeTitle = sharedPreferences.getString("CURRENT_BADGE_NAME", null);
 
-        int badgeResId = getResources().getIdentifier(badgeDrawable, "drawable", getPackageName());
-        badgeImage.setImageResource(badgeResId);
+        if (badgeTitle == null || badgeTitle.equalsIgnoreCase("null")) {
+            badgeTitle = "Win CyCards to collect Badges!";
+        }
+
         badgeName.setText(badgeTitle);
 
+        // Show or hide overlay depending on badge
+        if (badgeDrawable == null || badgeDrawable.equals("background_badges") || badgeDrawable.equalsIgnoreCase("null")) {
+            badgeOverlay.setVisibility(View.GONE); // only background visible
+        } else {
+            int badgeResId = getResources().getIdentifier(badgeDrawable, "drawable", getPackageName());
+            badgeOverlay.setVisibility(View.VISIBLE);
+            badgeOverlay.setImageResource(badgeResId);
+        }
 
-
+        // Button logic
         cyLogo.setOnClickListener(v -> {
-            Intent intent = new Intent(this, BadgesScreen.class);
-            startActivity(intent);
+            startActivity(new Intent(this, BadgesScreen.class));
         });
 
-
         viewUsersButton.setOnClickListener(v -> {
-            Intent intent = new Intent(this, ViewUsersScreen.class);
-            startActivity(intent);
+            startActivity(new Intent(this, ViewUsersScreen.class));
         });
 
         leaderboardButton.setOnClickListener(v -> {
-            Intent intent = new Intent(this, LeaderboardScreen.class);
-            startActivity(intent);
+            startActivity(new Intent(this, LeaderboardScreen.class));
         });
 
         View profileClickArea = findViewById(R.id.profile_click_area);
@@ -113,10 +120,9 @@ public class HomeScreen extends AppCompatActivity {
         editHint.setOnClickListener(goToEditProfile);
         profileClickArea.setOnClickListener(goToEditProfile);
 
-        // Initial profile load
         updateProfileUI();
 
-        // WebSocket setup for shared updates
+        // WebSocket updates
         WebSocketManager_AdminUpdates.getInstance().setWebSocketListener(new WebSocketListener() {
             @Override
             public void onWebSocketOpen(ServerHandshake handshake) {
@@ -130,20 +136,11 @@ public class HomeScreen extends AppCompatActivity {
                 try {
                     JSONObject json = new JSONObject(message);
 
-                    if (!"USER_UPDATED".equals(json.optString("type"))) {
-                        Log.d("UserUpdatesWS", "Ignored non-user update message.");
-                        return;
-                    }
+                    if (!"USER_UPDATED".equals(json.optString("type"))) return;
 
                     String updatedUsername = json.optString("username", "");
                     String currentUsername = sharedPreferences.getString("USERNAME", "");
-
-                    if (!updatedUsername.equals(currentUsername)) {
-                        Log.d("UserUpdatesWS", "Update is not for current user: " + currentUsername);
-                        return;
-                    }
-
-                    Log.d("UserUpdatesWS", "Applying updates to: " + currentUsername);
+                    if (!updatedUsername.equals(currentUsername)) return;
 
                     String updatedEmail = json.optString("email", "");
                     String updatedProfileImage = json.optString("profileImage", "pfp_cy");
@@ -153,15 +150,21 @@ public class HomeScreen extends AppCompatActivity {
 
                     runOnUiThread(() -> {
                         homeUsernameView.setText("@" + updatedUsername);
-
                         int updatedResId = getResources().getIdentifier(updatedProfileImage, "drawable", getPackageName());
                         profileImageView.setImageResource(updatedResId);
 
-                        int badgeResId = getResources().getIdentifier(badgeDrawableWS, "drawable", getPackageName());
-                        ImageView badgeImage = findViewById(R.id.background_badges);
+                        ImageView badgeOverlay = findViewById(R.id.current_badge_icon);
                         TextView badgeName = findViewById(R.id.current_badge_name);
-                        badgeImage.setImageResource(badgeResId);
-                        badgeName.setText(badgeNameWS);
+
+                        if (badgeDrawableWS.equals("background_badges") || badgeDrawableWS.equalsIgnoreCase("null")) {
+                            badgeOverlay.setVisibility(View.GONE);
+                            badgeName.setText("Win CyCards to Collect Badges!");
+                        } else {
+                            int badgeResId = getResources().getIdentifier(badgeDrawableWS, "drawable", getPackageName());
+                            badgeOverlay.setVisibility(View.VISIBLE);
+                            badgeOverlay.setImageResource(badgeResId);
+                            badgeName.setText(badgeNameWS);
+                        }
 
                         SharedPreferences.Editor editor = sharedPreferences.edit();
                         editor.putString("USERNAME", updatedUsername);
@@ -169,10 +172,8 @@ public class HomeScreen extends AppCompatActivity {
                         editor.putString("PROFILE_IMAGE", updatedProfileImage);
                         editor.putString("CURRENT_BADGE_IMAGE", badgeDrawableWS);
                         editor.putString("CURRENT_BADGE_NAME", badgeNameWS);
-                        editor.putBoolean("NEEDS_REFRESH", true); // optional
+                        editor.putBoolean("NEEDS_REFRESH", true);
                         editor.apply();
-
-                        Log.d("UserUpdatesWS", "SharedPreferences updated.");
                     });
 
                 } catch (JSONException e) {
@@ -184,12 +185,9 @@ public class HomeScreen extends AppCompatActivity {
             @Override public void onWebSocketError(Exception ex) {
                 Log.e("UserUpdatesWS", "WebSocket error", ex);
             }
-
-
         });
 
         WebSocketManager_AdminUpdates.getInstance().connectWebSocket(WS_URL);
-
 
         createlobbyButton.setOnClickListener(v -> {
             Intent intent = new Intent(this, LobbyScreen.class);
@@ -198,8 +196,7 @@ public class HomeScreen extends AppCompatActivity {
         });
 
         usersettingsButton.setOnClickListener(v -> {
-            Intent intent = new Intent(this, SettingsScreen.class);
-            startActivity(intent);
+            startActivity(new Intent(this, SettingsScreen.class));
         });
     }
 
