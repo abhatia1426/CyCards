@@ -38,6 +38,8 @@ public class EditProfileScreen extends AppCompatActivity {
     private ImageView pfpPreview;
     private TextView tapToChangeText;
 
+    private String[] badgeImageNames, badgeLabels;
+
 
     private String selectedPfp = "pfp_cy"; // default
 
@@ -69,29 +71,62 @@ public class EditProfileScreen extends AppCompatActivity {
         tapToChangeText = findViewById(R.id.pfp_hint_text);
 
 
-        String[] badgeImageNames = {
+        badgeImageNames = new String[] {
                 "badge_1", "badge_2", "badge_3", "badge_4", "badge_5",
                 "badge_6", "badge_7", "badge_8", "badge_9", "badge_10"
         };
 
-        String[] badgeLabels = {
+        badgeLabels = new String[] {
                 "Custom", "Cy", "Plant", "Fish", "Bunny",
-                "Dog", "Cat", "Gojo", "Roblox", "Golden Cy"
+                "Dog", "Cat", "Gojo", "Jerry", "Golden Cy"
         };
 
         View badgeSelect = findViewById(R.id.select_badge_area);
         badgeSelect.setOnClickListener(v -> {
+            int wins = sharedPreferences.getInt("gamesWon", 0);
+
+            int[] requiredWins = {1, 3, 5, 10, 15, 20, 25, 30, 40, 50};
+
+            // Count how many badges are unlocked
+            int unlockedCount = 0;
+            for (int i = 0; i < requiredWins.length; i++) {
+                if (wins >= requiredWins[i]) unlockedCount++;
+            }
+
+            if (unlockedCount == 0) {
+                Toast.makeText(this, "You haven't unlocked any badges yet!", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            String[] unlockedBadgeNames = new String[unlockedCount];
+            String[] unlockedBadgeLabels = new String[unlockedCount];
+
+            int index = 0;
+            for (int i = 0; i < requiredWins.length; i++) {
+                if (wins >= requiredWins[i]) {
+                    unlockedBadgeNames[index] = badgeImageNames[i];
+                    unlockedBadgeLabels[index] = badgeLabels[i];
+                    index++;
+                }
+            }
+
             new AlertDialog.Builder(EditProfileScreen.this)
                     .setTitle("Choose Badge to Display")
-                    .setItems(badgeLabels, (dialog, which) -> {
-                        String selectedBadge = badgeImageNames[which];
-                        sharedPreferences.edit().putString("CURRENT_BADGE_IMAGE", selectedBadge)
-                                .putString("CURRENT_BADGE_NAME", badgeLabels[which])
+                    .setItems(unlockedBadgeLabels, (dialog, which) -> {
+                        String selectedBadge = unlockedBadgeNames[which];
+                        String selectedLabel = unlockedBadgeLabels[which];
+
+                        sharedPreferences.edit()
+                                .putString("CURRENT_BADGE_IMAGE", selectedBadge)
+                                .putString("CURRENT_BADGE_NAME", selectedLabel)
                                 .apply();
-                        Toast.makeText(this, "Selected: " + badgeLabels[which], Toast.LENGTH_SHORT).show();
+
+                        Toast.makeText(this, "Selected: " + selectedLabel, Toast.LENGTH_SHORT).show();
                     })
                     .show();
         });
+
+
 
 
 
