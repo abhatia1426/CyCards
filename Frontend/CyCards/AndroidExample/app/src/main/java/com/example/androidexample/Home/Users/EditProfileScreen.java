@@ -15,7 +15,6 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.android.volley.Request;
-import com.android.volley.RequestQueue;
 import com.android.volley.toolbox.JsonObjectRequest;
 import com.android.volley.toolbox.Volley;
 import com.example.androidexample.R;
@@ -29,30 +28,26 @@ import android.text.TextWatcher;
 import android.graphics.Color;
 
 public class EditProfileScreen extends AppCompatActivity {
-    private EditText usernameEdit, emailEdit, passwordEdit;
-    private int userId;
+    private EditText usernameEdit, emailEdit, passwordEdit, customBadgeEdit;
+    private TextView tapToChangeText, badgeLabel;
+    private ImageView pfpPreview, badgePreview;
     private Button saveButton, backButton;
     private SharedPreferences sharedPreferences;
-    private ImageView pfpPreview, badgePreview;
-    private TextView tapToChangeText, badgeLabel;
 
-    private String badgeDrawable, badgeName;
+    private String badgeDrawable, badgeName, selectedPfp = "pfp_cy";
+    private int userId;
+
+    private static final String USERS_URL = "http://10.0.2.2:8080/api/users";
 
     private final int[] requiredWins = {1, 3, 5, 10, 15, 20, 25, 30, 40, 50};
-
-
-    private String[] badgeImageNames = {
+    private final String[] badgeImageNames = {
             "badge_1", "badge_2", "badge_3", "badge_4", "badge_5",
             "badge_6", "badge_7", "badge_8", "badge_9", "badge_10"
     };
-    private String[] badgeLabels = {
+    private final String[] badgeLabels = {
             "Custom", "Cy", "Plant", "Fish", "Bunny",
             "Dog", "Cat", "Gojo", "Jerry", "Golden Cy"
     };
-
-    private String selectedPfp = "pfp_cy"; // default
-
-    private static final String USERS_URL = "http://10.0.2.2:8080/api/users";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -63,6 +58,7 @@ public class EditProfileScreen extends AppCompatActivity {
         userId = sharedPreferences.getInt("USER_ID", -1);
         selectedPfp = sharedPreferences.getString("PROFILE_IMAGE", "pfp_cy");
 
+        // UI Bindings
         usernameEdit = findViewById(R.id.edit_profile_username);
         emailEdit = findViewById(R.id.edit_profile_email);
         passwordEdit = findViewById(R.id.edit_profile_password);
@@ -72,8 +68,9 @@ public class EditProfileScreen extends AppCompatActivity {
         tapToChangeText = findViewById(R.id.pfp_hint_text);
         badgePreview = findViewById(R.id.current_badge_preview);
         badgeLabel = findViewById(R.id.select_badge_area);
+        customBadgeEdit = findViewById(R.id.custom_badge_edit);
 
-        // Load badge from shared preferences
+        // Get initial badge info
         badgeDrawable = sharedPreferences.getString("CURRENT_BADGE_IMAGE", "background_badges");
         badgeName = sharedPreferences.getString("CURRENT_BADGE_NAME", "none");
         int wins = sharedPreferences.getInt("gamesWon", 0);
@@ -84,11 +81,11 @@ public class EditProfileScreen extends AppCompatActivity {
             if (wins >= required) unlockedCount++;
         }
 
-        // Validate or clear badge based on unlock status
+        // Validate badge
         if (wins == 0 || unlockedCount == 0 || badgeDrawable.equals("background_badges") || badgeName.equals("none")) {
-            badgePreview.setImageDrawable(null);  // No image
-            badgeDrawable = "background_badges";
+            badgePreview.setImageDrawable(null);
             badgeName = "none";
+            badgeDrawable = "background_badges";
         } else {
             boolean valid = false;
             for (int i = 0; i < unlockedCount; i++) {
@@ -100,7 +97,7 @@ public class EditProfileScreen extends AppCompatActivity {
             }
             if (!valid) {
                 badgeDrawable = "badge_1";
-                badgeName = "Custom";
+                badgeName = sharedPreferences.getString("CUSTOM_BADGE_NAME", "ISU");
             }
             int badgeResId = getResources().getIdentifier(badgeDrawable, "drawable", getPackageName());
             badgePreview.setImageResource(badgeResId);
@@ -108,14 +105,14 @@ public class EditProfileScreen extends AppCompatActivity {
 
         badgeLabel.setText("Tap to change Badge");
 
+        // Save to shared preferences
         sharedPreferences.edit()
                 .putString("CURRENT_BADGE_IMAGE", badgeDrawable)
                 .putString("CURRENT_BADGE_NAME", badgeName)
                 .apply();
 
-        // ---- Badge Picker ---- //
+        // Badge Picker
         final int finalUnlockedCount = unlockedCount;
-
         View.OnClickListener badgeDialogClick = v -> {
             if (finalUnlockedCount == 0) {
                 Toast.makeText(this, "You haven't unlocked any badges yet!", Toast.LENGTH_SHORT).show();
@@ -129,7 +126,7 @@ public class EditProfileScreen extends AppCompatActivity {
                 unlockedBadgeLabels[i] = badgeLabels[i];
             }
 
-            new AlertDialog.Builder(EditProfileScreen.this)
+            new AlertDialog.Builder(this)
                     .setTitle("Choose Badge to Display")
                     .setItems(unlockedBadgeLabels, (dialog, which) -> {
                         String selectedBadge = unlockedBadgeNames[which];
@@ -144,6 +141,14 @@ public class EditProfileScreen extends AppCompatActivity {
                         badgePreview.setImageResource(selectedResId);
                         badgeLabel.setText("Tap to change Badge");
 
+                        if (selectedBadge.equals("badge_1")) {
+                            customBadgeEdit.setVisibility(View.VISIBLE);
+                            String customName = sharedPreferences.getString("CUSTOM_BADGE_NAME", "ISU");
+                            customBadgeEdit.setText(customName);
+                        } else {
+                            customBadgeEdit.setVisibility(View.GONE);
+                        }
+
                         Toast.makeText(this, "Selected: " + selectedLabel, Toast.LENGTH_SHORT).show();
                     })
                     .show();
@@ -152,7 +157,7 @@ public class EditProfileScreen extends AppCompatActivity {
         badgePreview.setOnClickListener(badgeDialogClick);
         badgeLabel.setOnClickListener(badgeDialogClick);
 
-        // ---- Profile Picture Picker ---- //
+        // Profile Picture Picker
         String[] profilePicValues = {"pfp_cy", "pfp_duck", "pfp_gojo", "pfp_mike", "pfp_mitra", "pfp_walter"};
         String[] profilePicLabels = {
                 "Cy Cardinal, the OG", "Cutesy lil Duck", "Satoru Gojo in the flesh",
@@ -163,14 +168,12 @@ public class EditProfileScreen extends AppCompatActivity {
         pfpPreview.setImageResource(pfpResId);
 
         View.OnClickListener profilePicDialog = v -> {
-            new AlertDialog.Builder(EditProfileScreen.this)
+            new AlertDialog.Builder(this)
                     .setTitle("Choose Profile Picture")
                     .setItems(profilePicLabels, (dialog, which) -> {
                         selectedPfp = profilePicValues[which];
                         int resId = getResources().getIdentifier(selectedPfp, "drawable", getPackageName());
                         pfpPreview.setImageResource(resId);
-                        pfpPreview.setScaleX(0.9f);
-                        pfpPreview.setScaleY(0.9f);
                         pfpPreview.animate().scaleX(1f).scaleY(1f).setDuration(300).start();
                     })
                     .show();
@@ -179,15 +182,14 @@ public class EditProfileScreen extends AppCompatActivity {
         pfpPreview.setOnClickListener(profilePicDialog);
         tapToChangeText.setOnClickListener(profilePicDialog);
 
-        // ---- Form Logic ---- //
+        // Form Enable/Disable Logic
         saveButton.setEnabled(false);
         saveButton.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor("#233d30")));
         saveButton.setTextColor(Color.parseColor("#89b3a0"));
 
         TextWatcher fieldWatcher = new TextWatcher() {
-            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
-            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {}
-            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            public void onTextChanged(CharSequence s, int start, int before, int count) {}
             public void afterTextChanged(Editable s) {
                 boolean enable = !usernameEdit.getText().toString().trim().isEmpty()
                         && !emailEdit.getText().toString().trim().isEmpty()
@@ -227,41 +229,33 @@ public class EditProfileScreen extends AppCompatActivity {
         String updatedUsername = usernameEdit.getText().toString();
         String updatedEmail = emailEdit.getText().toString();
         String updatedPassword = passwordEdit.getText().toString();
-
         int currentWins = sharedPreferences.getInt("gamesWon", 0);
 
         badgeDrawable = sharedPreferences.getString("CURRENT_BADGE_IMAGE", "badge_1");
         badgeName = sharedPreferences.getString("CURRENT_BADGE_NAME", "Custom");
-
-        int unlockedCount = 0;
-        for (int win : requiredWins) {
-            if (currentWins >= win) unlockedCount++;
-        }
-
-        // Enforce badge rule
-        if (currentWins == 0) {
-            badgeDrawable = "background_badges";
-            badgeName = "none";
-        } else {
-            boolean valid = false;
-            for (int i = 0; i < unlockedCount; i++) {
-                if (badgeImageNames[i].equals(badgeDrawable)) {
-                    badgeName = badgeLabels[i];
-                    valid = true;
-                    break;
-                }
-            }
-            if (!valid) {
-                badgeDrawable = "badge_1";  // Default to Custom
-                badgeName = "Custom";
-            }
-        }
 
         int badgeNumber = 1;
         if (badgeDrawable.startsWith("badge_")) {
             try {
                 badgeNumber = Integer.parseInt(badgeDrawable.substring(6));
             } catch (NumberFormatException ignored) {}
+        }
+
+        if (badgeDrawable.equals("badge_1")) {
+            String customBadgeName = customBadgeEdit.getText().toString().trim();
+            if (!customBadgeName.isEmpty()) {
+                badgeName = customBadgeName.toUpperCase();
+            } else {
+                badgeName = "ISU";
+            }
+            sharedPreferences.edit().putString("CUSTOM_BADGE_NAME", badgeName).apply();
+        } else {
+            for (int i = 0; i < badgeImageNames.length; i++) {
+                if (badgeDrawable.equals(badgeImageNames[i])) {
+                    badgeName = badgeLabels[i];
+                    break;
+                }
+            }
         }
 
         JSONObject jsonBody = new JSONObject();
@@ -278,7 +272,6 @@ public class EditProfileScreen extends AppCompatActivity {
         }
 
         String putUrl = USERS_URL + "/" + userId;
-
         JsonObjectRequest request = new JsonObjectRequest(Request.Method.PUT, putUrl, jsonBody,
                 response -> {
                     Toast.makeText(this, "Profile updated!", Toast.LENGTH_SHORT).show();
@@ -299,5 +292,4 @@ public class EditProfileScreen extends AppCompatActivity {
 
         Volley.newRequestQueue(this).add(request);
     }
-
 }

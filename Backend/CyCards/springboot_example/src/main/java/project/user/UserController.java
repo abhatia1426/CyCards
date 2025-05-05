@@ -128,6 +128,7 @@ public class UserController {
         response.put("profileImage", user.getProfileImage());
         String badgeName = user.getBadgeName();
         response.put("badgeName", badgeName);
+        response.put("customBadgeName", badgeName);
         response.put("badgeNumber", user.getBadgeNumber());
 
 
