@@ -5,7 +5,7 @@
     android:padding="24dp"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#175135">
+    android:background="#0E2F1F">
 
     <!-- Header container for title and status -->
     <LinearLayout
@@ -13,8 +13,8 @@
         android:layout_height="wrap_content"
         android:layout_gravity="center"
         android:layout_marginBottom="16dp"
-        android:background="#0E2F1F"
-        android:elevation="4dp"
+        android:background="@color/start_disabled"
+        android:elevation="10dp"
         android:orientation="vertical"
         android:padding="16dp">
 
@@ -26,7 +26,7 @@
             android:layout_marginBottom="8dp"
             android:gravity="center"
             android:text="Lobby"
-            android:textColor="#FFFFFF"
+            android:textColor="#89b3a0"
             android:textSize="50sp"
             android:textStyle="bold" />
 
@@ -46,32 +46,42 @@
     </LinearLayout>
 
     <!-- Player list -->
-    <ListView
-        android:id="@+id/players_list_view"
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/players_grid"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:dividerHeight="8dp"/>
+        android:padding="12dp"
+        android:clipToPadding="false"
+        android:scrollbars="vertical" />
+
 
     <!-- Start Game Button -->
     <Button
         android:id="@+id/start_game_button"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_height="40dp"
         android:layout_gravity="center_horizontal"
         android:layout_marginTop="12dp"
         android:backgroundTint="@color/start_disabled"
         android:enabled="false"
         android:text="Start Game"
-        android:textColor="@color/start_text_disabled" />
+        android:textColor="@color/start_text_disabled"
+        android:textSize="17sp"/>
+
+    <!-- Back Button -->
+    <Button
+        android:id="@+id/back_button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="5dp"
+        android:backgroundTint="#89b3a0"
+        android:text="Back"
+        android:textColor="#0E2F1F"
+        android:textSize="17sp" />
 
 
-    <!--    <Button-->
-<!--        android:id="@+id/start_game_button"-->
-<!--        android:layout_width="match_parent"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:text="Start Game"-->
-<!--        android:enabled="false"-->
-<!--        android:layout_marginTop="12dp"/>-->
+
 </LinearLayout>
 

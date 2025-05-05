@@ -1,0 +1,56 @@
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:padding="12dp"
+    android:background="#1e4c3c">
+
+    <!-- RANK -->
+    <TextView
+        android:id="@+id/leaderboard_rank"
+        android:layout_width="30dp"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="1"
+        android:textSize="20sp"
+        android:textColor="#89b3a0"
+        android:textStyle="bold" />
+
+    <!-- PFP -->
+    <ImageView
+        android:id="@+id/leaderboard_pfp"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:layout_marginStart="8dp"
+        android:src="@drawable/pfp_cy"
+        android:background="@drawable/circle_background"
+        android:scaleType="centerCrop" />
+
+    <!-- USERNAME + WINS -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/leaderboard_username"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Username"
+            android:textColor="#89b3a0"
+            android:textSize="18sp"
+            android:textStyle="bold"/>
+
+        <TextView
+            android:id="@+id/leaderboard_wins"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Wins: 0"
+            android:textColor="#5d8e77"
+            android:textSize="14sp"/>
+    </LinearLayout>
+</LinearLayout>

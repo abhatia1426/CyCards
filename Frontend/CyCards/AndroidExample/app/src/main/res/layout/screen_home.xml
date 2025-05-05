@@ -1,63 +1,195 @@
-<?xml version="1.0" encoding="utf-8"?>
-<androidx.appcompat.widget.LinearLayoutCompat
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    tools:context=".WelcomeScreen"
+    tools:context=".StartingScreens.WelcomeScreen"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="@drawable/home">
+    android:padding="16dp"
+    android:background="#0E2F1F">
 
-    <TextView
-        android:id="@+id/home_screen_txt"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+    <!-- Top container to position PFP/username left and Cy logo right -->
+
+    <ImageView
+        android:id="@+id/cycard_logo_text"
+        android:layout_width="277dp"
+        android:layout_height="83dp"
         android:layout_gravity="center"
-        android:layout_marginTop="100dp"
-        android:layout_marginBottom="170dp"
-        android:textSize="30sp"
-        android:textColor="#c8102e">
-    </TextView>
-
-    <LinearLayout
-        android:layout_width="wrap_content"
+        android:contentDescription="Cy Card Logo Text"
+        android:src="@drawable/cycard_logo_text" />
+    <!-- Spacer -->
+    <RelativeLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:layout_marginBottom="30dp"
-        android:orientation="horizontal">
+        android:layout_marginBottom="10dp"
+        android:paddingTop="32dp">
 
-        <Button
-            android:id="@+id/home_lobby_btn"
-            android:layout_width="150dp"
+        <!-- Left-aligned profile + username -->
+        <LinearLayout
+            android:id="@+id/profile_click_area"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginLeft="10dp"
-            android:backgroundTint="#c8102e"
-            android:text="Join a Game"
-            android:textSize="20sp"
-            android:textColor="#f1be48" />
+            android:layout_alignParentStart="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/home_profile_pfp"
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:background="@drawable/circle_background"
+                android:scaleType="centerCrop"
+                android:src="@drawable/pfp_cy" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginStart="12dp">
+
+                <TextView
+                    android:id="@+id/home_screen_username"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="#89b3a0"
+                    android:textSize="20sp"
+                    android:textStyle="bold"/>
+
+                <TextView
+                    android:id="@+id/edit_profile_hint"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Edit Profile"
+                    android:textColor="#89b3a0"
+                    android:textSize="14sp"
+                    android:textStyle="italic" />
+            </LinearLayout>
+        </LinearLayout>
+
+
+        <!-- Right-aligned Cy logo -->
+        <ImageView
+            android:id="@+id/cy_logo_top_right"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:layout_alignParentEnd="true"
+            android:contentDescription="Cy Logo"
+            android:src="@drawable/cycards_logo" />
+    </RelativeLayout>
+
+    <Space
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <!-- Background Badge -->
+    <FrameLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_marginBottom="5dp">
+
+        <!-- Always-visible background badge -->
+        <ImageView
+            android:id="@+id/background_badges"
+            android:layout_width="300dp"
+            android:layout_height="300dp"
+            android:contentDescription="Background Badge"
+            android:src="@drawable/background_badges" />
+
+        <!-- Badge image displayed on top (default empty, not hidden) -->
+        <ImageView
+            android:id="@+id/current_badge_icon"
+            android:layout_width="300dp"
+            android:layout_height="300dp"
+            android:layout_gravity="center"
+            android:contentDescription="User Badge" />
+    </FrameLayout>
+
+
+    <!-- Current Badge Label -->
+    <TextView
+        android:id="@+id/current_badge_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Current Badge"
+        android:textSize="20sp"
+        android:textColor="#89b3a0"
+        android:textStyle="bold"
+        android:layout_gravity="center"
+        android:layout_marginBottom="5dp" />
+
+    <!-- Current Badge Label -->
+    <TextView
+        android:id="@+id/current_badge_name"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Win to Earn Badges!"
+        android:textSize="16sp"
+        android:textColor="#89b3a0"
+        android:textStyle="italic"
+        android:layout_gravity="center"
+        android:layout_marginBottom="30dp" />
+
+    <!-- Join Game Button -->
+    <Button
+        android:id="@+id/home_lobby_btn"
+        android:layout_width="170dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:backgroundTint="#89b3a0"
+        android:text="Join a Game"
+        android:textColor="#0E2F1F"
+        android:textSize="16sp" />
+
+    <!-- View Users Button -->
+    <Button
+        android:id="@+id/view_users_btn"
+        android:layout_width="170dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:backgroundTint="#89b3a0"
+        android:text="View Users"
+        android:textColor="#0E2F1F"
+        android:textSize="16sp"
+        android:layout_marginTop="12dp"
+        />
+    <!-- Leaderboard Button -->
+    <Button
+        android:id="@+id/leaderboard_btn"
+        android:layout_width="170dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:backgroundTint="#89b3a0"
+        android:text="Leaderboard"
+        android:textColor="#0E2F1F"
+        android:textSize="16sp"
+        android:layout_marginTop="12dp"
+        />
+
+
+    <!-- Spacer -->
+    <Space
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <!-- Bottom Buttons -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:layout_marginTop="16dp">
 
         <Button
             android:id="@+id/home_settings_btn"
-            android:layout_width="150dp"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginLeft="10dp"
-            android:backgroundTint="#c8102e"
+            android:layout_marginStart="12dp"
+            android:backgroundTint="#233d30"
             android:text="Settings"
-            android:textSize="20sp"
-            android:textColor="#f1be48" />
-
-
+            android:textColor="#89b3a0"
+            android:textSize="16sp" />
     </LinearLayout>
 
-    <Button
-        android:id="@+id/edit_user_btn"
-        android:layout_width="150dp"
-        android:layout_height="wrap_content"
-        android:layout_marginLeft="10dp"
-        android:backgroundTint="#c8102e"
-        android:text="Edit Users"
-        android:textSize="20sp"
-        android:textColor="#f1be48" />
-
-
-</androidx.appcompat.widget.LinearLayoutCompat>
+</LinearLayout>
