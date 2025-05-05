@@ -16,6 +16,7 @@ import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.AppCompatTextView;
 import androidx.cardview.widget.CardView;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -27,6 +28,7 @@ import com.android.volley.toolbox.Volley;
 import com.example.androidexample.R;
 import com.example.androidexample.Home.Users.User;
 import com.example.androidexample.Home.Users.UserAdapter;
+import com.example.androidexample.VolleySingleton;
 import com.example.androidexample.Websockets.WebSocketListener;
 import com.example.androidexample.Websockets.WebSocketManager_AdminUpdates;
 
@@ -48,8 +50,9 @@ public class AdminScreen extends AppCompatActivity implements UserAdapter.OnUser
     private SharedPreferences sharedPreferences;
     private SearchView searchView;
     CardView cardView;
-
     boolean updatedStatus;
+    private Button addUserButton;
+
 
     TextView usernameLabel, emailLabel, passwordLabel, statusLabel, pfpLabel;
 
@@ -62,6 +65,8 @@ public class AdminScreen extends AppCompatActivity implements UserAdapter.OnUser
 
     // LINKS FOR TESTING //
     private static final String USERS_URL = "http://10.0.2.2:8080/api/users";
+    private static final String SIGNUP_USER_URL = "http://10.0.2.2:8080/api/users/register"; ;
+
     private static final String WS_URL = "ws://10.0.2.2:8080/user-updates";
 
     //---------------------- LINKS  ----------------------//
@@ -77,11 +82,12 @@ public class AdminScreen extends AppCompatActivity implements UserAdapter.OnUser
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
         userAdapter = new UserAdapter(userList, this);
         recyclerView.setAdapter(userAdapter);
+        addUserButton = findViewById(R.id.button_add_user);
+        addUserButton.setOnClickListener(v -> showAddUserDialog());
 
         sharedPreferences = getSharedPreferences("UserPrefs", MODE_PRIVATE);
 
         fetchUsers();
-
 
         cardView = findViewById(R.id.search_card); // Add an ID to your CardView in XML
 
@@ -482,5 +488,99 @@ public class AdminScreen extends AppCompatActivity implements UserAdapter.OnUser
             Volley.newRequestQueue(this).add(request);
         });
     }
+
+    private void showAddUserDialog() {
+        final EditText usernameInput = new EditText(this);
+        usernameInput.setHint("Username");
+
+        final EditText emailInput = new EditText(this);
+        emailInput.setHint("Email");
+
+        final EditText passwordInput = new EditText(this);
+        passwordInput.setHint("Password");
+
+        final EditText confirmPasswordInput = new EditText(this);
+        confirmPasswordInput.setHint("Confirm Password");
+
+        LinearLayout layout = new LinearLayout(this);
+        layout.setOrientation(LinearLayout.VERTICAL);
+        layout.setPadding(50, 40, 50, 10);
+        layout.addView(usernameInput);
+        layout.addView(emailInput);
+        layout.addView(passwordInput);
+        layout.addView(new AppCompatTextView(this) {{ setText("Confirm Password"); }});
+        layout.addView(confirmPasswordInput);
+
+        AlertDialog dialog = new AlertDialog.Builder(this)
+                .setTitle("Add New User")
+                .setView(layout)
+                .setPositiveButton("Create", null)
+                .setNegativeButton("Cancel", null)
+                .create();
+
+        dialog.show();
+
+        Button createButton = dialog.getButton(AlertDialog.BUTTON_POSITIVE);
+        createButton.setOnClickListener(v -> {
+            String username = usernameInput.getText().toString().trim();
+            String email = emailInput.getText().toString().trim();
+            String password = passwordInput.getText().toString().trim();
+            String confirmPassword = confirmPasswordInput.getText().toString().trim();
+
+            if (!password.equals(confirmPassword)) {
+                confirmPasswordInput.setError("Passwords do not match");
+                return;
+            }
+
+            if (username.isEmpty() || email.isEmpty() || password.isEmpty()) {
+                Toast.makeText(this, "Please fill all fields", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            JSONObject body = new JSONObject();
+            try {
+                body.put("username", username);
+                body.put("email", email);
+                body.put("password", password);
+                body.put("profileImage", "pfp_cy");
+                body.put("active", true);
+                body.put("gamesWon", 0);
+                body.put("badgeName", JSONObject.NULL);
+                body.put("badgeNumber", 0);
+            } catch (JSONException e) {
+                e.printStackTrace();
+                return;
+            }
+
+            JsonObjectRequest request = new JsonObjectRequest(Request.Method.POST, SIGNUP_USER_URL, body,
+                    response -> {
+                        fetchUsers();
+                        Toast.makeText(this, "User created!", Toast.LENGTH_SHORT).show();
+                        dialog.dismiss();
+                    },
+                    error -> {
+                        Log.e("CREATE_ERROR", error.toString());
+                        Toast.makeText(this, "Failed to create user", Toast.LENGTH_SHORT).show();
+                    }) {
+                @Override
+                public Map<String, String> getHeaders() {
+                    Map<String, String> headers = new HashMap<>();
+                    headers.put("Content-Type", "application/json");
+
+                    SharedPreferences prefs = getSharedPreferences("UserPrefs", MODE_PRIVATE);
+                    String token = prefs.getString("TOKEN", null);
+                    if (token != null) {
+                        headers.put("Authorization", "Bearer " + token);
+                    }
+
+                    return headers;
+                }
+            };
+
+            VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(request);
+        });
+    }
+
+
 
 }
