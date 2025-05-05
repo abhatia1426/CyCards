@@ -38,6 +38,11 @@ public class SecurityConfig {
                         .requestMatchers("/game-updates/**").permitAll() // Allow WebSocket game updates
                         .requestMatchers("/api/users/**").permitAll()
                         .requestMatchers("/api/leaderboard/top5").permitAll()  // Allow Leaderboard
+                        .requestMatchers("/api/discardpilecard").permitAll()
+                        .requestMatchers("/api/p1hand").permitAll()
+                        .requestMatchers("/api/p2hand").permitAll()
+                        .requestMatchers("/api/p3hand").permitAll()
+                        .requestMatchers("/api/p4hand").permitAll()
                         .anyRequest().authenticated() // Require auth for everything else
                 );
 
