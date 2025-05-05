@@ -66,6 +66,8 @@
         </LinearLayout>
 
 
+
+
         <!-- Right-aligned Cy logo -->
         <ImageView
             android:id="@+id/cy_logo_top_right"
@@ -74,7 +76,22 @@
             android:layout_alignParentEnd="true"
             android:contentDescription="Cy Logo"
             android:src="@drawable/cycards_logo" />
+
+
     </RelativeLayout>
+
+    <TextView
+        android:id="@+id/badges_hint_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="end"
+        android:layout_marginTop="-5dp"
+        android:text="Tap to see badges"
+        android:textColor="#89b3a0"
+        android:textSize="14sp"
+        android:textStyle="italic" />
+
+
 
     <Space
         android:layout_width="match_parent"
@@ -115,18 +132,6 @@
         android:textSize="20sp"
         android:textColor="#89b3a0"
         android:textStyle="bold"
-        android:layout_gravity="center"
-        android:layout_marginBottom="5dp" />
-
-    <!-- Current Badge Label -->
-    <TextView
-        android:id="@+id/current_badge_name"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Win to Earn Badges!"
-        android:textSize="16sp"
-        android:textColor="#89b3a0"
-        android:textStyle="italic"
         android:layout_gravity="center"
         android:layout_marginBottom="30dp" />
 

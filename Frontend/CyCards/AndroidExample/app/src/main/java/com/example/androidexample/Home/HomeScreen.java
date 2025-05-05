@@ -69,20 +69,26 @@ public class HomeScreen extends AppCompatActivity {
         viewUsersButton = findViewById(R.id.view_users_btn);
         leaderboardButton = findViewById(R.id.leaderboard_btn);
 
+        TextView badgesHintLabel = findViewById(R.id.badges_hint_label);
+        badgesHintLabel.setOnClickListener(v -> {
+            startActivity(new Intent(this, BadgesScreen.class));
+        });
+
+
         // Badge UI elements
         ImageView badgeImage = findViewById(R.id.background_badges); // background circle
         ImageView badgeOverlay = findViewById(R.id.current_badge_icon); // overlayed badge
-        TextView badgeName = findViewById(R.id.current_badge_name);
+//        TextView badgeName = findViewById(R.id.current_badge_name);
 
         // Load badge from preferences
         String badgeDrawable = sharedPreferences.getString("CURRENT_BADGE_IMAGE", "background_badges");
-        String badgeTitle = sharedPreferences.getString("CURRENT_BADGE_NAME", null);
-
-        if (badgeTitle == null || badgeTitle.equalsIgnoreCase("null")) {
+        String badgeTitle = sharedPreferences.getString("CURRENT_BADGE_NAME", "none");
+        if (badgeTitle.equalsIgnoreCase("none")) {
             badgeTitle = "Win CyCards to collect Badges!";
         }
 
-        badgeName.setText(badgeTitle);
+
+//        badgeName.setText(badgeTitle);
 
         // Show or hide overlay depending on badge
         if (badgeDrawable == null || badgeDrawable.equals("background_badges") || badgeDrawable.equalsIgnoreCase("null")) {
@@ -144,9 +150,12 @@ public class HomeScreen extends AppCompatActivity {
 
                     String updatedEmail = json.optString("email", "");
                     String updatedProfileImage = json.optString("profileImage", "pfp_cy");
-                    String badgeNameWS = json.optString("badgeName", "Win to Earn Badges!");
-                    int badgeNumberWS = json.optInt("badgeNumber", 1);
-                    String badgeDrawableWS = "badge_" + badgeNumberWS;
+
+                    String badgeNameWS = json.isNull("badgeName") ? null : json.optString("badgeName", null);
+                    int badgeNumberWS = json.optInt("badgeNumber", 0);
+
+                    boolean hasBadge = badgeNameWS != null && !badgeNameWS.trim().isEmpty() && !badgeNameWS.equalsIgnoreCase("null");
+                    String badgeDrawableWS = hasBadge ? "badge_" + badgeNumberWS : "background_badges";
 
                     runOnUiThread(() -> {
                         homeUsernameView.setText("@" + updatedUsername);
@@ -154,21 +163,16 @@ public class HomeScreen extends AppCompatActivity {
                         profileImageView.setImageResource(updatedResId);
 
                         ImageView badgeOverlay = findViewById(R.id.current_badge_icon);
-                        TextView badgeName = findViewById(R.id.current_badge_name);
+//                        TextView badgeName = findViewById(R.id.current_badge_name);
 
-                        if (badgeDrawableWS.equals("background_badges") || badgeDrawableWS.equalsIgnoreCase("null")) {
+                        if (!hasBadge) {
                             badgeOverlay.setVisibility(View.GONE);
-                            badgeName.setText("Win CyCards to Collect Badges!");
+//                            badgeName.setText("Win CyCards to collect Badges!");
                         } else {
                             int badgeResId = getResources().getIdentifier(badgeDrawableWS, "drawable", getPackageName());
                             badgeOverlay.setVisibility(View.VISIBLE);
                             badgeOverlay.setImageResource(badgeResId);
-                            if (badgeNameWS == null || badgeNameWS.trim().isEmpty() || badgeNameWS.equalsIgnoreCase("null")) {
-                                badgeName.setText("Win CyCards to collect Badges!");
-                            } else {
-                                badgeName.setText(badgeNameWS);
-                            }
-
+//                            badgeName.setText(badgeNameWS);
                         }
 
                         SharedPreferences.Editor editor = sharedPreferences.edit();
@@ -176,11 +180,7 @@ public class HomeScreen extends AppCompatActivity {
                         editor.putString("EMAIL", updatedEmail);
                         editor.putString("PROFILE_IMAGE", updatedProfileImage);
                         editor.putString("CURRENT_BADGE_IMAGE", badgeDrawableWS);
-                        editor.putString("CURRENT_BADGE_NAME",
-                                (badgeNameWS == null || badgeNameWS.trim().isEmpty() || badgeNameWS.equalsIgnoreCase("null"))
-                                        ? "Win CyCards to collect Badges!" : badgeNameWS
-                        );
-
+                        editor.putString("CURRENT_BADGE_NAME", hasBadge ? badgeNameWS : "Win CyCards to collect Badges!");
                         editor.putBoolean("NEEDS_REFRESH", true);
                         editor.apply();
                     });
