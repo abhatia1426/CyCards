@@ -30,6 +30,7 @@ import org.json.JSONObject;
 import android.os.CountDownTimer;
 
 import java.util.Arrays;
+import java.util.Random;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -184,33 +185,43 @@ public class Player1Screen extends AppCompatActivity {
 
         queue.add(jsonArrayRequest);
 
-        if(EndTurn) { //TODO: Finish
-            if(reverse) {
-                if(skip) {
-                    //Goto Player 3 screen
-                }
-                else {
-                    //Goto Player 4 screen
-                }
+        if(EndTurn) {
+            endTurn();
+        }
+    }
+
+    private void endTurn() { //TODO: Finish
+        if(reverse) {
+            if(skip) {
+                //Goto Player 3 screen
             }
             else {
-                if(skip) {
-                    //Goto Player 3 screen
-                }
-                else {
-                    //Goto Player 2 screen
-                }
+                //Goto Player 4 screen
+            }
+        }
+        else {
+            if(skip) {
+                //Goto Player 3 screen
+            }
+            else {
+                //Goto Player 2 screen
             }
         }
     }
 
-    private void drawCardSequence() { //TODO: Need to somehow GET just the topmost card from the table
+    private void drawCardSequence() { //TODO: Ensure the random GET is working as intended
         if(turnTimer != null) {
             turnTimer.cancel();
         }
+
+        Random r = new Random();
+        int n = r.nextInt(73); //Random number from 0 to n-1, check how many cards are in the full deck and if the ids start at 0--add offset if not
+
+        String RAND_URL = CARDS_URL + "/" + n;
+
         JsonObjectRequest getRequest = new JsonObjectRequest( //GET the card from the deck
                 Request.Method.GET,
-                CARDS_URL,
+                RAND_URL,
                 null,
                 new Response.Listener<JSONObject>() {
                     @Override
@@ -335,7 +346,7 @@ public class Player1Screen extends AppCompatActivity {
                     newCard,
                     response -> {
                         Toast.makeText(Player1Screen.this, "Card added to your hand!", Toast.LENGTH_SHORT).show();
-                        deleteFromDeck(1); //Move to deleting card
+                        updateHand(true); //Refresh player hand and end the turn
                     },
                     error -> {
                         if (error.networkResponse != null) {
@@ -400,24 +411,6 @@ public class Player1Screen extends AppCompatActivity {
 
                     //TODO: I deleted a delay here. Hopefully that doesn't screw anything up, but it might
                     updateHand(true); //Refresh player hand and end the turn
-                },
-                error -> {
-                    Toast.makeText(Player1Screen.this, "Error deleting card ID " + cardID + "!", Toast.LENGTH_SHORT).show();
-                });
-
-        queue.add(deleteRequest);
-    }
-
-    private void deleteFromDeck(int cardID) { //TODO: Probably have to change this. I just need it to delete the top card so maybe don't need ID
-        String url = CARDS_URL + "/" + cardID;
-
-        StringRequest deleteRequest = new StringRequest(
-                Request.Method.DELETE,
-                url,
-                response -> {
-                    Toast.makeText(Player1Screen.this, "Card ID " + cardID + " deleted!", Toast.LENGTH_SHORT).show();
-
-                    updateHand(true); //Update the hand and end the turn. Update is technically superfluous
                 },
                 error -> {
                     Toast.makeText(Player1Screen.this, "Error deleting card ID " + cardID + "!", Toast.LENGTH_SHORT).show();
