@@ -1,60 +1,85 @@
 package project.Game;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import project.card.Card;
 import project.card.CardColor;
 import project.card.CardType;
 import project.card.CardRepository;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 @Service
 public class DeckService {
 
+    private static final Logger logger = LoggerFactory.getLogger(DeckService.class);
+
     @Autowired
     private CardRepository cardRepository;
 
-    public List<Card> createDeck() {
-        List<Card> deck = new ArrayList<>();
+    @Transactional
+    public List<Card> createAndSaveUnoDeckTemplateIfNotExists() {
+        if (cardRepository.count() > 0) {
+            logger.info("Card template deck already exists in the database. Skipping creation.");
+            return List.of();
+        }
 
+        logger.info("Creating standard Uno deck template (108 cards)...");
+        List<Card> deck = new ArrayList<>();
         CardColor[] colors = {CardColor.RED, CardColor.YELLOW, CardColor.GREEN, CardColor.BLUE};
 
-        // Number cards: One 0 per color, two 1-9 per color
         for (CardColor color : colors) {
-            // One 0
-            deck.add(new Card(color, CardType.NUMBER, "0"));
-            // Two of each 1-9
+            deck.add(createTemplateCard(color, CardType.NUMBER, "0"));
             for (int num = 1; num <= 9; num++) {
                 String value = String.valueOf(num);
-                deck.add(new Card(color, CardType.NUMBER, value));
-                deck.add(new Card(color, CardType.NUMBER, value));
+                deck.add(createTemplateCard(color, CardType.NUMBER, value));
+                deck.add(createTemplateCard(color, CardType.NUMBER, value));
             }
         }
 
-        // Action cards: Two of each (Skip, Reverse, Draw Two) per color
         CardType[] actions = {CardType.SKIP, CardType.REVERSE, CardType.DRAW_TWO};
         for (CardColor color : colors) {
             for (CardType action : actions) {
-                deck.add(new Card(color, action));  // uses the (color, type) constructor
-                deck.add(new Card(color, action));
+                deck.add(createTemplateCard(color, action));
+                deck.add(createTemplateCard(color, action));
             }
         }
 
-        // Wild cards: Four Wild, Four Wild Draw Four
         for (int i = 0; i < 4; i++) {
-            deck.add(new Card(null, CardType.WILD));            // uses (color, type) constructor
-            deck.add(new Card(null, CardType.WILD_DRAW_FOUR));
+            deck.add(createTemplateCard(CardColor.WILD, CardType.WILD));
+            deck.add(createTemplateCard(CardColor.WILD, CardType.WILD_DRAW_FOUR));
         }
 
-        // Shuffle the deck
-        Collections.shuffle(deck);
+        if (deck.size() == 108) {
+            logger.info("Generated {} cards. Saving to database...", deck.size());
+            List<Card> savedCards = cardRepository.saveAll(deck);
+            logger.info("Successfully saved {} template cards.", savedCards.size());
+            return savedCards;
+        } else {
+            logger.error("Incorrect number of cards generated: {}. Expected 108. Aborting save.", deck.size());
+            return List.of();
+        }
+    }
 
-        // Save to database
-        deck.forEach(cardRepository::save);
+    private Card createTemplateCard(CardColor color, CardType type, String value) {
+        Card card = new Card(color, type, value);
+        card.setGameId(null);
+        card.setPlayerHoldingCard(null);
+        card.setInDeck(true);
+        card.setDiscarded(false);
+        return card;
+    }
 
-        return deck;
+    private Card createTemplateCard(CardColor color, CardType type) {
+        Card card = new Card(color, type);
+        card.setGameId(null);
+        card.setPlayerHoldingCard(null);
+        card.setInDeck(true);
+        card.setDiscarded(false);
+        return card;
     }
 }
