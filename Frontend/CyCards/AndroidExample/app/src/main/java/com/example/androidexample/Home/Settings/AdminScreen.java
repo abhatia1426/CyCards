@@ -186,24 +186,22 @@ public class AdminScreen extends AppCompatActivity implements UserAdapter.OnUser
                     for (int i = 0; i < response.length(); i++) {
                         try {
                             JSONObject userJson = response.getJSONObject(i);
-                            String profileImage = "pfp_cy"; // fallback
-                            if (userJson.has("profileImage")) {
-                                profileImage = userJson.getString("profileImage");
-                            }
 
-                            String password = userJson.optString("password", ""); // Optional: use "" as fallback
+                            String profileImage = userJson.optString("profileImage", "pfp_cy");
+                            String password = userJson.optString("password", "");
+                            int gamesWon = userJson.optInt("gamesWon", 0);
+                            String badgeName = userJson.optString("badgeName", "none");
 
-                            int gamesWon = userJson.optInt("gamesWon", 0); // safe fallback
                             User user = new User(
                                     userJson.getInt("id"),
                                     userJson.getString("username"),
                                     userJson.getString("email"),
                                     password,
                                     profileImage,
-                                    userJson.optBoolean("active", false)
+                                    userJson.optBoolean("active", false),
+                                    gamesWon,
+                                    badgeName
                             );
-                            user.setGamesWon(gamesWon);
-
 
                             userList.add(user);
                             fullUserList.add(user);
@@ -220,6 +218,7 @@ public class AdminScreen extends AppCompatActivity implements UserAdapter.OnUser
 
         Volley.newRequestQueue(this).add(request);
     }
+
     @Override
     public void onUserClick(User user) {
         final EditText usernameInput = new EditText(this);

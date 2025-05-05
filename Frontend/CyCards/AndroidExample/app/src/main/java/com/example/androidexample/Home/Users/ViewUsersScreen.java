@@ -35,6 +35,10 @@ public class ViewUsersScreen extends AppCompatActivity {
     private SearchView searchView;
     private CardView cardView;
 
+    private int gamesWon;
+    private String badgeName;
+
+
     private static final String USERS_URL = "http://10.0.2.2:8080/api/users";
     private static final String WS_URL = "ws://10.0.2.2:8080/user-updates";
 
@@ -130,13 +134,18 @@ public class ViewUsersScreen extends AppCompatActivity {
                         try {
                             JSONObject userJson = response.getJSONObject(i);
                             String profileImage = userJson.optString("profileImage", "pfp_cy");
+                            int gamesWon = userJson.optInt("gamesWon", 0);
+                            String badgeName = userJson.optString("badgeName", "none");
+
                             User user = new User(
                                     userJson.getInt("id"),
                                     userJson.getString("username"),
                                     userJson.getString("email"),
                                     "",  // No password
                                     profileImage,
-                                    userJson.optBoolean("active", false)
+                                    userJson.optBoolean("active", false),
+                                    gamesWon,
+                                    badgeName
                             );
                             userList.add(user);
                             fullUserList.add(user);
@@ -186,23 +195,72 @@ public class ViewUsersScreen extends AppCompatActivity {
         row.addView(profilePic);
         row.addView(usernameText);
 
-        TextView emailText = new TextView(this);
-        emailText.setText("Email: " + user.getEmail());
-        emailText.setTextSize(16);
-        emailText.setPadding(0, 16, 0, 0);
-
         TextView statusText = new TextView(this);
         statusText.setText("Status: " + (user.isActive() ? "Active" : "Offline"));
         statusText.setTextSize(16);
-        statusText.setPadding(0, 8, 0, 0);
+        statusText.setPadding(0, 16, 0, 0);
+
+        TextView emailText = new TextView(this);
+        emailText.setText("Email: " + user.getEmail());
+        emailText.setTextSize(16);
+        emailText.setPadding(0, 8, 0, 0);
+
+        TextView winsText = new TextView(this);
+        winsText.setText("Wins: " + user.getGamesWon());
+        winsText.setTextSize(16);
+        winsText.setPadding(0, 8, 0, 0);
+
+        TextView badgeText = new TextView(this);
+        String badge = user.getBadgeName();
+        boolean hasBadge = badge != null && !badge.equalsIgnoreCase("none") && !badge.equalsIgnoreCase("No badge");
+        badgeText.setText("Badge: " + (hasBadge ? badge : "No badge"));
+        badgeText.setTextSize(16);
+        badgeText.setPadding(0, 8, 0, 0);
 
         column.addView(row);
-        column.addView(emailText);
         column.addView(statusText);
+        column.addView(emailText);
+        column.addView(winsText);
+        column.addView(badgeText);
+
+        if (hasBadge) {
+            String badgeDrawableName = "badge_" + getBadgeIndex(badge);
+            int badgeResId = getResources().getIdentifier(badgeDrawableName, "drawable", getPackageName());
+            if (badgeResId != 0) {
+                ImageView badgeImage = new ImageView(this);
+                badgeImage.setImageResource(badgeResId);
+
+                LinearLayout.LayoutParams badgeParams = new LinearLayout.LayoutParams(450, 450);
+                badgeParams.setMargins(0, 24, 0, 0);
+                badgeParams.gravity = android.view.Gravity.CENTER_HORIZONTAL;
+                badgeImage.setLayoutParams(badgeParams);
+
+                badgeImage.setClipToOutline(true);
+                badgeImage.setScaleType(ImageView.ScaleType.CENTER_CROP);
+                column.addView(badgeImage);
+            }
+        }
 
         new AlertDialog.Builder(this)
                 .setView(column)
                 .setPositiveButton("Close", null)
                 .show();
     }
+
+
+    private int getBadgeIndex(String badgeName) {
+        String[] badgeLabels = {
+                "Custom", "Cy", "Plant", "Fish", "Bunny",
+                "Dog", "Cat", "Gojo", "Roblox", "Golden Cy"
+        };
+        for (int i = 0; i < badgeLabels.length; i++) {
+            if (badgeLabels[i].equalsIgnoreCase(badgeName)) {
+                return i + 1;
+            }
+        }
+        return 1;
+    }
+
+
+
 }
