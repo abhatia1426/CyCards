@@ -298,6 +298,70 @@ public class AdminScreen extends AppCompatActivity implements UserAdapter.OnUser
 
         layout.addView(pfpPreview);
 
+
+
+        // Badge Spinner Setup
+        final Spinner badgeSpinner = new Spinner(this);
+        final ImageView badgePreview = new ImageView(this);
+
+        String[] badgeImageValues = {
+                "none",      // default: no badge
+                "badge_1", "badge_2", "badge_3", "badge_4", "badge_5",
+                "badge_6", "badge_7", "badge_8", "badge_9", "badge_10"
+        };
+
+        String[] badgeLabels = {
+                "Win CyCards to collect Badges!",      // user wants no badge
+                "Custom", "Cy", "Plant", "Fish", "Bunny",
+                "Dog", "Cat", "Gojo", "Jerry", "Golden Cy"
+        };
+
+
+        ArrayAdapter<String> badgeAdapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, badgeLabels);
+        badgeAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        badgeSpinner.setAdapter(badgeAdapter);
+
+        // Match user's badge
+        String currentBadge = user.getBadgeName();
+        int badgeIndex = 0; // Default to "Win CyCards to collect Badges!"
+
+        if (currentBadge != null && !currentBadge.trim().isEmpty()) {
+            for (int i = 1; i < badgeLabels.length; i++) { // Start from 1 to skip the "Win CyCards..." label
+                if (badgeLabels[i].equalsIgnoreCase(currentBadge.trim())) {
+                    badgeIndex = i;
+                    break;
+                }
+            }
+        }
+
+
+        badgeSpinner.setSelection(badgeIndex);
+
+        int badgeResId;
+        if (!badgeImageValues[badgeIndex].equals("none")) {
+            badgeResId = getResources().getIdentifier(badgeImageValues[badgeIndex], "drawable", getPackageName());
+            badgePreview.setImageResource(badgeResId);
+        } else {
+            badgePreview.setImageDrawable(null); // Clear image
+        }
+
+        badgeSpinner.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(android.widget.AdapterView<?> parent, View view, int position, long id) {
+                int resId = getResources().getIdentifier(badgeImageValues[position], "drawable", getPackageName());
+                badgePreview.setImageResource(resId);
+            }
+
+            @Override
+            public void onNothingSelected(android.widget.AdapterView<?> parent) {}
+        });
+
+        // Add badge UI to layout AFTER it's initialized
+        layout.addView(new androidx.appcompat.widget.AppCompatTextView(this) {{ setText("Badge"); }});
+        layout.addView(badgeSpinner);
+        layout.addView(badgePreview);
+
+
         AlertDialog dialog = new AlertDialog.Builder(this)
                 .setTitle("Edit User")
                 .setView(layout)
@@ -322,10 +386,13 @@ public class AdminScreen extends AppCompatActivity implements UserAdapter.OnUser
 
         dialog.show();
 
+
+
         // Override Save to validate fields
         Button saveButton = dialog.getButton(AlertDialog.BUTTON_POSITIVE);
         saveButton.setOnClickListener(v -> {
             boolean valid = true;
+
 
             if (usernameInput.getText().toString().trim().isEmpty()) {
                 usernameInput.setError("Username is required");
@@ -354,6 +421,13 @@ public class AdminScreen extends AppCompatActivity implements UserAdapter.OnUser
             String updatedPassword = passwordInput.getText().toString().trim();
             int updatedWins = Integer.parseInt(winsInput.getText().toString().trim());
             String selectedProfileImage = profilePicValues[pfpSpinner.getSelectedItemPosition()];
+            final int badgePosition = badgeSpinner.getSelectedItemPosition();
+            final String badgeNameRaw = badgeLabels[badgePosition];
+            final String selectedBadgeName = badgeNameRaw.equals("Win CyCards to collect Badges!") ? null : badgeNameRaw;
+            final int selectedBadgeNumber = badgeNameRaw.equals("Win CyCards to collect Badges!") ? 0 : badgePosition;
+
+
+
             updatedStatus = statusSpinner.getSelectedItem().toString().equals("active");
 
             JSONObject jsonBody = new JSONObject();
@@ -364,6 +438,15 @@ public class AdminScreen extends AppCompatActivity implements UserAdapter.OnUser
                 jsonBody.put("profileImage", selectedProfileImage);
                 jsonBody.put("active", updatedStatus);
                 jsonBody.put("gamesWon", updatedWins);
+                // Always include the field explicitly, even if null
+                if (selectedBadgeName != null) {
+                    jsonBody.put("badgeName", selectedBadgeName);
+                } else {
+                    jsonBody.put("badgeName", JSONObject.NULL);
+                }
+                jsonBody.put("badgeNumber", selectedBadgeNumber);
+
+
             } catch (JSONException e) {
                 e.printStackTrace();
                 return;
@@ -378,6 +461,7 @@ public class AdminScreen extends AppCompatActivity implements UserAdapter.OnUser
                         user.setActive(updatedStatus);
                         user.setGamesWon(updatedWins);
                         userAdapter.notifyDataSetChanged();
+                        user.setBadgeName(selectedBadgeName);
                         fetchUsers();
 
                         Toast.makeText(this, "User updated!", Toast.LENGTH_SHORT).show();

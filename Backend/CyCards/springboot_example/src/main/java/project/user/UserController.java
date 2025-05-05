@@ -134,7 +134,6 @@ public class UserController {
         return ResponseEntity.ok(response);
     }
 
-    // logout a user -> used to check the status of a user
 // PUT /logout/{username}
     @PutMapping("/logout/{username}")
     public ResponseEntity<?> logoutUser(@PathVariable String username) {

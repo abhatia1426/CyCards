@@ -6,9 +6,8 @@ public class User {
     private boolean active;
     private Integer gamesWon;
 
+    private String badgeName = "Custom"; // default
 
-
-    //private String profileImage = "pfp_cy"; // default
 
 
     // Constructor
@@ -76,4 +75,12 @@ public class User {
     public void setProfileImage(String profileImage) {
         this.profileImage = profileImage;
     }
+    public String getBadgeName() {
+        return badgeName;
+    }
+
+    public void setBadgeName(String badgeName) {
+        this.badgeName = badgeName;
+    }
+
 }

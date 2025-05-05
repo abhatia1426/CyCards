@@ -163,7 +163,12 @@ public class HomeScreen extends AppCompatActivity {
                             int badgeResId = getResources().getIdentifier(badgeDrawableWS, "drawable", getPackageName());
                             badgeOverlay.setVisibility(View.VISIBLE);
                             badgeOverlay.setImageResource(badgeResId);
-                            badgeName.setText(badgeNameWS);
+                            if (badgeNameWS == null || badgeNameWS.trim().isEmpty() || badgeNameWS.equalsIgnoreCase("null")) {
+                                badgeName.setText("Win CyCards to collect Badges!");
+                            } else {
+                                badgeName.setText(badgeNameWS);
+                            }
+
                         }
 
                         SharedPreferences.Editor editor = sharedPreferences.edit();
@@ -171,7 +176,11 @@ public class HomeScreen extends AppCompatActivity {
                         editor.putString("EMAIL", updatedEmail);
                         editor.putString("PROFILE_IMAGE", updatedProfileImage);
                         editor.putString("CURRENT_BADGE_IMAGE", badgeDrawableWS);
-                        editor.putString("CURRENT_BADGE_NAME", badgeNameWS);
+                        editor.putString("CURRENT_BADGE_NAME",
+                                (badgeNameWS == null || badgeNameWS.trim().isEmpty() || badgeNameWS.equalsIgnoreCase("null"))
+                                        ? "Win CyCards to collect Badges!" : badgeNameWS
+                        );
+
                         editor.putBoolean("NEEDS_REFRESH", true);
                         editor.apply();
                     });
