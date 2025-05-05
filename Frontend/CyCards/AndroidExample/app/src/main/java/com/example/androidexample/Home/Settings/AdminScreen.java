@@ -3,6 +3,7 @@ package com.example.androidexample.Home.Settings;
 import android.app.AlertDialog;
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.text.InputFilter;
 import android.util.Log;
 import android.view.View;
 import android.widget.ArrayAdapter;
@@ -241,7 +242,7 @@ public class AdminScreen extends AppCompatActivity implements UserAdapter.OnUser
         final EditText winsInput = new EditText(this);
         winsInput.setHint("Number of wins");
         winsInput.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
-        winsInput.setText(String.valueOf(user.getGamesWon())); // safe if field is int
+        winsInput.setText(String.valueOf(user.getGamesWon()));
 
         final Spinner pfpSpinner = new Spinner(this);
         final ImageView pfpPreview = new ImageView(this);
@@ -278,12 +279,10 @@ public class AdminScreen extends AppCompatActivity implements UserAdapter.OnUser
                 int resId = getResources().getIdentifier(selected, "drawable", getPackageName());
                 pfpPreview.setImageResource(resId);
             }
-
             @Override
             public void onNothingSelected(android.widget.AdapterView<?> parent) {}
         });
 
-        // Layout setup
         LinearLayout layout = new LinearLayout(this);
         layout.setOrientation(LinearLayout.VERTICAL);
         layout.setPadding(50, 40, 50, 10);
@@ -300,77 +299,63 @@ public class AdminScreen extends AppCompatActivity implements UserAdapter.OnUser
         layout.addView(statusSpinner);
         layout.addView(new androidx.appcompat.widget.AppCompatTextView(this) {{ setText("Profile Picture"); }});
         layout.addView(pfpSpinner);
-
         layout.addView(pfpPreview);
 
-
-
-        // Badge Spinner Setup
         final Spinner badgeSpinner = new Spinner(this);
         final ImageView badgePreview = new ImageView(this);
+        final EditText customBadgeInput = new EditText(this);
+        customBadgeInput.setHint("Enter 3-letter badge name");
+        customBadgeInput.setFilters(new InputFilter[]{new InputFilter.LengthFilter(3)});
+        customBadgeInput.setText("ISU");
+        customBadgeInput.setVisibility(View.GONE);
 
-        String[] badgeImageValues = {
-                "none",      // default: no badge
-                "badge_1", "badge_2", "badge_3", "badge_4", "badge_5",
-                "badge_6", "badge_7", "badge_8", "badge_9", "badge_10"
-        };
-
-        String[] badgeLabels = {
-                "No Badge",      // user wants no badge
-                "Custom", "Cy", "Plant", "Fish", "Bunny",
-                "Dog", "Cat", "Gojo", "Roblox", "Golden Cy"
-        };
-
-
+        String[] badgeImageValues = {"none", "badge_1", "badge_2", "badge_3", "badge_4", "badge_5", "badge_6", "badge_7", "badge_8", "badge_9", "badge_10"};
+        String[] badgeLabels = {"No Badge", "Custom", "Cy", "Plant", "Fish", "Bunny", "Dog", "Cat", "Gojo", "Roblox", "Golden Cy"};
         ArrayAdapter<String> badgeAdapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, badgeLabels);
         badgeAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         badgeSpinner.setAdapter(badgeAdapter);
 
-        // Match user's badge
         String currentBadge = user.getBadgeName();
-        int badgeIndex = 0; // Default to "Win CyCards to collect Badges!"
-
+        int badgeIndex = 0;
         if (currentBadge != null && !currentBadge.trim().isEmpty()) {
-            for (int i = 1; i < badgeLabels.length; i++) { // Start from 1 to skip the "Win CyCards..." label
+            for (int i = 1; i < badgeLabels.length; i++) {
                 if (badgeLabels[i].equalsIgnoreCase(currentBadge.trim())) {
                     badgeIndex = i;
                     break;
                 }
             }
         }
-
-
         badgeSpinner.setSelection(badgeIndex);
 
-        int badgeResId;
-        if (!badgeImageValues[badgeIndex].equals("none")) {
-            badgeResId = getResources().getIdentifier(badgeImageValues[badgeIndex], "drawable", getPackageName());
-            badgePreview.setImageResource(badgeResId);
-        } else {
-            badgePreview.setImageDrawable(null); // Clear image
-        }
+        int badgeResId = getResources().getIdentifier(badgeImageValues[badgeIndex], "drawable", getPackageName());
+        badgePreview.setImageResource(badgeResId);
 
         badgeSpinner.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(android.widget.AdapterView<?> parent, View view, int position, long id) {
                 int resId = getResources().getIdentifier(badgeImageValues[position], "drawable", getPackageName());
                 badgePreview.setImageResource(resId);
+                if (badgeLabels[position].equalsIgnoreCase("Custom")) {
+                    customBadgeInput.setVisibility(View.VISIBLE);
+                    customBadgeInput.setText("ISU");
+                } else {
+                    customBadgeInput.setVisibility(View.GONE);
+                }
             }
-
             @Override
             public void onNothingSelected(android.widget.AdapterView<?> parent) {}
         });
 
-        // Add badge UI to layout AFTER it's initialized
         layout.addView(new androidx.appcompat.widget.AppCompatTextView(this) {{ setText("Badge"); }});
         layout.addView(badgeSpinner);
         layout.addView(badgePreview);
-
+        layout.addView(new androidx.appcompat.widget.AppCompatTextView(this) {{ setText("Custom Badge Name"); }});
+        layout.addView(customBadgeInput);
 
         AlertDialog dialog = new AlertDialog.Builder(this)
                 .setTitle("Edit User")
                 .setView(layout)
-                .setPositiveButton("Save", null) // override later
+                .setPositiveButton("Save", null)
                 .setNeutralButton("Delete", (d, w) -> {
                     String deleteUrl = USERS_URL + "/" + user.getId();
                     JsonObjectRequest deleteRequest = new JsonObjectRequest(Request.Method.DELETE, deleteUrl, null,
@@ -391,34 +376,25 @@ public class AdminScreen extends AppCompatActivity implements UserAdapter.OnUser
 
         dialog.show();
 
-
-
-        // Override Save to validate fields
         Button saveButton = dialog.getButton(AlertDialog.BUTTON_POSITIVE);
         saveButton.setOnClickListener(v -> {
             boolean valid = true;
-
-
             if (usernameInput.getText().toString().trim().isEmpty()) {
                 usernameInput.setError("Username is required");
                 valid = false;
             }
-
             if (emailInput.getText().toString().trim().isEmpty()) {
                 emailInput.setError("Email is required");
                 valid = false;
             }
-
             if (passwordInput.getText().toString().trim().isEmpty()) {
                 passwordInput.setError("Password is required");
                 valid = false;
             }
-
             if (winsInput.getText().toString().trim().isEmpty()) {
                 winsInput.setError("Games won is required");
                 valid = false;
             }
-
             if (!valid) return;
 
             String updatedUsername = usernameInput.getText().toString().trim();
@@ -426,14 +402,11 @@ public class AdminScreen extends AppCompatActivity implements UserAdapter.OnUser
             String updatedPassword = passwordInput.getText().toString().trim();
             int updatedWins = Integer.parseInt(winsInput.getText().toString().trim());
             String selectedProfileImage = profilePicValues[pfpSpinner.getSelectedItemPosition()];
-            final int badgePosition = badgeSpinner.getSelectedItemPosition();
-            final String badgeNameRaw = badgeLabels[badgePosition];
-            final String selectedBadgeName = badgeNameRaw.equals("Win CyCards to collect Badges!") ? null : badgeNameRaw;
-            final int selectedBadgeNumber = badgeNameRaw.equals("Win CyCards to collect Badges!") ? 0 : badgePosition;
-
-
-
-            updatedStatus = statusSpinner.getSelectedItem().toString().equals("active");
+            int badgePosition = badgeSpinner.getSelectedItemPosition();
+            String badgeNameRaw = badgeLabels[badgePosition];
+            String selectedBadgeName = badgeNameRaw.equals("No Badge") ? null : badgeNameRaw;
+            int selectedBadgeNumber = badgeNameRaw.equals("No Badge") ? 0 : badgePosition;
+            boolean updatedStatus = statusSpinner.getSelectedItem().toString().equals("active");
 
             JSONObject jsonBody = new JSONObject();
             try {
@@ -443,14 +416,13 @@ public class AdminScreen extends AppCompatActivity implements UserAdapter.OnUser
                 jsonBody.put("profileImage", selectedProfileImage);
                 jsonBody.put("active", updatedStatus);
                 jsonBody.put("gamesWon", updatedWins);
-                // Always include the field explicitly, even if null
-                if (selectedBadgeName != null) {
-                    jsonBody.put("badgeName", selectedBadgeName);
-                } else {
-                    jsonBody.put("badgeName", JSONObject.NULL);
-                }
+                jsonBody.put("badgeName", selectedBadgeName != null ? selectedBadgeName : JSONObject.NULL);
                 jsonBody.put("badgeNumber", selectedBadgeNumber);
-
+                if ("Custom".equalsIgnoreCase(selectedBadgeName)) {
+                    String customText = customBadgeInput.getText().toString().trim();
+                    if (customText.isEmpty()) customText = "ISU";
+                    jsonBody.put("customBadgeName", customText);
+                }
 
             } catch (JSONException e) {
                 e.printStackTrace();
@@ -465,13 +437,11 @@ public class AdminScreen extends AppCompatActivity implements UserAdapter.OnUser
                         user.setProfileImage(selectedProfileImage);
                         user.setActive(updatedStatus);
                         user.setGamesWon(updatedWins);
-                        userAdapter.notifyDataSetChanged();
                         user.setBadgeName(selectedBadgeName);
+                        userAdapter.notifyDataSetChanged();
                         fetchUsers();
-
                         Toast.makeText(this, "User updated!", Toast.LENGTH_SHORT).show();
-
-                        dialog.dismiss(); // only dismiss after successful update
+                        dialog.dismiss();
                     },
                     error -> {
                         Log.e("UPDATE_ERROR", error.toString());
