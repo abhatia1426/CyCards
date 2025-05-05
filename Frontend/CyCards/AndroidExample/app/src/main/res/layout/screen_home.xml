@@ -120,6 +120,21 @@
             android:layout_height="300dp"
             android:layout_gravity="center"
             android:contentDescription="User Badge" />
+
+        <!-- 3-letter Custom Badge Overlay -->
+        <TextView
+            android:id="@+id/custom_badge_letters"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:textSize="48sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:visibility="gone"
+            android:textAlignment="center"
+            />
+
+
     </FrameLayout>
 
 

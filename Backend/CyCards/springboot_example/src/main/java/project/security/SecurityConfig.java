@@ -32,6 +32,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers("/api/users/register").permitAll() // Allow registration
                         .requestMatchers("/api/users/login").permitAll() // Allow login
+                        .requestMatchers("/api/users/updateBadgeLetters/**").permitAll() // Allow custom badge name updates
                         .requestMatchers("/lobby/**").permitAll() // Allow WebSocket LobbyServer
                         .requestMatchers("/lobby-updates/**").permitAll() // (If used elsewhere)
                         .requestMatchers("/chat/**").permitAll() // Allow WebSocket chat

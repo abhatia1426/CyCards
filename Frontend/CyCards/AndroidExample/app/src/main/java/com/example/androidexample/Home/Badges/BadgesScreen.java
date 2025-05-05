@@ -42,7 +42,7 @@ public class BadgesScreen extends AppCompatActivity {
     private final int[] requiredWins = {1, 3, 5, 10, 15, 20, 25, 30, 40, 50};
 
     private final String[] badgeNames = {
-            "Custom Badge", "Cy", "Plant", "Fish", "Bunny", "Dog", "Cat", "Gojo", "Roblox", "Golden Cy"
+            "ISU", "Cy", "Plant", "Fish", "Bunny", "Dog", "Cat", "Gojo", "Roblox", "Golden Cy"
     };
 
     private GridLayout badgeGrid;

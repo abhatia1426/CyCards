@@ -97,6 +97,16 @@ public class HomeScreen extends AppCompatActivity {
             int badgeResId = getResources().getIdentifier(badgeDrawable, "drawable", getPackageName());
             badgeOverlay.setVisibility(View.VISIBLE);
             badgeOverlay.setImageResource(badgeResId);
+
+            TextView badgeText = findViewById(R.id.custom_badge_letters);
+            if ("badge_1".equals(badgeDrawable)) {
+                String customLetters = sharedPreferences.getString("CUSTOM_BADGE_NAME", "ISU");
+                badgeText.setText(customLetters);
+                badgeText.setVisibility(View.VISIBLE);
+            } else {
+                badgeText.setVisibility(View.GONE);
+            }
+
         }
 
         // Button logic
@@ -234,6 +244,17 @@ public class HomeScreen extends AppCompatActivity {
                         String updatedUsername = response.getString("username");
                         String updatedEmail = response.getString("email");
                         String updatedProfileImage = response.getString("profileImage");
+                        String currentBadge = sharedPreferences.getString("CURRENT_BADGE_IMAGE", "background_badges");
+                        TextView badgeText = findViewById(R.id.custom_badge_letters);
+
+                        if ("badge_1".equals(currentBadge)) {
+                            String customLetters = sharedPreferences.getString("CUSTOM_BADGE_NAME", "ISU");
+                            badgeText.setText(customLetters);
+                            badgeText.setVisibility(View.VISIBLE);
+                        } else {
+                            badgeText.setVisibility(View.GONE);
+                        }
+
                         homeUsernameView.setText("@" + updatedUsername);
 
                         // Apply profile image

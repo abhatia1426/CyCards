@@ -136,6 +136,9 @@ public class LoginScreen extends AppCompatActivity {
                             SharedPreferences sharedPreferences = getSharedPreferences("UserPrefs", MODE_PRIVATE);
                             Log.d("EditProfile", "Updating userId = " + userId);
 
+                            String customBadgeName = response.optString("customBadgeName", "ISU");
+
+
                             sharedPreferences.edit()
                                     .putInt("USER_ID", userId)
                                     .putString("USERNAME", user)
@@ -144,6 +147,7 @@ public class LoginScreen extends AppCompatActivity {
                                     .putString("PROFILE_IMAGE", profileImage)
                                     .putString("CURRENT_BADGE_NAME", badgeName != null ? badgeName : "none")
                                     .putString("CURRENT_BADGE_IMAGE", badgeDrawable)
+                                    .putString("CUSTOM_BADGE_NAME", customBadgeName)
                                     .apply();
 
                             // go to home screen
