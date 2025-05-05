@@ -543,7 +543,7 @@ public class AdminScreen extends AppCompatActivity implements UserAdapter.OnUser
                 body.put("email", email);
                 body.put("password", password);
                 body.put("profileImage", "pfp_cy");
-                body.put("active", true);
+                body.put("offline", false);
                 body.put("gamesWon", 0);
                 body.put("badgeName", JSONObject.NULL);
                 body.put("badgeNumber", 0);
