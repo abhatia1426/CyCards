@@ -13,9 +13,8 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
-// import org.springframework.security.config.Customizer; // Keep if needed elsewhere
 
-import java.util.List; // Ensure List is imported
+import java.util.List;
 
 @Configuration
 @EnableWebSecurity
@@ -24,23 +23,24 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
-                .cors(cors -> cors.configurationSource(corsConfigurationSource())) // Apply CORS config
+                .cors(cors -> cors.configurationSource(corsConfigurationSource()))
                 .csrf(csrf -> csrf.disable())
                 .sessionManagement(session -> session
-                        .sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED) // Use session-based auth
+                        .sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED)
                 )
                 .authorizeHttpRequests(authorize -> authorize
-                        .requestMatchers("/api/users/register").permitAll() // Allow registration
-                        .requestMatchers("/api/users/login").permitAll() // Allow login
-                        .requestMatchers("/api/users/updateBadgeLetters/**").permitAll() // Allow custom badge name updates
-                        .requestMatchers("/lobby/**").permitAll() // Allow WebSocket LobbyServer
-                        .requestMatchers("/lobby-updates/**").permitAll() // (If used elsewhere)
-                        .requestMatchers("/chat/**").permitAll() // Allow WebSocket chat
-                        .requestMatchers("/game-updates/**").permitAll() // Allow WebSocket game updates
+                        .requestMatchers("/api/users/register").permitAll()
+                        .requestMatchers("/api/users/login").permitAll()
+                        .requestMatchers("/lobby/**").permitAll()
+                        .requestMatchers("/lobby-updates/**").permitAll()
+                        .requestMatchers("/chat/**").permitAll()
+                        .requestMatchers("/game-updates/**").permitAll()
                         .requestMatchers("/api/users/**").permitAll()
-                        .requestMatchers("/api/leaderboard/top5").permitAll()  // Allow Leaderboard
-                        .requestMatchers("/user-updates").permitAll()  // Allow user updates
-                        .anyRequest().authenticated() // Require auth for everything else
+                        .requestMatchers("/api/leaderboard/top5").permitAll()
+                        // ---- ADD THIS LINE ----
+                        .requestMatchers("/api/cards/deck/create-template").permitAll() // Allow deck creation
+                        // -----------------------
+                        .anyRequest().authenticated()
                 );
 
         return http.build();
@@ -50,13 +50,15 @@ public class SecurityConfig {
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
         configuration.setAllowedOrigins(List.of(
-                "http://10.0.2.2:8080"// Common Android emulator host address
+                "http://10.0.2.2:8080",
+                "coms-3090-044.class.las.iastate.edu:8080"
+
         ));
-        configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS")); // Common methods
-        configuration.setAllowedHeaders(List.of("*")); // Allow all standard headers
-        configuration.setAllowCredentials(true); // *** ADD THIS LINE - Crucial for cookies ***
+        configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
+        configuration.setAllowedHeaders(List.of("*"));
+        configuration.setAllowCredentials(true);
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
-        source.registerCorsConfiguration("/**", configuration); // Apply this config to all paths
+        source.registerCorsConfiguration("/**", configuration);
         return source;
     }
 
