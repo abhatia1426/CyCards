@@ -97,6 +97,23 @@
         android:layout_marginBottom="40dp" />
 
 
+    <!-- Custom Badge Name Field -->
+    <EditText
+        android:id="@+id/custom_badge_edit"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_marginBottom="16dp"
+        android:backgroundTint="#89b3a0"
+        android:hint="Enter 3-letter badge name"
+        android:inputType="textCapCharacters"
+        android:maxLength="3"
+        android:paddingHorizontal="16dp"
+        android:textColor="#89b3a0"
+        android:textColorHint="#89b3a0"
+        android:visibility="gone" />
+
+
+
     <!-- Save Button -->
     <Button
         android:id="@+id/edit_profile_save_btn"
