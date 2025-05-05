@@ -126,7 +126,8 @@ public class UserController {
         response.put("email", user.getEmail());
         response.put("userId", user.getId());
         response.put("profileImage", user.getProfileImage());
-        response.put("badgeName", user.getBadgeName());
+        String badgeName = user.getBadgeName();
+        response.put("badgeName", badgeName);
         response.put("badgeNumber", user.getBadgeNumber());
 
 
@@ -258,20 +259,6 @@ public class UserController {
         return ResponseEntity.ok(Map.of("message", "success"));
     }
 
-//    // GET user by username
-//    @GetMapping("/username/{username}")
-//    public ResponseEntity<?> getUserByUsername(@PathVariable String username) {
-//        LOGGER.info("Fetching user @" + username);
-//        User user = userRepository.findByUsername(username);
-//        if (user == null) {
-//            LOGGER.warning("User not found: " + username);
-//            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("error", "User not found"));
-//        }
-//
-//        user.setPassword(null); // Hide password
-//        return ResponseEntity.ok(user);
-//    }
-
     // GET user by username
     @GetMapping("/username/{username}")
     public ResponseEntity<?> getUserByUsername(@PathVariable String username) {
@@ -345,5 +332,24 @@ public class UserController {
 
         return ResponseEntity.ok(response);
     }
+
+    @PutMapping("/updateBadgeLetters/{username}")
+    public ResponseEntity<?> updateBadgeLetters(@PathVariable String username, @RequestBody Map<String, String> body) {
+        User user = userRepository.findByUsername(username);
+        if (user == null) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("User not found");
+        }
+
+        String customBadgeName = body.get("customBadgeLetters");
+        if (customBadgeName != null && customBadgeName.length() == 3) {
+            user.setBadgeName(customBadgeName);   // store custom letters (EX - "ISU")
+            user.setBadgeNumber(1);               // custom badge is always 1
+            userRepository.save(user);
+            return ResponseEntity.ok("Custom badge updated");
+        }
+
+        return ResponseEntity.badRequest().body("Invalid badge letters");
+    }
+
 }
 

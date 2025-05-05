@@ -32,12 +32,14 @@ public class SecurityConfig {
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers("/api/users/register").permitAll() // Allow registration
                         .requestMatchers("/api/users/login").permitAll() // Allow login
+                        .requestMatchers("/api/users/updateBadgeLetters/**").permitAll() // Allow custom badge name updates
                         .requestMatchers("/lobby/**").permitAll() // Allow WebSocket LobbyServer
                         .requestMatchers("/lobby-updates/**").permitAll() // (If used elsewhere)
                         .requestMatchers("/chat/**").permitAll() // Allow WebSocket chat
                         .requestMatchers("/game-updates/**").permitAll() // Allow WebSocket game updates
                         .requestMatchers("/api/users/**").permitAll()
                         .requestMatchers("/api/leaderboard/top5").permitAll()  // Allow Leaderboard
+                        .requestMatchers("/user-updates").permitAll()  // Allow user updates
                         .anyRequest().authenticated() // Require auth for everything else
                 );
 

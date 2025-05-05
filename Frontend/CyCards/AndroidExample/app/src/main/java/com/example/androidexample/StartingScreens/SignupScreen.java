@@ -152,11 +152,11 @@ public class SignupScreen extends AppCompatActivity {
                         Toast.makeText(getApplicationContext(), "Signup successful", Toast.LENGTH_LONG).show();
 
                         try {
-                            int userId = response.getInt("userId");  // 👈 must be returned from backend
+                            int userId = response.getInt("userId");
                             String returnedUsername = response.getString("username");
                             String returnedEmail = response.getString("email");
 
-                            // 🔐 Save to SharedPreferences
+                            // Save to SharedPreferences
                             SharedPreferences sharedPreferences = getSharedPreferences("UserPrefs", MODE_PRIVATE);
                             SharedPreferences.Editor editor = sharedPreferences.edit();
                             editor.putInt("USER_ID", userId);
@@ -165,7 +165,7 @@ public class SignupScreen extends AppCompatActivity {
                             editor.putString("PASSWORD", password);  // already have it
                             editor.apply();
 
-                            // 🎯 Launch HomeScreen with username
+                            // Launch HomeScreen with username
                             Intent intent = new Intent(SignupScreen.this, HomeScreen.class);
                             intent.putExtra("USERNAME", returnedUsername);
                             startActivity(intent);
