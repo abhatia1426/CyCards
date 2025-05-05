@@ -126,6 +126,9 @@ public class UserController {
         response.put("email", user.getEmail());
         response.put("userId", user.getId());
         response.put("profileImage", user.getProfileImage());
+        response.put("badgeName", user.getBadgeName());
+        response.put("badgeNumber", user.getBadgeNumber());
+
 
 
         return ResponseEntity.ok(response);
@@ -256,6 +259,20 @@ public class UserController {
         return ResponseEntity.ok(Map.of("message", "success"));
     }
 
+//    // GET user by username
+//    @GetMapping("/username/{username}")
+//    public ResponseEntity<?> getUserByUsername(@PathVariable String username) {
+//        LOGGER.info("Fetching user @" + username);
+//        User user = userRepository.findByUsername(username);
+//        if (user == null) {
+//            LOGGER.warning("User not found: " + username);
+//            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("error", "User not found"));
+//        }
+//
+//        user.setPassword(null); // Hide password
+//        return ResponseEntity.ok(user);
+//    }
+
     // GET user by username
     @GetMapping("/username/{username}")
     public ResponseEntity<?> getUserByUsername(@PathVariable String username) {
@@ -266,8 +283,15 @@ public class UserController {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("error", "User not found"));
         }
 
-        user.setPassword(null); // Hide password
-        return ResponseEntity.ok(user);
+        Map<String, Object> response = new HashMap<>();
+        response.put("username", user.getUsername());
+        response.put("email", user.getEmail());
+        response.put("profileImage", user.getProfileImage());
+        response.put("gamesWon", user.getGamesWon());
+        response.put("badgeNumber", user.getBadgeNumber());
+        response.put("badgeName", user.getBadgeName());
+
+        return ResponseEntity.ok(response);
     }
 
 
@@ -322,8 +346,5 @@ public class UserController {
 
         return ResponseEntity.ok(response);
     }
-
-
-
 }
 

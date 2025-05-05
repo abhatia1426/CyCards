@@ -49,7 +49,7 @@ public class BadgesScreen extends AppCompatActivity {
     private TextView winCountView;
     private Button backBtn;
 
-    private static final String RANK_URL_BASE = "http://10.0.2.2:8080/api/users/leaderboard/rank/";
+    private static final String USER_URL_BASE = "http://10.0.2.2:8080/api/users/username/";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -76,12 +76,18 @@ public class BadgesScreen extends AppCompatActivity {
     }
 
     private void fetchWinCountFromBackend(String username) {
-        String url = RANK_URL_BASE + username;
+        String url = USER_URL_BASE + username;
 
         JsonObjectRequest request = new JsonObjectRequest(Request.Method.GET, url, null,
                 response -> {
                     try {
                         int wins = response.getInt("gamesWon");
+
+                        // Store in SharedPreferences so other screens can reuse
+                        SharedPreferences.Editor editor = getSharedPreferences("UserPrefs", MODE_PRIVATE).edit();
+                        editor.putInt("gamesWon", wins);
+                        editor.apply();
+
                         winCountView.setText("You currently have " + wins + " wins!");
                         renderBadges(wins);
                     } catch (JSONException e) {

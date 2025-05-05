@@ -208,7 +208,6 @@ public class EditProfileScreen extends AppCompatActivity {
         String updatedEmail = emailEdit.getText().toString();
         String updatedPassword = passwordEdit.getText().toString();
 
-        // 🔥 These were missing before:
         String badgeDrawable = sharedPreferences.getString("CURRENT_BADGE_IMAGE", "badge_1");
         String badgeName = sharedPreferences.getString("CURRENT_BADGE_NAME", "Custom");
 
@@ -219,6 +218,8 @@ public class EditProfileScreen extends AppCompatActivity {
             } catch (NumberFormatException ignored) {}
         }
 
+        int currentWins = sharedPreferences.getInt("gamesWon", 0);
+
         JSONObject jsonBody = new JSONObject();
         try {
             jsonBody.put("username", updatedUsername);
@@ -226,7 +227,8 @@ public class EditProfileScreen extends AppCompatActivity {
             jsonBody.put("password", updatedPassword);
             jsonBody.put("profileImage", selectedPfp);
             jsonBody.put("badgeName", badgeName);
-            jsonBody.put("badgeNumber", badgeNumber);  // ✅ now included
+            jsonBody.put("badgeNumber", badgeNumber);
+            jsonBody.put("gamesWon", currentWins);
         } catch (JSONException e) {
             e.printStackTrace();
         }
