@@ -33,7 +33,7 @@
         android:id="@+id/pfp_hint_text"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Tap to change"
+        android:text="Tap to change Profile Picture"
         android:textSize="14sp"
         android:textColor="#89b3a0"
         android:textStyle="italic"
@@ -75,7 +75,27 @@
         android:textColor="#89b3a0"
         android:textColorHint="#89b3a0"
         android:paddingHorizontal="16dp"
-        android:layout_marginBottom="32dp" />
+        android:layout_marginBottom="5dp" />
+
+    <!-- Current Badge Icon -->
+    <ImageView
+        android:id="@+id/current_badge_preview"
+        android:layout_width="180dp"
+        android:layout_height="180dp"
+        android:scaleType="centerCrop"
+        android:contentDescription="Current Badge" />
+
+    <!-- Tap to Change Badge Text -->
+    <TextView
+        android:id="@+id/select_badge_area"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Tap to change Badge"
+        android:textSize="14sp"
+        android:textColor="#89b3a0"
+        android:textStyle="italic"
+        android:layout_marginBottom="40dp" />
+
 
     <!-- Save Button -->
     <Button

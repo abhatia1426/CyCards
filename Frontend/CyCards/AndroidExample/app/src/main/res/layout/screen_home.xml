@@ -9,11 +9,18 @@
 
     <!-- Top container to position PFP/username left and Cy logo right -->
 
+    <ImageView
+        android:id="@+id/cycard_logo_text"
+        android:layout_width="277dp"
+        android:layout_height="83dp"
+        android:layout_gravity="center"
+        android:contentDescription="Cy Card Logo Text"
+        android:src="@drawable/cycard_logo_text" />
     <!-- Spacer -->
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="24dp"
+        android:layout_marginBottom="10dp"
         android:paddingTop="32dp">
 
         <!-- Left-aligned profile + username -->
@@ -69,27 +76,59 @@
             android:src="@drawable/cycards_logo" />
     </RelativeLayout>
 
+    <Space
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
 
-
-    <ImageView
-        android:id="@+id/cycard_logo_text"
-        android:layout_width="277dp"
-        android:layout_height="83dp"
+    <!-- Background Badge -->
+    <FrameLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
         android:layout_gravity="center"
-        android:contentDescription="Cy Card Logo Text"
-        android:src="@drawable/cycard_logo_text" />
+        android:layout_marginBottom="5dp">
+
+        <!-- Always-visible background badge -->
+        <ImageView
+            android:id="@+id/background_badges"
+            android:layout_width="300dp"
+            android:layout_height="300dp"
+            android:contentDescription="Background Badge"
+            android:src="@drawable/background_badges" />
+
+        <!-- Badge image displayed on top (default empty, not hidden) -->
+        <ImageView
+            android:id="@+id/current_badge_icon"
+            android:layout_width="300dp"
+            android:layout_height="300dp"
+            android:layout_gravity="center"
+            android:contentDescription="User Badge" />
+    </FrameLayout>
 
 
-    <!-- Cy Home Image Above Join Button -->
-    <ImageView
-        android:id="@+id/cy_home_image"
-        android:layout_width="181dp"
-        android:layout_height="97dp"
+    <!-- Current Badge Label -->
+    <TextView
+        android:id="@+id/current_badge_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Current Badge"
+        android:textSize="20sp"
+        android:textColor="#89b3a0"
+        android:textStyle="bold"
         android:layout_gravity="center"
-        android:layout_marginTop="120dp"
-        android:contentDescription="Home Cy"
-        android:src="@drawable/cy_home" />
+        android:layout_marginBottom="5dp" />
 
+    <!-- Current Badge Label -->
+    <TextView
+        android:id="@+id/current_badge_name"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Win to Earn Badges!"
+        android:textSize="16sp"
+        android:textColor="#89b3a0"
+        android:textStyle="italic"
+        android:layout_gravity="center"
+        android:layout_marginBottom="30dp" />
 
     <!-- Join Game Button -->
     <Button

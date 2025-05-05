@@ -3,52 +3,61 @@ package com.example.androidexample.StartingScreens;
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.content.Intent;
+import android.graphics.Color;
 import android.os.Bundle;
+import android.text.SpannableString;
+import android.text.Spanned;
+import android.text.method.LinkMovementMethod;
+import android.text.style.ClickableSpan;
+import android.text.TextPaint;
 import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 
 import com.example.androidexample.R;
 
-
 public class WelcomeScreen extends AppCompatActivity {
 
-    private TextView messageText;   // define message textview variable
-    private Button loginButton;     // define login button variable
-    private Button signupButton;    // define signup button variable
+    private Button loginButton;
+    private TextView signupText;  // new clickable text view
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.screen_welcome);             // link to Main activity XML
+        setContentView(R.layout.screen_welcome);
 
-        /* initialize UI elements */
-      // messageText = findViewById(R.id.main_msg_txt);      // link to message textview in the Main activity XML
-        loginButton = findViewById(R.id.main_login_btn);    // link to login button in the Main activity XML
-        signupButton = findViewById(R.id.main_signup_btn);  // link to signup button in the Main activity XML
+        // Initialize UI elements
+        loginButton = findViewById(R.id.main_login_btn);
+        signupText = findViewById(R.id.signup_text);  // find new TextView
 
-        /* click listener on login button pressed */
-        loginButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-
-                /* when login button is pressed, use intent to switch to Login Activity */
-             //   Intent intent = new Intent(WelcomeScreen.this, LoginScreen.class);
-                Intent intent = new Intent(WelcomeScreen.this, LoginScreen.class);
-
-                startActivity(intent);
-            }
+        // Login button listener
+        loginButton.setOnClickListener(v -> {
+            Intent intent = new Intent(WelcomeScreen.this, LoginScreen.class);
+            startActivity(intent);
         });
 
-        /* click listener on signup button pressed */
-        signupButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
+        // Make "Sign up" part of the sentence clickable and white
+        SpannableString ss = new SpannableString("Don't have an account? Sign up");
 
-                /* when signup button is pressed, use intent to switch to Signup Activity */
+        ClickableSpan clickableSpan = new ClickableSpan() {
+            @Override
+            public void onClick(View view) {
                 Intent intent = new Intent(WelcomeScreen.this, SignupScreen.class);
                 startActivity(intent);
             }
-        });
+
+            @Override
+            public void updateDrawState(TextPaint ds) {
+                super.updateDrawState(ds);
+                ds.setColor(Color.parseColor("#89b3a0")); // Use Color.parseColor for hex colors
+                ds.setUnderlineText(true); // Optional underline
+                ds.setFakeBoldText(true);  // This makes the text appear bold
+            }
+        };
+
+        ss.setSpan(clickableSpan, 23, 30, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        signupText.setText(ss);
+        signupText.setMovementMethod(LinkMovementMethod.getInstance());
+        signupText.setHighlightColor(Color.TRANSPARENT);
     }
 }

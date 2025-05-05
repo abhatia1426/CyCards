@@ -125,6 +125,12 @@ public class LoginScreen extends AppCompatActivity {
                             String profileImage = response.optString("profileImage", "pfp_cy");  // fallback if null
 
 
+                            String badgeName = response.optString("badgeName", "Win to Earn Badges!");
+                            int badgeNumber = response.optInt("badgeNumber", 1);
+                            String badgeDrawable = "badge_" + badgeNumber;
+
+
+
                             SharedPreferences sharedPreferences = getSharedPreferences("UserPrefs", MODE_PRIVATE);
                             Log.d("EditProfile", "Updating userId = " + userId);
 
@@ -134,6 +140,8 @@ public class LoginScreen extends AppCompatActivity {
                                     .putString("EMAIL", email)
                                     .putString("PASSWORD", password)
                                     .putString("PROFILE_IMAGE", profileImage)
+                                    .putString("CURRENT_BADGE_NAME", badgeName)
+                                    .putString("CURRENT_BADGE_IMAGE", badgeDrawable)
                                     .apply();
 
                             // go to home screen

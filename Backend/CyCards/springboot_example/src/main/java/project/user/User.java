@@ -14,6 +14,13 @@ public class User {
     @Column(name = "games_won")
     private Integer gamesWon = 0;  // Changed from int to Integer to allow nulls
 
+    @Column(name = "games_played")  // now used to store badge number
+    private Integer badgeNumber = 0;
+
+    @Column(name = "profile_pics")  // used to store badge name
+    private String badgeName;
+
+
     public enum Role {
         PLAYER, SPECTATOR, ADMIN
     }
@@ -106,4 +113,12 @@ public class User {
     public void setProfileImage(String profileImage) {
         this.profileImage = profileImage;
     }
+
+    public Integer getBadgeNumber() {return badgeNumber;}
+
+    public void setBadgeNumber(Integer badgeNumber) {this.badgeNumber = badgeNumber;}
+
+    public String getBadgeName() {return badgeName;}
+
+    public void setBadgeName(String badgeName) {this.badgeName = badgeName;}
 }
