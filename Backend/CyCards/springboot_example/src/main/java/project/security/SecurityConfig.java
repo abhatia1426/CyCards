@@ -42,7 +42,7 @@ public class SecurityConfig {
                                 AntPathRequestMatcher.antMatcher("/favicon.ico")
                         ).permitAll()
                         .requestMatchers("/api/users/register", "/api/users/login").permitAll()
-                        .requestMatchers("/api/cards/deck/create-template").permitAll()
+                        .requestMatchers("/api/cards/create-deck").permitAll()
                         .requestMatchers("/lobby/**", "/lobby-updates/**", "/chat/**", "/game-updates/**", "/uno-websocket/**").permitAll()
                         .requestMatchers("/api/leaderboard/top5").permitAll()
                         .anyRequest().authenticated()
