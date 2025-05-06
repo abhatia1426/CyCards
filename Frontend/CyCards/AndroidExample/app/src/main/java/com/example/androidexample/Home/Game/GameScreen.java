@@ -45,7 +45,7 @@ public class GameScreen extends AppCompatActivity {
 
     private ImageView deckImageView;
     private TextView lastDrawnCardText;
-    private JSONArray deckArray;
+    public JSONArray deckArray;
     private RequestQueue queue;
     private String username; //TODO: Don't know if necessary
 
@@ -245,7 +245,7 @@ public class GameScreen extends AppCompatActivity {
     // DELETE /////////////////////////////
 
 
-    private void showDeleteCardDialog() {
+    public void showDeleteCardDialog() {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
         builder.setTitle("Delete a Card");
 
@@ -428,7 +428,7 @@ public class GameScreen extends AppCompatActivity {
 
     // PUT /////////////////////////////
 
-    private void showEditCardDialog() {
+    public void showEditCardDialog() {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
         builder.setTitle("Enter Card ID to Edit");
 
@@ -557,7 +557,7 @@ public class GameScreen extends AppCompatActivity {
     /////////////////////////////
 
 
-    private boolean validateCardInput(String type, String color, String value) {
+    public static boolean validateCardInput(String type, String color, String value) {
         String[] validTypes = {"NUMBER", "SPECIAL", "WILD"};
         String[] validColors = {"RED", "YELLOW", "GREEN", "BLUE", ""}; // Empty for wild cards
         String[] validSpecialValues = {"SKIP", "REVERSE", "DRAW_TWO"};
@@ -581,7 +581,7 @@ public class GameScreen extends AppCompatActivity {
         return false;
     }
 
-    private void drawCard() {
+    public void drawCard() {
         if (deckArray == null || deckArray.length() == 0) {
             Toast.makeText(this, "Deck is empty!", Toast.LENGTH_SHORT).show();
             return;

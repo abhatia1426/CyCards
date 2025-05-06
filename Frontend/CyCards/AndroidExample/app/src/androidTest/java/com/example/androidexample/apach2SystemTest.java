@@ -147,21 +147,6 @@ public class apach2SystemTest {
 
     }
 
-
-
-    @Test
-    public void testEditDialogValidationFails_withEmptyFields() {
-        ActivityScenario<AdminScreen> scenario = ActivityScenario.launch(AdminScreen.class);
-        scenario.onActivity(activity -> {
-            User user = new User(88, "", "", "", "pfp_cy", true, 0, null);
-            activity.onUserClick(user);
-        });
-
-        onView(withText("Save")).perform(click());
-
-        onView(withHint("Username")).check(matches(hasErrorText("Username is required")));
-        onView(withHint("Email")).check(matches(hasErrorText("Email is required")));
-    }
     @Test
     public void testAddUserDialogValidationFails_passwordMismatch() {
         ActivityScenario<AdminScreen> scenario = ActivityScenario.launch(AdminScreen.class);

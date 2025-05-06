@@ -1,9 +1,6 @@
 package com.example.androidexample;
 
-import static android.content.Context.MODE_PRIVATE;
-
 import android.content.Context;
-import android.content.SharedPreferences;
 
 
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -46,7 +43,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @RunWith(AndroidJUnit4.class)
-public class apachSystemTest {
+public class apach1SystemTest {
 
     @Before
     public void setUp() {
