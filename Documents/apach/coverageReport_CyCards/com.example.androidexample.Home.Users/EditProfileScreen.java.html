@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>EditProfileScreen.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=0;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">debug</a> &gt; <a href="index.source.html" class="el_package">com.example.androidexample.Home.Users</a> &gt; <span class="el_source">EditProfileScreen.java</span></div><h1>EditProfileScreen.java</h1><pre class="source lang-java linenums">package com.example.androidexample.Home.Users;
+
+import android.app.AlertDialog;
+import android.content.SharedPreferences;
+import android.os.Bundle;
+import android.util.Log;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.ImageView;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import com.android.volley.Request;
+import com.android.volley.toolbox.JsonObjectRequest;
+import com.android.volley.toolbox.Volley;
+import com.example.androidexample.R;
+
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import android.content.res.ColorStateList;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.graphics.Color;
+
+<span class="fc" id="L30">public class EditProfileScreen extends AppCompatActivity {</span>
+    public EditText usernameEdit;
+    public EditText emailEdit;
+    public EditText passwordEdit;
+    public EditText customBadgeEdit;
+    private TextView tapToChangeText, badgeLabel;
+    private ImageView pfpPreview, badgePreview;
+    private Button saveButton, backButton;
+    public SharedPreferences sharedPreferences;
+
+    private String badgeDrawable;
+    private String badgeName;
+<span class="fc" id="L42">    public String selectedPfp = &quot;pfp_cy&quot;;</span>
+    public int userId;
+
+    private static final String USERS_URL = &quot;http://10.0.2.2:8080/api/users&quot;;
+
+<span class="fc" id="L47">    private final int[] requiredWins = {1, 3, 5, 10, 15, 20, 25, 30, 40, 50};</span>
+<span class="fc" id="L48">    private final String[] badgeImageNames = {</span>
+            &quot;badge_1&quot;, &quot;badge_2&quot;, &quot;badge_3&quot;, &quot;badge_4&quot;, &quot;badge_5&quot;,
+            &quot;badge_6&quot;, &quot;badge_7&quot;, &quot;badge_8&quot;, &quot;badge_9&quot;, &quot;badge_10&quot;
+    };
+<span class="fc" id="L52">    private final String[] badgeLabels = {</span>
+            &quot;Custom&quot;, &quot;Cy&quot;, &quot;Plant&quot;, &quot;Fish&quot;, &quot;Bunny&quot;,
+            &quot;Dog&quot;, &quot;Cat&quot;, &quot;Gojo&quot;, &quot;Jerry&quot;, &quot;Golden Cy&quot;
+    };
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+<span class="fc" id="L59">        super.onCreate(savedInstanceState);</span>
+<span class="fc" id="L60">        setContentView(R.layout.screen_edit_profile);</span>
+
+<span class="fc" id="L62">        sharedPreferences = getSharedPreferences(&quot;UserPrefs&quot;, MODE_PRIVATE);</span>
+<span class="fc" id="L63">        userId = sharedPreferences.getInt(&quot;USER_ID&quot;, -1);</span>
+<span class="fc" id="L64">        selectedPfp = sharedPreferences.getString(&quot;PROFILE_IMAGE&quot;, &quot;pfp_cy&quot;);</span>
+
+        // UI Bindings
+<span class="fc" id="L67">        usernameEdit = findViewById(R.id.edit_profile_username);</span>
+<span class="fc" id="L68">        emailEdit = findViewById(R.id.edit_profile_email);</span>
+<span class="fc" id="L69">        passwordEdit = findViewById(R.id.edit_profile_password);</span>
+<span class="fc" id="L70">        saveButton = findViewById(R.id.edit_profile_save_btn);</span>
+<span class="fc" id="L71">        backButton = findViewById(R.id.edit_profile_back_btn);</span>
+<span class="fc" id="L72">        pfpPreview = findViewById(R.id.edit_profile_pfp_preview);</span>
+<span class="fc" id="L73">        tapToChangeText = findViewById(R.id.pfp_hint_text);</span>
+<span class="fc" id="L74">        badgePreview = findViewById(R.id.current_badge_preview);</span>
+<span class="fc" id="L75">        badgeLabel = findViewById(R.id.select_badge_area);</span>
+<span class="fc" id="L76">        customBadgeEdit = findViewById(R.id.custom_badge_edit);</span>
+
+        // Get initial badge info
+<span class="fc" id="L79">        badgeDrawable = sharedPreferences.getString(&quot;CURRENT_BADGE_IMAGE&quot;, &quot;background_badges&quot;);</span>
+<span class="fc" id="L80">        badgeName = sharedPreferences.getString(&quot;CURRENT_BADGE_NAME&quot;, &quot;none&quot;);</span>
+<span class="fc" id="L81">        int wins = sharedPreferences.getInt(&quot;gamesWon&quot;, 0);</span>
+
+        // Count how many badges are unlocked
+<span class="fc" id="L84">        int unlockedCount = 0;</span>
+<span class="fc bfc" id="L85" title="All 2 branches covered.">        for (int required : requiredWins) {</span>
+<span class="pc bpc" id="L86" title="1 of 2 branches missed.">            if (wins &gt;= required) unlockedCount++;</span>
+        }
+
+        // Validate badge
+<span class="pc bpc" id="L90" title="7 of 8 branches missed.">        if (wins == 0 || unlockedCount == 0 || badgeDrawable.equals(&quot;background_badges&quot;) || badgeName.equals(&quot;none&quot;)) {</span>
+<span class="fc" id="L91">            badgePreview.setImageDrawable(null);</span>
+<span class="fc" id="L92">            badgeName = &quot;none&quot;;</span>
+<span class="fc" id="L93">            badgeDrawable = &quot;background_badges&quot;;</span>
+        } else {
+<span class="nc" id="L95">            boolean valid = false;</span>
+<span class="nc bnc" id="L96" title="All 2 branches missed.">            for (int i = 0; i &lt; unlockedCount; i++) {</span>
+<span class="nc bnc" id="L97" title="All 2 branches missed.">                if (badgeImageNames[i].equals(badgeDrawable)) {</span>
+<span class="nc" id="L98">                    badgeName = badgeLabels[i];</span>
+<span class="nc" id="L99">                    valid = true;</span>
+<span class="nc" id="L100">                    break;</span>
+                }
+            }
+<span class="nc bnc" id="L103" title="All 2 branches missed.">            if (!valid) {</span>
+<span class="nc" id="L104">                badgeDrawable = &quot;badge_1&quot;;</span>
+<span class="nc" id="L105">                badgeName = sharedPreferences.getString(&quot;CUSTOM_BADGE_NAME&quot;, &quot;ISU&quot;);</span>
+            }
+<span class="nc" id="L107">            int badgeResId = getResources().getIdentifier(badgeDrawable, &quot;drawable&quot;, getPackageName());</span>
+<span class="nc" id="L108">            badgePreview.setImageResource(badgeResId);</span>
+        }
+
+<span class="fc" id="L111">        badgeLabel.setText(&quot;Tap to change Badge&quot;);</span>
+
+        // Save to shared preferences
+<span class="fc" id="L114">        sharedPreferences.edit()</span>
+<span class="fc" id="L115">                .putString(&quot;CURRENT_BADGE_IMAGE&quot;, badgeDrawable)</span>
+<span class="fc" id="L116">                .putString(&quot;CURRENT_BADGE_NAME&quot;, badgeName)</span>
+<span class="fc" id="L117">                .apply();</span>
+
+        // Badge Picker
+<span class="fc" id="L120">        final int finalUnlockedCount = unlockedCount;</span>
+<span class="fc" id="L121">        View.OnClickListener badgeDialogClick = v -&gt; {</span>
+<span class="nc bnc" id="L122" title="All 2 branches missed.">            if (finalUnlockedCount == 0) {</span>
+<span class="nc" id="L123">                Toast.makeText(this, &quot;You haven't unlocked any badges yet!&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L124">                return;</span>
+            }
+
+<span class="nc" id="L127">            String[] unlockedBadgeNames = new String[finalUnlockedCount];</span>
+<span class="nc" id="L128">            String[] unlockedBadgeLabels = new String[finalUnlockedCount];</span>
+<span class="nc bnc" id="L129" title="All 2 branches missed.">            for (int i = 0; i &lt; finalUnlockedCount; i++) {</span>
+<span class="nc" id="L130">                unlockedBadgeNames[i] = badgeImageNames[i];</span>
+<span class="nc" id="L131">                unlockedBadgeLabels[i] = badgeLabels[i];</span>
+            }
+
+<span class="nc" id="L134">            new AlertDialog.Builder(this)</span>
+<span class="nc" id="L135">                    .setTitle(&quot;Choose Badge to Display&quot;)</span>
+<span class="nc" id="L136">                    .setItems(unlockedBadgeLabels, (dialog, which) -&gt; {</span>
+<span class="nc" id="L137">                        String selectedBadge = unlockedBadgeNames[which];</span>
+<span class="nc" id="L138">                        String selectedLabel = unlockedBadgeLabels[which];</span>
+
+<span class="nc" id="L140">                        sharedPreferences.edit()</span>
+<span class="nc" id="L141">                                .putString(&quot;CURRENT_BADGE_IMAGE&quot;, selectedBadge)</span>
+<span class="nc" id="L142">                                .putString(&quot;CURRENT_BADGE_NAME&quot;, selectedLabel)</span>
+<span class="nc" id="L143">                                .apply();</span>
+
+<span class="nc" id="L145">                        int selectedResId = getResources().getIdentifier(selectedBadge, &quot;drawable&quot;, getPackageName());</span>
+<span class="nc" id="L146">                        badgePreview.setImageResource(selectedResId);</span>
+<span class="nc" id="L147">                        badgeLabel.setText(&quot;Tap to change Badge&quot;);</span>
+
+<span class="nc bnc" id="L149" title="All 2 branches missed.">                        if (selectedBadge.equals(&quot;badge_1&quot;)) {</span>
+<span class="nc" id="L150">                            customBadgeEdit.setVisibility(View.VISIBLE);</span>
+<span class="nc" id="L151">                            String customName = sharedPreferences.getString(&quot;CUSTOM_BADGE_NAME&quot;, &quot;ISU&quot;);</span>
+<span class="nc" id="L152">                            customBadgeEdit.setText(customName);</span>
+<span class="nc" id="L153">                        } else {</span>
+<span class="nc" id="L154">                            customBadgeEdit.setVisibility(View.GONE);</span>
+                        }
+
+<span class="nc" id="L157">                        Toast.makeText(this, &quot;Selected: &quot; + selectedLabel, Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L158">                    })</span>
+<span class="nc" id="L159">                    .show();</span>
+<span class="nc" id="L160">        };</span>
+
+<span class="fc" id="L162">        badgePreview.setOnClickListener(badgeDialogClick);</span>
+<span class="fc" id="L163">        badgeLabel.setOnClickListener(badgeDialogClick);</span>
+
+        // Profile Picture Picker
+<span class="fc" id="L166">        String[] profilePicValues = {&quot;pfp_cy&quot;, &quot;pfp_duck&quot;, &quot;pfp_gojo&quot;, &quot;pfp_mike&quot;, &quot;pfp_mitra&quot;, &quot;pfp_walter&quot;};</span>
+<span class="fc" id="L167">        String[] profilePicLabels = {</span>
+                &quot;Cy Cardinal, the OG&quot;, &quot;Cutesy lil Duck&quot;, &quot;Satoru Gojo in the flesh&quot;,
+                &quot;Mike Wazowski: Two eyes edition&quot;, &quot;Our Beloved Mitra&quot;, &quot;Star Wars Walter Doggo&quot;
+        };
+
+<span class="fc" id="L172">        int pfpResId = getResources().getIdentifier(selectedPfp, &quot;drawable&quot;, getPackageName());</span>
+<span class="fc" id="L173">        pfpPreview.setImageResource(pfpResId);</span>
+
+<span class="fc" id="L175">        View.OnClickListener profilePicDialog = v -&gt; {</span>
+<span class="fc" id="L176">            new AlertDialog.Builder(this)</span>
+<span class="fc" id="L177">                    .setTitle(&quot;Choose Profile Picture&quot;)</span>
+<span class="fc" id="L178">                    .setItems(profilePicLabels, (dialog, which) -&gt; {</span>
+<span class="fc" id="L179">                        selectedPfp = profilePicValues[which];</span>
+<span class="fc" id="L180">                        int resId = getResources().getIdentifier(selectedPfp, &quot;drawable&quot;, getPackageName());</span>
+<span class="fc" id="L181">                        pfpPreview.setImageResource(resId);</span>
+<span class="fc" id="L182">                        pfpPreview.animate().scaleX(1f).scaleY(1f).setDuration(300).start();</span>
+<span class="fc" id="L183">                    })</span>
+<span class="fc" id="L184">                    .show();</span>
+<span class="fc" id="L185">        };</span>
+
+<span class="fc" id="L187">        pfpPreview.setOnClickListener(profilePicDialog);</span>
+<span class="fc" id="L188">        tapToChangeText.setOnClickListener(profilePicDialog);</span>
+
+        // Form Enable/Disable Logic
+<span class="fc" id="L191">        saveButton.setEnabled(false);</span>
+<span class="fc" id="L192">        saveButton.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor(&quot;#233d30&quot;)));</span>
+<span class="fc" id="L193">        saveButton.setTextColor(Color.parseColor(&quot;#89b3a0&quot;));</span>
+
+<span class="fc" id="L195">        TextWatcher fieldWatcher = new TextWatcher() {</span>
+<span class="fc" id="L196">            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}</span>
+<span class="fc" id="L197">            public void onTextChanged(CharSequence s, int start, int before, int count) {}</span>
+            public void afterTextChanged(Editable s) {
+<span class="fc bfc" id="L199" title="All 2 branches covered.">                boolean enable = !usernameEdit.getText().toString().trim().isEmpty()</span>
+<span class="fc bfc" id="L200" title="All 2 branches covered.">                        &amp;&amp; !emailEdit.getText().toString().trim().isEmpty()</span>
+<span class="fc bfc" id="L201" title="All 2 branches covered.">                        &amp;&amp; !passwordEdit.getText().toString().trim().isEmpty();</span>
+
+<span class="fc" id="L203">                saveButton.setEnabled(enable);</span>
+<span class="fc bfc" id="L204" title="All 2 branches covered.">                saveButton.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor(enable ? &quot;#89b3a0&quot; : &quot;#233d30&quot;)));</span>
+<span class="fc bfc" id="L205" title="All 2 branches covered.">                saveButton.setTextColor(Color.parseColor(enable ? &quot;#233d30&quot; : &quot;#89b3a0&quot;));</span>
+<span class="fc" id="L206">            }</span>
+        };
+
+<span class="fc" id="L209">        usernameEdit.addTextChangedListener(fieldWatcher);</span>
+<span class="fc" id="L210">        emailEdit.addTextChangedListener(fieldWatcher);</span>
+<span class="fc" id="L211">        passwordEdit.addTextChangedListener(fieldWatcher);</span>
+
+<span class="fc" id="L213">        usernameEdit.setText(sharedPreferences.getString(&quot;USERNAME&quot;, &quot;&quot;));</span>
+<span class="fc" id="L214">        emailEdit.setText(sharedPreferences.getString(&quot;EMAIL&quot;, &quot;&quot;));</span>
+<span class="fc" id="L215">        passwordEdit.setText(sharedPreferences.getString(&quot;PASSWORD&quot;, &quot;&quot;));</span>
+
+<span class="pc" id="L217">        saveButton.setOnClickListener(v -&gt; saveChanges());</span>
+<span class="fc" id="L218">        backButton.setOnClickListener(v -&gt; finish());</span>
+
+        // Fade-in Animation
+<span class="fc" id="L221">        ViewGroup rootLayout = findViewById(android.R.id.content);</span>
+<span class="fc" id="L222">        View content = rootLayout.getChildAt(0);</span>
+<span class="pc bpc" id="L223" title="1 of 2 branches missed.">        if (content instanceof ViewGroup) {</span>
+<span class="fc" id="L224">            ViewGroup vg = (ViewGroup) content;</span>
+<span class="fc bfc" id="L225" title="All 2 branches covered.">            for (int i = 0; i &lt; vg.getChildCount(); i++) {</span>
+<span class="fc" id="L226">                View child = vg.getChildAt(i);</span>
+<span class="fc" id="L227">                child.setAlpha(0f);</span>
+<span class="fc" id="L228">                child.animate().alpha(1f).setDuration(500).setStartDelay(i * 100).start();</span>
+            }
+        }
+<span class="fc" id="L231">    }</span>
+
+    public void saveChanges() {
+<span class="nc" id="L234">        String updatedUsername = usernameEdit.getText().toString();</span>
+<span class="nc" id="L235">        String updatedEmail = emailEdit.getText().toString();</span>
+<span class="nc" id="L236">        String updatedPassword = passwordEdit.getText().toString();</span>
+<span class="nc" id="L237">        int currentWins = sharedPreferences.getInt(&quot;gamesWon&quot;, 0);</span>
+
+<span class="nc" id="L239">        badgeDrawable = sharedPreferences.getString(&quot;CURRENT_BADGE_IMAGE&quot;, &quot;badge_1&quot;);</span>
+<span class="nc" id="L240">        badgeName = sharedPreferences.getString(&quot;CURRENT_BADGE_NAME&quot;, &quot;Custom&quot;);</span>
+
+<span class="nc" id="L242">        int badgeNumber = 1;</span>
+<span class="nc bnc" id="L243" title="All 2 branches missed.">        if (badgeDrawable.startsWith(&quot;badge_&quot;)) {</span>
+            try {
+<span class="nc" id="L245">                badgeNumber = Integer.parseInt(badgeDrawable.substring(6));</span>
+<span class="nc" id="L246">            } catch (NumberFormatException ignored) {}</span>
+        }
+
+<span class="nc bnc" id="L249" title="All 2 branches missed.">        if (badgeDrawable.equals(&quot;badge_1&quot;)) {</span>
+<span class="nc" id="L250">            String customBadgeName = customBadgeEdit.getText().toString().trim();</span>
+<span class="nc bnc" id="L251" title="All 2 branches missed.">            if (!customBadgeName.isEmpty()) {</span>
+<span class="nc" id="L252">                badgeName = customBadgeName.toUpperCase();</span>
+            } else {
+<span class="nc" id="L254">                badgeName = &quot;ISU&quot;;</span>
+            }
+<span class="nc" id="L256">            sharedPreferences.edit().putString(&quot;CUSTOM_BADGE_NAME&quot;, badgeName).apply();</span>
+<span class="nc" id="L257">        } else {</span>
+<span class="nc bnc" id="L258" title="All 2 branches missed.">            for (int i = 0; i &lt; badgeImageNames.length; i++) {</span>
+<span class="nc bnc" id="L259" title="All 2 branches missed.">                if (badgeDrawable.equals(badgeImageNames[i])) {</span>
+<span class="nc" id="L260">                    badgeName = badgeLabels[i];</span>
+<span class="nc" id="L261">                    break;</span>
+                }
+            }
+        }
+
+<span class="nc" id="L266">        JSONObject jsonBody = new JSONObject();</span>
+        try {
+<span class="nc" id="L268">            jsonBody.put(&quot;username&quot;, updatedUsername);</span>
+<span class="nc" id="L269">            jsonBody.put(&quot;email&quot;, updatedEmail);</span>
+<span class="nc" id="L270">            jsonBody.put(&quot;password&quot;, updatedPassword);</span>
+<span class="nc" id="L271">            jsonBody.put(&quot;profileImage&quot;, selectedPfp);</span>
+<span class="nc bnc" id="L272" title="All 2 branches missed.">            jsonBody.put(&quot;badgeName&quot;, badgeName.equals(&quot;none&quot;) ? JSONObject.NULL : badgeName);</span>
+<span class="nc bnc" id="L273" title="All 2 branches missed.">            jsonBody.put(&quot;badgeNumber&quot;, badgeName.equals(&quot;none&quot;) ? JSONObject.NULL : badgeNumber);</span>
+<span class="nc" id="L274">            jsonBody.put(&quot;gamesWon&quot;, currentWins);</span>
+<span class="nc" id="L275">        } catch (JSONException e) {</span>
+<span class="nc" id="L276">            e.printStackTrace();</span>
+<span class="nc" id="L277">        }</span>
+
+<span class="nc" id="L279">        String putUrl = USERS_URL + &quot;/&quot; + userId;</span>
+<span class="nc" id="L280">        JsonObjectRequest request = new JsonObjectRequest(Request.Method.PUT, putUrl, jsonBody,</span>
+                response -&gt; {
+<span class="nc" id="L282">                    Toast.makeText(this, &quot;Profile updated!&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L283">                    sharedPreferences.edit()</span>
+<span class="nc" id="L284">                            .putString(&quot;USERNAME&quot;, updatedUsername)</span>
+<span class="nc" id="L285">                            .putString(&quot;EMAIL&quot;, updatedEmail)</span>
+<span class="nc" id="L286">                            .putString(&quot;PASSWORD&quot;, updatedPassword)</span>
+<span class="nc" id="L287">                            .putString(&quot;PROFILE_IMAGE&quot;, selectedPfp)</span>
+<span class="nc" id="L288">                            .putString(&quot;CURRENT_BADGE_IMAGE&quot;, badgeDrawable)</span>
+<span class="nc" id="L289">                            .putString(&quot;CURRENT_BADGE_NAME&quot;, badgeName)</span>
+<span class="nc" id="L290">                            .putBoolean(&quot;NEEDS_REFRESH&quot;, true)</span>
+<span class="nc" id="L291">                            .apply();</span>
+<span class="nc" id="L292">                },</span>
+                error -&gt; {
+<span class="nc" id="L294">                    Log.e(&quot;PROFILE_ERROR&quot;, error.toString());</span>
+<span class="nc" id="L295">                    Toast.makeText(this, &quot;Failed to update&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L296">                });</span>
+
+<span class="nc" id="L298">        Volley.newRequestQueue(this).add(request);</span>
+<span class="nc" id="L299">    }</span>
+}
+
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span>Generated by the Android Gradle plugin 8.8.2</div></body></html>

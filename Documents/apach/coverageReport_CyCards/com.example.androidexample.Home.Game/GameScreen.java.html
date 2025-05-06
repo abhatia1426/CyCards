@@ -1,0 +1,649 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>GameScreen.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=0;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">debug</a> &gt; <a href="index.source.html" class="el_package">com.example.androidexample.Home.Game</a> &gt; <span class="el_source">GameScreen.java</span></div><h1>GameScreen.java</h1><pre class="source lang-java linenums">package com.example.androidexample.Home.Game;
+
+import android.app.AlertDialog;
+import android.content.Intent;
+import android.os.Bundle;
+import android.text.InputType;
+import android.util.Log;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import com.android.volley.Request;
+import com.android.volley.RequestQueue;
+import com.android.volley.toolbox.JsonArrayRequest;
+import com.android.volley.toolbox.JsonObjectRequest;
+import com.android.volley.toolbox.StringRequest;
+import com.android.volley.toolbox.Volley;
+import com.example.androidexample.R;
+
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.util.Arrays;
+
+
+
+<span class="fc" id="L33">public class GameScreen extends AppCompatActivity {</span>
+
+    private static final String CARDS_URL = &quot;http://10.0.2.2:3003/cards&quot;;
+
+//    private static final String CARDS_URL = &quot;http://coms-3090-044.class.las.iastate.edu:8080/api/cards&quot;;
+
+   // /create-deck
+//    private static final String GET_CARDS_URL = BASE_URL;
+//    private static final String POST_CARDS_URL = BASE_URL;
+//    private static final String PUT_CARDS_URL = BASE_URL;
+    private static final String DELETE_CARDS_URL = CARDS_URL + &quot;/&quot;;
+    private static final String ALL_CARDS_URL = CARDS_URL + &quot;/&quot;; // Fetch all possible UNO cards
+
+    private ImageView deckImageView;
+    private TextView lastDrawnCardText;
+    public JSONArray deckArray;
+    public RequestQueue queue;
+    private String username; //TODO: Don't know if necessary
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+<span class="fc" id="L54">        super.onCreate(savedInstanceState);</span>
+<span class="fc" id="L55">        setContentView(R.layout.activity_game_screen);</span>
+
+<span class="fc" id="L57">        deckImageView = findViewById(R.id.deckImageView);</span>
+<span class="fc" id="L58">        lastDrawnCardText = findViewById(R.id.lastDrawnCardText);</span>
+
+<span class="fc" id="L60">        username = getIntent().getStringExtra(&quot;USERNAME&quot;); //TODO: Same as above</span>
+
+     //   Button deleteCardByIdButton = findViewById(R.id.deleteCardByIdButton);
+     //   deleteCardByIdButton.setOnClickListener(v -&gt; showDeleteCardDialog());
+
+<span class="fc" id="L65">        Button addCardButton = findViewById(R.id.addCardButton);</span>
+<span class="fc" id="L66">        addCardButton.setOnClickListener(v -&gt; showAddCardDialog());</span>
+
+<span class="fc" id="L68">        Button editCardButton = findViewById(R.id.editCardButton);</span>
+<span class="fc" id="L69">        editCardButton.setOnClickListener(v -&gt; showEditCardDialog());</span>
+
+<span class="fc" id="L71">        Button playerViewButton = findViewById(R.id.playerViewButton);</span>
+<span class="fc" id="L72">        playerViewButton.setOnClickListener(v -&gt; gotoPlayerView());</span>
+
+
+
+
+//        Button deleteAllCardsButton = findViewById(R.id.deleteAllCardsButton);
+//        deleteAllCardsButton.setOnClickListener(v -&gt; deleteAllCards());
+
+//        Button addOriginalDeckButton = findViewById(R.id.addOriginalDeckButton);
+//        addOriginalDeckButton.setOnClickListener(v -&gt; addOriginalDeckToCards());
+
+
+
+<span class="fc" id="L85">        queue = Volley.newRequestQueue(this);</span>
+
+<span class="fc" id="L87">        queue.getCache().clear(); // Clears the request cache</span>
+<span class="fc" id="L88">        fetchCards();</span>
+
+<span class="pc" id="L90">        deckImageView.setOnClickListener(v -&gt; drawCard());</span>
+
+
+    //    Button getCardButton = findViewById(R.id.getCardButton);
+    //    EditText cardIdInput = findViewById(R.id.cardIdInput);
+
+    //    getCardButton.setOnClickListener(v -&gt; {
+    //        String cardIdStr = cardIdInput.getText().toString().trim();
+
+//            if (!cardIdStr.isEmpty()) {
+//                try {
+//                    int cardId = Integer.parseInt(cardIdStr); // Convert string to integer safely
+//                    getCardById(cardId); // Pass the int ID
+//                } catch (NumberFormatException e) {
+//                    Toast.makeText(GameScreen.this, &quot;Invalid Card ID! Enter a number.&quot;, Toast.LENGTH_SHORT).show();
+//                }
+//            } else {
+//                Toast.makeText(GameScreen.this, &quot;Please enter a Card ID!&quot;, Toast.LENGTH_SHORT).show();
+//            }
+//        });
+
+
+
+
+<span class="fc" id="L114">    }</span>
+
+    @Override
+    public void onActivityResult(int requestCode, int resultCode, Intent data) {
+<span class="fc" id="L118">        super.onActivityResult(requestCode, resultCode, data);</span>
+
+<span class="pc bpc" id="L120" title="2 of 4 branches missed.">        if (requestCode == 1 &amp;&amp; resultCode == RESULT_OK) {</span>
+            try {
+<span class="fc" id="L122">                String jsonString = data.getStringExtra(&quot;cardJson&quot;);</span>
+<span class="fc" id="L123">                JSONObject cardJson = new JSONObject(jsonString);</span>
+
+<span class="fc" id="L125">                Log.d(&quot;GAME_SCREEN&quot;, &quot;Received Card JSON: &quot; + cardJson.toString());</span>
+
+<span class="fc" id="L127">                postCardToDeck(cardJson);</span>
+
+<span class="nc" id="L129">            } catch (JSONException e) {</span>
+<span class="nc" id="L130">                Log.e(&quot;GAME_SCREEN&quot;, &quot;Error parsing received card JSON!&quot;, e);</span>
+<span class="nc" id="L131">                Toast.makeText(GameScreen.this, &quot;Error parsing received card JSON!&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="fc" id="L132">            }</span>
+        }
+<span class="fc" id="L134">    }</span>
+
+
+
+    /**
+     *  GET: Fetches the deck of UNO cards from the API
+     */
+    private void fetchCards() {
+<span class="fc" id="L142">        Log.d(&quot;API_REQUEST&quot;, &quot;GET &quot; + CARDS_URL);</span>
+
+<span class="fc" id="L144">        JsonArrayRequest jsonArrayRequest = new JsonArrayRequest(</span>
+                Request.Method.GET, CARDS_URL, null,
+                response -&gt; {
+<span class="nc" id="L147">                    deckArray = response;</span>
+<span class="nc" id="L148">                    Log.d(&quot;API_RESPONSE&quot;, &quot;Updated Deck After Fetch: &quot; + deckArray.toString());</span>
+
+<span class="nc bnc" id="L150" title="All 2 branches missed.">                    if (deckArray.length() == 0) {</span>
+<span class="nc" id="L151">                        Log.w(&quot;GAME_LOGIC&quot;, &quot;Deck is empty after fetch!&quot;);</span>
+<span class="nc" id="L152">                        Toast.makeText(GameScreen.this, &quot;Deck is empty!&quot;, Toast.LENGTH_SHORT).show();</span>
+                    }
+<span class="nc" id="L154">                },</span>
+                error -&gt; {
+<span class="fc" id="L156">                    Log.e(&quot;API_ERROR&quot;, &quot;GET Error: &quot; + error.toString());</span>
+<span class="fc" id="L157">                    Toast.makeText(GameScreen.this, &quot;Error loading deck!&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="fc" id="L158">                });</span>
+
+<span class="fc" id="L160">        queue.add(jsonArrayRequest);</span>
+<span class="fc" id="L161">    }</span>
+
+    public void getCardById(int cardId) {
+<span class="fc" id="L164">        String url = CARDS_URL + &quot;/&quot; + cardId;</span>
+
+<span class="fc" id="L166">        Log.d(&quot;API_REQUEST&quot;, &quot;GET &quot; + url);</span>
+
+<span class="fc" id="L168">        JsonObjectRequest getRequest = new JsonObjectRequest(Request.Method.GET, url, null,</span>
+                response -&gt; {
+<span class="nc" id="L170">                    Log.d(&quot;API_RESPONSE&quot;, &quot;GET Card Response: &quot; + response.toString());</span>
+
+                    // Extract relevant card details
+<span class="nc" id="L173">                    String type = response.optString(&quot;type&quot;, &quot;Unknown&quot;);</span>
+<span class="nc" id="L174">                    String color = response.optString(&quot;color&quot;, &quot;Unknown&quot;);</span>
+<span class="nc" id="L175">                    String value = response.optString(&quot;value&quot;, &quot;Unknown&quot;);</span>
+
+                    // Display card details in a TextView
+            //        TextView cardDetailsText = findViewById(R.id.cardDetailsText);
+              //      cardDetailsText.setText(&quot;Type: &quot; + type + &quot;\nColor: &quot; + color + &quot;\nValue: &quot; + value);
+
+<span class="nc" id="L181">                },</span>
+                error -&gt; {
+<span class="nc" id="L183">                    Log.e(&quot;API_ERROR&quot;, &quot;GET Card Error: &quot; + error.toString());</span>
+<span class="nc" id="L184">                    Toast.makeText(GameScreen.this, &quot;Card ID not found!&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L185">                });</span>
+
+<span class="fc" id="L187">        queue.add(getRequest);</span>
+<span class="fc" id="L188">    }</span>
+
+
+    public void addOriginalDeckToCards() {
+<span class="fc" id="L192">        String originalDeckUrl = &quot;http://coms-3090-044.class.las.iastate.edu/api/cards/create-deck&quot;;</span>
+<span class="fc" id="L193">        String targetDeckUrl = &quot;http://coms-3090-044.class.las.iastate.edu/api/cards&quot;;</span>
+
+<span class="fc" id="L195">        Log.d(&quot;API_REQUEST&quot;, &quot;Fetching original deck from &quot; + originalDeckUrl);</span>
+
+<span class="fc" id="L197">        JsonArrayRequest jsonArrayRequest = new JsonArrayRequest(Request.Method.GET, originalDeckUrl, null,</span>
+                response -&gt; {
+<span class="nc" id="L199">                    Log.d(&quot;API_RESPONSE&quot;, &quot;Fetched original deck: &quot; + response.toString());</span>
+
+<span class="nc bnc" id="L201" title="All 2 branches missed.">                    if (response.length() == 0) {</span>
+<span class="nc" id="L202">                        Toast.makeText(GameScreen.this, &quot;Original deck is empty!&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L203">                        return;</span>
+                    }
+
+<span class="nc bnc" id="L206" title="All 2 branches missed.">                    for (int i = 0; i &lt; response.length(); i++) {</span>
+                        try {
+<span class="nc" id="L208">                            JSONObject card = response.getJSONObject(i);</span>
+<span class="nc" id="L209">                            addingCardToDeck(card, targetDeckUrl);</span>
+<span class="nc" id="L210">                        } catch (JSONException e) {</span>
+<span class="nc" id="L211">                            e.printStackTrace();</span>
+<span class="nc" id="L212">                            Toast.makeText(GameScreen.this, &quot;Error parsing original deck!&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L213">                        }</span>
+                    }
+<span class="nc" id="L215">                },</span>
+                error -&gt; {
+<span class="nc" id="L217">                    Log.e(&quot;API_ERROR&quot;, &quot;GET Error: &quot; + error.toString());</span>
+<span class="nc" id="L218">                    Toast.makeText(GameScreen.this, &quot;Error fetching original deck!&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L219">                });</span>
+
+<span class="fc" id="L221">        queue.add(jsonArrayRequest);</span>
+<span class="fc" id="L222">    }</span>
+
+
+
+    public void addingCardToDeck(JSONObject card, String url) {
+<span class="fc" id="L227">        Log.d(&quot;API_REQUEST&quot;, &quot;POST &quot; + url + &quot; Body: &quot; + card.toString());</span>
+
+<span class="fc" id="L229">        JsonObjectRequest postRequest = new JsonObjectRequest(Request.Method.POST, url, card,</span>
+                response -&gt; {
+<span class="nc" id="L231">                    Log.d(&quot;API_RESPONSE&quot;, &quot;POST Response: &quot; + response.toString());</span>
+<span class="nc" id="L232">                    Toast.makeText(GameScreen.this, &quot;Card added to deck!&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L233">                },</span>
+                error -&gt; {
+<span class="nc" id="L235">                    Log.e(&quot;API_ERROR&quot;, &quot;POST Error: &quot; + error.toString());</span>
+<span class="nc" id="L236">                    Toast.makeText(GameScreen.this, &quot;Error adding card!&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L237">                });</span>
+
+<span class="fc" id="L239">        queue.add(postRequest);</span>
+<span class="fc" id="L240">    }</span>
+
+
+
+
+    // DELETE /////////////////////////////
+
+
+    public void showDeleteCardDialog() {
+<span class="fc" id="L249">        AlertDialog.Builder builder = new AlertDialog.Builder(this);</span>
+<span class="fc" id="L250">        builder.setTitle(&quot;Delete a Card&quot;);</span>
+
+        // Create input field
+<span class="fc" id="L253">        final EditText input = new EditText(this);</span>
+<span class="fc" id="L254">        input.setInputType(InputType.TYPE_CLASS_NUMBER);</span>
+<span class="fc" id="L255">        input.setHint(&quot;Enter Card ID&quot;);</span>
+<span class="fc" id="L256">        builder.setView(input);</span>
+
+<span class="fc" id="L258">        builder.setPositiveButton(&quot;Delete&quot;, (dialog, which) -&gt; {</span>
+<span class="fc" id="L259">            String cardIdStr = input.getText().toString().trim();</span>
+<span class="pc bpc" id="L260" title="1 of 2 branches missed.">            if (!cardIdStr.isEmpty()) {</span>
+                try {
+<span class="nc" id="L262">                    int cardId = Integer.parseInt(cardIdStr);</span>
+<span class="nc" id="L263">                    deleteCardById(cardId);</span>
+<span class="nc" id="L264">                } catch (NumberFormatException e) {</span>
+<span class="nc" id="L265">                    Toast.makeText(GameScreen.this, &quot;Invalid ID!&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L266">                }</span>
+            } else {
+<span class="fc" id="L268">                Toast.makeText(GameScreen.this, &quot;ID cannot be empty!&quot;, Toast.LENGTH_SHORT).show();</span>
+            }
+<span class="fc" id="L270">        });</span>
+
+<span class="pc" id="L272">        builder.setNegativeButton(&quot;Cancel&quot;, (dialog, which) -&gt; dialog.dismiss());</span>
+<span class="fc" id="L273">        builder.show();</span>
+<span class="fc" id="L274">    }</span>
+
+    public void deleteCardById(int cardId) {
+<span class="fc" id="L277">        String url = DELETE_CARDS_URL + cardId;</span>
+
+<span class="fc" id="L279">        Log.d(&quot;API_REQUEST&quot;, &quot;DELETE &quot; + url);</span>
+
+<span class="fc" id="L281">        StringRequest deleteRequest = new StringRequest(Request.Method.DELETE, url,</span>
+                response -&gt; {
+<span class="nc" id="L283">                    Log.d(&quot;API_RESPONSE&quot;, &quot;DELETE Response: &quot; + response);</span>
+<span class="nc" id="L284">                    Toast.makeText(GameScreen.this, &quot;Card ID &quot; + cardId + &quot; deleted!&quot;, Toast.LENGTH_SHORT).show();</span>
+
+                    // Delay refresh to allow server to process the deletion
+<span class="nc" id="L287">                    new android.os.Handler().postDelayed(this::fetchCards, 1000);</span>
+<span class="nc" id="L288">                },</span>
+                error -&gt; {
+<span class="fc" id="L290">                    Log.e(&quot;API_ERROR&quot;, &quot;DELETE Error: &quot; + error.toString());</span>
+<span class="fc" id="L291">                    Toast.makeText(GameScreen.this, &quot;Error deleting card ID &quot; + cardId + &quot;!&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="fc" id="L292">                });</span>
+
+<span class="fc" id="L294">        queue.add(deleteRequest);</span>
+<span class="fc" id="L295">    }</span>
+
+    public void deleteAllCards() {
+<span class="fc" id="L298">        Log.d(&quot;API_REQUEST&quot;, &quot;Fetching all cards before deletion...&quot;);</span>
+
+<span class="fc" id="L300">        JsonArrayRequest jsonArrayRequest = new JsonArrayRequest(Request.Method.GET, CARDS_URL, null,</span>
+                response -&gt; {
+<span class="nc" id="L302">                    Log.d(&quot;API_RESPONSE&quot;, &quot;Fetched deck for deletion: &quot; + response.toString());</span>
+
+<span class="nc bnc" id="L304" title="All 2 branches missed.">                    if (response.length() == 0) {</span>
+<span class="nc" id="L305">                        Toast.makeText(GameScreen.this, &quot;Deck is already empty!&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L306">                        return;</span>
+                    }
+
+<span class="nc bnc" id="L309" title="All 2 branches missed.">                    for (int i = 0; i &lt; response.length(); i++) {</span>
+                        try {
+<span class="nc" id="L311">                            JSONObject card = response.getJSONObject(i);</span>
+<span class="nc" id="L312">                            int cardId = card.getInt(&quot;id&quot;);</span>
+<span class="nc" id="L313">                            deleteCardById(cardId);</span>
+<span class="nc" id="L314">                        } catch (JSONException e) {</span>
+<span class="nc" id="L315">                            e.printStackTrace();</span>
+<span class="nc" id="L316">                            Toast.makeText(GameScreen.this, &quot;Error parsing deck cards!&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L317">                        }</span>
+                    }
+<span class="nc" id="L319">                },</span>
+                error -&gt; {
+<span class="fc" id="L321">                    Log.e(&quot;API_ERROR&quot;, &quot;GET Error: &quot; + error.toString());</span>
+<span class="fc" id="L322">                    Toast.makeText(GameScreen.this, &quot;Error fetching deck!&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="fc" id="L323">                });</span>
+
+<span class="fc" id="L325">        queue.add(jsonArrayRequest);</span>
+<span class="fc" id="L326">    }</span>
+
+
+
+
+
+    // POST /////////////////////////////
+
+    private void showAddCardDialog() {
+<span class="fc" id="L335">        AlertDialog.Builder builder = new AlertDialog.Builder(this);</span>
+<span class="fc" id="L336">        builder.setTitle(&quot;Add a New Card&quot;);</span>
+
+        // Create a layout for the input fields
+<span class="fc" id="L339">        LinearLayout layout = new LinearLayout(this);</span>
+<span class="fc" id="L340">        layout.setOrientation(LinearLayout.VERTICAL);</span>
+
+        // Type input
+<span class="fc" id="L343">        final EditText typeInput = new EditText(this);</span>
+<span class="fc" id="L344">        typeInput.setHint(&quot;Type (NUMBER, SPECIAL, WILD)&quot;);</span>
+<span class="fc" id="L345">        layout.addView(typeInput);</span>
+
+        // Color input
+<span class="fc" id="L348">        final EditText colorInput = new EditText(this);</span>
+<span class="fc" id="L349">        colorInput.setHint(&quot;Color (RED, YELLOW, GREEN, BLUE or empty for WILD)&quot;);</span>
+<span class="fc" id="L350">        layout.addView(colorInput);</span>
+
+        // Value input
+<span class="fc" id="L353">        final EditText valueInput = new EditText(this);</span>
+<span class="fc" id="L354">        valueInput.setHint(&quot;Value (0-9, SKIP, REVERSE, DRAW_TWO, WILD, WILD_DRAW_FOUR)&quot;);</span>
+<span class="fc" id="L355">        layout.addView(valueInput);</span>
+
+<span class="fc" id="L357">        builder.setView(layout);</span>
+
+<span class="fc" id="L359">        builder.setPositiveButton(&quot;Add&quot;, (dialog, which) -&gt; {</span>
+<span class="nc" id="L360">            String type = typeInput.getText().toString().trim().toUpperCase();</span>
+<span class="nc" id="L361">            String color = colorInput.getText().toString().trim().toUpperCase();</span>
+<span class="nc" id="L362">            String value = valueInput.getText().toString().trim().toUpperCase();</span>
+
+<span class="nc bnc" id="L364" title="All 2 branches missed.">            if (validateCardInput(type, color, value)) {</span>
+<span class="nc" id="L365">                addCardToDeck(type, color, value);</span>
+            } else {
+<span class="nc" id="L367">                Toast.makeText(GameScreen.this, &quot;Invalid card input!&quot;, Toast.LENGTH_SHORT).show();</span>
+            }
+<span class="nc" id="L369">        });</span>
+
+<span class="pc" id="L371">        builder.setNegativeButton(&quot;Cancel&quot;, (dialog, which) -&gt; dialog.dismiss());</span>
+<span class="fc" id="L372">        builder.show();</span>
+<span class="fc" id="L373">    }</span>
+
+    public void addCardToDeck(String type, String color, String value) {
+        try {
+<span class="fc" id="L377">            JSONObject newCard = new JSONObject();</span>
+<span class="fc" id="L378">            newCard.put(&quot;type&quot;, type);</span>
+<span class="pc bpc" id="L379" title="1 of 2 branches missed.">            newCard.put(&quot;color&quot;, color.isEmpty() ? JSONObject.NULL : color);</span>
+<span class="fc" id="L380">            newCard.put(&quot;value&quot;, value);</span>
+
+<span class="fc" id="L382">            Log.d(&quot;API_REQUEST&quot;, &quot;POST &quot; + CARDS_URL + &quot; Body: &quot; + newCard.toString());</span>
+
+<span class="fc" id="L384">            JsonObjectRequest postRequest = new JsonObjectRequest(Request.Method.POST, CARDS_URL, newCard,</span>
+                    response -&gt; {
+<span class="nc" id="L386">                        Log.d(&quot;API_RESPONSE&quot;, &quot;POST Response: &quot; + response.toString());</span>
+<span class="nc" id="L387">                        Toast.makeText(GameScreen.this, &quot;Card added to the deck!&quot;, Toast.LENGTH_SHORT).show();</span>
+
+<span class="nc" id="L389">                        fetchCards(); // Refresh deck</span>
+<span class="nc" id="L390">                    },</span>
+                    error -&gt; {
+<span class="pc bpc" id="L392" title="1 of 2 branches missed.">                        if (error.networkResponse != null) {</span>
+<span class="nc" id="L393">                            String errorData = new String(error.networkResponse.data);</span>
+<span class="nc" id="L394">                            Log.e(&quot;API_ERROR&quot;, &quot;POST Error: &quot; + error.toString());</span>
+<span class="nc" id="L395">                            Log.e(&quot;API_ERROR&quot;, &quot;Error Response: &quot; + errorData);</span>
+<span class="nc" id="L396">                        } else {</span>
+<span class="fc" id="L397">                            Log.e(&quot;API_ERROR&quot;, &quot;POST Error: No response data (Possibly network issue)&quot;);</span>
+                        }
+<span class="fc" id="L399">                        Toast.makeText(GameScreen.this, &quot;Error adding card!&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="fc" id="L400">                    });</span>
+
+<span class="fc" id="L402">            queue.add(postRequest);</span>
+<span class="nc" id="L403">        } catch (JSONException e) {</span>
+<span class="nc" id="L404">            e.printStackTrace();</span>
+<span class="nc" id="L405">            Toast.makeText(GameScreen.this, &quot;Error creating card JSON!&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="fc" id="L406">        }</span>
+<span class="fc" id="L407">    }</span>
+
+
+
+    private void postCardToDeck(JSONObject cardJson) {
+<span class="fc" id="L412">        Log.d(&quot;API_REQUEST&quot;, &quot;POST &quot; + CARDS_URL + &quot; Body: &quot; + cardJson.toString());</span>
+
+<span class="fc" id="L414">        JsonObjectRequest postRequest = new JsonObjectRequest(Request.Method.POST, CARDS_URL, cardJson,</span>
+                response -&gt; {
+<span class="nc" id="L416">                    Log.d(&quot;API_RESPONSE&quot;, &quot;POST Response: &quot; + response.toString());</span>
+<span class="nc" id="L417">                    Toast.makeText(GameScreen.this, &quot;Card added to the deck!&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L418">                    fetchCards();</span>
+<span class="nc" id="L419">                },</span>
+                error -&gt; {
+<span class="fc" id="L421">                    Log.e(&quot;API_ERROR&quot;, &quot;POST Error: &quot; + error.toString());</span>
+<span class="fc" id="L422">                    Toast.makeText(GameScreen.this, &quot;Error adding card!&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="fc" id="L423">                });</span>
+
+<span class="fc" id="L425">        queue.add(postRequest);</span>
+<span class="fc" id="L426">    }</span>
+
+
+    // PUT /////////////////////////////
+
+    public void showEditCardDialog() {
+<span class="fc" id="L432">        AlertDialog.Builder builder = new AlertDialog.Builder(this);</span>
+<span class="fc" id="L433">        builder.setTitle(&quot;Enter Card ID to Edit&quot;);</span>
+
+        // Input field for card ID
+<span class="fc" id="L436">        final EditText input = new EditText(this);</span>
+<span class="fc" id="L437">        input.setInputType(InputType.TYPE_CLASS_NUMBER);</span>
+<span class="fc" id="L438">        input.setHint(&quot;Enter Card ID&quot;);</span>
+<span class="fc" id="L439">        builder.setView(input);</span>
+
+<span class="fc" id="L441">        builder.setPositiveButton(&quot;Next&quot;, (dialog, which) -&gt; {</span>
+<span class="nc" id="L442">            String cardIdStr = input.getText().toString().trim();</span>
+<span class="nc bnc" id="L443" title="All 2 branches missed.">            if (!cardIdStr.isEmpty()) {</span>
+                try {
+<span class="nc" id="L445">                    int cardId = Integer.parseInt(cardIdStr);</span>
+<span class="nc" id="L446">                    fetchCardById(cardId);</span>
+<span class="nc" id="L447">                } catch (NumberFormatException e) {</span>
+<span class="nc" id="L448">                    Toast.makeText(GameScreen.this, &quot;Invalid ID!&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L449">                }</span>
+            } else {
+<span class="nc" id="L451">                Toast.makeText(GameScreen.this, &quot;ID cannot be empty!&quot;, Toast.LENGTH_SHORT).show();</span>
+            }
+<span class="nc" id="L453">        });</span>
+
+<span class="pc" id="L455">        builder.setNegativeButton(&quot;Cancel&quot;, (dialog, which) -&gt; dialog.dismiss());</span>
+<span class="fc" id="L456">        builder.show();</span>
+<span class="fc" id="L457">    }</span>
+
+
+    public void updateCard(int cardId, String newType, String newColor, String newValue) {
+<span class="fc" id="L461">        String url = CARDS_URL + &quot;/&quot; + cardId;</span>
+
+<span class="fc" id="L463">        JSONObject updatedCard = new JSONObject();</span>
+        try {
+<span class="fc" id="L465">            updatedCard.put(&quot;type&quot;, newType);</span>
+<span class="pc bpc" id="L466" title="1 of 2 branches missed.">            updatedCard.put(&quot;color&quot;, newColor.isEmpty() ? JSONObject.NULL : newColor);</span>
+<span class="fc" id="L467">            updatedCard.put(&quot;value&quot;, newValue);</span>
+<span class="nc" id="L468">        } catch (JSONException e) {</span>
+<span class="nc" id="L469">            e.printStackTrace();</span>
+<span class="fc" id="L470">        }</span>
+
+<span class="fc" id="L472">        Log.d(&quot;API_REQUEST&quot;, &quot;PUT &quot; + url + &quot; Body: &quot; + updatedCard.toString());</span>
+
+<span class="fc" id="L474">        JsonObjectRequest putRequest = new JsonObjectRequest(Request.Method.PUT, url, updatedCard,</span>
+                response -&gt; {
+<span class="nc" id="L476">                    Log.d(&quot;API_RESPONSE&quot;, &quot;PUT Response: &quot; + response.toString());</span>
+<span class="nc" id="L477">                    Toast.makeText(GameScreen.this, &quot;Card updated!&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L478">                    fetchCards();</span>
+<span class="nc" id="L479">                },</span>
+                error -&gt; {
+<span class="fc" id="L481">                    Log.e(&quot;API_ERROR&quot;, &quot;PUT Error: &quot; + error.toString());</span>
+<span class="fc" id="L482">                    Toast.makeText(GameScreen.this, &quot;Error updating card!&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="fc" id="L483">                });</span>
+
+<span class="fc" id="L485">        queue.add(putRequest);</span>
+<span class="fc" id="L486">    }</span>
+
+
+    public void fetchCardById(int cardId) {
+<span class="fc" id="L490">        String url = CARDS_URL + &quot;/&quot; + cardId;</span>
+
+<span class="fc" id="L492">        Log.d(&quot;API_REQUEST&quot;, &quot;GET &quot; + url);</span>
+
+<span class="fc" id="L494">        JsonObjectRequest getRequest = new JsonObjectRequest(Request.Method.GET, url, null,</span>
+                response -&gt; {
+<span class="nc" id="L496">                    Log.d(&quot;API_RESPONSE&quot;, &quot;GET Card Response: &quot; + response.toString());</span>
+<span class="nc" id="L497">                    showUpdateCardDialog(cardId, response);</span>
+<span class="nc" id="L498">                },</span>
+                error -&gt; {
+<span class="nc" id="L500">                    Log.e(&quot;API_ERROR&quot;, &quot;GET Card Error: &quot; + error.toString());</span>
+<span class="nc" id="L501">                    Toast.makeText(GameScreen.this, &quot;Card ID not found!&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L502">                });</span>
+
+<span class="fc" id="L504">        queue.add(getRequest);</span>
+<span class="fc" id="L505">    }</span>
+
+
+    public void showUpdateCardDialog(int cardId, JSONObject cardDetails) {
+<span class="fc" id="L509">        AlertDialog.Builder builder = new AlertDialog.Builder(this);</span>
+<span class="fc" id="L510">        builder.setTitle(&quot;Edit Card ID: &quot; + cardId);</span>
+
+<span class="fc" id="L512">        LinearLayout layout = new LinearLayout(this);</span>
+<span class="fc" id="L513">        layout.setOrientation(LinearLayout.VERTICAL);</span>
+
+        // Extract current card values
+<span class="fc" id="L516">        String currentType = cardDetails.optString(&quot;type&quot;, &quot;&quot;);</span>
+<span class="fc" id="L517">        String currentColor = cardDetails.optString(&quot;color&quot;, &quot;&quot;);</span>
+<span class="fc" id="L518">        String currentValue = cardDetails.optString(&quot;value&quot;, &quot;&quot;);</span>
+
+        // Type input
+<span class="fc" id="L521">        final EditText typeInput = new EditText(this);</span>
+<span class="fc" id="L522">        typeInput.setHint(&quot;Type (NUMBER, SPECIAL, WILD)&quot;);</span>
+<span class="fc" id="L523">        typeInput.setText(currentType);</span>
+<span class="fc" id="L524">        layout.addView(typeInput);</span>
+
+        // Color input
+<span class="fc" id="L527">        final EditText colorInput = new EditText(this);</span>
+<span class="fc" id="L528">        colorInput.setHint(&quot;Color (RED, YELLOW, GREEN, BLUE or empty for WILD)&quot;);</span>
+<span class="fc" id="L529">        colorInput.setText(currentColor);</span>
+<span class="fc" id="L530">        layout.addView(colorInput);</span>
+
+        // Value input
+<span class="fc" id="L533">        final EditText valueInput = new EditText(this);</span>
+<span class="fc" id="L534">        valueInput.setHint(&quot;Value (0-9, SKIP, REVERSE, DRAW_TWO, WILD, WILD_DRAW_FOUR)&quot;);</span>
+<span class="fc" id="L535">        valueInput.setText(currentValue);</span>
+<span class="fc" id="L536">        layout.addView(valueInput);</span>
+
+<span class="fc" id="L538">        builder.setView(layout);</span>
+
+<span class="fc" id="L540">        builder.setPositiveButton(&quot;Update&quot;, (dialog, which) -&gt; {</span>
+<span class="fc" id="L541">            String newType = typeInput.getText().toString().trim().toUpperCase();</span>
+<span class="fc" id="L542">            String newColor = colorInput.getText().toString().trim().toUpperCase();</span>
+<span class="fc" id="L543">            String newValue = valueInput.getText().toString().trim().toUpperCase();</span>
+
+<span class="pc bpc" id="L545" title="1 of 2 branches missed.">            if (validateCardInput(newType, newColor, newValue)) {</span>
+<span class="fc" id="L546">                updateCard(cardId, newType, newColor, newValue);</span>
+            } else {
+<span class="nc" id="L548">                Toast.makeText(GameScreen.this, &quot;Invalid card input!&quot;, Toast.LENGTH_SHORT).show();</span>
+            }
+<span class="fc" id="L550">        });</span>
+
+<span class="pc" id="L552">        builder.setNegativeButton(&quot;Cancel&quot;, (dialog, which) -&gt; dialog.dismiss());</span>
+<span class="fc" id="L553">        builder.show();</span>
+<span class="fc" id="L554">    }</span>
+
+
+    /////////////////////////////
+
+
+    public static boolean validateCardInput(String type, String color, String value) {
+<span class="fc" id="L561">        String[] validTypes = {&quot;NUMBER&quot;, &quot;SPECIAL&quot;, &quot;WILD&quot;};</span>
+<span class="fc" id="L562">        String[] validColors = {&quot;RED&quot;, &quot;YELLOW&quot;, &quot;GREEN&quot;, &quot;BLUE&quot;, &quot;&quot;}; // Empty for wild cards</span>
+<span class="fc" id="L563">        String[] validSpecialValues = {&quot;SKIP&quot;, &quot;REVERSE&quot;, &quot;DRAW_TWO&quot;};</span>
+<span class="fc" id="L564">        String[] validWildValues = {&quot;WILD&quot;, &quot;WILD_DRAW_FOUR&quot;};</span>
+
+<span class="pc bpc" id="L566" title="1 of 2 branches missed.">        if (!Arrays.asList(validTypes).contains(type)) return false;</span>
+
+<span class="fc bfc" id="L568" title="All 2 branches covered.">        if (type.equals(&quot;NUMBER&quot;)) {</span>
+            try {
+<span class="fc" id="L570">                int num = Integer.parseInt(value);</span>
+<span class="pc bpc" id="L571" title="3 of 6 branches missed.">                return num &gt;= 0 &amp;&amp; num &lt;= 9 &amp;&amp; Arrays.asList(validColors).contains(color);</span>
+<span class="nc" id="L572">            } catch (NumberFormatException e) {</span>
+<span class="nc" id="L573">                return false;</span>
+            }
+<span class="fc bfc" id="L575" title="All 2 branches covered.">        } else if (type.equals(&quot;SPECIAL&quot;)) {</span>
+<span class="pc bpc" id="L576" title="1 of 4 branches missed.">            return Arrays.asList(validSpecialValues).contains(value) &amp;&amp; Arrays.asList(validColors).contains(color);</span>
+<span class="pc bpc" id="L577" title="1 of 2 branches missed.">        } else if (type.equals(&quot;WILD&quot;)) {</span>
+<span class="pc bpc" id="L578" title="2 of 4 branches missed.">            return Arrays.asList(validWildValues).contains(value) &amp;&amp; color.isEmpty();</span>
+        }
+
+<span class="nc" id="L581">        return false;</span>
+    }
+
+    public void drawCard() {
+<span class="pc bpc" id="L585" title="2 of 4 branches missed.">        if (deckArray == null || deckArray.length() == 0) {</span>
+<span class="nc" id="L586">            Toast.makeText(this, &quot;Deck is empty!&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L587">            return;</span>
+        }
+
+        try {
+<span class="fc" id="L591">            JSONObject drawnCard = deckArray.getJSONObject(0);</span>
+
+<span class="fc" id="L593">            String cardText = formatCardText(drawnCard);</span>
+<span class="fc" id="L594">            lastDrawnCardText.setText(&quot;Last Drawn: &quot; + cardText);</span>
+
+<span class="fc" id="L596">            Log.d(&quot;GAME_ACTION&quot;, &quot;Card Drawn (Top of Deck): &quot; + cardText);</span>
+
+<span class="fc" id="L598">            Toast.makeText(this, &quot;You drew: &quot; + cardText, Toast.LENGTH_SHORT).show();</span>
+
+<span class="fc" id="L600">            int drawnCardId = drawnCard.getInt(&quot;id&quot;);</span>
+
+<span class="fc" id="L602">            removeCard(drawnCardId);</span>
+
+<span class="nc" id="L604">        } catch (JSONException e) {</span>
+<span class="nc" id="L605">            e.printStackTrace();</span>
+<span class="nc" id="L606">            Toast.makeText(this, &quot;Error drawing card!&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="fc" id="L607">        }</span>
+<span class="fc" id="L608">    }</span>
+
+    private void removeCard(int cardId) {
+<span class="fc" id="L611">        String url = DELETE_CARDS_URL + cardId;</span>
+
+<span class="fc" id="L613">        Log.d(&quot;API_REQUEST&quot;, &quot;DELETE &quot; + url);</span>
+
+<span class="fc" id="L615">        StringRequest deleteRequest = new StringRequest(Request.Method.DELETE, url,</span>
+                response -&gt; {
+<span class="nc" id="L617">                    Log.d(&quot;API_RESPONSE&quot;, &quot;DELETE Response: &quot; + response);</span>
+<span class="nc" id="L618">                    Toast.makeText(GameScreen.this, &quot;Card removed from deck!&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L619">                    fetchCards(); // Refresh the deck after deletion</span>
+<span class="nc" id="L620">                },</span>
+                error -&gt; {
+<span class="fc" id="L622">                    Log.e(&quot;API_ERROR&quot;, &quot;DELETE Error: &quot; + error.toString());</span>
+<span class="fc" id="L623">                    Toast.makeText(GameScreen.this, &quot;Error removing card!&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="fc" id="L624">                });</span>
+
+<span class="fc" id="L626">        queue.add(deleteRequest);</span>
+<span class="fc" id="L627">    }</span>
+
+    private String formatCardText(JSONObject card) throws JSONException {
+<span class="fc" id="L630">        String type = card.getString(&quot;type&quot;);</span>
+<span class="fc" id="L631">        String color = card.getString(&quot;color&quot;);</span>
+<span class="fc" id="L632">        String value = card.getString(&quot;value&quot;);</span>
+
+<span class="pc bpc" id="L634" title="2 of 4 branches missed.">        if (type.equals(&quot;wild&quot;) || type.equals(&quot;draw4&quot;)) {</span>
+<span class="nc" id="L635">            return type.toUpperCase();</span>
+<span class="pc bpc" id="L636" title="3 of 6 branches missed.">        } else if (type.equals(&quot;draw2&quot;) || type.equals(&quot;skip&quot;) || type.equals(&quot;reverse&quot;)) {</span>
+<span class="nc" id="L637">            return color.toUpperCase() + &quot; &quot; + type.toUpperCase();</span>
+        } else {
+<span class="fc" id="L639">            return color.toUpperCase() + &quot; &quot; + value;</span>
+        }
+    }
+
+    protected void gotoPlayerView() {
+<span class="fc" id="L644">        Intent intent = new Intent(GameScreen.this, Player1Screen.class);</span>
+<span class="fc" id="L645">        intent.putExtra(&quot;USERNAME&quot;, username);</span>
+<span class="fc" id="L646">        startActivity(intent);</span>
+<span class="fc" id="L647">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span>Generated by the Android Gradle plugin 8.8.2</div></body></html>

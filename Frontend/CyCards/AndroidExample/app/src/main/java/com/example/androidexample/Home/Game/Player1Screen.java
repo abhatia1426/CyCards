@@ -257,6 +257,7 @@ public class Player1Screen extends AppCompatActivity {
     public int lastPlayedCardId = -1;
 
     public void playCardSequence(int cardId) {
+        lastPlayedCardId = cardId; // Test tracking
         String infoURL = P1_URL + "/" + cardId;
 
         JsonObjectRequest getRequest = new JsonObjectRequest( //GET the card from the user's hand
