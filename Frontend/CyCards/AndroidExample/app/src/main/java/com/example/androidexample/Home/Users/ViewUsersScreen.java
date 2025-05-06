@@ -228,7 +228,12 @@ public class ViewUsersScreen extends AppCompatActivity {
         column.addView(badgeText);
 
         if (hasBadge) {
-            String badgeDrawableName = "badge_" + getBadgeIndex(badge);
+            int badgeIndex = getBadgeIndex(badge);
+            if (badgeIndex == -1 && badge.length() == 3) {
+                badgeIndex = 1; // assume it's a custom badge
+            }
+
+            String badgeDrawableName = "badge_" + badgeIndex;
             int badgeResId = getResources().getIdentifier(badgeDrawableName, "drawable", getPackageName());
 
             if (badgeResId != 0) {
@@ -246,10 +251,9 @@ public class ViewUsersScreen extends AppCompatActivity {
                 badgeContainer.addView(badgeImage);
 
                 // Overlay badge text only if it's the Custom badge
-                if (getBadgeIndex(badge) == 1) {
+                if (badgeIndex == 1) {
                     TextView badgeOverlayText = new TextView(this);
-                    badgeOverlayText.setText(badge); // use user.getBadgeName() directly
-
+                    badgeOverlayText.setText(badge);  // use "HEY", "ISU", etc.
                     badgeOverlayText.setTextColor(Color.parseColor("#FFD966"));
                     badgeOverlayText.setTextSize(32);
                     badgeOverlayText.setTypeface(null, Typeface.BOLD_ITALIC);
@@ -258,9 +262,9 @@ public class ViewUsersScreen extends AppCompatActivity {
                             FrameLayout.LayoutParams.MATCH_PARENT,
                             FrameLayout.LayoutParams.MATCH_PARENT
                     ));
-
                     badgeContainer.addView(badgeOverlayText);
                 }
+
 
                 column.addView(badgeContainer);
             }
