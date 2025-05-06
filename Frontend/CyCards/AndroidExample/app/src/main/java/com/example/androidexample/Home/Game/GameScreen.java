@@ -45,8 +45,8 @@ public class GameScreen extends AppCompatActivity {
 
     private ImageView deckImageView;
     private TextView lastDrawnCardText;
-    private JSONArray deckArray;
-    private RequestQueue queue;
+    public JSONArray deckArray;
+    public RequestQueue queue;
     private String username; //TODO: Don't know if necessary
 
     @Override
@@ -114,7 +114,7 @@ public class GameScreen extends AppCompatActivity {
     }
 
     @Override
-    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+    public void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
 
         if (requestCode == 1 && resultCode == RESULT_OK) {
@@ -160,7 +160,7 @@ public class GameScreen extends AppCompatActivity {
         queue.add(jsonArrayRequest);
     }
 
-    private void getCardById(int cardId) {
+    public void getCardById(int cardId) {
         String url = CARDS_URL + "/" + cardId;
 
         Log.d("API_REQUEST", "GET " + url);
@@ -188,7 +188,7 @@ public class GameScreen extends AppCompatActivity {
     }
 
 
-    private void addOriginalDeckToCards() {
+    public void addOriginalDeckToCards() {
         String originalDeckUrl = "http://coms-3090-044.class.las.iastate.edu/api/cards/create-deck";
         String targetDeckUrl = "http://coms-3090-044.class.las.iastate.edu/api/cards";
 
@@ -223,7 +223,7 @@ public class GameScreen extends AppCompatActivity {
 
 
 
-    private void addingCardToDeck(JSONObject card, String url) {
+    public void addingCardToDeck(JSONObject card, String url) {
         Log.d("API_REQUEST", "POST " + url + " Body: " + card.toString());
 
         JsonObjectRequest postRequest = new JsonObjectRequest(Request.Method.POST, url, card,
@@ -245,7 +245,7 @@ public class GameScreen extends AppCompatActivity {
     // DELETE /////////////////////////////
 
 
-    private void showDeleteCardDialog() {
+    public void showDeleteCardDialog() {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
         builder.setTitle("Delete a Card");
 
@@ -273,7 +273,7 @@ public class GameScreen extends AppCompatActivity {
         builder.show();
     }
 
-    private void deleteCardById(int cardId) {
+    public void deleteCardById(int cardId) {
         String url = DELETE_CARDS_URL + cardId;
 
         Log.d("API_REQUEST", "DELETE " + url);
@@ -294,7 +294,7 @@ public class GameScreen extends AppCompatActivity {
         queue.add(deleteRequest);
     }
 
-    private void deleteAllCards() {
+    public void deleteAllCards() {
         Log.d("API_REQUEST", "Fetching all cards before deletion...");
 
         JsonArrayRequest jsonArrayRequest = new JsonArrayRequest(Request.Method.GET, CARDS_URL, null,
@@ -372,7 +372,7 @@ public class GameScreen extends AppCompatActivity {
         builder.show();
     }
 
-    private void addCardToDeck(String type, String color, String value) {
+    public void addCardToDeck(String type, String color, String value) {
         try {
             JSONObject newCard = new JSONObject();
             newCard.put("type", type);
@@ -428,7 +428,7 @@ public class GameScreen extends AppCompatActivity {
 
     // PUT /////////////////////////////
 
-    private void showEditCardDialog() {
+    public void showEditCardDialog() {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
         builder.setTitle("Enter Card ID to Edit");
 
@@ -457,7 +457,7 @@ public class GameScreen extends AppCompatActivity {
     }
 
 
-    private void updateCard(int cardId, String newType, String newColor, String newValue) {
+    public void updateCard(int cardId, String newType, String newColor, String newValue) {
         String url = CARDS_URL + "/" + cardId;
 
         JSONObject updatedCard = new JSONObject();
@@ -486,7 +486,7 @@ public class GameScreen extends AppCompatActivity {
     }
 
 
-    private void fetchCardById(int cardId) {
+    public void fetchCardById(int cardId) {
         String url = CARDS_URL + "/" + cardId;
 
         Log.d("API_REQUEST", "GET " + url);
@@ -505,7 +505,7 @@ public class GameScreen extends AppCompatActivity {
     }
 
 
-    private void showUpdateCardDialog(int cardId, JSONObject cardDetails) {
+    public void showUpdateCardDialog(int cardId, JSONObject cardDetails) {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
         builder.setTitle("Edit Card ID: " + cardId);
 
@@ -557,7 +557,7 @@ public class GameScreen extends AppCompatActivity {
     /////////////////////////////
 
 
-    private boolean validateCardInput(String type, String color, String value) {
+    public static boolean validateCardInput(String type, String color, String value) {
         String[] validTypes = {"NUMBER", "SPECIAL", "WILD"};
         String[] validColors = {"RED", "YELLOW", "GREEN", "BLUE", ""}; // Empty for wild cards
         String[] validSpecialValues = {"SKIP", "REVERSE", "DRAW_TWO"};
@@ -581,7 +581,7 @@ public class GameScreen extends AppCompatActivity {
         return false;
     }
 
-    private void drawCard() {
+    public void drawCard() {
         if (deckArray == null || deckArray.length() == 0) {
             Toast.makeText(this, "Deck is empty!", Toast.LENGTH_SHORT).show();
             return;

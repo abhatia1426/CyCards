@@ -30,6 +30,10 @@ public class WebSocketManager_AdminUpdates {
         this.webSocketListener = null;
     }
 
+    public WebSocketListener getWebSocketListener() {
+        return this.webSocketListener;
+    }
+
     public void connectWebSocket(String serverUrl) {
         if (webSocketClient != null && webSocketClient.isOpen()) {
             Log.d("AdminWS", "WebSocket already connected.");
