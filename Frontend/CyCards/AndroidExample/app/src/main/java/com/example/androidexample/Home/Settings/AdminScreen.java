@@ -38,6 +38,7 @@ import org.json.JSONObject;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import android.widget.SearchView;
@@ -116,7 +117,7 @@ public class AdminScreen extends AppCompatActivity implements UserAdapter.OnUser
 
 
     @Override
-    protected void onResume() {
+    public void onResume() {
         super.onResume();
 
         // Re-register listener so AdminScreen can receive updates again
@@ -173,7 +174,7 @@ public class AdminScreen extends AppCompatActivity implements UserAdapter.OnUser
         });
     }
 
-    private void filterUsers(String query) {
+    public void filterUsers(String query) {
         ArrayList<User> filteredList = new ArrayList<>();
         for (User user : fullUserList) {
             if (user.getUsername().toLowerCase().contains(query.toLowerCase())) {
@@ -459,7 +460,7 @@ public class AdminScreen extends AppCompatActivity implements UserAdapter.OnUser
         });
     }
 
-    private void showAddUserDialog() {
+    public void showAddUserDialog() {
         final EditText usernameInput = new EditText(this);
         usernameInput.setHint("Username");
 
@@ -550,6 +551,16 @@ public class AdminScreen extends AppCompatActivity implements UserAdapter.OnUser
             VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(request);
         });
     }
+
+
+    public void addTestUsers(List<User> users) {
+        userList.clear();
+        fullUserList.clear();
+        userList.addAll(users);
+        fullUserList.addAll(users);
+        runOnUiThread(() -> userAdapter.notifyDataSetChanged());
+    }
+
 
 
 

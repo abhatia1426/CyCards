@@ -4,7 +4,6 @@ import android.app.AlertDialog;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.os.Bundle;
-import android.util.Log;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -19,7 +18,6 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.android.volley.Request;
 import com.android.volley.toolbox.JsonArrayRequest;
-import com.android.volley.toolbox.JsonObjectRequest;
 import com.android.volley.toolbox.Volley;
 import com.example.androidexample.R;
 import com.example.androidexample.Websockets.WebSocketListener;
@@ -30,6 +28,7 @@ import org.json.JSONObject;
 import org.java_websocket.handshake.ServerHandshake;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class ViewUsersScreen extends AppCompatActivity {
 
@@ -181,7 +180,7 @@ public class ViewUsersScreen extends AppCompatActivity {
         userAdapter.notifyDataSetChanged();
     }
 
-    private void showUserProfile(User user) {
+    public void showUserProfile(User user) {
         LinearLayout column = new LinearLayout(this);
         column.setOrientation(LinearLayout.VERTICAL);
         column.setPadding(32, 32, 32, 32);
@@ -282,7 +281,7 @@ public class ViewUsersScreen extends AppCompatActivity {
     }
 
 
-    private int getBadgeIndex(String badgeName) {
+    public int getBadgeIndex(String badgeName) {
         String[] badgeLabels = {
                 "Custom", "Cy", "Plant", "Fish", "Bunny",
                 "Dog", "Cat", "Gojo", "Roblox", "Golden Cy"
@@ -294,4 +293,28 @@ public class ViewUsersScreen extends AppCompatActivity {
         }
         return -1;
     }
+
+
+    // ---------------- For Testing ----------------
+
+    public void addTestUsers(List<User> testUsers) {
+        this.fullUserList.clear();
+        this.fullUserList.addAll(testUsers);
+        this.userList.clear();
+        this.userList.addAll(testUsers);
+        userAdapter.notifyDataSetChanged();
+    }
+
+    public void runFilter(String query) {
+        filterUsers(query);
+    }
+
+    public List<User> getFilteredUsers() {
+        return userList;
+    }
+
+
+
+
+
 }

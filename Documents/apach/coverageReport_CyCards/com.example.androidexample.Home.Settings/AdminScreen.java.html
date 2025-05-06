@@ -1,0 +1,568 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AdminScreen.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=0;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">debug</a> &gt; <a href="index.source.html" class="el_package">com.example.androidexample.Home.Settings</a> &gt; <span class="el_source">AdminScreen.java</span></div><h1>AdminScreen.java</h1><pre class="source lang-java linenums">package com.example.androidexample.Home.Settings;
+
+import android.app.AlertDialog;
+import android.content.SharedPreferences;
+import android.os.Bundle;
+import android.text.InputFilter;
+import android.util.Log;
+import android.view.View;
+import android.widget.ArrayAdapter;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.Spinner;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.annotation.Nullable;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.AppCompatTextView;
+import androidx.cardview.widget.CardView;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.android.volley.Request;
+import com.android.volley.toolbox.JsonArrayRequest;
+import com.android.volley.toolbox.JsonObjectRequest;
+import com.android.volley.toolbox.Volley;
+import com.example.androidexample.R;
+import com.example.androidexample.Home.Users.User;
+import com.example.androidexample.Home.Users.UserAdapter;
+import com.example.androidexample.VolleySingleton;
+import com.example.androidexample.Websockets.WebSocketListener;
+import com.example.androidexample.Websockets.WebSocketManager_AdminUpdates;
+
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import android.widget.SearchView;
+
+<span class="fc" id="L46">public class AdminScreen extends AppCompatActivity implements UserAdapter.OnUserClickListener {</span>
+
+    private RecyclerView recyclerView;
+    private UserAdapter userAdapter;
+<span class="fc" id="L50">    private ArrayList&lt;User&gt; userList = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L51">    private ArrayList&lt;User&gt; fullUserList = new ArrayList&lt;&gt;();</span>
+    private SharedPreferences sharedPreferences;
+    private SearchView searchView;
+    CardView cardView;
+    boolean updatedStatus;
+    private Button addUserButton;
+
+
+    TextView usernameLabel, emailLabel, passwordLabel, statusLabel, pfpLabel;
+
+    //---------------------- LINKS  ----------------------//
+
+//     //LINKS TO USE ON MAIN //
+//     private static final String USERS_URL = &quot;http://coms-3090-044.class.las.iastate.edu:8080/api/users&quot;;
+//     private static final String WS_URL = &quot;ws://coms-3090-044.class.las.iastate.edu:8080/user-updates&quot;;
+
+
+    // LINKS FOR TESTING //
+    private static final String USERS_URL = &quot;http://10.0.2.2:8080/api/users&quot;;
+    private static final String SIGNUP_USER_URL = &quot;http://10.0.2.2:8080/api/users/register&quot;; ;
+
+    private static final String WS_URL = &quot;ws://10.0.2.2:8080/user-updates&quot;;
+
+    //---------------------- LINKS  ----------------------//
+
+
+
+    @Override
+    protected void onCreate(@Nullable Bundle savedInstanceState) {
+<span class="fc" id="L80">        super.onCreate(savedInstanceState);</span>
+<span class="fc" id="L81">        setContentView(R.layout.screen_admin);</span>
+
+<span class="fc" id="L83">        recyclerView = findViewById(R.id.recyclerViewUsers);</span>
+<span class="fc" id="L84">        recyclerView.setLayoutManager(new LinearLayoutManager(this));</span>
+<span class="fc" id="L85">        userAdapter = new UserAdapter(userList, this);</span>
+<span class="fc" id="L86">        recyclerView.setAdapter(userAdapter);</span>
+<span class="fc" id="L87">        addUserButton = findViewById(R.id.button_add_user);</span>
+<span class="fc" id="L88">        addUserButton.setOnClickListener(v -&gt; showAddUserDialog());</span>
+
+<span class="fc" id="L90">        sharedPreferences = getSharedPreferences(&quot;UserPrefs&quot;, MODE_PRIVATE);</span>
+
+<span class="fc" id="L92">        fetchUsers();</span>
+
+<span class="fc" id="L94">        cardView = findViewById(R.id.search_card); // Add an ID to your CardView in XML</span>
+
+<span class="fc" id="L96">        cardView.setOnClickListener(v -&gt; {</span>
+<span class="nc" id="L97">            searchView.requestFocus();</span>
+<span class="nc" id="L98">            searchView.setIconified(false); // Expand the search view</span>
+<span class="nc" id="L99">        });</span>
+
+
+<span class="fc" id="L102">        searchView = findViewById(R.id.search_view);</span>
+<span class="fc" id="L103">        searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {</span>
+<span class="nc" id="L104">            @Override public boolean onQueryTextSubmit(String query) { return false; }</span>
+            @Override public boolean onQueryTextChange(String newText) {
+<span class="nc" id="L106">                filterUsers(newText);</span>
+<span class="nc" id="L107">                return true;</span>
+            }
+        });
+
+<span class="fc" id="L111">        Button backButton = findViewById(R.id.back_button_admin);</span>
+<span class="pc" id="L112">        backButton.setOnClickListener(v -&gt; finish());</span>
+
+<span class="fc" id="L114">        setupWebSocket();</span>
+<span class="fc" id="L115">        WebSocketManager_AdminUpdates.getInstance().connectWebSocket(WS_URL);</span>
+<span class="fc" id="L116">    }</span>
+
+
+    @Override
+    public void onResume() {
+<span class="fc" id="L121">        super.onResume();</span>
+
+        // Re-register listener so AdminScreen can receive updates again
+<span class="fc" id="L124">        setupWebSocket();</span>
+
+<span class="fc" id="L126">        boolean needsRefresh = sharedPreferences.getBoolean(&quot;NEEDS_REFRESH&quot;, false);</span>
+<span class="fc bfc" id="L127" title="All 2 branches covered.">        if (needsRefresh) {</span>
+<span class="fc" id="L128">            fetchUsers();</span>
+<span class="fc" id="L129">            sharedPreferences.edit().putBoolean(&quot;NEEDS_REFRESH&quot;, false).apply();</span>
+        }
+<span class="fc" id="L131">    }</span>
+
+
+    private void setupWebSocket() {
+<span class="fc" id="L135">        WebSocketManager_AdminUpdates.getInstance().setWebSocketListener(new WebSocketListener() {</span>
+            @Override
+            public void onWebSocketOpen(org.java_websocket.handshake.ServerHandshake handshake) {
+<span class="nc" id="L138">                Log.d(&quot;AdminWS&quot;, &quot;WebSocket open&quot;);</span>
+<span class="nc" id="L139">            }</span>
+
+            @Override
+            public void onWebSocketMessage(String message) {
+<span class="fc" id="L143">                runOnUiThread(() -&gt; {</span>
+                    try {
+<span class="fc" id="L145">                        JSONObject json = new JSONObject(message);</span>
+<span class="pc bpc" id="L146" title="1 of 2 branches missed.">                        if (json.getString(&quot;type&quot;).equals(&quot;USER_UPDATED&quot;)) {</span>
+<span class="fc" id="L147">                            int userId = json.getInt(&quot;userId&quot;);</span>
+<span class="fc" id="L148">                            String username = json.getString(&quot;username&quot;);</span>
+<span class="fc" id="L149">                            String email = json.getString(&quot;email&quot;);</span>
+<span class="fc" id="L150">                            String profileImage = json.optString(&quot;profileImage&quot;, &quot;pfp_cy&quot;);</span>
+
+<span class="pc bpc" id="L152" title="1 of 2 branches missed.">                            for (User user : fullUserList) {</span>
+<span class="pc bpc" id="L153" title="1 of 2 branches missed.">                                if (user.getId() == userId) {</span>
+<span class="fc" id="L154">                                    user.setUsername(username);</span>
+<span class="fc" id="L155">                                    user.setEmail(email);</span>
+<span class="fc" id="L156">                                    user.setProfileImage(profileImage);</span>
+<span class="fc" id="L157">                                    break;</span>
+                                }
+<span class="nc" id="L159">                            }</span>
+<span class="fc" id="L160">                            filterUsers(searchView.getQuery().toString());</span>
+                        }
+<span class="nc" id="L162">                    } catch (JSONException e) {</span>
+<span class="nc" id="L163">                        e.printStackTrace();</span>
+<span class="fc" id="L164">                    }</span>
+<span class="fc" id="L165">                });</span>
+<span class="fc" id="L166">            }</span>
+
+
+
+<span class="fc" id="L170">            @Override public void onWebSocketClose(int code, String reason, boolean remote) {}</span>
+            @Override public void onWebSocketError(Exception ex) {
+<span class="fc" id="L172">                Log.e(&quot;AdminWS&quot;, &quot;WebSocket error&quot;, ex);</span>
+<span class="fc" id="L173">            }</span>
+        });
+<span class="fc" id="L175">    }</span>
+
+    public void filterUsers(String query) {
+<span class="fc" id="L178">        ArrayList&lt;User&gt; filteredList = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L179" title="All 2 branches covered.">        for (User user : fullUserList) {</span>
+<span class="fc bfc" id="L180" title="All 2 branches covered.">            if (user.getUsername().toLowerCase().contains(query.toLowerCase())) {</span>
+<span class="fc" id="L181">                filteredList.add(user);</span>
+            }
+<span class="fc" id="L183">        }</span>
+<span class="fc" id="L184">        userList.clear();</span>
+<span class="fc" id="L185">        userList.addAll(filteredList);</span>
+<span class="fc" id="L186">        userAdapter.notifyDataSetChanged();</span>
+<span class="fc" id="L187">    }</span>
+
+    private void fetchUsers() {
+<span class="fc" id="L190">        JsonArrayRequest request = new JsonArrayRequest(Request.Method.GET, USERS_URL, null,</span>
+                response -&gt; {
+<span class="nc" id="L192">                    userList.clear();</span>
+<span class="nc" id="L193">                    fullUserList.clear();</span>
+<span class="nc bnc" id="L194" title="All 2 branches missed.">                    for (int i = 0; i &lt; response.length(); i++) {</span>
+                        try {
+<span class="nc" id="L196">                            JSONObject userJson = response.getJSONObject(i);</span>
+
+<span class="nc" id="L198">                            String profileImage = userJson.optString(&quot;profileImage&quot;, &quot;pfp_cy&quot;);</span>
+<span class="nc" id="L199">                            String password = userJson.optString(&quot;password&quot;, &quot;&quot;);</span>
+<span class="nc" id="L200">                            int gamesWon = userJson.optInt(&quot;gamesWon&quot;, 0);</span>
+<span class="nc" id="L201">                            String badgeName = userJson.optString(&quot;badgeName&quot;, &quot;none&quot;);</span>
+
+<span class="nc" id="L203">                            User user = new User(</span>
+<span class="nc" id="L204">                                    userJson.getInt(&quot;id&quot;),</span>
+<span class="nc" id="L205">                                    userJson.getString(&quot;username&quot;),</span>
+<span class="nc" id="L206">                                    userJson.getString(&quot;email&quot;),</span>
+                                    password,
+                                    profileImage,
+<span class="nc" id="L209">                                    userJson.optBoolean(&quot;active&quot;, false),</span>
+                                    gamesWon,
+                                    badgeName
+                            );
+
+<span class="nc" id="L214">                            userList.add(user);</span>
+<span class="nc" id="L215">                            fullUserList.add(user);</span>
+<span class="nc" id="L216">                        } catch (JSONException e) {</span>
+<span class="nc" id="L217">                            e.printStackTrace();</span>
+<span class="nc" id="L218">                        }</span>
+                    }
+<span class="nc" id="L220">                    userAdapter.notifyDataSetChanged();</span>
+<span class="nc" id="L221">                },</span>
+                error -&gt; {
+<span class="fc" id="L223">                    Log.e(&quot;ADMIN_FETCH_ERROR&quot;, error.toString());</span>
+<span class="fc" id="L224">                    Toast.makeText(this, &quot;Failed to load users&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="fc" id="L225">                });</span>
+
+<span class="fc" id="L227">        Volley.newRequestQueue(this).add(request);</span>
+<span class="fc" id="L228">    }</span>
+
+    @Override
+    public void onUserClick(User user) {
+<span class="fc" id="L232">        final EditText usernameInput = new EditText(this);</span>
+<span class="fc" id="L233">        usernameInput.setText(user.getUsername());</span>
+<span class="fc" id="L234">        usernameInput.setHint(&quot;Username&quot;);</span>
+
+<span class="fc" id="L236">        final EditText emailInput = new EditText(this);</span>
+<span class="fc" id="L237">        emailInput.setText(user.getEmail());</span>
+<span class="fc" id="L238">        emailInput.setHint(&quot;Email&quot;);</span>
+
+<span class="fc" id="L240">        final EditText passwordInput = new EditText(this);</span>
+<span class="fc" id="L241">        passwordInput.setHint(&quot;New Password&quot;);</span>
+
+<span class="fc" id="L243">        final EditText winsInput = new EditText(this);</span>
+<span class="fc" id="L244">        winsInput.setHint(&quot;Number of wins&quot;);</span>
+<span class="fc" id="L245">        winsInput.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);</span>
+<span class="fc" id="L246">        winsInput.setText(String.valueOf(user.getGamesWon()));</span>
+
+<span class="fc" id="L248">        final Spinner pfpSpinner = new Spinner(this);</span>
+<span class="fc" id="L249">        final ImageView pfpPreview = new ImageView(this);</span>
+
+<span class="fc" id="L251">        final Spinner statusSpinner = new Spinner(this);</span>
+<span class="fc" id="L252">        String[] statusOptions = {&quot;active&quot;, &quot;offline&quot;};</span>
+<span class="fc" id="L253">        ArrayAdapter&lt;String&gt; statusAdapter = new ArrayAdapter&lt;&gt;(this, android.R.layout.simple_spinner_item, statusOptions);</span>
+<span class="fc" id="L254">        statusAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);</span>
+<span class="fc" id="L255">        statusSpinner.setAdapter(statusAdapter);</span>
+<span class="pc bpc" id="L256" title="1 of 2 branches missed.">        statusSpinner.setSelection(user.isActive() ? 0 : 1);</span>
+
+<span class="fc" id="L258">        String[] profilePicValues = {&quot;pfp_cy&quot;, &quot;pfp_duck&quot;, &quot;pfp_gojo&quot;, &quot;pfp_mike&quot;, &quot;pfp_mitra&quot;, &quot;pfp_walter&quot;};</span>
+<span class="fc" id="L259">        String[] profilePicLabels = {&quot;Cy Cardinal, the OG&quot;, &quot;Cutesy lil Duck&quot;, &quot;Satoru Gojo in the flesh&quot;, &quot;Mike Wazowski: Two eyes edition&quot;, &quot;Our Beloved Mitra&quot;, &quot;Star Wars Walter Doggo&quot;};</span>
+<span class="fc" id="L260">        ArrayAdapter&lt;String&gt; adapter = new ArrayAdapter&lt;&gt;(this, android.R.layout.simple_spinner_item, profilePicLabels);</span>
+<span class="fc" id="L261">        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);</span>
+<span class="fc" id="L262">        pfpSpinner.setAdapter(adapter);</span>
+
+<span class="fc" id="L264">        int selectedIndex = 0;</span>
+<span class="pc bpc" id="L265" title="1 of 2 branches missed.">        for (int i = 0; i &lt; profilePicValues.length; i++) {</span>
+<span class="pc bpc" id="L266" title="1 of 2 branches missed.">            if (profilePicValues[i].equals(user.getProfileImage())) {</span>
+<span class="fc" id="L267">                selectedIndex = i;</span>
+<span class="fc" id="L268">                break;</span>
+            }
+        }
+<span class="fc" id="L271">        pfpSpinner.setSelection(selectedIndex);</span>
+<span class="fc" id="L272">        int previewResId = getResources().getIdentifier(user.getProfileImage(), &quot;drawable&quot;, getPackageName());</span>
+<span class="fc" id="L273">        pfpPreview.setImageResource(previewResId);</span>
+<span class="fc" id="L274">        pfpPreview.setLayoutParams(new LinearLayout.LayoutParams(150, 150));</span>
+
+<span class="fc" id="L276">        pfpSpinner.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener() {</span>
+            @Override
+            public void onItemSelected(android.widget.AdapterView&lt;?&gt; parent, View view, int position, long id) {
+<span class="fc" id="L279">                String selected = profilePicValues[position];</span>
+<span class="fc" id="L280">                int resId = getResources().getIdentifier(selected, &quot;drawable&quot;, getPackageName());</span>
+<span class="fc" id="L281">                pfpPreview.setImageResource(resId);</span>
+<span class="fc" id="L282">            }</span>
+            @Override
+<span class="nc" id="L284">            public void onNothingSelected(android.widget.AdapterView&lt;?&gt; parent) {}</span>
+        });
+
+<span class="fc" id="L287">        LinearLayout layout = new LinearLayout(this);</span>
+<span class="fc" id="L288">        layout.setOrientation(LinearLayout.VERTICAL);</span>
+<span class="fc" id="L289">        layout.setPadding(50, 40, 50, 10);</span>
+
+<span class="fc" id="L291">        layout.addView(new androidx.appcompat.widget.AppCompatTextView(this) {{ setText(&quot;Username&quot;); }});</span>
+<span class="fc" id="L292">        layout.addView(usernameInput);</span>
+<span class="fc" id="L293">        layout.addView(new androidx.appcompat.widget.AppCompatTextView(this) {{ setText(&quot;Email&quot;); }});</span>
+<span class="fc" id="L294">        layout.addView(emailInput);</span>
+<span class="fc" id="L295">        layout.addView(new androidx.appcompat.widget.AppCompatTextView(this) {{ setText(&quot;New Password&quot;); }});</span>
+<span class="fc" id="L296">        layout.addView(passwordInput);</span>
+<span class="fc" id="L297">        layout.addView(new androidx.appcompat.widget.AppCompatTextView(this) {{ setText(&quot;Games Won&quot;); }});</span>
+<span class="fc" id="L298">        layout.addView(winsInput);</span>
+<span class="fc" id="L299">        layout.addView(new androidx.appcompat.widget.AppCompatTextView(this) {{ setText(&quot;Status&quot;); }});</span>
+<span class="fc" id="L300">        layout.addView(statusSpinner);</span>
+<span class="fc" id="L301">        layout.addView(new androidx.appcompat.widget.AppCompatTextView(this) {{ setText(&quot;Profile Picture&quot;); }});</span>
+<span class="fc" id="L302">        layout.addView(pfpSpinner);</span>
+<span class="fc" id="L303">        layout.addView(pfpPreview);</span>
+
+<span class="fc" id="L305">        final Spinner badgeSpinner = new Spinner(this);</span>
+<span class="fc" id="L306">        final ImageView badgePreview = new ImageView(this);</span>
+<span class="fc" id="L307">        final EditText customBadgeInput = new EditText(this);</span>
+<span class="fc" id="L308">        customBadgeInput.setHint(&quot;Enter 3-letter badge name&quot;);</span>
+<span class="fc" id="L309">        customBadgeInput.setFilters(new InputFilter[]{new InputFilter.LengthFilter(3)});</span>
+<span class="fc" id="L310">        customBadgeInput.setText(&quot;ISU&quot;);</span>
+<span class="fc" id="L311">        customBadgeInput.setVisibility(View.GONE);</span>
+
+<span class="fc" id="L313">        String[] badgeImageValues = {&quot;none&quot;, &quot;badge_1&quot;, &quot;badge_2&quot;, &quot;badge_3&quot;, &quot;badge_4&quot;, &quot;badge_5&quot;, &quot;badge_6&quot;, &quot;badge_7&quot;, &quot;badge_8&quot;, &quot;badge_9&quot;, &quot;badge_10&quot;};</span>
+<span class="fc" id="L314">        String[] badgeLabels = {&quot;No Badge&quot;, &quot;Custom&quot;, &quot;Cy&quot;, &quot;Plant&quot;, &quot;Fish&quot;, &quot;Bunny&quot;, &quot;Dog&quot;, &quot;Cat&quot;, &quot;Gojo&quot;, &quot;Roblox&quot;, &quot;Golden Cy&quot;};</span>
+<span class="fc" id="L315">        ArrayAdapter&lt;String&gt; badgeAdapter = new ArrayAdapter&lt;&gt;(this, android.R.layout.simple_spinner_item, badgeLabels);</span>
+<span class="fc" id="L316">        badgeAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);</span>
+<span class="fc" id="L317">        badgeSpinner.setAdapter(badgeAdapter);</span>
+
+<span class="fc" id="L319">        String currentBadge = user.getBadgeName();</span>
+<span class="fc" id="L320">        int badgeIndex = 0;</span>
+<span class="pc bpc" id="L321" title="1 of 4 branches missed.">        if (currentBadge != null &amp;&amp; !currentBadge.trim().isEmpty()) {</span>
+<span class="pc bpc" id="L322" title="1 of 2 branches missed.">            for (int i = 1; i &lt; badgeLabels.length; i++) {</span>
+<span class="fc bfc" id="L323" title="All 2 branches covered.">                if (badgeLabels[i].equalsIgnoreCase(currentBadge.trim())) {</span>
+<span class="fc" id="L324">                    badgeIndex = i;</span>
+<span class="fc" id="L325">                    break;</span>
+                }
+            }
+        }
+<span class="fc" id="L329">        badgeSpinner.setSelection(badgeIndex);</span>
+
+<span class="fc" id="L331">        int badgeResId = getResources().getIdentifier(badgeImageValues[badgeIndex], &quot;drawable&quot;, getPackageName());</span>
+<span class="fc" id="L332">        badgePreview.setImageResource(badgeResId);</span>
+
+<span class="fc" id="L334">        badgeSpinner.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener() {</span>
+            @Override
+            public void onItemSelected(android.widget.AdapterView&lt;?&gt; parent, View view, int position, long id) {
+<span class="fc" id="L337">                int resId = getResources().getIdentifier(badgeImageValues[position], &quot;drawable&quot;, getPackageName());</span>
+<span class="fc" id="L338">                badgePreview.setImageResource(resId);</span>
+<span class="pc bpc" id="L339" title="1 of 2 branches missed.">                if (badgeLabels[position].equalsIgnoreCase(&quot;Custom&quot;)) {</span>
+<span class="nc" id="L340">                    customBadgeInput.setVisibility(View.VISIBLE);</span>
+<span class="nc" id="L341">                    customBadgeInput.setText(&quot;ISU&quot;);</span>
+                } else {
+<span class="fc" id="L343">                    customBadgeInput.setVisibility(View.GONE);</span>
+                }
+<span class="fc" id="L345">            }</span>
+            @Override
+<span class="nc" id="L347">            public void onNothingSelected(android.widget.AdapterView&lt;?&gt; parent) {}</span>
+        });
+
+<span class="fc" id="L350">        layout.addView(new androidx.appcompat.widget.AppCompatTextView(this) {{ setText(&quot;Badge&quot;); }});</span>
+<span class="fc" id="L351">        layout.addView(badgeSpinner);</span>
+<span class="fc" id="L352">        layout.addView(badgePreview);</span>
+<span class="fc" id="L353">        layout.addView(new androidx.appcompat.widget.AppCompatTextView(this) {{ setText(&quot;Custom Badge Name&quot;); }});</span>
+<span class="fc" id="L354">        layout.addView(customBadgeInput);</span>
+
+<span class="fc" id="L356">        AlertDialog dialog = new AlertDialog.Builder(this)</span>
+<span class="fc" id="L357">                .setTitle(&quot;Edit User&quot;)</span>
+<span class="fc" id="L358">                .setView(layout)</span>
+<span class="fc" id="L359">                .setPositiveButton(&quot;Save&quot;, null)</span>
+<span class="fc" id="L360">                .setNeutralButton(&quot;Delete&quot;, (d, w) -&gt; {</span>
+<span class="fc" id="L361">                    String deleteUrl = USERS_URL + &quot;/&quot; + user.getId();</span>
+<span class="fc" id="L362">                    JsonObjectRequest deleteRequest = new JsonObjectRequest(Request.Method.DELETE, deleteUrl, null,</span>
+                            response -&gt; {
+<span class="nc" id="L364">                                Toast.makeText(this, &quot;User deleted&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L365">                                userList.remove(user);</span>
+<span class="nc" id="L366">                                fullUserList.remove(user);</span>
+<span class="nc" id="L367">                                userAdapter.notifyDataSetChanged();</span>
+<span class="nc" id="L368">                            },</span>
+                            error -&gt; {
+<span class="fc" id="L370">                                Log.e(&quot;DELETE_ERROR&quot;, error.toString());</span>
+<span class="fc" id="L371">                                Toast.makeText(this, &quot;Failed to delete user&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="fc" id="L372">                            });</span>
+<span class="fc" id="L373">                    Volley.newRequestQueue(this).add(deleteRequest);</span>
+<span class="fc" id="L374">                })</span>
+<span class="fc" id="L375">                .setNegativeButton(&quot;Cancel&quot;, null)</span>
+<span class="fc" id="L376">                .create();</span>
+
+<span class="fc" id="L378">        dialog.show();</span>
+
+<span class="fc" id="L380">        Button saveButton = dialog.getButton(AlertDialog.BUTTON_POSITIVE);</span>
+<span class="fc" id="L381">        saveButton.setOnClickListener(v -&gt; {</span>
+<span class="nc" id="L382">            boolean valid = true;</span>
+<span class="nc bnc" id="L383" title="All 2 branches missed.">            if (usernameInput.getText().toString().trim().isEmpty()) {</span>
+<span class="nc" id="L384">                usernameInput.setError(&quot;Username is required&quot;);</span>
+<span class="nc" id="L385">                valid = false;</span>
+            }
+<span class="nc bnc" id="L387" title="All 2 branches missed.">            if (emailInput.getText().toString().trim().isEmpty()) {</span>
+<span class="nc" id="L388">                emailInput.setError(&quot;Email is required&quot;);</span>
+<span class="nc" id="L389">                valid = false;</span>
+            }
+<span class="nc bnc" id="L391" title="All 2 branches missed.">            if (passwordInput.getText().toString().trim().isEmpty()) {</span>
+<span class="nc" id="L392">                passwordInput.setError(&quot;Password is required&quot;);</span>
+<span class="nc" id="L393">                valid = false;</span>
+            }
+<span class="nc bnc" id="L395" title="All 2 branches missed.">            if (winsInput.getText().toString().trim().isEmpty()) {</span>
+<span class="nc" id="L396">                winsInput.setError(&quot;Games won is required&quot;);</span>
+<span class="nc" id="L397">                valid = false;</span>
+            }
+<span class="nc bnc" id="L399" title="All 2 branches missed.">            if (!valid) return;</span>
+
+<span class="nc" id="L401">            String updatedUsername = usernameInput.getText().toString().trim();</span>
+<span class="nc" id="L402">            String updatedEmail = emailInput.getText().toString().trim();</span>
+<span class="nc" id="L403">            String updatedPassword = passwordInput.getText().toString().trim();</span>
+<span class="nc" id="L404">            int updatedWins = Integer.parseInt(winsInput.getText().toString().trim());</span>
+<span class="nc" id="L405">            String selectedProfileImage = profilePicValues[pfpSpinner.getSelectedItemPosition()];</span>
+<span class="nc" id="L406">            int badgePosition = badgeSpinner.getSelectedItemPosition();</span>
+<span class="nc" id="L407">            String badgeNameRaw = badgeLabels[badgePosition];</span>
+<span class="nc bnc" id="L408" title="All 2 branches missed.">            String selectedBadgeName = badgeNameRaw.equals(&quot;No Badge&quot;) ? null : badgeNameRaw;</span>
+<span class="nc bnc" id="L409" title="All 2 branches missed.">            int selectedBadgeNumber = badgeNameRaw.equals(&quot;No Badge&quot;) ? 0 : badgePosition;</span>
+<span class="nc" id="L410">            boolean updatedStatus = statusSpinner.getSelectedItem().toString().equals(&quot;active&quot;);</span>
+
+<span class="nc" id="L412">            JSONObject jsonBody = new JSONObject();</span>
+            try {
+<span class="nc" id="L414">                jsonBody.put(&quot;username&quot;, updatedUsername);</span>
+<span class="nc" id="L415">                jsonBody.put(&quot;email&quot;, updatedEmail);</span>
+<span class="nc" id="L416">                jsonBody.put(&quot;password&quot;, updatedPassword);</span>
+<span class="nc" id="L417">                jsonBody.put(&quot;profileImage&quot;, selectedProfileImage);</span>
+<span class="nc" id="L418">                jsonBody.put(&quot;active&quot;, updatedStatus);</span>
+<span class="nc" id="L419">                jsonBody.put(&quot;gamesWon&quot;, updatedWins);</span>
+<span class="nc bnc" id="L420" title="All 2 branches missed.">                jsonBody.put(&quot;badgeName&quot;, selectedBadgeName != null ? selectedBadgeName : JSONObject.NULL);</span>
+<span class="nc" id="L421">                jsonBody.put(&quot;badgeNumber&quot;, selectedBadgeNumber);</span>
+<span class="nc bnc" id="L422" title="All 2 branches missed.">                if (&quot;Custom&quot;.equalsIgnoreCase(selectedBadgeName)) {</span>
+<span class="nc" id="L423">                    String customText = customBadgeInput.getText().toString().trim();</span>
+<span class="nc bnc" id="L424" title="All 2 branches missed.">                    if (customText.isEmpty()) customText = &quot;ISU&quot;;</span>
+<span class="nc" id="L425">                    jsonBody.put(&quot;customBadgeName&quot;, customText);</span>
+                }
+
+<span class="nc" id="L428">            } catch (JSONException e) {</span>
+<span class="nc" id="L429">                e.printStackTrace();</span>
+<span class="nc" id="L430">                return;</span>
+<span class="nc" id="L431">            }</span>
+
+<span class="nc" id="L433">            String putUrl = USERS_URL + &quot;/&quot; + user.getId();</span>
+<span class="nc" id="L434">            JsonObjectRequest request = new JsonObjectRequest(Request.Method.PUT, putUrl, jsonBody,</span>
+                    response -&gt; {
+<span class="nc" id="L436">                        user.setUsername(updatedUsername);</span>
+<span class="nc" id="L437">                        user.setEmail(updatedEmail);</span>
+<span class="nc" id="L438">                        user.setProfileImage(selectedProfileImage);</span>
+<span class="nc" id="L439">                        user.setActive(updatedStatus);</span>
+<span class="nc" id="L440">                        user.setGamesWon(updatedWins);</span>
+<span class="nc" id="L441">                        user.setBadgeName(selectedBadgeName);</span>
+<span class="nc" id="L442">                        userAdapter.notifyDataSetChanged();</span>
+<span class="nc" id="L443">                        fetchUsers();</span>
+<span class="nc" id="L444">                        Toast.makeText(this, &quot;User updated!&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L445">                        dialog.dismiss();</span>
+<span class="nc" id="L446">                    },</span>
+                    error -&gt; {
+<span class="nc" id="L448">                        Log.e(&quot;UPDATE_ERROR&quot;, error.toString());</span>
+<span class="nc" id="L449">                        emailInput.setError(&quot;Update failed. Try again.&quot;);</span>
+<span class="nc" id="L450">                    }) {</span>
+                @Override
+                public Map&lt;String, String&gt; getHeaders() {
+<span class="nc" id="L453">                    Map&lt;String, String&gt; headers = new HashMap&lt;&gt;();</span>
+<span class="nc" id="L454">                    headers.put(&quot;Content-Type&quot;, &quot;application/json&quot;);</span>
+<span class="nc" id="L455">                    return headers;</span>
+                }
+            };
+
+<span class="nc" id="L459">            Volley.newRequestQueue(this).add(request);</span>
+<span class="nc" id="L460">        });</span>
+<span class="fc" id="L461">    }</span>
+
+    public void showAddUserDialog() {
+<span class="fc" id="L464">        final EditText usernameInput = new EditText(this);</span>
+<span class="fc" id="L465">        usernameInput.setHint(&quot;Username&quot;);</span>
+
+<span class="fc" id="L467">        final EditText emailInput = new EditText(this);</span>
+<span class="fc" id="L468">        emailInput.setHint(&quot;Email&quot;);</span>
+
+<span class="fc" id="L470">        final EditText passwordInput = new EditText(this);</span>
+<span class="fc" id="L471">        passwordInput.setHint(&quot;Password&quot;);</span>
+
+<span class="fc" id="L473">        final EditText confirmPasswordInput = new EditText(this);</span>
+<span class="fc" id="L474">        confirmPasswordInput.setHint(&quot;Confirm Password&quot;);</span>
+
+<span class="fc" id="L476">        LinearLayout layout = new LinearLayout(this);</span>
+<span class="fc" id="L477">        layout.setOrientation(LinearLayout.VERTICAL);</span>
+<span class="fc" id="L478">        layout.setPadding(50, 40, 50, 10);</span>
+<span class="fc" id="L479">        layout.addView(usernameInput);</span>
+<span class="fc" id="L480">        layout.addView(emailInput);</span>
+<span class="fc" id="L481">        layout.addView(passwordInput);</span>
+<span class="fc" id="L482">        layout.addView(new AppCompatTextView(this) {{ setText(&quot;Confirm Password&quot;); }});</span>
+<span class="fc" id="L483">        layout.addView(confirmPasswordInput);</span>
+
+<span class="fc" id="L485">        AlertDialog dialog = new AlertDialog.Builder(this)</span>
+<span class="fc" id="L486">                .setTitle(&quot;Add New User&quot;)</span>
+<span class="fc" id="L487">                .setView(layout)</span>
+<span class="fc" id="L488">                .setPositiveButton(&quot;Create&quot;, null)</span>
+<span class="fc" id="L489">                .setNegativeButton(&quot;Cancel&quot;, null)</span>
+<span class="fc" id="L490">                .create();</span>
+
+<span class="fc" id="L492">        dialog.show();</span>
+
+<span class="fc" id="L494">        Button createButton = dialog.getButton(AlertDialog.BUTTON_POSITIVE);</span>
+<span class="fc" id="L495">        createButton.setOnClickListener(v -&gt; {</span>
+<span class="fc" id="L496">            String username = usernameInput.getText().toString().trim();</span>
+<span class="fc" id="L497">            String email = emailInput.getText().toString().trim();</span>
+<span class="fc" id="L498">            String password = passwordInput.getText().toString().trim();</span>
+<span class="fc" id="L499">            String confirmPassword = confirmPasswordInput.getText().toString().trim();</span>
+
+<span class="pc bpc" id="L501" title="1 of 2 branches missed.">            if (!password.equals(confirmPassword)) {</span>
+<span class="fc" id="L502">                confirmPasswordInput.setError(&quot;Passwords do not match&quot;);</span>
+<span class="fc" id="L503">                return;</span>
+            }
+
+<span class="nc bnc" id="L506" title="All 6 branches missed.">            if (username.isEmpty() || email.isEmpty() || password.isEmpty()) {</span>
+<span class="nc" id="L507">                Toast.makeText(this, &quot;Please fill all fields&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L508">                return;</span>
+            }
+
+<span class="nc" id="L511">            JSONObject body = new JSONObject();</span>
+            try {
+<span class="nc" id="L513">                body.put(&quot;username&quot;, username);</span>
+<span class="nc" id="L514">                body.put(&quot;email&quot;, email);</span>
+<span class="nc" id="L515">                body.put(&quot;password&quot;, password);</span>
+<span class="nc" id="L516">                body.put(&quot;profileImage&quot;, &quot;pfp_cy&quot;);</span>
+<span class="nc" id="L517">                body.put(&quot;offline&quot;, false);</span>
+<span class="nc" id="L518">                body.put(&quot;gamesWon&quot;, 0);</span>
+<span class="nc" id="L519">                body.put(&quot;badgeName&quot;, JSONObject.NULL);</span>
+<span class="nc" id="L520">                body.put(&quot;badgeNumber&quot;, 0);</span>
+<span class="nc" id="L521">            } catch (JSONException e) {</span>
+<span class="nc" id="L522">                e.printStackTrace();</span>
+<span class="nc" id="L523">                return;</span>
+<span class="nc" id="L524">            }</span>
+
+<span class="nc" id="L526">            JsonObjectRequest request = new JsonObjectRequest(Request.Method.POST, SIGNUP_USER_URL, body,</span>
+                    response -&gt; {
+<span class="nc" id="L528">                        fetchUsers();</span>
+<span class="nc" id="L529">                        Toast.makeText(this, &quot;User created!&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L530">                        dialog.dismiss();</span>
+<span class="nc" id="L531">                    },</span>
+                    error -&gt; {
+<span class="nc" id="L533">                        Log.e(&quot;CREATE_ERROR&quot;, error.toString());</span>
+<span class="nc" id="L534">                        Toast.makeText(this, &quot;Failed to create user&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L535">                    }) {</span>
+                @Override
+                public Map&lt;String, String&gt; getHeaders() {
+<span class="nc" id="L538">                    Map&lt;String, String&gt; headers = new HashMap&lt;&gt;();</span>
+<span class="nc" id="L539">                    headers.put(&quot;Content-Type&quot;, &quot;application/json&quot;);</span>
+
+<span class="nc" id="L541">                    SharedPreferences prefs = getSharedPreferences(&quot;UserPrefs&quot;, MODE_PRIVATE);</span>
+<span class="nc" id="L542">                    String token = prefs.getString(&quot;TOKEN&quot;, null);</span>
+<span class="nc bnc" id="L543" title="All 2 branches missed.">                    if (token != null) {</span>
+<span class="nc" id="L544">                        headers.put(&quot;Authorization&quot;, &quot;Bearer &quot; + token);</span>
+                    }
+
+<span class="nc" id="L547">                    return headers;</span>
+                }
+            };
+
+<span class="nc" id="L551">            VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(request);</span>
+<span class="nc" id="L552">        });</span>
+<span class="fc" id="L553">    }</span>
+
+
+    public void addTestUsers(List&lt;User&gt; users) {
+<span class="fc" id="L557">        userList.clear();</span>
+<span class="fc" id="L558">        fullUserList.clear();</span>
+<span class="fc" id="L559">        userList.addAll(users);</span>
+<span class="fc" id="L560">        fullUserList.addAll(users);</span>
+<span class="fc" id="L561">        runOnUiThread(() -&gt; userAdapter.notifyDataSetChanged());</span>
+<span class="fc" id="L562">    }</span>
+
+
+
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span>Generated by the Android Gradle plugin 8.8.2</div></body></html>

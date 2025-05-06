@@ -1,0 +1,321 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ViewUsersScreen.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=0;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">debug</a> &gt; <a href="index.source.html" class="el_package">com.example.androidexample.Home.Users</a> &gt; <span class="el_source">ViewUsersScreen.java</span></div><h1>ViewUsersScreen.java</h1><pre class="source lang-java linenums">package com.example.androidexample.Home.Users;
+
+import android.app.AlertDialog;
+import android.graphics.Color;
+import android.graphics.Typeface;
+import android.os.Bundle;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.SearchView;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.cardview.widget.CardView;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.android.volley.Request;
+import com.android.volley.toolbox.JsonArrayRequest;
+import com.android.volley.toolbox.Volley;
+import com.example.androidexample.R;
+import com.example.androidexample.Websockets.WebSocketListener;
+import com.example.androidexample.Websockets.WebSocketManager_ViewUsers;
+
+import org.json.JSONException;
+import org.json.JSONObject;
+import org.java_websocket.handshake.ServerHandshake;
+
+import java.util.ArrayList;
+import java.util.List;
+
+<span class="fc" id="L33">public class ViewUsersScreen extends AppCompatActivity {</span>
+
+    private RecyclerView recyclerView;
+    private UserAdapter userAdapter;
+<span class="fc" id="L37">    private ArrayList&lt;User&gt; userList = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L38">    private ArrayList&lt;User&gt; fullUserList = new ArrayList&lt;&gt;();</span>
+    private SearchView searchView;
+    private CardView cardView;
+
+
+
+    private int gamesWon;
+    private String badgeName;
+
+
+    private static final String USERS_URL = &quot;http://10.0.2.2:8080/api/users&quot;;
+    private static final String WS_URL = &quot;ws://10.0.2.2:8080/user-updates&quot;;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+<span class="fc" id="L53">        super.onCreate(savedInstanceState);</span>
+<span class="fc" id="L54">        setContentView(R.layout.screen_view_users);</span>
+
+<span class="fc" id="L56">        recyclerView = findViewById(R.id.recyclerViewViewUsers);</span>
+<span class="fc" id="L57">        recyclerView.setLayoutManager(new LinearLayoutManager(this));</span>
+<span class="fc" id="L58">        userAdapter = new UserAdapter(userList, this::showUserProfile);</span>
+<span class="fc" id="L59">        recyclerView.setAdapter(userAdapter);</span>
+
+<span class="fc" id="L61">        WebSocketManager_ViewUsers.getInstance().connectWebSocket(WS_URL);</span>
+<span class="fc" id="L62">        setupWebSocket();</span>
+
+
+
+<span class="fc" id="L66">        cardView = findViewById(R.id.search_card);</span>
+<span class="fc" id="L67">        cardView.setOnClickListener(v -&gt; {</span>
+<span class="fc" id="L68">            searchView.requestFocus();</span>
+<span class="fc" id="L69">            searchView.setIconified(false);</span>
+<span class="fc" id="L70">        });</span>
+
+<span class="fc" id="L72">        searchView = findViewById(R.id.search_view_users);</span>
+<span class="fc" id="L73">        searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {</span>
+<span class="nc" id="L74">            @Override public boolean onQueryTextSubmit(String query) { return false; }</span>
+            @Override public boolean onQueryTextChange(String newText) {
+<span class="nc" id="L76">                filterUsers(newText);</span>
+<span class="nc" id="L77">                return true;</span>
+            }
+        });
+
+<span class="fc" id="L81">        findViewById(R.id.back_button_view_users).setOnClickListener(v -&gt; finish());</span>
+
+<span class="fc" id="L83">        fetchUsers();</span>
+<span class="fc" id="L84">    }</span>
+
+    private void setupWebSocket() {
+<span class="fc" id="L87">        WebSocketManager_ViewUsers.getInstance().setWebSocketListener(new WebSocketListener() {</span>
+            @Override
+            public void onWebSocketOpen(ServerHandshake handshake) {
+                // Optional logging or UI update
+<span class="nc" id="L91">            }</span>
+
+            @Override
+            public void onWebSocketMessage(String message) {
+<span class="nc" id="L95">                runOnUiThread(() -&gt; {</span>
+                    try {
+<span class="nc" id="L97">                        JSONObject json = new JSONObject(message);</span>
+<span class="nc bnc" id="L98" title="All 2 branches missed.">                        if (json.getString(&quot;type&quot;).equals(&quot;USER_UPDATED&quot;)) {</span>
+<span class="nc" id="L99">                            int userId = json.getInt(&quot;userId&quot;);</span>
+<span class="nc" id="L100">                            String username = json.getString(&quot;username&quot;);</span>
+<span class="nc" id="L101">                            String email = json.getString(&quot;email&quot;);</span>
+<span class="nc" id="L102">                            String profileImage = json.optString(&quot;profileImage&quot;, &quot;pfp_cy&quot;);</span>
+<span class="nc" id="L103">                            boolean active = json.optBoolean(&quot;active&quot;, false);</span>
+
+<span class="nc bnc" id="L105" title="All 2 branches missed.">                            for (User user : fullUserList) {</span>
+<span class="nc bnc" id="L106" title="All 2 branches missed.">                                if (user.getId() == userId) {</span>
+<span class="nc" id="L107">                                    user.setUsername(username);</span>
+<span class="nc" id="L108">                                    user.setEmail(email);</span>
+<span class="nc" id="L109">                                    user.setProfileImage(profileImage);</span>
+<span class="nc" id="L110">                                    user.setActive(active);</span>
+<span class="nc" id="L111">                                    break;</span>
+                                }
+<span class="nc" id="L113">                            }</span>
+<span class="nc" id="L114">                            filterUsers(searchView.getQuery().toString());</span>
+<span class="nc" id="L115">                            userAdapter.notifyDataSetChanged();</span>
+
+                        }
+<span class="nc" id="L118">                    } catch (JSONException e) {</span>
+<span class="nc" id="L119">                        e.printStackTrace();</span>
+<span class="nc" id="L120">                    }</span>
+<span class="nc" id="L121">                });</span>
+<span class="nc" id="L122">            }</span>
+
+            @Override
+            public void onWebSocketClose(int code, String reason, boolean remote) {
+                // Optional logging
+<span class="fc" id="L127">            }</span>
+
+            @Override
+            public void onWebSocketError(Exception ex) {
+<span class="fc" id="L131">                ex.printStackTrace();</span>
+<span class="fc" id="L132">            }</span>
+        });
+<span class="fc" id="L134">    }</span>
+
+    private void fetchUsers() {
+<span class="fc" id="L137">        JsonArrayRequest request = new JsonArrayRequest(Request.Method.GET, USERS_URL, null,</span>
+                response -&gt; {
+<span class="nc" id="L139">                    userList.clear();</span>
+<span class="nc" id="L140">                    fullUserList.clear();</span>
+<span class="nc bnc" id="L141" title="All 2 branches missed.">                    for (int i = 0; i &lt; response.length(); i++) {</span>
+                        try {
+<span class="nc" id="L143">                            JSONObject userJson = response.getJSONObject(i);</span>
+<span class="nc" id="L144">                            String profileImage = userJson.optString(&quot;profileImage&quot;, &quot;pfp_cy&quot;);</span>
+<span class="nc" id="L145">                            int gamesWon = userJson.optInt(&quot;gamesWon&quot;, 0);</span>
+<span class="nc" id="L146">                            String badgeName = userJson.optString(&quot;badgeName&quot;, &quot;none&quot;);</span>
+
+<span class="nc" id="L148">                            User user = new User(</span>
+<span class="nc" id="L149">                                    userJson.getInt(&quot;id&quot;),</span>
+<span class="nc" id="L150">                                    userJson.getString(&quot;username&quot;),</span>
+<span class="nc" id="L151">                                    userJson.getString(&quot;email&quot;),</span>
+                                    &quot;&quot;,  // No password
+                                    profileImage,
+<span class="nc" id="L154">                                    userJson.optBoolean(&quot;active&quot;, false),</span>
+                                    gamesWon,
+                                    badgeName
+                            );
+<span class="nc" id="L158">                            userList.add(user);</span>
+<span class="nc" id="L159">                            fullUserList.add(user);</span>
+<span class="nc" id="L160">                        } catch (JSONException e) {</span>
+<span class="nc" id="L161">                            e.printStackTrace();</span>
+<span class="nc" id="L162">                        }</span>
+                    }
+<span class="nc" id="L164">                    userAdapter.notifyDataSetChanged();</span>
+<span class="nc" id="L165">                },</span>
+<span class="fc" id="L166">                error -&gt; Toast.makeText(this, &quot;Failed to load users&quot;, Toast.LENGTH_SHORT).show());</span>
+
+<span class="fc" id="L168">        Volley.newRequestQueue(this).add(request);</span>
+<span class="fc" id="L169">    }</span>
+
+    private void filterUsers(String query) {
+<span class="fc" id="L172">        ArrayList&lt;User&gt; filteredList = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L173" title="All 2 branches covered.">        for (User user : fullUserList) {</span>
+<span class="fc bfc" id="L174" title="All 2 branches covered.">            if (user.getUsername().toLowerCase().contains(query.toLowerCase())) {</span>
+<span class="fc" id="L175">                filteredList.add(user);</span>
+            }
+<span class="fc" id="L177">        }</span>
+<span class="fc" id="L178">        userList.clear();</span>
+<span class="fc" id="L179">        userList.addAll(filteredList);</span>
+<span class="fc" id="L180">        userAdapter.notifyDataSetChanged();</span>
+<span class="fc" id="L181">    }</span>
+
+    public void showUserProfile(User user) {
+<span class="fc" id="L184">        LinearLayout column = new LinearLayout(this);</span>
+<span class="fc" id="L185">        column.setOrientation(LinearLayout.VERTICAL);</span>
+<span class="fc" id="L186">        column.setPadding(32, 32, 32, 32);</span>
+
+<span class="fc" id="L188">        LinearLayout row = new LinearLayout(this);</span>
+<span class="fc" id="L189">        row.setOrientation(LinearLayout.HORIZONTAL);</span>
+
+<span class="fc" id="L191">        ImageView profilePic = new ImageView(this);</span>
+<span class="fc" id="L192">        int resId = getResources().getIdentifier(user.getProfileImage(), &quot;drawable&quot;, getPackageName());</span>
+<span class="fc" id="L193">        profilePic.setImageResource(resId);</span>
+<span class="fc" id="L194">        LinearLayout.LayoutParams imageParams = new LinearLayout.LayoutParams(150, 150);</span>
+<span class="fc" id="L195">        imageParams.setMarginEnd(24);</span>
+<span class="fc" id="L196">        profilePic.setLayoutParams(imageParams);</span>
+
+<span class="fc" id="L198">        TextView usernameText = new TextView(this);</span>
+<span class="fc" id="L199">        usernameText.setText(&quot;@&quot; + user.getUsername());</span>
+<span class="fc" id="L200">        usernameText.setTextSize(20);</span>
+<span class="fc" id="L201">        usernameText.setPadding(0, 40, 0, 0);</span>
+
+<span class="fc" id="L203">        row.addView(profilePic);</span>
+<span class="fc" id="L204">        row.addView(usernameText);</span>
+
+<span class="fc" id="L206">        TextView statusText = new TextView(this);</span>
+<span class="pc bpc" id="L207" title="1 of 2 branches missed.">        statusText.setText(&quot;Status: &quot; + (user.isActive() ? &quot;Active&quot; : &quot;Offline&quot;));</span>
+<span class="fc" id="L208">        statusText.setTextSize(16);</span>
+<span class="fc" id="L209">        statusText.setPadding(0, 16, 0, 0);</span>
+
+<span class="fc" id="L211">        TextView emailText = new TextView(this);</span>
+<span class="fc" id="L212">        emailText.setText(&quot;Email: &quot; + user.getEmail());</span>
+<span class="fc" id="L213">        emailText.setTextSize(16);</span>
+<span class="fc" id="L214">        emailText.setPadding(0, 8, 0, 0);</span>
+
+<span class="fc" id="L216">        TextView winsText = new TextView(this);</span>
+<span class="fc" id="L217">        winsText.setText(&quot;Wins: &quot; + user.getGamesWon());</span>
+<span class="fc" id="L218">        winsText.setTextSize(16);</span>
+<span class="fc" id="L219">        winsText.setPadding(0, 8, 0, 0);</span>
+
+<span class="fc" id="L221">        TextView badgeText = new TextView(this);</span>
+<span class="fc" id="L222">        String badge = user.getBadgeName();</span>
+<span class="pc bpc" id="L223" title="4 of 8 branches missed.">        boolean hasBadge = badge != null &amp;&amp; !badge.equalsIgnoreCase(&quot;none&quot;) &amp;&amp; !badge.equalsIgnoreCase(&quot;no badge&quot;) &amp;&amp; !badge.equalsIgnoreCase(&quot;null&quot;);</span>
+<span class="pc bpc" id="L224" title="1 of 2 branches missed.">        badgeText.setText(&quot;Badge: &quot; + (hasBadge ? badge : &quot;No badge&quot;));</span>
+<span class="fc" id="L225">        badgeText.setTextSize(16);</span>
+<span class="fc" id="L226">        badgeText.setPadding(0, 8, 0, 0);</span>
+
+<span class="fc" id="L228">        column.addView(row);</span>
+<span class="fc" id="L229">        column.addView(statusText);</span>
+<span class="fc" id="L230">        column.addView(emailText);</span>
+<span class="fc" id="L231">        column.addView(winsText);</span>
+<span class="fc" id="L232">        column.addView(badgeText);</span>
+
+<span class="pc bpc" id="L234" title="1 of 2 branches missed.">        if (hasBadge) {</span>
+<span class="fc" id="L235">            int badgeIndex = getBadgeIndex(badge);</span>
+<span class="pc bpc" id="L236" title="3 of 4 branches missed.">            if (badgeIndex == -1 &amp;&amp; badge.length() == 3) {</span>
+<span class="nc" id="L237">                badgeIndex = 1; // assume it's a custom badge</span>
+            }
+
+<span class="fc" id="L240">            String badgeDrawableName = &quot;badge_&quot; + badgeIndex;</span>
+<span class="fc" id="L241">            int badgeResId = getResources().getIdentifier(badgeDrawableName, &quot;drawable&quot;, getPackageName());</span>
+
+<span class="pc bpc" id="L243" title="1 of 2 branches missed.">            if (badgeResId != 0) {</span>
+                // Create container for badge image + text overlay
+<span class="fc" id="L245">                FrameLayout badgeContainer = new FrameLayout(this);</span>
+<span class="fc" id="L246">                badgeContainer.setLayoutParams(new LinearLayout.LayoutParams(450, 450));</span>
+<span class="fc" id="L247">                badgeContainer.setPadding(0, 24, 0, 0);</span>
+<span class="fc" id="L248">                badgeContainer.setForegroundGravity(android.view.Gravity.CENTER);</span>
+
+                // Badge background image
+<span class="fc" id="L251">                ImageView badgeImage = new ImageView(this);</span>
+<span class="fc" id="L252">                badgeImage.setImageResource(badgeResId);</span>
+<span class="fc" id="L253">                badgeImage.setLayoutParams(new FrameLayout.LayoutParams(450, 450));</span>
+<span class="fc" id="L254">                badgeImage.setScaleType(ImageView.ScaleType.CENTER_CROP);</span>
+<span class="fc" id="L255">                badgeContainer.addView(badgeImage);</span>
+
+                // Overlay badge text only if it's the Custom badge
+<span class="pc bpc" id="L258" title="1 of 2 branches missed.">                if (badgeIndex == 1) {</span>
+<span class="fc" id="L259">                    TextView badgeOverlayText = new TextView(this);</span>
+<span class="fc" id="L260">                    badgeOverlayText.setText(badge);  // use &quot;HEY&quot;, &quot;ISU&quot;, etc.</span>
+<span class="fc" id="L261">                    badgeOverlayText.setTextColor(Color.parseColor(&quot;#FFD966&quot;));</span>
+<span class="fc" id="L262">                    badgeOverlayText.setTextSize(32);</span>
+<span class="fc" id="L263">                    badgeOverlayText.setTypeface(null, Typeface.BOLD_ITALIC);</span>
+<span class="fc" id="L264">                    badgeOverlayText.setGravity(android.view.Gravity.CENTER);</span>
+<span class="fc" id="L265">                    badgeOverlayText.setLayoutParams(new FrameLayout.LayoutParams(</span>
+                            FrameLayout.LayoutParams.MATCH_PARENT,
+                            FrameLayout.LayoutParams.MATCH_PARENT
+                    ));
+<span class="fc" id="L269">                    badgeContainer.addView(badgeOverlayText);</span>
+                }
+
+
+<span class="fc" id="L273">                column.addView(badgeContainer);</span>
+            }
+        }
+
+<span class="fc" id="L277">        new AlertDialog.Builder(this)</span>
+<span class="fc" id="L278">                .setView(column)</span>
+<span class="fc" id="L279">                .setPositiveButton(&quot;Close&quot;, null)</span>
+<span class="fc" id="L280">                .show();</span>
+<span class="fc" id="L281">    }</span>
+
+
+    public int getBadgeIndex(String badgeName) {
+<span class="fc" id="L285">        String[] badgeLabels = {</span>
+                &quot;Custom&quot;, &quot;Cy&quot;, &quot;Plant&quot;, &quot;Fish&quot;, &quot;Bunny&quot;,
+                &quot;Dog&quot;, &quot;Cat&quot;, &quot;Gojo&quot;, &quot;Roblox&quot;, &quot;Golden Cy&quot;
+        };
+<span class="fc bfc" id="L289" title="All 2 branches covered.">        for (int i = 0; i &lt; badgeLabels.length; i++) {</span>
+<span class="fc bfc" id="L290" title="All 2 branches covered.">            if (badgeLabels[i].equalsIgnoreCase(badgeName)) {</span>
+<span class="fc" id="L291">                return i + 1;</span>
+            }
+        }
+<span class="fc" id="L294">        return -1;</span>
+    }
+
+
+    // ---------------- For Testing ----------------
+
+    public void addTestUsers(List&lt;User&gt; testUsers) {
+<span class="fc" id="L301">        this.fullUserList.clear();</span>
+<span class="fc" id="L302">        this.fullUserList.addAll(testUsers);</span>
+<span class="fc" id="L303">        this.userList.clear();</span>
+<span class="fc" id="L304">        this.userList.addAll(testUsers);</span>
+<span class="fc" id="L305">        userAdapter.notifyDataSetChanged();</span>
+<span class="fc" id="L306">    }</span>
+
+    public void runFilter(String query) {
+<span class="fc" id="L309">        filterUsers(query);</span>
+<span class="fc" id="L310">    }</span>
+
+    public List&lt;User&gt; getFilteredUsers() {
+<span class="fc" id="L313">        return userList;</span>
+    }
+
+
+
+
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span>Generated by the Android Gradle plugin 8.8.2</div></body></html>

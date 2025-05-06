@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>BadgesScreen.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=0;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">debug</a> &gt; <a href="index.source.html" class="el_package">com.example.androidexample.Home.Badges</a> &gt; <span class="el_source">BadgesScreen.java</span></div><h1>BadgesScreen.java</h1><pre class="source lang-java linenums">package com.example.androidexample.Home.Badges;
+
+import android.content.SharedPreferences;
+import android.graphics.Color;
+import android.graphics.Typeface;
+import android.os.Bundle;
+import android.text.InputFilter;
+import android.util.Log;
+import android.view.Gravity;
+import android.widget.EditText;
+import android.widget.GridLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import androidx.appcompat.app.AppCompatActivity;
+import com.android.volley.Request;
+import com.android.volley.toolbox.JsonObjectRequest;
+import com.android.volley.toolbox.Volley;
+import com.example.androidexample.R;
+
+import android.content.Intent;
+import android.widget.Button;
+import android.widget.Toast;
+
+import com.example.androidexample.Home.HomeScreen;
+
+
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.util.Locale;
+
+<span class="fc" id="L33">public class BadgesScreen extends AppCompatActivity {</span>
+
+<span class="fc" id="L35">    private final int[] badgeImages = {</span>
+            R.drawable.badge_1, R.drawable.badge_2, R.drawable.badge_3,
+            R.drawable.badge_4, R.drawable.badge_5, R.drawable.badge_6,
+            R.drawable.badge_7, R.drawable.badge_8, R.drawable.badge_9,
+            R.drawable.badge_10
+    };
+
+<span class="fc" id="L42">    private final int[] requiredWins = {1, 3, 5, 10, 15, 20, 25, 30, 40, 50};</span>
+
+<span class="fc" id="L44">    private final String[] badgeNames = {</span>
+            &quot;Custom&quot;, &quot;Cy&quot;, &quot;Plant&quot;, &quot;Fish&quot;, &quot;Bunny&quot;, &quot;Dog&quot;, &quot;Cat&quot;, &quot;Gojo&quot;, &quot;Roblox&quot;, &quot;Golden Cy&quot;
+    };
+
+    private GridLayout badgeGrid;
+    private TextView winCountView;
+    private Button backBtn;
+
+    private SharedPreferences prefs;
+
+    private static final String USER_URL_BASE = &quot;http://10.0.2.2:8080/api/users/username/&quot;;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+<span class="fc" id="L58">        super.onCreate(savedInstanceState);</span>
+<span class="fc" id="L59">        setContentView(R.layout.screen_badges);</span>
+
+<span class="fc" id="L61">        badgeGrid = findViewById(R.id.badge_grid);</span>
+<span class="fc" id="L62">        winCountView = findViewById(R.id.badge_win_count);</span>
+
+<span class="fc" id="L64">        backBtn = findViewById(R.id.badge_back_btn);</span>
+<span class="fc" id="L65">        backBtn.setOnClickListener(v -&gt; {</span>
+<span class="nc" id="L66">            finish();</span>
+<span class="nc" id="L67">        });</span>
+
+
+<span class="fc" id="L70">        prefs = getSharedPreferences(&quot;UserPrefs&quot;, MODE_PRIVATE);</span>
+<span class="fc" id="L71">        String username = prefs.getString(&quot;USERNAME&quot;, &quot;&quot;);</span>
+
+<span class="fc bfc" id="L73" title="All 2 branches covered.">        if (!username.isEmpty()) {</span>
+<span class="fc" id="L74">            fetchWinCountFromBackend(username);</span>
+        } else {
+<span class="fc" id="L76">            winCountView.setText(&quot;User not found&quot;);</span>
+        }
+<span class="fc" id="L78">    }</span>
+
+    private void fetchWinCountFromBackend(String username) {
+<span class="fc" id="L81">        String url = USER_URL_BASE + username;</span>
+
+<span class="fc" id="L83">        JsonObjectRequest request = new JsonObjectRequest(Request.Method.GET, url, null,</span>
+                response -&gt; {
+                    try {
+<span class="nc" id="L86">                        int wins = response.getInt(&quot;gamesWon&quot;);</span>
+
+                        // Store in SharedPreferences so other screens can reuse
+<span class="nc" id="L89">                        SharedPreferences.Editor editor = getSharedPreferences(&quot;UserPrefs&quot;, MODE_PRIVATE).edit();</span>
+<span class="nc" id="L90">                        editor.putInt(&quot;gamesWon&quot;, wins);</span>
+<span class="nc" id="L91">                        editor.apply();</span>
+
+<span class="nc" id="L93">                        winCountView.setText(&quot;You currently have &quot; + wins + &quot; wins!&quot;);</span>
+<span class="nc" id="L94">                        renderBadges(wins);</span>
+<span class="nc" id="L95">                    } catch (JSONException e) {</span>
+<span class="nc" id="L96">                        Log.e(&quot;BadgesScreen&quot;, &quot;JSON Parse Error&quot;, e);</span>
+<span class="nc" id="L97">                        winCountView.setText(&quot;Error loading wins&quot;);</span>
+<span class="nc" id="L98">                    }</span>
+<span class="nc" id="L99">                },</span>
+                error -&gt; {
+<span class="fc" id="L101">                    Log.e(&quot;BadgesScreen&quot;, &quot;Volley Error&quot;, error);</span>
+<span class="fc" id="L102">                    winCountView.setText(&quot;Failed to load wins&quot;);</span>
+<span class="fc" id="L103">                }</span>
+        );
+
+<span class="fc" id="L106">        Volley.newRequestQueue(this).add(request);</span>
+<span class="fc" id="L107">    }</span>
+
+    private void renderBadges(int wins) {
+<span class="nc" id="L110">        badgeGrid.removeAllViews();</span>
+
+<span class="nc bnc" id="L112" title="All 2 branches missed.">        for (int i = 0; i &lt; badgeImages.length; i++) {</span>
+<span class="nc" id="L113">            final int index = i;</span>
+<span class="nc bnc" id="L114" title="All 2 branches missed.">            boolean isUnlocked = wins &gt;= requiredWins[i];</span>
+
+            // Container for badge + text
+<span class="nc" id="L117">            LinearLayout badgeContainer = new LinearLayout(this);</span>
+<span class="nc" id="L118">            badgeContainer.setOrientation(LinearLayout.VERTICAL);</span>
+<span class="nc" id="L119">            badgeContainer.setPadding(20, 20, 20, 20);</span>
+
+
+
+
+            // Center &quot;Golden Cy&quot; (index 9) in column 1 of the 3-column layout
+<span class="nc" id="L125">            GridLayout.LayoutParams gridParams = new GridLayout.LayoutParams();</span>
+<span class="nc bnc" id="L126" title="All 2 branches missed.">            if (i == 9) {</span>
+<span class="nc" id="L127">                gridParams.columnSpec = GridLayout.spec(1); // center column in 0,1,2</span>
+            }
+<span class="nc" id="L129">            badgeContainer.setLayoutParams(gridParams);</span>
+
+            // Badge image
+<span class="nc" id="L132">            ImageView badge = new ImageView(this);</span>
+<span class="nc" id="L133">            badge.setImageResource(badgeImages[i]);</span>
+<span class="nc bnc" id="L134" title="All 2 branches missed.">            badge.setAlpha(isUnlocked ? 1.0f : 0.3f);</span>
+<span class="nc" id="L135">            badge.setLayoutParams(new LinearLayout.LayoutParams(200, 200));</span>
+<span class="nc" id="L136">            badgeContainer.addView(badge);</span>
+
+            // Status label
+<span class="nc" id="L139">            TextView label = new TextView(this);</span>
+<span class="nc bnc" id="L140" title="All 2 branches missed.">            label.setText(isUnlocked ? &quot;Unlocked!&quot; : &quot;Locked&quot;);</span>
+<span class="nc" id="L141">            label.setTextColor(getResources().getColor(android.R.color.white));</span>
+<span class="nc" id="L142">            label.setTextAlignment(TextView.TEXT_ALIGNMENT_CENTER);</span>
+<span class="nc" id="L143">            badgeContainer.addView(label);</span>
+
+            // Badge name
+<span class="nc" id="L146">            TextView name = new TextView(this);</span>
+
+<span class="nc bnc" id="L148" title="All 2 branches missed.">            if (i == 0) {</span>
+<span class="nc" id="L149">                SharedPreferences prefs = getSharedPreferences(&quot;UserPrefs&quot;, MODE_PRIVATE);</span>
+<span class="nc" id="L150">                String customName = prefs.getString(&quot;CUSTOM_BADGE_NAME&quot;, &quot;ISU&quot;);</span>
+<span class="nc" id="L151">                name.setText(customName);</span>
+<span class="nc" id="L152">            } else {</span>
+<span class="nc" id="L153">                name.setText(badgeNames[i]);</span>
+            }
+
+<span class="nc" id="L156">            name.setText(badgeNames[i]);</span>
+<span class="nc" id="L157">            name.setTextColor(getResources().getColor(android.R.color.darker_gray));</span>
+<span class="nc" id="L158">            name.setTextAlignment(TextView.TEXT_ALIGNMENT_CENTER);</span>
+<span class="nc" id="L159">            badgeContainer.addView(name);</span>
+
+            // Show alert when badge is tapped
+<span class="nc" id="L162">            badgeContainer.setOnClickListener(v -&gt; {</span>
+<span class="nc" id="L163">                android.app.AlertDialog.Builder builder = new android.app.AlertDialog.Builder(BadgesScreen.this);</span>
+
+<span class="nc" id="L165">                LinearLayout layout = new LinearLayout(BadgesScreen.this);</span>
+<span class="nc" id="L166">                layout.setOrientation(LinearLayout.VERTICAL);</span>
+<span class="nc" id="L167">                layout.setPadding(32, 32, 32, 32);</span>
+<span class="nc" id="L168">                layout.setGravity(Gravity.CENTER_HORIZONTAL);</span>
+
+<span class="nc" id="L170">                TextView title = new TextView(BadgesScreen.this);</span>
+<span class="nc" id="L171">                title.setText(badgeNames[index]);</span>
+<span class="nc" id="L172">                title.setTextSize(25);</span>
+<span class="nc" id="L173">                title.setTypeface(null, Typeface.BOLD);</span>
+<span class="nc" id="L174">                title.setTextColor(Color.BLACK);</span>
+<span class="nc" id="L175">                title.setGravity(Gravity.CENTER);</span>
+<span class="nc" id="L176">                layout.addView(title);</span>
+
+<span class="nc" id="L178">                ImageView bigBadge = new ImageView(BadgesScreen.this);</span>
+<span class="nc" id="L179">                bigBadge.setImageResource(badgeImages[index]);</span>
+<span class="nc" id="L180">                bigBadge.setLayoutParams(new LinearLayout.LayoutParams(600, 600));</span>
+<span class="nc bnc" id="L181" title="All 2 branches missed.">                bigBadge.setAlpha(isUnlocked ? 1.0f : 0.3f);</span>
+<span class="nc" id="L182">                layout.addView(bigBadge);</span>
+
+<span class="nc" id="L184">                TextView message = new TextView(BadgesScreen.this);</span>
+<span class="nc" id="L185">                message.setText(&quot;Requires &quot; + requiredWins[index] + &quot; wins to unlock.&quot;);</span>
+<span class="nc" id="L186">                message.setPadding(0, 24, 0, 0);</span>
+<span class="nc" id="L187">                message.setTextAlignment(TextView.TEXT_ALIGNMENT_CENTER);</span>
+<span class="nc" id="L188">                message.setTextColor(Color.DKGRAY);</span>
+<span class="nc" id="L189">                layout.addView(message);</span>
+
+<span class="nc" id="L191">                builder.setView(layout);</span>
+
+
+<span class="nc" id="L194">                builder.setNegativeButton(&quot;Close&quot;, null);</span>
+<span class="nc" id="L195">                builder.show();</span>
+<span class="nc" id="L196">            });</span>
+
+
+<span class="nc" id="L199">            badgeGrid.addView(badgeContainer);</span>
+        }
+<span class="nc" id="L201">    }</span>
+
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span>Generated by the Android Gradle plugin 8.8.2</div></body></html>
