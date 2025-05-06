@@ -1,10 +1,10 @@
 package com.example.androidexample.Home.Users;
 
 import android.app.AlertDialog;
-import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.os.Bundle;
+import android.util.Log;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -19,6 +19,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.android.volley.Request;
 import com.android.volley.toolbox.JsonArrayRequest;
+import com.android.volley.toolbox.JsonObjectRequest;
 import com.android.volley.toolbox.Volley;
 import com.example.androidexample.R;
 import com.example.androidexample.Websockets.WebSocketListener;
@@ -39,6 +40,8 @@ public class ViewUsersScreen extends AppCompatActivity {
     private SearchView searchView;
     private CardView cardView;
 
+
+
     private int gamesWon;
     private String badgeName;
 
@@ -58,6 +61,8 @@ public class ViewUsersScreen extends AppCompatActivity {
 
         WebSocketManager_ViewUsers.getInstance().connectWebSocket(WS_URL);
         setupWebSocket();
+
+
 
         cardView = findViewById(R.id.search_card);
         cardView.setOnClickListener(v -> {
@@ -289,7 +294,4 @@ public class ViewUsersScreen extends AppCompatActivity {
         }
         return -1;
     }
-
-
-
 }

@@ -265,6 +265,7 @@ public class HomeScreen extends AppCompatActivity {
                                 .putString("USERNAME", updatedUsername)
                                 .putString("EMAIL", updatedEmail)
                                 .putString("PROFILE_IMAGE", updatedProfileImage)
+                                .putInt("gamesWon", sharedPreferences.getInt("gamesWon", 0))
                                 .apply();
                     } catch (JSONException e) {
                         Log.e("HomeScreen", "Failed to parse user JSON", e);

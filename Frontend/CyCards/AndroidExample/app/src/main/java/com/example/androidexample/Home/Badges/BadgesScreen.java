@@ -49,6 +49,8 @@ public class BadgesScreen extends AppCompatActivity {
     private TextView winCountView;
     private Button backBtn;
 
+    private SharedPreferences prefs;
+
     private static final String USER_URL_BASE = "http://10.0.2.2:8080/api/users/username/";
 
     @Override
@@ -65,7 +67,7 @@ public class BadgesScreen extends AppCompatActivity {
         });
 
 
-        SharedPreferences prefs = getSharedPreferences("UserPrefs", MODE_PRIVATE);
+        prefs = getSharedPreferences("UserPrefs", MODE_PRIVATE);
         String username = prefs.getString("USERNAME", "");
 
         if (!username.isEmpty()) {

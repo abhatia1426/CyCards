@@ -10,7 +10,7 @@
         android:id="@+id/view_users_title"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Registered Players"
+        android:text="View Player Stats"
         android:textColor="#89b3a0"
         android:textSize="26sp"
         android:textStyle="bold"
@@ -51,12 +51,13 @@
 
     <Button
         android:id="@+id/back_button_view_users"
-        android:layout_width="match_parent"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="12dp"
+        android:backgroundTint="#89b3a0"
         android:text="Back"
         android:textColor="#233d30"
         android:textSize="18sp"
-        android:textStyle="bold"
-        android:backgroundTint="#89b3a0"
-        android:layout_marginTop="12dp" />
+        android:textStyle="bold" />
 </LinearLayout>
