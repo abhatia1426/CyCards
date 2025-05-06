@@ -6,7 +6,6 @@ import project.user.User;
 import com.fasterxml.jackson.annotation.JsonBackReference;
 
 @Entity
-@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
 @Table(name = "cards")
 public class Card {
 

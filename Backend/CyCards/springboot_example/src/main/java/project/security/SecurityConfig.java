@@ -38,7 +38,7 @@ public class SecurityConfig {
                         .requestMatchers("/api/users/**").permitAll()
                         .requestMatchers("/api/leaderboard/top5").permitAll()
                         // ---- ADD THIS LINE ----
-                        .requestMatchers("/api/cards/deck/create-template").permitAll() // Allow deck creation
+                        .requestMatchers("/api/cards/create-deck").permitAll() // Allow deck creation
                         // -----------------------
                         .anyRequest().authenticated()
                 );
