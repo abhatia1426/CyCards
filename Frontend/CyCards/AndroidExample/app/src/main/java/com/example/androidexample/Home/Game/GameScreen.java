@@ -114,7 +114,7 @@ public class GameScreen extends AppCompatActivity {
     }
 
     @Override
-    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+    public void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
 
         if (requestCode == 1 && resultCode == RESULT_OK) {
@@ -273,7 +273,7 @@ public class GameScreen extends AppCompatActivity {
         builder.show();
     }
 
-    private void deleteCardById(int cardId) {
+    public void deleteCardById(int cardId) {
         String url = DELETE_CARDS_URL + cardId;
 
         Log.d("API_REQUEST", "DELETE " + url);
@@ -294,7 +294,7 @@ public class GameScreen extends AppCompatActivity {
         queue.add(deleteRequest);
     }
 
-    private void deleteAllCards() {
+    public void deleteAllCards() {
         Log.d("API_REQUEST", "Fetching all cards before deletion...");
 
         JsonArrayRequest jsonArrayRequest = new JsonArrayRequest(Request.Method.GET, CARDS_URL, null,
@@ -372,7 +372,7 @@ public class GameScreen extends AppCompatActivity {
         builder.show();
     }
 
-    private void addCardToDeck(String type, String color, String value) {
+    public void addCardToDeck(String type, String color, String value) {
         try {
             JSONObject newCard = new JSONObject();
             newCard.put("type", type);
@@ -457,7 +457,7 @@ public class GameScreen extends AppCompatActivity {
     }
 
 
-    private void updateCard(int cardId, String newType, String newColor, String newValue) {
+    public void updateCard(int cardId, String newType, String newColor, String newValue) {
         String url = CARDS_URL + "/" + cardId;
 
         JSONObject updatedCard = new JSONObject();
@@ -505,7 +505,7 @@ public class GameScreen extends AppCompatActivity {
     }
 
 
-    private void showUpdateCardDialog(int cardId, JSONObject cardDetails) {
+    public void showUpdateCardDialog(int cardId, JSONObject cardDetails) {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
         builder.setTitle("Edit Card ID: " + cardId);
 

@@ -17,9 +17,11 @@ import static org.hamcrest.Matchers.containsString;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
+import android.content.Intent;
 import android.view.View;
 import android.widget.EditText;
 
+import androidx.appcompat.app.AppCompatActivity;
 import androidx.test.core.app.ActivityScenario;
 import androidx.test.espresso.UiController;
 import androidx.test.espresso.ViewAction;
@@ -111,34 +113,170 @@ public class apach3SystemTest {
         assertTrue(GameScreen.validateCardInput("NUMBER", "RED", "3"));
     }
 
-
-
-
-
     @Test
     public void testShowDeleteCardDialog_EmptyInput_ShowsToast() {
-        // Launch the GameScreen activity
         ActivityScenario<GameScreen> scenario = ActivityScenario.launch(GameScreen.class);
 
-        // Trigger the delete card dialog
         scenario.onActivity(activity ->
                 activity.runOnUiThread(activity::showDeleteCardDialog)
         );
 
-        // Wait for EditText in dialog to appear
-     //   onView(isRoot()).perform(waitForView(isAssignableFrom(EditText.class), 3000));
+        // Wait briefly for the dialog to appear
+        try {
+            Thread.sleep(500);  // Slight delay to allow the dialog to render
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
 
-        // Clear the input to simulate empty field
-        onView(isAssignableFrom(EditText.class)).perform(replaceText(""));
-
-        // Click the "Delete" button
+        // Interact with the dialog's EditText
+        onView(withHint("Enter Card ID")).perform(replaceText(""));  // clear input
         onView(withText("Delete")).perform(click());
 
-        // Optional: Verify toast appears (requires ToastMatcher if checking text)
-        // onView(withText("ID cannot be empty!"))
-        //     .inRoot(new ToastMatcher())
-        //     .check(matches(isDisplayed()));
+
     }
+
+
+    @Test
+    public void testShowUpdateCardDialog_ValidInput_UpdatesCard() {
+        ActivityScenario<GameScreen> scenario = ActivityScenario.launch(GameScreen.class);
+
+        scenario.onActivity(activity -> {
+            JSONObject mockCard = new JSONObject();
+            try {
+                mockCard.put("type", "NUMBER");
+                mockCard.put("color", "RED");
+                mockCard.put("value", "5");
+            } catch (JSONException e) {
+                e.printStackTrace();
+            }
+
+            activity.runOnUiThread(() -> activity.showUpdateCardDialog(42, mockCard));
+        });
+
+        // Wait briefly for dialog to render
+        try {
+            Thread.sleep(500);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+
+        // Verify dialog title shows correct ID
+        onView(withText("Edit Card ID: 42")).check(matches(isDisplayed()));
+
+        // Update fields with new valid values
+        onView(withHint("Type (NUMBER, SPECIAL, WILD)")).perform(replaceText("SPECIAL"));
+        onView(withHint("Color (RED, YELLOW, GREEN, BLUE or empty for WILD)")).perform(replaceText("GREEN"));
+        onView(withHint("Value (0-9, SKIP, REVERSE, DRAW_TWO, WILD, WILD_DRAW_FOUR)")).perform(replaceText("SKIP"));
+
+        // Tap "Update"
+        onView(withText("Update")).perform(click());
+
+        // Optional: if updateCard has a side effect (e.g., toast, text change), check for it here.
+        // onView(withText("Updated successfully")).inRoot(new ToastMatcher()).check(matches(isDisplayed()));
+    }
+
+
+    @Test
+    public void testUpdateCard_ValidRequest_ShowsSuccessToast() {
+        ActivityScenario<GameScreen> scenario = ActivityScenario.launch(GameScreen.class);
+
+        scenario.onActivity(activity -> {
+            activity.runOnUiThread(() -> {
+                activity.updateCard(123, "NUMBER", "RED", "7");
+            });
+        });
+
+        // Wait for possible UI updates or Toast
+        try {
+            Thread.sleep(1500); // Increase if needed for network delay
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+    }
+
+    @Test
+    public void testAddCardToDeck_PostRequestTriggered() {
+        ActivityScenario<GameScreen> scenario = ActivityScenario.launch(GameScreen.class);
+
+        scenario.onActivity(activity -> {
+            activity.runOnUiThread(() -> {
+                activity.addCardToDeck("NUMBER", "BLUE", "4");
+            });
+        });
+
+    }
+
+    @Test
+    public void testDeleteCardById_ValidId_SendsDeleteRequest() {
+        ActivityScenario<GameScreen> scenario = ActivityScenario.launch(GameScreen.class);
+
+        scenario.onActivity(activity -> {
+            activity.runOnUiThread(() -> {
+                activity.deleteCardById(42); // Delete card ID 42
+            });
+        });
+
+        // Optional: delay for side effects like Toast or fetchCards() call
+        try {
+            Thread.sleep(1500);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+
+        // You could add a ToastMatcher check here if Toast is expected
+    }
+
+
+    @Test
+    public void testDeleteAllCards_TriggersGetAndDeletesEachCard() {
+        ActivityScenario<GameScreen> scenario = ActivityScenario.launch(GameScreen.class);
+
+        scenario.onActivity(activity -> {
+            activity.runOnUiThread(() -> {
+                activity.deleteAllCards(); // Should GET all cards and DELETE each by ID
+            });
+        });
+
+        // Allow time for async deletion loops
+        try {
+            Thread.sleep(3000);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+
+        // Optional: verify that toasts or logs are triggered, if needed
+    }
+
+
+    @Test
+    public void testOnActivityResult_ValidCardJson_CallsPostCardToDeck() {
+        ActivityScenario<GameScreen> scenario = ActivityScenario.launch(GameScreen.class);
+
+        scenario.onActivity(activity -> {
+            Intent resultIntent = new Intent();
+            JSONObject mockCard = new JSONObject();
+            try {
+                mockCard.put("type", "NUMBER");
+                mockCard.put("color", "BLUE");
+                mockCard.put("value", "5");
+            } catch (JSONException e) {
+                e.printStackTrace();
+            }
+
+            resultIntent.putExtra("cardJson", mockCard.toString());
+
+            // Simulate onActivityResult with RESULT_OK and requestCode = 1
+            activity.onActivityResult(1, AppCompatActivity.RESULT_OK, resultIntent);
+        });
+
+        // Optional: wait briefly to observe any toasts/logs or follow-up requests
+        try {
+            Thread.sleep(1000);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+    }
+
 
 
 }

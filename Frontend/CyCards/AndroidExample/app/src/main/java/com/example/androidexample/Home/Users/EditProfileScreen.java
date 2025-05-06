@@ -35,10 +35,12 @@ public class EditProfileScreen extends AppCompatActivity {
     private TextView tapToChangeText, badgeLabel;
     private ImageView pfpPreview, badgePreview;
     private Button saveButton, backButton;
-    private SharedPreferences sharedPreferences;
+    public SharedPreferences sharedPreferences;
 
-    private String badgeDrawable, badgeName, selectedPfp = "pfp_cy";
-    private int userId;
+    private String badgeDrawable;
+    private String badgeName;
+    public String selectedPfp = "pfp_cy";
+    public int userId;
 
     private static final String USERS_URL = "http://10.0.2.2:8080/api/users";
 
