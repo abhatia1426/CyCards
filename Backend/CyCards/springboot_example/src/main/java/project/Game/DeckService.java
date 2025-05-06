@@ -82,4 +82,31 @@ public class DeckService {
         card.setDiscarded(false);
         return card;
     }
+
+    public List<Card> getUnoCardBlueprint() {
+        List<Card> blueprintDeck = new ArrayList<>();
+        CardColor[] colors = {CardColor.RED, CardColor.YELLOW, CardColor.GREEN, CardColor.BLUE};
+
+        for (CardColor color : colors) {
+            blueprintDeck.add(new Card(color, CardType.NUMBER, "0"));
+            for (int num = 1; num <= 9; num++) {
+                String value = String.valueOf(num);
+                blueprintDeck.add(new Card(color, CardType.NUMBER, value));
+                blueprintDeck.add(new Card(color, CardType.NUMBER, value));
+            }
+        }
+        CardType[] actionTypes = {CardType.SKIP, CardType.REVERSE, CardType.DRAW_TWO};
+        for (CardColor color : colors) {
+            for (CardType actionType : actionTypes) {
+                blueprintDeck.add(new Card(color, actionType));
+                blueprintDeck.add(new Card(color, actionType));
+            }
+        }
+        for (int i = 0; i < 4; i++) {
+            blueprintDeck.add(new Card(CardColor.WILD, CardType.WILD));
+            blueprintDeck.add(new Card(CardColor.WILD, CardType.WILD_DRAW_FOUR));
+        }
+        logger.info("Generated Uno card blueprint with {} cards.", blueprintDeck.size());
+        return blueprintDeck;
+    }
 }
