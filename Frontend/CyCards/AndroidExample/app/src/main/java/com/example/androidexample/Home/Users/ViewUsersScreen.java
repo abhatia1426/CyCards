@@ -1,7 +1,11 @@
 package com.example.androidexample.Home.Users;
 
 import android.app.AlertDialog;
+import android.content.SharedPreferences;
+import android.graphics.Color;
+import android.graphics.Typeface;
 import android.os.Bundle;
+import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.SearchView;
@@ -212,7 +216,7 @@ public class ViewUsersScreen extends AppCompatActivity {
 
         TextView badgeText = new TextView(this);
         String badge = user.getBadgeName();
-        boolean hasBadge = badge != null && !badge.equalsIgnoreCase("none") && !badge.equalsIgnoreCase("No badge");
+        boolean hasBadge = badge != null && !badge.equalsIgnoreCase("none") && !badge.equalsIgnoreCase("no badge") && !badge.equalsIgnoreCase("null");
         badgeText.setText("Badge: " + (hasBadge ? badge : "No badge"));
         badgeText.setTextSize(16);
         badgeText.setPadding(0, 8, 0, 0);
@@ -226,18 +230,39 @@ public class ViewUsersScreen extends AppCompatActivity {
         if (hasBadge) {
             String badgeDrawableName = "badge_" + getBadgeIndex(badge);
             int badgeResId = getResources().getIdentifier(badgeDrawableName, "drawable", getPackageName());
+
             if (badgeResId != 0) {
+                // Create container for badge image + text overlay
+                FrameLayout badgeContainer = new FrameLayout(this);
+                badgeContainer.setLayoutParams(new LinearLayout.LayoutParams(450, 450));
+                badgeContainer.setPadding(0, 24, 0, 0);
+                badgeContainer.setForegroundGravity(android.view.Gravity.CENTER);
+
+                // Badge background image
                 ImageView badgeImage = new ImageView(this);
                 badgeImage.setImageResource(badgeResId);
-
-                LinearLayout.LayoutParams badgeParams = new LinearLayout.LayoutParams(450, 450);
-                badgeParams.setMargins(0, 24, 0, 0);
-                badgeParams.gravity = android.view.Gravity.CENTER_HORIZONTAL;
-                badgeImage.setLayoutParams(badgeParams);
-
-                badgeImage.setClipToOutline(true);
+                badgeImage.setLayoutParams(new FrameLayout.LayoutParams(450, 450));
                 badgeImage.setScaleType(ImageView.ScaleType.CENTER_CROP);
-                column.addView(badgeImage);
+                badgeContainer.addView(badgeImage);
+
+                // Overlay badge text only if it's the Custom badge
+                if (getBadgeIndex(badge) == 1) {
+                    TextView badgeOverlayText = new TextView(this);
+                    badgeOverlayText.setText(badge); // use user.getBadgeName() directly
+
+                    badgeOverlayText.setTextColor(Color.parseColor("#FFD966"));
+                    badgeOverlayText.setTextSize(32);
+                    badgeOverlayText.setTypeface(null, Typeface.BOLD_ITALIC);
+                    badgeOverlayText.setGravity(android.view.Gravity.CENTER);
+                    badgeOverlayText.setLayoutParams(new FrameLayout.LayoutParams(
+                            FrameLayout.LayoutParams.MATCH_PARENT,
+                            FrameLayout.LayoutParams.MATCH_PARENT
+                    ));
+
+                    badgeContainer.addView(badgeOverlayText);
+                }
+
+                column.addView(badgeContainer);
             }
         }
 
@@ -258,7 +283,7 @@ public class ViewUsersScreen extends AppCompatActivity {
                 return i + 1;
             }
         }
-        return 1;
+        return -1;
     }
 
 

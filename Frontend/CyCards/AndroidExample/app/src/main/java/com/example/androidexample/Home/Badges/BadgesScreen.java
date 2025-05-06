@@ -42,7 +42,7 @@ public class BadgesScreen extends AppCompatActivity {
     private final int[] requiredWins = {1, 3, 5, 10, 15, 20, 25, 30, 40, 50};
 
     private final String[] badgeNames = {
-            "ISU", "Cy", "Plant", "Fish", "Bunny", "Dog", "Cat", "Gojo", "Roblox", "Golden Cy"
+            "Custom", "Cy", "Plant", "Fish", "Bunny", "Dog", "Cat", "Gojo", "Roblox", "Golden Cy"
     };
 
     private GridLayout badgeGrid;
@@ -117,39 +117,6 @@ public class BadgesScreen extends AppCompatActivity {
             badgeContainer.setPadding(20, 20, 20, 20);
 
 
-            if (index == 0 && wins >= requiredWins[0]) {  // Custom badge logic
-                badgeContainer.setOnClickListener(v -> {
-                    // Prompt user to name the badge
-                    android.app.AlertDialog.Builder inputDialog = new android.app.AlertDialog.Builder(BadgesScreen.this);
-                    inputDialog.setTitle("Name Your Custom Badge");
-
-                    final EditText input = new EditText(BadgesScreen.this);
-                    input.setHint("Enter 3 letters");
-                    input.setFilters(new InputFilter[]{new InputFilter.LengthFilter(3)});
-                    input.setGravity(Gravity.CENTER);
-
-                    inputDialog.setView(input);
-
-                    inputDialog.setPositiveButton("OK", (dialog, which) -> {
-                        String inputText = input.getText().toString().toUpperCase(Locale.ROOT).trim();
-
-                        if (inputText.length() == 3) {
-                            SharedPreferences.Editor editor = getSharedPreferences("UserPrefs", MODE_PRIVATE).edit();
-                            editor.putString("CUSTOM_BADGE_NAME", inputText);
-                            editor.apply();
-
-                            Toast.makeText(BadgesScreen.this, "Badge named: " + inputText, Toast.LENGTH_SHORT).show();
-                            renderBadges(wins); // refresh to show updated name
-                        } else {
-                            Toast.makeText(BadgesScreen.this, "Badge name must be 3 letters", Toast.LENGTH_SHORT).show();
-                        }
-                    });
-
-                    inputDialog.setNegativeButton("Cancel", null);
-                    inputDialog.show();
-                });
-            }
-
 
 
             // Center "Golden Cy" (index 9) in column 1 of the 3-column layout
@@ -191,39 +158,6 @@ public class BadgesScreen extends AppCompatActivity {
 
             // Show alert when badge is tapped
             badgeContainer.setOnClickListener(v -> {
-                if (index == 0 && wins >= requiredWins[0]) {
-                    // Prompt user to name the badge
-                    android.app.AlertDialog.Builder inputDialog = new android.app.AlertDialog.Builder(BadgesScreen.this);
-                    inputDialog.setTitle("Name Your Custom Badge");
-
-                    final EditText input = new EditText(BadgesScreen.this);
-                    input.setHint("Enter 3 letters");
-                    input.setFilters(new InputFilter[]{new InputFilter.LengthFilter(3)});
-                    input.setGravity(Gravity.CENTER);
-
-                    inputDialog.setView(input);
-
-                    inputDialog.setPositiveButton("OK", (dialog, which) -> {
-                        String inputText = input.getText().toString().toUpperCase(Locale.ROOT).trim();
-
-                        if (inputText.length() == 3) {
-                            SharedPreferences.Editor editor = getSharedPreferences("UserPrefs", MODE_PRIVATE).edit();
-                            editor.putString("CUSTOM_BADGE_NAME", inputText);
-                            editor.apply();
-
-                            Toast.makeText(BadgesScreen.this, "Badge named: " + inputText, Toast.LENGTH_SHORT).show();
-                            renderBadges(wins); // refresh to show updated name
-                        } else {
-                            Toast.makeText(BadgesScreen.this, "Badge name must be 3 letters", Toast.LENGTH_SHORT).show();
-                        }
-                    });
-
-                    inputDialog.setNegativeButton("Cancel", null);
-                    inputDialog.show();
-                    return;
-                }
-
-                // Generic badge info popup (for all badges)
                 android.app.AlertDialog.Builder builder = new android.app.AlertDialog.Builder(BadgesScreen.this);
 
                 LinearLayout layout = new LinearLayout(BadgesScreen.this);
@@ -253,9 +187,12 @@ public class BadgesScreen extends AppCompatActivity {
                 layout.addView(message);
 
                 builder.setView(layout);
-                builder.setPositiveButton("OK", null);
+
+
+                builder.setNegativeButton("Close", null);
                 builder.show();
             });
+
 
             badgeGrid.addView(badgeContainer);
         }
