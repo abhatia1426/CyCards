@@ -44,8 +44,6 @@ public class GameController {
 
         if (creator == null) {
             logger.error("Authenticated user '{}' not found in the database.", username);
-            // This case should ideally not happen if authentication is working correctly
-            // and the user exists in your User table.
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                     .body("Authenticated user details could not be retrieved.");
         }
@@ -67,8 +65,4 @@ public class GameController {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("An unexpected error occurred while creating the game.");
         }
     }
-
-    // We will add other HTTP endpoints here later if needed, e.g.,
-    // GET /api/games/waiting (to list joinable lobbies)
-    // GET /api/games/{gameId}/status
 }
