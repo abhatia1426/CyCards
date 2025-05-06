@@ -10,6 +10,7 @@ import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.annotation.VisibleForTesting;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.android.volley.Request;
@@ -43,7 +44,7 @@ public class Player1Screen extends AppCompatActivity {
     private CountDownTimer turnTimer = null;
     private String username, textPL;
     private boolean reverse, skip, uno;
-    private RequestQueue queue;
+    public RequestQueue queue;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -147,13 +148,13 @@ public class Player1Screen extends AppCompatActivity {
         cancelTimer();
     }
 
-    private void gotoChat() {
+    public void gotoChat() {
         Intent intent = new Intent(Player1Screen.this, ChatScreen1.class);
         intent.putExtra("USERNAME", username);
         startActivity(intent);
     }
 
-    private void updateHand(boolean EndTurn) { //TODO: Make sure this works with the new link
+    public void updateHand(boolean EndTurn) { //TODO: Make sure this works with the new link
         JsonArrayRequest jsonArrayRequest = new JsonArrayRequest(
                 Request.Method.GET,
                 P1_URL,
@@ -199,7 +200,7 @@ public class Player1Screen extends AppCompatActivity {
         }
     }
 
-    private void drawCardSequence() { //TODO: Need to somehow GET just the topmost card from the table
+    public void drawCardSequence() { //TODO: Need to somehow GET just the topmost card from the table
         if(turnTimer != null) {
             turnTimer.cancel();
         }
@@ -224,7 +225,7 @@ public class Player1Screen extends AppCompatActivity {
 
     }
 
-    private void showPlayCardDialog() { //TODO: See if this works
+    public void showPlayCardDialog() { //TODO: See if this works
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
         builder.setTitle("Play a Card");
 
@@ -252,7 +253,10 @@ public class Player1Screen extends AppCompatActivity {
         builder.show();
     }
 
-    private void playCardSequence(int cardId) {
+    @VisibleForTesting
+    public int lastPlayedCardId = -1;
+
+    public void playCardSequence(int cardId) {
         String infoURL = P1_URL + "/" + cardId;
 
         JsonObjectRequest getRequest = new JsonObjectRequest( //GET the card from the user's hand
@@ -275,7 +279,7 @@ public class Player1Screen extends AppCompatActivity {
         queue.add(getRequest);
     }
 
-    private void unoCallout() {
+    public void unoCallout() {
         uno = true;
 
         JsonObjectRequest postRequest = new JsonObjectRequest(
@@ -299,7 +303,7 @@ public class Player1Screen extends AppCompatActivity {
         queue.add(postRequest);
     }
 
-    private boolean validateCardInput(String type, String color, String value) { //TODO: Probably have to change or get rid of this
+    public boolean validateCardInput(String type, String color, String value) { //TODO: Probably have to change or get rid of this
         String[] validTypes = {"NUMBER", "SPECIAL", "WILD"};
         String[] validColors = {"RED", "YELLOW", "GREEN", "BLUE", ""}; // Empty for wild cards
         String[] validSpecialValues = {"SKIP", "REVERSE", "DRAW_TWO"};
@@ -323,7 +327,7 @@ public class Player1Screen extends AppCompatActivity {
         return false;
     }
 
-    private void postToHand(JSONObject newCard) { //TODO: Probably have to change this
+    public void postToHand(JSONObject newCard) { //TODO: Probably have to change this
 
             JsonObjectRequest postRequest = new JsonObjectRequest(Request.Method.POST,
                     P1_URL,
@@ -346,7 +350,7 @@ public class Player1Screen extends AppCompatActivity {
             queue.add(postRequest);
     }
 
-    private void postToDiscard(JSONObject card, int cardId) { //TODO: See if this works
+    public void postToDiscard(JSONObject card, int cardId) { //TODO: See if this works
             JsonObjectRequest postRequest = new JsonObjectRequest(Request.Method.POST,
                     DISCARD_URL,
                     card,
@@ -368,7 +372,7 @@ public class Player1Screen extends AppCompatActivity {
             queue.add(postRequest);
     }
 
-    private void clearDiscard(JSONObject card, int cardId) { //TODO: See if this works
+    public void clearDiscard(JSONObject card, int cardId) { //TODO: See if this works
         StringRequest deleteRequest = new StringRequest(
                 Request.Method.DELETE,
                 DISCARD_URL,
@@ -384,7 +388,7 @@ public class Player1Screen extends AppCompatActivity {
         queue.add(deleteRequest);
     }
 
-    private void deleteFromHand(int cardID) { //TODO: See if this works
+    public void deleteFromHand(int cardID) { //TODO: See if this works
         String url = P1_URL + "/" + cardID;
 
         StringRequest deleteRequest = new StringRequest(
@@ -403,7 +407,7 @@ public class Player1Screen extends AppCompatActivity {
         queue.add(deleteRequest);
     }
 
-    private void deleteFromDeck(int cardID) { //TODO: Probably have to change this. I just need it to delete the top card so maybe don't need ID
+    public void deleteFromDeck(int cardID) { //TODO: Probably have to change this. I just need it to delete the top card so maybe don't need ID
         String url = CARDS_URL + "/" + cardID;
 
         StringRequest deleteRequest = new StringRequest(

@@ -46,7 +46,7 @@ public class GameScreen extends AppCompatActivity {
     private ImageView deckImageView;
     private TextView lastDrawnCardText;
     public JSONArray deckArray;
-    private RequestQueue queue;
+    public RequestQueue queue;
     private String username; //TODO: Don't know if necessary
 
     @Override
@@ -160,7 +160,7 @@ public class GameScreen extends AppCompatActivity {
         queue.add(jsonArrayRequest);
     }
 
-    private void getCardById(int cardId) {
+    public void getCardById(int cardId) {
         String url = CARDS_URL + "/" + cardId;
 
         Log.d("API_REQUEST", "GET " + url);
@@ -188,7 +188,7 @@ public class GameScreen extends AppCompatActivity {
     }
 
 
-    private void addOriginalDeckToCards() {
+    public void addOriginalDeckToCards() {
         String originalDeckUrl = "http://coms-3090-044.class.las.iastate.edu/api/cards/create-deck";
         String targetDeckUrl = "http://coms-3090-044.class.las.iastate.edu/api/cards";
 
@@ -223,7 +223,7 @@ public class GameScreen extends AppCompatActivity {
 
 
 
-    private void addingCardToDeck(JSONObject card, String url) {
+    public void addingCardToDeck(JSONObject card, String url) {
         Log.d("API_REQUEST", "POST " + url + " Body: " + card.toString());
 
         JsonObjectRequest postRequest = new JsonObjectRequest(Request.Method.POST, url, card,
@@ -486,7 +486,7 @@ public class GameScreen extends AppCompatActivity {
     }
 
 
-    private void fetchCardById(int cardId) {
+    public void fetchCardById(int cardId) {
         String url = CARDS_URL + "/" + cardId;
 
         Log.d("API_REQUEST", "GET " + url);
