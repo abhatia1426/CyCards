@@ -139,12 +139,15 @@ public class LoginScreen extends AppCompatActivity {
                             String customBadgeName = response.optString("customBadgeName", "ISU");
 
 
+                            int gamesWon = response.optInt("gamesWon", 0);
+
                             sharedPreferences.edit()
                                     .putInt("USER_ID", userId)
                                     .putString("USERNAME", user)
                                     .putString("EMAIL", email)
                                     .putString("PASSWORD", password)
                                     .putString("PROFILE_IMAGE", profileImage)
+                                    .putInt("gamesWon", gamesWon)
                                     .putString("CURRENT_BADGE_NAME", badgeName != null ? badgeName : "none")
                                     .putString("CURRENT_BADGE_IMAGE", badgeDrawable)
                                     .putString("CUSTOM_BADGE_NAME", customBadgeName)
