@@ -1,10 +1,5 @@
 package project.websocket;
 
-import java.io.IOException;
-import java.util.Hashtable;
-import java.util.List;
-import java.util.Map;
-
 import jakarta.websocket.OnClose;
 import jakarta.websocket.OnError;
 import jakarta.websocket.OnMessage;
@@ -12,17 +7,19 @@ import jakarta.websocket.OnOpen;
 import jakarta.websocket.Session;
 import jakarta.websocket.server.PathParam;
 import jakarta.websocket.server.ServerEndpoint;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
+import java.io.IOException;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+
 @ServerEndpoint("/chat/lobby/{username}")
 @Component
 public class GameChatServer2 {
 
-    // For autowiring in a ServerEndpoint
     private static ChatMessageRepository chatMessageRepository;
 
     @Autowired
@@ -30,113 +27,93 @@ public class GameChatServer2 {
         GameChatServer2.chatMessageRepository = repo;
     }
 
-    // Store all socket session and their corresponding username
-    private static Map<Session, String> sessionUsernameMap = new Hashtable<>();
-    private static Map<String, Session> usernameSessionMap = new Hashtable<>();
+    private static Map<Session, String> sessionUsernameMap = new ConcurrentHashMap<>();
+    private static Map<String, Session> usernameSessionMap = new ConcurrentHashMap<>();
 
-    // Server side logger
     private final Logger logger = LoggerFactory.getLogger(GameChatServer2.class);
 
     @OnOpen
     public void onOpen(Session session, @PathParam("username") String username) throws IOException {
-        logger.info("[onOpen] Lobby Chat: User: " + username);
-
-        // Handle duplicate username
-        if (usernameSessionMap.containsKey(username)) {
-            session.getBasicRemote().sendText("Username already exists in lobby chat");
-            session.close();
+        if (username == null || username.trim().isEmpty()) {
+            logger.warn("Attempt to connect to lobby chat with empty username. Session ID: {}", session.getId());
+            try {
+                session.getBasicRemote().sendText("System: Username cannot be empty.");
+                session.close();
+            } catch (IOException e) {
+                logger.error("Error closing session for empty username: {}", e.getMessage());
+            }
             return;
         }
 
-        // Store session mapping
+        if (usernameSessionMap.containsKey(username)) {
+            logger.warn("User {} tried to connect to lobby chat but username already exists. Session ID: {}", username, session.getId());
+            try {
+                session.getBasicRemote().sendText("System: Username '" + username + "' is already in use in the lobby chat.");
+                session.close();
+            } catch (IOException e) {
+                logger.error("Error closing session for duplicate username {}: {}", username, e.getMessage());
+            }
+            return;
+        }
+
         sessionUsernameMap.put(session, username);
         usernameSessionMap.put(username, session);
 
-        // Welcome message
-        sendMessageToUser(username, "Welcome to the lobby chat, " + username);
+        logger.info("[LOBBY CHAT] User: {} connected with session ID: {}", username, session.getId());
+        String welcomeMessage = "System: Welcome to the lobby chat, " + username + "!";
+        try {
+            session.getBasicRemote().sendText(welcomeMessage);
+        } catch (IOException e) {
+            logger.error("[LOBBY CHAT] Failed to send welcome message to {}: {}", username, e.getMessage());
+        }
 
-        // Broadcast user joined
-        broadcast("User: " + username + " has joined the lobby chat");
+
+        String joinBroadcastMessage = "System: User '" + username + "' has joined the lobby chat.";
+        broadcast(joinBroadcastMessage, session);
     }
 
     @OnMessage
     public void onMessage(Session session, String message) throws IOException {
         String username = sessionUsernameMap.get(session);
-        logger.info("[onMessage] Lobby Chat: User: " + username + ", Message: " + message);
-
-        // Store message for lobby (using game ID 0 for lobby)
-        storeMessage(0L, username, message);
-
-        // Handle direct messages
-        if (message.startsWith("@")) {
-            String[] split = message.split("\\s+", 2);
-            if (split.length > 1) {
-                String targetUser = split[0].substring(1);
-                String msg = split[1];
-
-                if (usernameSessionMap.containsKey(targetUser)) {
-                    sendMessageToUser(targetUser, "[DM from " + username + "]: " + msg);
-                    sendMessageToUser(username, "[DM to " + targetUser + "]: " + msg);
-                } else {
-                    sendMessageToUser(username, "User " + targetUser + " is not in the lobby");
-                }
-            }
-        } else {
-            // Regular broadcast
-            broadcast(username + ": " + message);
+        if (username == null) {
+            logger.warn("Message received from unknown session (username not found): {}", session.getId());
+            return;
         }
+
+        logger.info("[LOBBY CHAT] Message from {}: {}", username, message);
+
+        String broadcastMessage = username + ": " + message;
+        broadcast(broadcastMessage, null);
     }
 
     @OnClose
     public void onClose(Session session) throws IOException {
-        String username = sessionUsernameMap.get(session);
-        logger.info("[onClose] Lobby Chat: User: " + username);
-
-        // Clean up session
-        sessionUsernameMap.remove(session);
-        usernameSessionMap.remove(username);
-
-        // Broadcast user left
-        broadcast("User: " + username + " has left the lobby chat");
+        String username = sessionUsernameMap.remove(session);
+        if (username != null) {
+            usernameSessionMap.remove(username);
+            logger.info("[LOBBY CHAT] User: {} disconnected.", username);
+            String leaveBroadcastMessage = "System: User '" + username + "' has left the lobby chat.";
+            broadcast(leaveBroadcastMessage, null);
+        } else {
+            logger.info("[LOBBY CHAT] Unknown session disconnected: {}", session.getId());
+        }
     }
 
     @OnError
     public void onError(Session session, Throwable throwable) {
         String username = sessionUsernameMap.get(session);
-        logger.error("[onError] Lobby Chat: User: " + username + ", Error: " + throwable.getMessage());
+        String sessionId = session != null ? session.getId() : "unknown";
+        logger.error("[LOBBY CHAT ERROR] User: {}: {}", (username != null ? username : "session " + sessionId), throwable.getMessage(), throwable);
     }
 
-    // Store message in database (game ID 0 represents lobby)
-    private void storeMessage(Long gameId, String sender, String content) {
-        try {
-            ChatMessageEntity message = new ChatMessageEntity(gameId, sender, content);
-            chatMessageRepository.save(message);
-        } catch (Exception e) {
-            logger.error("[Database Error] Failed to store message: " + e.getMessage());
-        }
-    }
-
-    // Send message to specific user
-    private void sendMessageToUser(String username, String message) {
-        try {
-            Session session = usernameSessionMap.get(username);
-            if (session != null && session.isOpen()) {
-                session.getBasicRemote().sendText(message);
-            }
-        } catch (IOException e) {
-            logger.error("[SendMessage Error] " + e.getMessage());
-        }
-    }
-
-    // Broadcast to all lobby users
-    private void broadcast(String message) {
+    private void broadcast(String message, Session excludeSession) {
         sessionUsernameMap.forEach((session, username) -> {
-            try {
-                if (session.isOpen()) {
+            if (session.isOpen() && (excludeSession == null || !session.getId().equals(excludeSession.getId()))) {
+                try {
                     session.getBasicRemote().sendText(message);
+                } catch (IOException e) {
+                    logger.error("[LOBBY CHAT BROADCAST Exception] Failed to send to user {}: {}", username, e.getMessage());
                 }
-            } catch (IOException e) {
-                logger.error("[Broadcast Error] " + e.getMessage());
             }
         });
     }
