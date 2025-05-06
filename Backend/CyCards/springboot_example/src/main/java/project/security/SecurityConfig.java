@@ -45,6 +45,11 @@ public class SecurityConfig {
                         .requestMatchers("/api/cards/create-deck").permitAll()
                         .requestMatchers("/lobby/**", "/lobby-updates/**", "/chat/**", "/game-updates/**", "/uno-websocket/**").permitAll()
                         .requestMatchers("/api/leaderboard/top5").permitAll()
+                        .requestMatchers("/api/discardpilecard").permitAll()
+                        .requestMatchers("/api/p1hand").permitAll()
+                        .requestMatchers("/api/p2hand").permitAll()
+                        .requestMatchers("/api/p3hand").permitAll()
+                        .requestMatchers("/api/p4hand").permitAll()
                         .anyRequest().authenticated()
                 )
                 .sessionManagement(session -> session
