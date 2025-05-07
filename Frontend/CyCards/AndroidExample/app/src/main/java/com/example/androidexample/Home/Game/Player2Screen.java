@@ -73,7 +73,8 @@ public class Player2Screen extends AppCompatActivity {
         chatButton = findViewById(R.id.chatButton);
         chatButton.setOnClickListener(v -> gotoChat());
 
-        reverse = getIntent().getBooleanExtra("REVERSE", true);
+        reverse = getIntent().getBooleanExtra("REVERSE", false);
+        skip = false;
         uno = false;
 
         startTimer();
@@ -234,7 +235,10 @@ public class Player2Screen extends AppCompatActivity {
     }
 
     private void endTurn() { //TODO: Finish
-        if(reverse) {
+        if(player2Hand.length() == 0) {
+            //throw up results and end game
+        }
+        else if(reverse) {
             if(skip) {
                 Intent intent = new Intent(Player2Screen.this, Player4Screen.class);
                 intent.putExtra("USERNAME", username);

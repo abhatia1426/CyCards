@@ -18,37 +18,11 @@
         android:gravity="center"
         android:padding="16dp"
         android:background="#008000">
-
-
-        <Button
-            android:id="@+id/deleteTopCardButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Delete Top Card" />
-
-        <Button
-            android:id="@+id/addCardButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Add Card" />
-
-        <Button
-            android:id="@+id/editCardButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Edit Card" />
-
-
-
-
-
-
-        <!--        &lt;!&ndash; Last Drawn Card &ndash;&gt;-->
         <TextView
             android:id="@+id/lastDrawnCardText"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Last Drawn: None"
+            android:text="Loading Game, Please Wait..."
             android:textColor="#FFFFFF"
             android:textSize="18sp"
             android:textStyle="bold"
@@ -65,40 +39,14 @@
             android:clickable="true"
             android:focusable="true"/>
 
-        <Button
-            android:id="@+id/playerViewButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Go to Player View" />
-
-
-        <!--        <Button-->
-<!--            android:id="@+id/postCardButton"-->
-<!--            android:layout_width="wrap_content"-->
-<!--            android:layout_height="wrap_content"-->
-<!--            android:text="Add Card"-->
-<!--            android:layout_marginTop="20dp"/>-->
-
-<!--        <Button-->
-<!--            android:id="@+id/putCardButton"-->
-<!--            android:layout_width="wrap_content"-->
-<!--            android:layout_height="wrap_content"-->
-<!--            android:text="Update Card"-->
-<!--            android:layout_marginTop="10dp"/>-->
-
-
-
-
 
 
     </LinearLayout>
 
-
-
-
-
-
-
-
+    <!--        <Button
+            android:id="@+id/playerViewButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Go to Player View" /> -->
 
 </androidx.constraintlayout.widget.ConstraintLayout>

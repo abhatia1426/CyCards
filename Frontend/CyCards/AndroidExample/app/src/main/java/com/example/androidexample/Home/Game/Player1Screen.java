@@ -75,7 +75,8 @@ public class Player1Screen extends AppCompatActivity {
         chatButton = findViewById(R.id.chatButton);
         chatButton.setOnClickListener(v -> gotoChat());
 
-        //TODO: Pass in an intent for reverse
+        reverse = getIntent().getBooleanExtra("REVERSE", false);
+        skip = false;
         uno = false;
 
         startTimer();
@@ -236,17 +237,29 @@ public class Player1Screen extends AppCompatActivity {
     }
 
     private void endTurn() { //TODO: Finish
-        if(reverse) {
+        if(player1Hand.length() == 0) {
+            //throw up results and end game
+        }
+        else if(reverse) {
             if(skip) {
-                //Goto Player 3 screen
+                Intent intent = new Intent(Player1Screen.this, Player3Screen.class);
+                intent.putExtra("USERNAME", username);
+                intent.putExtra("REVERSE", reverse);
+                startActivity(intent);
             }
             else {
-                //Goto Player 4 screen
+                Intent intent = new Intent(Player1Screen.this, Player4Screen.class);
+                intent.putExtra("USERNAME", username);
+                intent.putExtra("REVERSE", reverse);
+                startActivity(intent);
             }
         }
         else {
             if(skip) {
-                //Goto Player 3 screen
+                Intent intent = new Intent(Player1Screen.this, Player3Screen.class);
+                intent.putExtra("USERNAME", username);
+                intent.putExtra("REVERSE", reverse);
+                startActivity(intent);
             }
             else {
                 Intent intent = new Intent(Player1Screen.this, Player2Screen.class);
@@ -326,7 +339,7 @@ public class Player1Screen extends AppCompatActivity {
                 new Response.Listener<JSONObject>() {
                     @Override
                     public void onResponse(JSONObject response) {
-                        //TODO: Check if card is valid play
+                        //Check if the card is a valid play
                         try {
                             if(currentCard.getString("color").equals("WILD") || response.getString("color").equals("WILD")) {
                                 if(response.getString("type").equals("SKIP")) {
