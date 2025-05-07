@@ -80,7 +80,7 @@ public class DiscardPileController {
         return ResponseEntity.ok("{\"message\":\"success\"}");
     }
 }
- class DiscardPileCardUpdateRequest {
+class DiscardPileCardUpdateRequest {
     private String type;
     private String color;
     private String value;
