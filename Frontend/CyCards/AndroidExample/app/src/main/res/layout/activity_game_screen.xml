@@ -1,34 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:tools="http://schemas.android.com/tools"
-    tools:context=".Home.Game.GameScreen"
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="#0E2F1F"
+    tools:context=".Home.Game.GameScreen">
 
-
-
-
-
-
-    <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
         android:gravity="center"
-        android:padding="16dp"
-        android:background="#008000">
+        android:padding="24dp">
+
         <TextView
             android:id="@+id/lastDrawnCardText"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Loading Game, Please Wait..."
-            android:textColor="#FFFFFF"
+            android:textColor="#89b3a0"
             android:textSize="18sp"
             android:textStyle="bold"
-            android:layout_marginBottom="20dp" />
+            android:layout_marginBottom="24dp" />
 
-<!--        &lt;!&ndash; UNO Deck (Clickable) &ndash;&gt;-->
         <ImageView
             android:id="@+id/deckImageView"
             android:layout_width="200dp"
@@ -37,16 +32,7 @@
             android:contentDescription="UNO Deck"
             android:scaleType="fitCenter"
             android:clickable="true"
-            android:focusable="true"/>
-
-
-
+            android:focusable="true" />
     </LinearLayout>
-
-    <!--        <Button
-            android:id="@+id/playerViewButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Go to Player View" /> -->
 
 </androidx.constraintlayout.widget.ConstraintLayout>

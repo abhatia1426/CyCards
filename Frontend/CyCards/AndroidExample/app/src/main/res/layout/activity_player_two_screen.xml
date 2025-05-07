@@ -1,99 +1,128 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:tools="http://schemas.android.com/tools"
-    tools:context=".Home.Game.Player1Screen"
+<LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:gravity="center_horizontal"
+    android:background="#0E2F1F">
 
-    <LinearLayout
+    <!-- Player Turn Label -->
+    <TextView
+        android:id="@+id/playerLabelText"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical"
+        android:layout_height="wrap_content"
+        android:text="Your Turn"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:textColor="#89b3a0"
         android:gravity="center"
-        android:padding="16dp"
-        android:background="#008000">
+        android:layout_marginTop="40dp"
+        android:layout_marginBottom="24dp" />
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="right">
+    <!-- Current Card -->
+    <TextView
+        android:id="@+id/currentCardText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Current Card: ..."
+        android:textSize="16sp"
+        android:textColor="#ffffff"
+        android:gravity="center"
+        android:layout_marginBottom="16dp" />
 
-            <Button
-                android:id="@+id/chatButton"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Chat" />
+    <!-- Timer Display -->
+    <TextView
+        android:id="@+id/turnTimerText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Time Remaining: 120"
+        android:textSize="16sp"
+        android:textColor="#89b3a0"
+        android:layout_marginBottom="24dp" />
 
-        </LinearLayout>
+    <!-- Hand Label -->
+    <TextView
+        android:id="@+id/handLabelText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Your Hand:"
+        android:textColor="#89b3a0"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="8dp" />
 
-        <TextView
-            android:id="@+id/playerLabelText"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:textColor="#FFFFFF"
-            android:textSize="18sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/currentCardText"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:textColor="#FFFFFF"
-            android:textSize="18sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/handLabelText"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Your Hand:"
-            android:textColor="#FFFFFF"
-            android:textSize="18sp"
-            android:textStyle="bold" />
+    <!-- Scrollable Hand Display -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="150dp"
+        android:background="#233d30"
+        android:padding="12dp"
+        android:layout_marginBottom="24dp">
 
         <TextView
             android:id="@+id/currentHandText"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:textColor="#FFFFFF"
-            android:textSize="18sp" />
-
-        <TextView
-            android:id="@+id/turnTimerText"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:textColor="#FFFFFF"
-            android:textSize="18sp"
-            android:textStyle="bold" />
-
-        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="40dp"
-            android:orientation="horizontal"
-            android:gravity="center" >
+            android:layout_height="wrap_content"
+            android:textColor="#ffffff"
+            android:textSize="16sp"
+            android:text="(loading cards...)" />
+    </ScrollView>
 
-            <Button
-                android:id="@+id/playButton"
-                android:layout_width="180dp"
-                android:layout_height="wrap_content"
-                android:text="Play" />
+    <!-- Action Buttons -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:layout_marginBottom="16dp">
 
-            <Button
-                android:id="@+id/drawButton"
-                android:layout_width="180dp"
-                android:layout_height="wrap_content"
-                android:text="Draw" />
+        <Button
+            android:id="@+id/playButton"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="60dp"
+            android:text="Play"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:backgroundTint="#89b3a0"
+            android:textColor="#233d30"
+            android:layout_marginEnd="8dp" />
 
-        </LinearLayout>
+        <Button
+            android:id="@+id/drawButton"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="60dp"
+            android:text="Draw"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:backgroundTint="#89b3a0"
+            android:textColor="#233d30"
+            android:layout_marginEnd="8dp" />
 
         <Button
             android:id="@+id/unoButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="UNO!" />
-
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="60dp"
+            android:text="UNO!"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:backgroundTint="#F44336"
+            android:textColor="#ffffff" />
     </LinearLayout>
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+    <!-- Chat Button -->
+    <Button
+        android:id="@+id/chatButton"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:text="Open Chat"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:backgroundTint="#89b3a0"
+        android:textColor="#233d30" />
+
+</LinearLayout>

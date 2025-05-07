@@ -1,46 +1,62 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:tools="http://schemas.android.com/tools"
-    tools:context=".Home.Game.AddCardActivity"
     xmlns:android="http://schemas.android.com/apk/res/android"
+    tools:context=".Home.Game.AddCardActivity"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="#0E2F1F"
+    android:padding="24dp">
 
-
-    <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:padding="16dp"
-        android:orientation="vertical">
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        tools:ignore="MissingConstraints">
 
         <EditText
             android:id="@+id/typeInput"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Type (NUMBER, WILD, or SPECIAL for other types)" />
+            android:layout_height="50dp"
+            android:hint="Type (NUMBER, WILD, SPECIAL)"
+            android:backgroundTint="#89b3a0"
+            android:textColor="#89b3a0"
+            android:textColorHint="#89b3a0"
+            android:paddingHorizontal="16dp"
+            android:layout_marginBottom="16dp" />
 
         <EditText
             android:id="@+id/colorInput"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Color (RED, BLUE, GREEN, YELLOW or NULL for wild)" />
+            android:layout_height="50dp"
+            android:hint="Color (RED, BLUE, GREEN, YELLOW, NULL)"
+            android:backgroundTint="#89b3a0"
+            android:textColor="#89b3a0"
+            android:textColorHint="#89b3a0"
+            android:paddingHorizontal="16dp"
+            android:layout_marginBottom="16dp" />
 
         <EditText
             android:id="@+id/valueInput"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Value (1-9, SKIP, REVERSE, DRAW_TWO, WILD, WILD_DRAW_FOUR)" />
+            android:layout_height="50dp"
+            android:hint="Value (1-9, SKIP, REVERSE, etc)"
+            android:backgroundTint="#89b3a0"
+            android:textColor="#89b3a0"
+            android:textColorHint="#89b3a0"
+            android:paddingHorizontal="16dp"
+            android:layout_marginBottom="24dp" />
 
         <Button
             android:id="@+id/addCardButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Add Card" />
-
+            android:layout_width="wrap_content"
+            android:layout_height="60dp"
+            android:text="Add Card"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:backgroundTint="#89b3a0"
+            android:textColor="#233d30" />
     </LinearLayout>
-
-
-
-
 
 </androidx.constraintlayout.widget.ConstraintLayout>
