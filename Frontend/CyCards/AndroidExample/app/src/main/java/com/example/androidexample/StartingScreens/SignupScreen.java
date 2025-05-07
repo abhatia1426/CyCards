@@ -45,7 +45,7 @@ public class SignupScreen extends AppCompatActivity {
     //---------------------- LINKS  ----------------------//
 
 //     //LINKS TO USE ON MAIN //
-//     private static final String SIGNUP_URL = "http://coms-3090-044.class.las.iastate.edu:8080/api/users/register";
+    //private static final String SIGNUP_URL = "http://coms-3090-044.class.las.iastate.edu:8080/api/users/register";
 
     // LINKS FOR TESTING //
     //private static final String SIGNUP_URL = "http://10.0.2.2:8080/api/users/register";
