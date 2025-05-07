@@ -16,6 +16,7 @@ import com.android.volley.toolbox.Volley;
 import com.example.androidexample.Home.Badges.BadgesScreen;
 import com.example.androidexample.Home.Leaderboard.LeaderboardScreen;
 import com.example.androidexample.Home.Lobby.LobbyScreen;
+import com.example.androidexample.Home.Game.GameScreen;
 import com.example.androidexample.Home.Users.EditProfileScreen;
 import com.example.androidexample.Home.Users.ViewUsersScreen;
 import com.example.androidexample.R;
@@ -36,12 +37,12 @@ public class HomeScreen extends AppCompatActivity {
     //---------------------- LINKS  ----------------------//
 
 //     //LINKS TO USE ON MAIN //
-//     private static final String USERS_URL = "http://coms-3090-044.class.las.iastate.edu:8080/api/users/username/";
-//     private static final String WS_URL = "ws://coms-3090-044.class.las.iastate.edu:8080/user-updates";
+     private static final String USERS_URL = "http://coms-3090-044.class.las.iastate.edu:8080/api/users/username/";
+     private static final String WS_URL = "ws://coms-3090-044.class.las.iastate.edu:8080/user-updates";
 
     // LINKS FOR TESTING //
-    private static final String USERS_URL = "http://10.0.2.2:8080/api/users/username/";
-    private static final String WS_URL = "ws://10.0.2.2:8080/user-updates";
+    //private static final String USERS_URL = "http://10.0.2.2:8080/api/users/username/";
+    //private static final String WS_URL = "ws://10.0.2.2:8080/user-updates";
 
     //---------------------- LINKS  ----------------------//
 
@@ -198,8 +199,8 @@ public class HomeScreen extends AppCompatActivity {
 
         WebSocketManager_AdminUpdates.getInstance().connectWebSocket(WS_URL);
 
-        createlobbyButton.setOnClickListener(v -> {
-            Intent intent = new Intent(this, LobbyScreen.class);
+        createlobbyButton.setOnClickListener(v -> { //TODO: Edited for testing, change back
+            Intent intent = new Intent(this, GameScreen.class);
             intent.putExtra("USERNAME", finalUsername);
             startActivity(intent);
         });

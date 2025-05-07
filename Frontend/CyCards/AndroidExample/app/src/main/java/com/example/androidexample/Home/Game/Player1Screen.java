@@ -23,27 +23,26 @@ import com.android.volley.toolbox.Volley;
 import com.example.androidexample.R;
 
 import org.json.JSONArray;
+import org.json.JSONException;
 import org.json.JSONObject;
 
 import android.os.CountDownTimer;
 
 import java.util.Arrays;
 import java.util.Random;
-import java.util.HashMap;
-import java.util.Map;
 
 
 
 public class Player1Screen extends AppCompatActivity {
-    private static final String P1_URL = "http://coms-3090-044.class.las.iastate.edu:8080/api/p1hand"; //TODO: Update to /player1hand or whatever we call the table
+    private static final String P1_URL = "http://coms-3090-044.class.las.iastate.edu:8080/api/p1hand";
     private static final String CARDS_URL = "http://coms-3090-044.class.las.iastate.edu:8080/api/cards";
-    private static final String DISCARD_URL = "http://coms-3090-044.class.las.iastate.edu:8080/api/discard-piles"; //TODO: Make sure this table is created
     private static final String UNO_URL = "http://coms-3090-044.class.las.iastate.edu:8080/api/hands/game/1/call-uno";
     private static final String TIMER_URL = "http://coms-3090-044.class.las.iastate.edu:8080/api/timerdata";
 
     private Button playButton, drawButton, unoButton, chatButton;
     private TextView playerLabelText, currentCardText, handLabelText, currentHandText, turnTimerText;
     private JSONArray player1Hand;
+    private JSONObject currentCard;
     private CountDownTimer turnTimer = null;
     private String username, textPL;
     private boolean reverse, skip, uno;
@@ -57,26 +56,26 @@ public class Player1Screen extends AppCompatActivity {
         queue = Volley.newRequestQueue(this);
 
         username = getIntent().getStringExtra("USERNAME");
-        textPL = "Your Turn, " + username + "!";
+        //textPL = "Your Turn, " + username + "!"; TODO: Change
+        textPL = "Your Turn, Player 1!";
 
         playerLabelText = findViewById(R.id.playerLabelText);
         playerLabelText.setText(textPL);
         currentCardText = findViewById(R.id.currentCardText);
-        currentCardText.setText("YELLOW_8"); //TODO: Use a GET to obtain the current card information. Or maybe pass it in
         handLabelText = findViewById(R.id.handLabelText); //Hard coded in the layout, this won't change
         currentHandText = findViewById(R.id.currentHandText);
-        currentHandText.setText("1. YELLOW_2\n2. GREEN_8\n3. WILD\n 4. BLUE_7\n5. RED_SKIP"); //TODO: Use a GET to obtain the current hand information.
         turnTimerText = findViewById(R.id.turnTimerText);
 
         playButton = findViewById(R.id.playButton);
         playButton.setOnClickListener(v -> showPlayCardDialog());
         drawButton = findViewById(R.id.drawButton);
-        drawButton.setOnClickListener(v -> drawCardSequence());
+        drawButton.setOnClickListener(v -> timerEndRequest());
         unoButton = findViewById(R.id.unoButton);
         unoButton.setOnClickListener(v -> unoCallout());
         chatButton = findViewById(R.id.chatButton);
         chatButton.setOnClickListener(v -> gotoChat());
 
+        //TODO: Pass in an intent for reverse
         uno = false;
 
         startTimer();
@@ -91,19 +90,18 @@ public class Player1Screen extends AppCompatActivity {
             public void onFinish() {
                 turnTimerText.setText("Time's Up!"); //TODO: Initiate the "Draw Card" action sequence from here
                 timerEndRequest();
-                //cancelTimer();
-                //drawCardSequence();
             }
         };
         turnTimer.start();
         timerStartRequest();
-        //updateHand(false);
     }
 
     void cancelTimer() {
         if(turnTimer != null) {
             turnTimer.cancel();
         }
+
+        endTurn();
     }
 
     private void timerStartRequest() {
@@ -114,7 +112,7 @@ public class Player1Screen extends AppCompatActivity {
                 new Response.Listener<String>() {
                     @Override
                     public void onResponse(String response) {
-                        updateHand(false); //TODO: Maybe remove or comment out if not working
+                        updateHand(false);
                     }
                 },
                 new Response.ErrorListener() {
@@ -148,6 +146,29 @@ public class Player1Screen extends AppCompatActivity {
                 });
 
         queue.add(postRequest);
+        drawCardSequence();
+    }
+
+    private void timerEndNoDraw() {
+        String endurl = TIMER_URL + "/end-turn";
+        StringRequest postRequest = new StringRequest(
+                Request.Method.POST,
+                endurl,
+                new Response.Listener<String>() {
+                    @Override
+                    public void onResponse(String response) {
+                        //updateHand(true);
+                    }
+                },
+                new Response.ErrorListener() {
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        Toast.makeText(Player1Screen.this, "Error stopping timer", Toast.LENGTH_SHORT).show();
+                        error.printStackTrace();
+                    }
+                });
+
+        queue.add(postRequest);
         cancelTimer();
     }
 
@@ -157,7 +178,7 @@ public class Player1Screen extends AppCompatActivity {
         startActivity(intent);
     }
 
-    private void updateHand(boolean EndTurn) { //TODO: Make sure this works with the new link
+    private void updateHand(boolean EndTurn) {
         JsonArrayRequest jsonArrayRequest = new JsonArrayRequest(
                 Request.Method.GET,
                 P1_URL,
@@ -184,7 +205,33 @@ public class Player1Screen extends AppCompatActivity {
         queue.add(jsonArrayRequest);
 
         if(EndTurn) {
-            endTurn();
+            timerEndNoDraw();
+        }
+        else {
+            Random r = new Random();
+            int n = r.nextInt(108) + 217;
+
+            String RAND_URL = CARDS_URL + "/" + n;
+
+            JsonObjectRequest getRequest = new JsonObjectRequest( //GET the card from the deck
+                    Request.Method.GET,
+                    RAND_URL,
+                    null,
+                    new Response.Listener<JSONObject>() {
+                        @Override
+                        public void onResponse(JSONObject response) {
+                            currentCardText.setText(response.toString());
+                            currentCard = response;
+                        }
+                    },
+                    new Response.ErrorListener() {
+                        @Override
+                        public void onErrorResponse(VolleyError error) {
+                            Toast.makeText(Player1Screen.this, "Error loading compare card!", Toast.LENGTH_SHORT).show();
+                            error.printStackTrace();
+                        }
+                    });
+            queue.add(getRequest);
         }
     }
 
@@ -202,18 +249,21 @@ public class Player1Screen extends AppCompatActivity {
                 //Goto Player 3 screen
             }
             else {
-                //Goto Player 2 screen
+                Intent intent = new Intent(Player1Screen.this, Player2Screen.class);
+                intent.putExtra("USERNAME", username);
+                intent.putExtra("REVERSE", reverse);
+                startActivity(intent);
             }
         }
     }
 
-    private void drawCardSequence() { //TODO: Ensure the random GET is working as intended
+    private void drawCardSequence() {
         if(turnTimer != null) {
             turnTimer.cancel();
         }
 
         Random r = new Random();
-        int n = r.nextInt(73); //Random number from 0 to n-1, check how many cards are in the full deck and if the ids start at 0--add offset if not
+        int n = r.nextInt(108) + 217; //Random number from 0 to n-1, offset by 217 for the ids in the table
 
         String RAND_URL = CARDS_URL + "/" + n;
 
@@ -238,7 +288,7 @@ public class Player1Screen extends AppCompatActivity {
 
     }
 
-    private void showPlayCardDialog() { //TODO: See if this works
+    private void showPlayCardDialog() {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
         builder.setTitle("Play a Card");
 
@@ -276,7 +326,51 @@ public class Player1Screen extends AppCompatActivity {
                 new Response.Listener<JSONObject>() {
                     @Override
                     public void onResponse(JSONObject response) {
-                        clearDiscard(response, cardId); //Move to posting the card, carry card and cardId along through the discard
+                        //TODO: Check if card is valid play
+                        try {
+                            if(currentCard.getString("color").equals("WILD") || response.getString("color").equals("WILD")) {
+                                if(response.getString("type").equals("SKIP")) {
+                                    skip = true;
+                                }
+                                if(response.getString("type").equals("REVERSE") && !reverse) {
+                                    reverse = true;
+                                }
+                                else if(response.getString("type").equals("REVERSE") && reverse) {
+                                    reverse = false;
+                                }
+                                deleteFromHand(cardId); //Delete the valid card from hand
+                            }
+                            else if(currentCard.getString("color").equals(response.getString("color"))) {
+                                if(response.getString("type").equals("SKIP")) {
+                                    skip = true;
+                                }
+                                if(response.getString("type").equals("REVERSE") && !reverse) {
+                                    reverse = true;
+                                }
+                                else if(response.getString("type").equals("REVERSE") && reverse) {
+                                    reverse = false;
+                                }
+                                deleteFromHand(cardId); //Delete the valid card from hand
+                            }
+                            else if((currentCard.getString("value").equals(response.getString("value"))) && (!currentCard.getString("value").equals("null"))) {
+                                if(response.getString("type").equals("SKIP")) {
+                                    skip = true;
+                                }
+                                if(response.getString("type").equals("REVERSE") && !reverse) {
+                                    reverse = true;
+                                }
+                                else if(response.getString("type").equals("REVERSE") && reverse) {
+                                    reverse = false;
+                                }
+                                deleteFromHand(cardId); //Delete the valid card from hand
+                            }
+                            else {
+                                Toast.makeText(Player1Screen.this, "Not a valid play!", Toast.LENGTH_SHORT).show();
+                            }
+                        }
+                        catch(JSONException e) {
+
+                        }
                     }
                 },
                 new Response.ErrorListener() {
@@ -360,58 +454,20 @@ public class Player1Screen extends AppCompatActivity {
             queue.add(postRequest);
     }
 
-    private void postToDiscard(JSONObject card, int cardId) { //TODO: See if this works
-            JsonObjectRequest postRequest = new JsonObjectRequest(Request.Method.POST,
-                    DISCARD_URL,
-                    card,
-                    response -> {
-                        Toast.makeText(Player1Screen.this, "Played the card!", Toast.LENGTH_SHORT).show();
-                        deleteFromHand(cardId); //Move to deleting card
-                    },
-                    error -> {
-                        if (error.networkResponse != null) {
-                            String errorData = new String(error.networkResponse.data);
-                            Log.e("API_ERROR", "POST Error: " + error.toString());
-                            Log.e("API_ERROR", "Error Response: " + errorData);
-                        } else {
-                            Log.e("API_ERROR", "POST Error: No response data (Possibly network issue)");
-                        }
-                        Toast.makeText(Player1Screen.this, "Error playing card!", Toast.LENGTH_SHORT).show();
-                    });
-
-            queue.add(postRequest);
-    }
-
-    private void clearDiscard(JSONObject card, int cardId) { //TODO: See if this works
-        StringRequest deleteRequest = new StringRequest(
-                Request.Method.DELETE,
-                DISCARD_URL,
-                response -> {
-                    Toast.makeText(Player1Screen.this, "Discard clear!", Toast.LENGTH_SHORT).show();
-
-                    postToDiscard(card, cardId);
-                },
-                error -> {
-                    Toast.makeText(Player1Screen.this, "Error clearing discard!", Toast.LENGTH_SHORT).show();
-                });
-
-        queue.add(deleteRequest);
-    }
-
-    private void deleteFromHand(int cardID) { //TODO: See if this works
+    private void deleteFromHand(int cardID) {
         String url = P1_URL + "/" + cardID;
 
         StringRequest deleteRequest = new StringRequest(
                 Request.Method.DELETE,
                 url,
                 response -> {
-                    Toast.makeText(Player1Screen.this, "Card ID " + cardID + " deleted!", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(Player1Screen.this, "Card ID " + cardID + " played!", Toast.LENGTH_SHORT).show();
 
                     //TODO: I deleted a delay here. Hopefully that doesn't screw anything up, but it might
                     updateHand(true); //Refresh player hand and end the turn
                 },
                 error -> {
-                    Toast.makeText(Player1Screen.this, "Error deleting card ID " + cardID + "!", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(Player1Screen.this, "Error playing card ID " + cardID + "!", Toast.LENGTH_SHORT).show();
                 });
 
         queue.add(deleteRequest);

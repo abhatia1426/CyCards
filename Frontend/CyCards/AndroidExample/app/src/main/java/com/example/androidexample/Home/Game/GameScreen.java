@@ -20,6 +20,8 @@ import com.android.volley.toolbox.JsonArrayRequest;
 import com.android.volley.toolbox.JsonObjectRequest;
 import com.android.volley.toolbox.StringRequest;
 import com.android.volley.toolbox.Volley;
+import com.android.volley.RetryPolicy;
+import com.android.volley.VolleyError;
 import com.example.androidexample.R;
 
 import org.json.JSONArray;
@@ -63,13 +65,18 @@ public class GameScreen extends AppCompatActivity {
      //   deleteCardByIdButton.setOnClickListener(v -> showDeleteCardDialog());
 
         Button addCardButton = findViewById(R.id.addCardButton);
-        addCardButton.setOnClickListener(v -> showAddCardDialog());
+        addCardButton.setOnClickListener(v -> addOriginalDeckToCards()); //TODO: Edited for deck reset, change back
 
         Button editCardButton = findViewById(R.id.editCardButton);
         editCardButton.setOnClickListener(v -> showEditCardDialog());
 
         Button playerViewButton = findViewById(R.id.playerViewButton);
         playerViewButton.setOnClickListener(v -> gotoPlayerView());
+
+        Button deleteTopCardButton = findViewById(R.id.deleteTopCardButton); //TODO: Added for deck reset, get rid of
+        deleteTopCardButton.setOnClickListener(v -> resetDeck());
+
+
 
 
 
@@ -187,10 +194,23 @@ public class GameScreen extends AppCompatActivity {
         queue.add(getRequest);
     }
 
+    private void resetDeck() {
+        String RES_URL = "http://coms-3090-044.class.las.iastate.edu:8080/api/cards/create-deck";
+
+        StringRequest stringRequest = new StringRequest(Request.Method.POST, RES_URL,
+                response -> {
+            Log.e("String Request", "Request successful");
+                },
+                error -> {
+            Log.e("String Error", "POST Error: " + error.toString());
+                });
+    }
+
 
     private void addOriginalDeckToCards() {
-        String originalDeckUrl = "http://coms-3090-044.class.las.iastate.edu/api/cards/create-deck";
-        String targetDeckUrl = "http://coms-3090-044.class.las.iastate.edu/api/cards";
+        String originalDeckUrl = "http://coms-3090-044.class.las.iastate.edu:8080/api/cards/create-deck";
+        String targetDeckUrl = "http://coms-3090-044.class.las.iastate.edu:8080/api/cards";
+
 
         Log.d("API_REQUEST", "Fetching original deck from " + originalDeckUrl);
 
@@ -217,6 +237,23 @@ public class GameScreen extends AppCompatActivity {
                     Log.e("API_ERROR", "GET Error: " + error.toString());
                     Toast.makeText(GameScreen.this, "Error fetching original deck!", Toast.LENGTH_SHORT).show();
                 });
+
+        jsonArrayRequest.setRetryPolicy(new RetryPolicy() {
+            @Override
+            public int getCurrentTimeout() {
+                return 30000;
+            }
+
+            @Override
+            public int getCurrentRetryCount() {
+                return 30000;
+            }
+
+            @Override
+            public void retry(VolleyError error) throws VolleyError {
+
+            }
+        });
 
         queue.add(jsonArrayRequest);
     }

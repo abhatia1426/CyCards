@@ -52,7 +52,25 @@
             android:name=".Home.Game.Player1Screen"
             android:exported="false" />
         <activity
+            android:name=".Home.Game.Player2Screen"
+            android:exported="false" />
+        <activity
+            android:name=".Home.Game.Player3Screen"
+            android:exported="false" />
+        <activity
+            android:name=".Home.Game.Player4Screen"
+            android:exported="false" />
+        <activity
             android:name=".Home.Game.ChatScreen1"
+            android:exported="false" />
+        <activity
+            android:name=".Home.Game.ChatScreen2"
+            android:exported="false" />
+        <activity
+            android:name=".Home.Game.ChatScreen3"
+            android:exported="false" />
+        <activity
+            android:name=".Home.Game.ChatScreen4"
             android:exported="false" />
         <activity
             android:name=".Home.Game.AddCardActivity"
