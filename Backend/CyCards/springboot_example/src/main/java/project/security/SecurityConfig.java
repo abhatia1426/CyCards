@@ -51,7 +51,10 @@ public class SecurityConfig {
                         .requestMatchers("/api/p1hand").permitAll()
                         .requestMatchers("/api/p2hand").permitAll()
                         .requestMatchers("/api/p3hand").permitAll()
-                        .requestMatchers("/api/p4hand").permitAll()
+                        .requestMatchers("/api/users/logout").permitAll()
+                        .requestMatchers("/user-updates").permitAll()
+                        .requestMatchers("/api/users/username").permitAll()
+
                         .anyRequest().authenticated()
                 )
                 .sessionManagement(session -> session
