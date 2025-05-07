@@ -51,7 +51,7 @@ public class EditProfileScreen extends AppCompatActivity {
     };
     private final String[] badgeLabels = {
             "Custom", "Cy", "Plant", "Fish", "Bunny",
-            "Dog", "Cat", "Gojo", "Jerry", "Golden Cy"
+            "Dog", "Cat", "Gojo", "Roblox", "Golden Cy"
     };
 
     @Override
