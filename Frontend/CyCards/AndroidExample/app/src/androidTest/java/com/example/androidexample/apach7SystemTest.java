@@ -6,7 +6,6 @@ import androidx.test.core.app.ActivityScenario;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 
 import com.example.androidexample.Home.Badges.BadgesScreen;
-import com.example.androidexample.R;
 
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -14,7 +13,7 @@ import org.junit.runner.RunWith;
 import static org.junit.Assert.assertEquals;
 
 @RunWith(AndroidJUnit4.class)
-public class BadgesRenderTest {
+public class apach7SystemTest {
 
     @Test
     public void testRenderBadges_withFiveWins_showsExpectedBadges() {

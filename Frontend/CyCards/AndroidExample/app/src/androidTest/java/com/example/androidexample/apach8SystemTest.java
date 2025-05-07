@@ -8,7 +8,6 @@ import androidx.test.core.app.ApplicationProvider;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 
 import com.example.androidexample.Home.Leaderboard.LeaderboardScreen;
-import com.example.androidexample.R;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -18,7 +17,7 @@ import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
 @RunWith(AndroidJUnit4.class)
-public class LeaderboardScreenTest {
+public class apach8SystemTest {
 
     @Before
     public void setUp() {

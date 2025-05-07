@@ -3,16 +3,13 @@ package com.example.androidexample;
 import static org.junit.Assert.*;
 import static org.mockito.Mockito.*;
 
-import android.util.Log;
-
 import com.example.androidexample.Websockets.WebSocketListener;
 import com.example.androidexample.Websockets.WebSocketManagerChat1;
 
-import org.java_websocket.handshake.ServerHandshake;
 import org.junit.Before;
 import org.junit.Test;
 
-public class WebSocketManagerChat1Test {
+public class apach10SystemTest {
 
     private WebSocketManagerChat1 manager;
     private WebSocketListener mockListener;

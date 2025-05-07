@@ -1,7 +1,6 @@
 package com.example.androidexample;
 
 import static org.junit.Assert.*;
-import static org.mockito.Mockito.*;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -11,12 +10,11 @@ import androidx.test.core.app.ActivityScenario;
 import androidx.test.core.app.ApplicationProvider;
 
 import com.example.androidexample.Home.Lobby.LobbyScreen;
-import com.example.androidexample.R;
 
 import org.junit.Before;
 import org.junit.Test;
 
-public class LobbyScreenTest {
+public class apach9SystemTest {
 
     @Before
     public void setUp() {
