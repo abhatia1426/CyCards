@@ -130,7 +130,14 @@ public class GameScreen extends AppCompatActivity {
                         Toast.makeText(GameScreen.this, "Error loading hand!", Toast.LENGTH_SHORT).show();
                         error.printStackTrace();
                     }
-                });
+                }) {
+            @Override
+            public Map<String, String> getHeaders() throws AuthFailureError {
+                HashMap<String, String> headers = new HashMap<String, String>();
+                headers.put("Content-Type", "application/json");
+                return headers;
+            }
+        };
 
         queue.add(jsonArrayRequest);
     }
@@ -192,7 +199,14 @@ public class GameScreen extends AppCompatActivity {
                         Log.e("API_ERROR", "POST Error: No response data (Possibly network issue)");
                     }
                     Toast.makeText(GameScreen.this, "Error adding card!", Toast.LENGTH_SHORT).show();
-                });
+                }) {
+            @Override
+            public Map<String, String> getHeaders() throws AuthFailureError {
+                HashMap<String, String> headers = new HashMap<String, String>();
+                headers.put("Content-Type", "application/json");
+                return headers;
+            }
+        };
 
         queue.add(postRequest);
     }

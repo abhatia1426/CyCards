@@ -1,6 +1,7 @@
 package com.example.androidexample.Home.Game;
 
 import android.app.AlertDialog;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.InputType;
@@ -20,6 +21,7 @@ import com.android.volley.toolbox.JsonArrayRequest;
 import com.android.volley.toolbox.JsonObjectRequest;
 import com.android.volley.toolbox.StringRequest;
 import com.android.volley.toolbox.Volley;
+import com.example.androidexample.Home.HomeScreen;
 import com.example.androidexample.R;
 
 import org.json.JSONArray;
@@ -240,7 +242,16 @@ public class Player1Screen extends AppCompatActivity {
 
     private void endTurn() { //TODO: Finish
         if(player1Hand.length() == 0) {
-            //throw up results and end game
+            AlertDialog dialog = new AlertDialog.Builder(this)
+                    .setTitle("Player 1 Wins!")
+                    .setPositiveButton("End", null)
+                    .show();
+
+            Button endButton = dialog.getButton(AlertDialog.BUTTON_POSITIVE);
+            endButton.setOnClickListener(v -> {
+                Intent intent = new Intent(Player1Screen.this, HomeScreen.class);
+                startActivity(intent);
+            });
         }
         else if(reverse) {
             if(skip) {

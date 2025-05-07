@@ -1,6 +1,7 @@
 package com.example.androidexample.Home.Game;
 
 import android.app.AlertDialog;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
 import android.os.CountDownTimer;
@@ -21,6 +22,7 @@ import com.android.volley.toolbox.JsonArrayRequest;
 import com.android.volley.toolbox.JsonObjectRequest;
 import com.android.volley.toolbox.StringRequest;
 import com.android.volley.toolbox.Volley;
+import com.example.androidexample.Home.HomeScreen;
 import com.example.androidexample.R;
 
 import org.json.JSONArray;
@@ -236,7 +238,16 @@ public class Player3Screen extends AppCompatActivity {
 
     private void endTurn() { //TODO: Finish
         if(player3Hand.length() == 0) {
-            //throw up alert and end game
+            AlertDialog dialog = new AlertDialog.Builder(this)
+                    .setTitle("Player 3 Wins!")
+                    .setPositiveButton("End", null)
+                    .show();
+
+            Button endButton = dialog.getButton(AlertDialog.BUTTON_POSITIVE);
+            endButton.setOnClickListener(v -> {
+                Intent intent = new Intent(Player3Screen.this, HomeScreen.class);
+                startActivity(intent);
+            });
         }
         else if(reverse) {
             if(skip) {
