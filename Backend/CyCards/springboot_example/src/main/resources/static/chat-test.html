@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Uno Game Chat Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f7f7f7;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            padding: 20px;
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .input-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="text"], input[type="number"] {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        button {
+            padding: 8px 15px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        #connection-status {
+            text-align: center;
+            padding: 10px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        .connected {
+            color: green;
+            background-color: #e8f5e9;
+        }
+        .disconnected {
+            color: red;
+            background-color: #ffebee;
+        }
+        #chat-log {
+            height: 300px;
+            border: 1px solid #ddd;
+            padding: 10px;
+            overflow-y: auto;
+            background-color: #f9f9f9;
+            margin-bottom: 15px;
+            border-radius: 4px;
+        }
+        .message {
+            margin-bottom: 8px;
+            padding: 8px;
+            border-radius: 4px;
+        }
+        .system-message {
+            background-color: #e8eaf6;
+            color: #3f51b5;
+        }
+        .user-message {
+            background-color: #e1f5fe;
+            color: #0288d1;
+        }
+        .own-message {
+            background-color: #e0f2f1;
+            color: #00796b;
+            text-align: right;
+        }
+        .message-input {
+            display: flex;
+            gap: 10px;
+        }
+        .message-input input {
+            flex-grow: 1;
+        }
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+        }
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            background-color: #f1f1f1;
+            border-radius: 4px 4px 0 0;
+            margin-right: 5px;
+        }
+        .tab.active {
+            background-color: white;
+            border: 1px solid #ddd;
+            border-bottom: none;
+        }
+        .tab-content {
+            display: none;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 0 4px 4px 4px;
+        }
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Uno Game Chat Test</h1>
+        
+        <div class="tabs">
+            <div class="tab active" onclick="showTab('game-chat')">Game Chat</div>
+            <div class="tab" onclick="showTab('lobby-chat')">Lobby Chat</div>
+        </div>
+        
+        <div id="game-chat" class="tab-content active">
+            <div class="input-group">
+                <label for="game-id">Game ID:</label>
+                <input type="number" id="game-id" value="1" min="1">
+            </div>
+            
+            <div class="input-group">
+                <label for="username">Username:</label>
+                <input type="text" id="username" placeholder="Enter your username">
+            </div>
+            
+            <div class="button-group">
+                <button onclick="connectGame()">Connect</button>
+                <button onclick="disconnectGame()">Disconnect</button>
+            </div>
+            
+            <div id="game-connection-status" class="connection-status disconnected">Disconnected</div>
+            
+            <div id="game-chat-log" class="chat-log"></div>
+            
+            <div class="message-input">
+                <input type="text" id="game-message" placeholder="Type your message here...">
+                <button onclick="sendGameMessage()">Send</button>
+            </div>
+        </div>
+        
+        <div id="lobby-chat" class="tab-content">
+            <div class="input-group">
+                <label for="lobby-username">Username:</label>
+                <input type="text" id="lobby-username" placeholder="Enter your username">
+            </div>
+            
+            <div class="button-group">
+                <button onclick="connectLobby()">Connect</button>
+                <button onclick="disconnectLobby()">Disconnect</button>
+            </div>
+            
+            <div id="lobby-connection-status" class="connection-status disconnected">Disconnected</div>
+            
+            <div id="lobby-chat-log" class="chat-log"></div>
+            
+            <div class="message-input">
+                <input type="text" id="lobby-message" placeholder="Type your message here...">
+                <button onclick="sendLobbyMessage()">Send</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let gameSocket = null;
+        let lobbySocket = null;
+        let gameUsername = '';
+        let lobbyUsername = '';
+        
+        function showTab(tabId) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show the selected tab content
+            document.getElementById(tabId).classList.add('active');
+            
+            // Add active class to the clicked tab
+            event.currentTarget.classList.add('active');
+        }
+        
+        // Game Chat Functions
+        function connectGame() {
+            const gameId = document.getElementById('game-id').value;
+            const username = document.getElementById('username').value;
+            
+            if (!gameId || !username) {
+                alert('Please enter both Game ID and Username');
+                return;
+            }
+            
+            gameUsername = username;
+            
+            // Close existing connection if any
+            if (gameSocket) {
+                gameSocket.close();
+            }
+            
+            // Update status
+            const statusEl = document.getElementById('game-connection-status');
+            statusEl.textContent = 'Connecting...';
+            statusEl.className = 'connection-status';
+            
+            // Connect to WebSocket - use your server address here
+            const wsUrl = `ws://coms-3090-044.class.las.iastate.edu:8080/chat/game/${gameId}/${username}`;
+            gameSocket = new WebSocket(wsUrl);
+            
+            gameSocket.onopen = function() {
+                statusEl.textContent = 'Connected';
+                statusEl.className = 'connection-status connected';
+                addGameMessage('System', 'Connected to game chat', 'system-message');
+            };
+            
+            gameSocket.onmessage = function(event) {
+                const message = event.data;
+                
+                if (message.startsWith('User: ') && message.includes(' has joined')) {
+                    // User joined message
+                    addGameMessage('System', message, 'system-message');
+                } 
+                else if (message.includes(' disconnected')) {
+                    // User disconnected message
+                    addGameMessage('System', message, 'system-message');
+                }
+                else if (message.startsWith('Welcome to game')) {
+                    // Welcome message
+                    addGameMessage('System', message, 'system-message');
+                }
+                else if (message.startsWith('[DM from ') || message.startsWith('[DM to ')) {
+                    // Direct message
+                    addGameMessage('DM', message, 'user-message');
+                }
+                else if (message.includes(': ')) {
+                    // Regular message
+                    const parts = message.split(': ', 2);
+                    const sender = parts[0];
+                    const content = parts[1];
+                    
+                    if (sender === gameUsername) {
+                        addGameMessage(sender, content, 'own-message');
+                    } else {
+                        addGameMessage(sender, content, 'user-message');
+                    }
+                }
+                else {
+                    // Other messages
+                    addGameMessage('System', message, 'system-message');
+                }
+            };
+            
+            gameSocket.onclose = function() {
+                statusEl.textContent = 'Disconnected';
+                statusEl.className = 'connection-status disconnected';
+                addGameMessage('System', 'Disconnected from game chat', 'system-message');
+            };
+            
+            gameSocket.onerror = function(error) {
+                statusEl.textContent = 'Error: Could not connect';
+                statusEl.className = 'connection-status disconnected';
+                addGameMessage('System', 'Connection error', 'system-message');
+                console.error('WebSocket error:', error);
+            };
+            
+            // Enable message sending with Enter key
+            document.getElementById('game-message').addEventListener('keypress', function(event) {
+                if (event.key === 'Enter') {
+                    sendGameMessage();
+                }
+            });
+        }
+        
+        function disconnectGame() {
+            if (gameSocket) {
+                gameSocket.close();
+                gameSocket = null;
+            }
+        }
+        
+        function sendGameMessage() {
+            const messageInput = document.getElementById('game-message');
+            const message = messageInput.value.trim();
+            
+            if (!gameSocket || gameSocket.readyState !== WebSocket.OPEN) {
+                alert('Not connected to game chat');
+                return;
+            }
+            
+            if (message) {
+                gameSocket.send(message);
+                messageInput.value = '';
+            }
+        }
+        
+        function addGameMessage(sender, content, className) {
+            const chatLog = document.getElementById('game-chat-log');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message ' + className;
+            
+            if (className === 'system-message') {
+                messageDiv.textContent = content;
+            } else if (className === 'user-message' || className === 'own-message') {
+                if (sender === 'DM') {
+                    messageDiv.textContent = content;
+                } else {
+                    messageDiv.textContent = sender + ': ' + content;
+                }
+            }
+            
+            chatLog.appendChild(messageDiv);
+            chatLog.scrollTop = chatLog.scrollHeight;
+        }
+        
+        // Lobby Chat Functions
+        function connectLobby() {
+            const username = document.getElementById('lobby-username').value;
+            
+            if (!username) {
+                alert('Please enter a Username');
+                return;
+            }
+            
+            lobbyUsername = username;
+            
+            // Close existing connection if any
+            if (lobbySocket) {
+                lobbySocket.close();
+            }
+            
+            // Update status
+            const statusEl = document.getElementById('lobby-connection-status');
+            statusEl.textContent = 'Connecting...';
+            statusEl.className = 'connection-status';
+            
+            // Connect to WebSocket - use your server address here
+            const wsUrl = `ws://coms-3090-044.class.las.iastate.edu:8080/chat/lobby/${username}`;
+            lobbySocket = new WebSocket(wsUrl);
+            
+            lobbySocket.onopen = function() {
+                statusEl.textContent = 'Connected';
+                statusEl.className = 'connection-status connected';
+                addLobbyMessage('System', 'Connected to lobby chat', 'system-message');
+            };
+            
+            lobbySocket.onmessage = function(event) {
+                const message = event.data;
+                
+                if (message.startsWith('User: ') && message.includes(' has joined')) {
+                    // User joined message
+                    addLobbyMessage('System', message, 'system-message');
+                } 
+                else if (message.includes(' disconnected') || message.includes(' has left')) {
+                    // User disconnected message
+                    addLobbyMessage('System', message, 'system-message');
+                }
+                else if (message.startsWith('Welcome to')) {
+                    // Welcome message
+                    addLobbyMessage('System', message, 'system-message');
+                }
+                else if (message.startsWith('[DM from ') || message.startsWith('[DM to ')) {
+                    // Direct message
+                    addLobbyMessage('DM', message, 'user-message');
+                }
+                else if (message.includes(': ')) {
+                    // Regular message
+                    const parts = message.split(': ', 2);
+                    const sender = parts[0];
+                    const content = parts[1];
+                    
+                    if (sender === lobbyUsername) {
+                        addLobbyMessage(sender, content, 'own-message');
+                    } else {
+                        addLobbyMessage(sender, content, 'user-message');
+                    }
+                }
+                else {
+                    // Other messages
+                    addLobbyMessage('System', message, 'system-message');
+                }
+            };
+            
+            lobbySocket.onclose = function() {
+                statusEl.textContent = 'Disconnected';
+                statusEl.className = 'connection-status disconnected';
+                addLobbyMessage('System', 'Disconnected from lobby chat', 'system-message');
+            };
+            
+            lobbySocket.onerror = function(error) {
+                statusEl.textContent = 'Error: Could not connect';
+                statusEl.className = 'connection-status disconnected';
+                addLobbyMessage('System', 'Connection error', 'system-message');
+                console.error('WebSocket error:', error);
+            };
+            
+            // Enable message sending with Enter key
+            document.getElementById('lobby-message').addEventListener('keypress', function(event) {
+                if (event.key === 'Enter') {
+                    sendLobbyMessage();
+                }
+            });
+        }
+        
+        function disconnectLobby() {
+            if (lobbySocket) {
+                lobbySocket.close();
+                lobbySocket = null;
+            }
+        }
+        
+        function sendLobbyMessage() {
+            const messageInput = document.getElementById('lobby-message');
+            const message = messageInput.value.trim();
+            
+            if (!lobbySocket || lobbySocket.readyState !== WebSocket.OPEN) {
+                alert('Not connected to lobby chat');
+                return;
+            }
+            
+            if (message) {
+                lobbySocket.send(message);
+                messageInput.value = '';
+            }
+        }
+        
+        function addLobbyMessage(sender, content, className) {
+            const chatLog = document.getElementById('lobby-chat-log');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message ' + className;
+            
+            if (className === 'system-message') {
+                messageDiv.textContent = content;
+            } else if (className === 'user-message' || className === 'own-message') {
+                if (sender === 'DM') {
+                    messageDiv.textContent = content;
+                } else {
+                    messageDiv.textContent = sender + ': ' + content;
+                }
+            }
+            
+            chatLog.appendChild(messageDiv);
+            chatLog.scrollTop = chatLog.scrollHeight;
+        }
+    </script>
+</body>
+</html>

@@ -1,7 +1,9 @@
 package project.security;
 
+import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod; // For HttpMethod if needed
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -10,51 +12,82 @@ import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
+import org.springframework.security.web.context.SecurityContextRepository;
+import org.springframework.security.web.util.matcher.AntPathRequestMatcher; // For static resources
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
-// import org.springframework.security.config.Customizer; // Keep if needed elsewhere
 
-import java.util.List; // Ensure List is imported
+import java.util.List;
 
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
 
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+    public SecurityFilterChain securityFilterChain(HttpSecurity http, SecurityContextRepository securityContextRepository) throws Exception {
         http
-                .cors(cors -> cors.configurationSource(corsConfigurationSource())) // Apply CORS config
+                .cors(cors -> cors.configurationSource(corsConfigurationSource()))
                 .csrf(csrf -> csrf.disable())
-                .sessionManagement(session -> session
-                        .sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED) // Use session-based auth
-                )
                 .authorizeHttpRequests(authorize -> authorize
-                        .requestMatchers("/api/users/register").permitAll() // Allow registration
-                        .requestMatchers("/api/users/login").permitAll() // Allow login
-                        .requestMatchers("/lobby/**").permitAll() // Allow WebSocket LobbyServer
-                        .requestMatchers("/lobby-updates/**").permitAll() // (If used elsewhere)
-                        .requestMatchers("/chat/**").permitAll() // Allow WebSocket chat
-                        .requestMatchers("/game-updates/**").permitAll() // Allow WebSocket game updates
+                        // Permit access to static resources
+                        .requestMatchers(
+                                AntPathRequestMatcher.antMatcher("/"),
+                                AntPathRequestMatcher.antMatcher("/*.html"),
+                                AntPathRequestMatcher.antMatcher("/static/**"),
+                                AntPathRequestMatcher.antMatcher("/css/**"),
+                                AntPathRequestMatcher.antMatcher("/js/**"),
+                                AntPathRequestMatcher.antMatcher("/images/**"),
+                                AntPathRequestMatcher.antMatcher("/favicon.ico")
+                        ).permitAll()
                         .requestMatchers("/api/users/**").permitAll()
-                        .requestMatchers("/api/leaderboard/top5").permitAll()  // Allow Leaderboard
-                        .anyRequest().authenticated() // Require auth for everything else
+                        .requestMatchers("/api/users", "/api/users/").permitAll()
+                        .requestMatchers("/api/users/register", "/api/users/login").permitAll()
+                        .requestMatchers("/api/cards/create-deck").permitAll()
+                        .requestMatchers("/lobby/**", "/lobby-updates/**", "/chat/**", "/game-updates/**", "/uno-websocket/**").permitAll()
+                        .requestMatchers("/api/leaderboard/top5").permitAll()
+                        .requestMatchers("/api/discardpilecard").permitAll()
+                        .requestMatchers("/api/p1hand").permitAll()
+                        .requestMatchers("/api/p2hand").permitAll()
+                        .requestMatchers("/api/p3hand").permitAll()
+                        .requestMatchers("/api/p4hand").permitAll()
+                        .anyRequest().authenticated()
+                )
+                .sessionManagement(session -> session
+                        .sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED)
+                        .sessionFixation().migrateSession()
+                )
+                .securityContext(context -> context
+                        .securityContextRepository(securityContextRepository)
+                )
+                .logout(logout -> logout
+                        .logoutUrl("/api/users/logout")
+                        .invalidateHttpSession(true)
+                        .deleteCookies("JSESSIONID")
+                        .logoutSuccessHandler((request, response, authentication) -> response.setStatus(HttpServletResponse.SC_OK))
                 );
-
         return http.build();
+    }
+
+    @Bean
+    public SecurityContextRepository securityContextRepository() {
+        return new HttpSessionSecurityContextRepository();
     }
 
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
         configuration.setAllowedOrigins(List.of(
-                "http://10.0.2.2:8080"// Common Android emulator host address
+                "http://localhost:8080",
+                "http://coms-3090-044.class.las.iastate.edu:8080",
+                "http://10.0.2.2:8080"
         ));
-        configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS")); // Common methods
-        configuration.setAllowedHeaders(List.of("*")); // Allow all standard headers
-        configuration.setAllowCredentials(true); // *** ADD THIS LINE - Crucial for cookies ***
+        configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
+        configuration.setAllowedHeaders(List.of("*"));
+        configuration.setAllowCredentials(true);
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
-        source.registerCorsConfiguration("/**", configuration); // Apply this config to all paths
+        source.registerCorsConfiguration("/**", configuration);
         return source;
     }
 

@@ -125,14 +125,21 @@ public class LoginScreen extends AppCompatActivity {
                             String profileImage = response.optString("profileImage", "pfp_cy");  // fallback if null
 
 
-                            String badgeName = response.optString("badgeName", "Win to Earn Badges!");
-                            int badgeNumber = response.optInt("badgeNumber", 1);
-                            String badgeDrawable = "badge_" + badgeNumber;
+                            String badgeName = response.isNull("badgeName") ? null : response.optString("badgeName", null);
+                            int badgeNumber = response.optInt("badgeNumber", 0);
+
+                            String badgeDrawable = (badgeName == null || badgeName.equalsIgnoreCase("null") || badgeName.trim().isEmpty())
+                                    ? "background_badges" : "badge_" + badgeNumber;
 
 
 
                             SharedPreferences sharedPreferences = getSharedPreferences("UserPrefs", MODE_PRIVATE);
                             Log.d("EditProfile", "Updating userId = " + userId);
+
+                            String customBadgeName = response.optString("customBadgeName", "ISU");
+
+
+                            int gamesWon = response.optInt("gamesWon", 0);
 
                             sharedPreferences.edit()
                                     .putInt("USER_ID", userId)
@@ -140,8 +147,10 @@ public class LoginScreen extends AppCompatActivity {
                                     .putString("EMAIL", email)
                                     .putString("PASSWORD", password)
                                     .putString("PROFILE_IMAGE", profileImage)
-                                    .putString("CURRENT_BADGE_NAME", badgeName)
+                                    .putInt("gamesWon", gamesWon)
+                                    .putString("CURRENT_BADGE_NAME", badgeName != null ? badgeName : "none")
                                     .putString("CURRENT_BADGE_IMAGE", badgeDrawable)
+                                    .putString("CUSTOM_BADGE_NAME", customBadgeName)
                                     .apply();
 
                             // go to home screen

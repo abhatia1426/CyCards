@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>SettingsScreen.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=0;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">debug</a> &gt; <a href="index.source.html" class="el_package">com.example.androidexample.Home.Settings</a> &gt; <span class="el_source">SettingsScreen.java</span></div><h1>SettingsScreen.java</h1><pre class="source lang-java linenums">package com.example.androidexample.Home.Settings;
+
+import android.app.AlertDialog;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.os.Bundle;
+import android.text.InputType;
+import android.util.Log;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import com.android.volley.Request;
+import com.android.volley.toolbox.JsonObjectRequest;
+import com.android.volley.toolbox.Volley;
+import com.example.androidexample.R;
+import com.example.androidexample.Websockets.WebSocketManager_AdminUpdates;
+import com.example.androidexample.StartingScreens.WelcomeScreen;
+
+<span class="fc" id="L22">public class SettingsScreen extends AppCompatActivity {</span>
+
+    private Button adminButton, logoutButton, backToHomeButton;
+    private SharedPreferences sharedPreferences;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+<span class="fc" id="L29">        super.onCreate(savedInstanceState);</span>
+<span class="fc" id="L30">        setContentView(R.layout.screen_settings);</span>
+
+<span class="fc" id="L32">        adminButton = findViewById(R.id.admin_btn_settings);</span>
+<span class="fc" id="L33">        logoutButton = findViewById(R.id.logout_btn_settings);</span>
+<span class="fc" id="L34">        backToHomeButton = findViewById(R.id.back_to_home_btn);</span>
+
+<span class="fc" id="L36">        sharedPreferences = getSharedPreferences(&quot;UserPrefs&quot;, MODE_PRIVATE);</span>
+
+        // 🔐 Admin button logic
+<span class="fc" id="L39">        adminButton.setOnClickListener(v -&gt; {</span>
+<span class="fc" id="L40">            String currentUsername = sharedPreferences.getString(&quot;USERNAME&quot;, &quot;&quot;);</span>
+<span class="fc" id="L41">            String storedPassword = sharedPreferences.getString(&quot;PASSWORD&quot;, &quot;&quot;);</span>
+
+<span class="fc bfc" id="L43" title="All 2 branches covered.">            if (!&quot;admin&quot;.equalsIgnoreCase(currentUsername)) {</span>
+<span class="fc" id="L44">                new AlertDialog.Builder(this)</span>
+<span class="fc" id="L45">                        .setTitle(&quot;Access Denied&quot;)</span>
+<span class="fc" id="L46">                        .setMessage(&quot;Only admins can access this screen.&quot;)</span>
+<span class="fc" id="L47">                        .setPositiveButton(&quot;OK&quot;, null)</span>
+<span class="fc" id="L48">                        .show();</span>
+<span class="fc" id="L49">                return;</span>
+            }
+
+<span class="fc" id="L52">            EditText input = new EditText(this);</span>
+<span class="fc" id="L53">            input.setHint(&quot;Enter Admin Password&quot;);</span>
+<span class="fc" id="L54">            input.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);</span>
+
+<span class="fc" id="L56">            new AlertDialog.Builder(this)</span>
+<span class="fc" id="L57">                    .setTitle(&quot;Admin Access&quot;)</span>
+<span class="fc" id="L58">                    .setMessage(&quot;Please enter the admin password.&quot;)</span>
+<span class="fc" id="L59">                    .setView(input)</span>
+<span class="fc" id="L60">                    .setPositiveButton(&quot;ENTER&quot;, (dialog, which) -&gt; {</span>
+<span class="fc" id="L61">                        String enteredPassword = input.getText().toString().trim();</span>
+<span class="fc bfc" id="L62" title="All 2 branches covered.">                        if (enteredPassword.equals(storedPassword)) {</span>
+<span class="fc" id="L63">                            startActivity(new Intent(this, AdminScreen.class));</span>
+                        } else {
+<span class="fc" id="L65">                            Toast.makeText(this, &quot;Incorrect password&quot;, Toast.LENGTH_SHORT).show();</span>
+                        }
+<span class="fc" id="L67">                    })</span>
+<span class="fc" id="L68">                    .setNegativeButton(&quot;CANCEL&quot;, null)</span>
+<span class="fc" id="L69">                    .show();</span>
+<span class="fc" id="L70">        });</span>
+
+        // Logout -&gt; Go back to Welcome screen and clear all prefs
+<span class="fc" id="L73">        logoutButton.setOnClickListener(v -&gt; {</span>
+<span class="fc" id="L74">            WebSocketManager_AdminUpdates.getInstance().removeWebSocketListener();</span>
+<span class="fc" id="L75">            WebSocketManager_AdminUpdates.getInstance().disconnectWebSocket();</span>
+
+
+
+
+<span class="fc" id="L80">            String username = sharedPreferences.getString(&quot;USERNAME&quot;, &quot;&quot;);</span>
+<span class="fc" id="L81">            String logoutUrl = &quot;http://10.0.2.2:8080/api/users/logout/&quot; + username;</span>
+
+<span class="fc" id="L83">            JsonObjectRequest logoutRequest = new JsonObjectRequest(</span>
+                    Request.Method.PUT,
+                    logoutUrl,
+                    null,
+<span class="nc" id="L87">                    response -&gt; Log.d(&quot;Logout&quot;, &quot;Logout successful for: &quot; + username),</span>
+<span class="fc" id="L88">                    error -&gt; Log.e(&quot;Logout&quot;, &quot;Logout failed for: &quot; + username)</span>
+            );
+
+<span class="fc" id="L91">            Volley.newRequestQueue(this).add(logoutRequest);</span>
+
+
+
+<span class="fc" id="L95">            SharedPreferences.Editor editor = sharedPreferences.edit();</span>
+<span class="fc" id="L96">            editor.clear();</span>
+<span class="fc" id="L97">            editor.apply();</span>
+
+<span class="fc" id="L99">            Intent intent = new Intent(this, WelcomeScreen.class);</span>
+<span class="fc" id="L100">            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);</span>
+<span class="fc" id="L101">            startActivity(intent);</span>
+<span class="fc" id="L102">        });</span>
+
+        // Back to Home
+<span class="fc" id="L105">        backToHomeButton.setOnClickListener(v -&gt; finish());</span>
+<span class="fc" id="L106">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span>Generated by the Android Gradle plugin 8.8.2</div></body></html>

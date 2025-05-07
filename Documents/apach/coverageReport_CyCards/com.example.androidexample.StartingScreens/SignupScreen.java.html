@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>SignupScreen.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=0;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">debug</a> &gt; <a href="index.source.html" class="el_package">com.example.androidexample.StartingScreens</a> &gt; <span class="el_source">SignupScreen.java</span></div><h1>SignupScreen.java</h1><pre class="source lang-java linenums">package com.example.androidexample.StartingScreens;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.content.res.ColorStateList;
+import android.graphics.Color;
+import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.Toast;
+
+import com.android.volley.AuthFailureError;
+import com.android.volley.Request;
+import com.android.volley.Response;
+import com.android.volley.VolleyError;
+import com.android.volley.toolbox.JsonObjectRequest;
+import com.example.androidexample.Home.HomeScreen;
+import com.example.androidexample.R;
+import com.example.androidexample.VolleySingleton;
+
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.util.HashMap;
+import java.util.Map;
+
+
+
+<span class="fc" id="L34">public class SignupScreen extends AppCompatActivity {</span>
+
+    private EditText emailEditText;
+    private EditText usernameEditText;  // define username edittext variable
+    private EditText passwordEditText;  // define password edittext variable
+    private EditText confirmEditText;   // define confirm edittext variable
+    private Button signupButton, backButton;
+    private String email;
+    private String username;
+    private String password;
+
+    //---------------------- LINKS  ----------------------//
+
+//     //LINKS TO USE ON MAIN //
+//     private static final String SIGNUP_URL = &quot;http://coms-3090-044.class.las.iastate.edu:8080/api/users/register&quot;&quot;;
+
+    // LINKS FOR TESTING //
+    private static final String SIGNUP_URL = &quot;http://10.0.2.2:8080/api/users/register&quot;;
+
+    //---------------------- LINKS  ----------------------//
+
+
+
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+<span class="fc" id="L60">        super.onCreate(savedInstanceState);</span>
+<span class="fc" id="L61">        setContentView(R.layout.screen_signup);</span>
+
+        /* initialize UI elements */
+<span class="fc" id="L64">        emailEditText = findViewById(R.id.signup_email_edt);</span>
+<span class="fc" id="L65">        usernameEditText = findViewById(R.id.signup_username_edt);  // link to username edtext in the Signup activity XML</span>
+<span class="fc" id="L66">        passwordEditText = findViewById(R.id.signup_password_edt);  // link to password edtext in the Signup activity XML</span>
+<span class="fc" id="L67">        confirmEditText = findViewById(R.id.signup_confirm_edt);    // link to confirm edtext in the Signup activity XML</span>
+<span class="fc" id="L68">        signupButton = findViewById(R.id.signup_signup_btn);  // link to signup button in the Signup activity XML</span>
+
+
+<span class="fc" id="L71">        backButton = findViewById(R.id.back_to_welcome_btn);</span>
+<span class="fc" id="L72">        backButton.setOnClickListener(v -&gt; {</span>
+<span class="fc" id="L73">            finish(); // Optional: so user can’t return with back press</span>
+<span class="fc" id="L74">        });</span>
+
+        /* click listener on signup button pressed */
+<span class="fc" id="L77">        signupButton.setOnClickListener(new View.OnClickListener() {</span>
+            @Override
+            public void onClick(View v) {
+
+                /* grab strings from user inputs */
+<span class="nc" id="L82">                email = emailEditText.getText().toString();</span>
+<span class="nc" id="L83">                username = usernameEditText.getText().toString();</span>
+<span class="nc" id="L84">                password = passwordEditText.getText().toString();</span>
+<span class="nc" id="L85">                String confirm = confirmEditText.getText().toString();</span>
+
+<span class="nc bnc" id="L87" title="All 2 branches missed.">                if (password.equals(confirm)){</span>
+<span class="nc" id="L88">                    Toast.makeText(getApplicationContext(), &quot;Signing up&quot;, Toast.LENGTH_LONG).show();</span>
+                    try{
+<span class="nc" id="L90">                        JSONObject newUser = new JSONObject();</span>
+<span class="nc" id="L91">                        newUser.put(&quot;email&quot;, email);</span>
+<span class="nc" id="L92">                        newUser.put(&quot;username&quot;, username);</span>
+<span class="nc" id="L93">                        newUser.put(&quot;password&quot;, password);</span>
+<span class="nc" id="L94">                        makePostRequest(newUser);</span>
+                    }
+<span class="nc" id="L96">                    catch(JSONException e) {</span>
+<span class="nc" id="L97">                        e.printStackTrace();</span>
+<span class="nc" id="L98">                    }</span>
+                }
+                else {
+<span class="nc" id="L101">                    Toast.makeText(getApplicationContext(), &quot;Password doesn't match&quot;, Toast.LENGTH_LONG).show();</span>
+                }
+<span class="nc" id="L103">            }</span>
+        });
+
+
+<span class="fc" id="L107">        signupButton.setEnabled(false);</span>
+<span class="fc" id="L108">        signupButton.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor(&quot;#233d30&quot;)));</span>
+<span class="fc" id="L109">        signupButton.setTextColor(Color.parseColor(&quot;#89b3a0&quot;));</span>
+
+<span class="fc" id="L111">        TextWatcher watcher = new TextWatcher() {</span>
+<span class="fc" id="L112">            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}</span>
+<span class="fc" id="L113">            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {}</span>
+
+            @Override
+            public void afterTextChanged(Editable s) {
+<span class="fc" id="L117">                String email = emailEditText.getText().toString().trim();</span>
+<span class="fc" id="L118">                String username = usernameEditText.getText().toString().trim();</span>
+<span class="fc" id="L119">                String password = passwordEditText.getText().toString().trim();</span>
+<span class="fc" id="L120">                String confirm = confirmEditText.getText().toString().trim();</span>
+
+<span class="pc bpc" id="L122" title="1 of 6 branches missed.">                boolean enable = !email.isEmpty() &amp;&amp; !username.isEmpty() &amp;&amp; !password.isEmpty()</span>
+<span class="fc bfc" id="L123" title="All 2 branches covered.">                        &amp;&amp; password.equals(confirm);</span>
+
+<span class="pc bpc" id="L125" title="1 of 4 branches missed.">                if (enable &amp;&amp; !signupButton.isEnabled()) {</span>
+<span class="fc" id="L126">                    signupButton.setEnabled(true);</span>
+<span class="fc" id="L127">                    signupButton.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor(&quot;#89b3a0&quot;)));</span>
+<span class="fc" id="L128">                    signupButton.setTextColor(Color.parseColor(&quot;#233d30&quot;));</span>
+<span class="pc bpc" id="L129" title="2 of 4 branches missed.">                } else if (!enable &amp;&amp; signupButton.isEnabled()) {</span>
+<span class="nc" id="L130">                    signupButton.setEnabled(false);</span>
+<span class="nc" id="L131">                    signupButton.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor(&quot;#233d30&quot;)));</span>
+<span class="nc" id="L132">                    signupButton.setTextColor(Color.parseColor(&quot;#89b3a0&quot;));</span>
+                }
+<span class="fc" id="L134">            }</span>
+        };
+
+<span class="fc" id="L137">        emailEditText.addTextChangedListener(watcher);</span>
+<span class="fc" id="L138">        usernameEditText.addTextChangedListener(watcher);</span>
+<span class="fc" id="L139">        passwordEditText.addTextChangedListener(watcher);</span>
+<span class="fc" id="L140">        confirmEditText.addTextChangedListener(watcher);</span>
+
+<span class="fc" id="L142">    }</span>
+
+    private void makePostRequest(JSONObject jsonBody) {
+<span class="nc" id="L145">        JsonObjectRequest newUserRequest = new JsonObjectRequest(</span>
+                Request.Method.POST,
+                SIGNUP_URL,
+                jsonBody,
+<span class="nc" id="L149">                new Response.Listener&lt;JSONObject&gt;() {</span>
+                    @Override
+                    public void onResponse(JSONObject response) {
+<span class="nc" id="L152">                        Toast.makeText(getApplicationContext(), &quot;Signup successful&quot;, Toast.LENGTH_LONG).show();</span>
+
+                        try {
+<span class="nc" id="L155">                            int userId = response.getInt(&quot;userId&quot;);</span>
+<span class="nc" id="L156">                            String returnedUsername = response.getString(&quot;username&quot;);</span>
+<span class="nc" id="L157">                            String returnedEmail = response.getString(&quot;email&quot;);</span>
+
+                            // Save to SharedPreferences
+<span class="nc" id="L160">                            SharedPreferences sharedPreferences = getSharedPreferences(&quot;UserPrefs&quot;, MODE_PRIVATE);</span>
+<span class="nc" id="L161">                            SharedPreferences.Editor editor = sharedPreferences.edit();</span>
+<span class="nc" id="L162">                            editor.putInt(&quot;USER_ID&quot;, userId);</span>
+<span class="nc" id="L163">                            editor.putString(&quot;USERNAME&quot;, returnedUsername);</span>
+<span class="nc" id="L164">                            editor.putString(&quot;EMAIL&quot;, returnedEmail);</span>
+<span class="nc" id="L165">                            editor.putString(&quot;PASSWORD&quot;, password);  // already have it</span>
+<span class="nc" id="L166">                            editor.apply();</span>
+
+                            // Launch HomeScreen with username
+<span class="nc" id="L169">                            Intent intent = new Intent(SignupScreen.this, HomeScreen.class);</span>
+<span class="nc" id="L170">                            intent.putExtra(&quot;USERNAME&quot;, returnedUsername);</span>
+<span class="nc" id="L171">                            startActivity(intent);</span>
+
+<span class="nc" id="L173">                        } catch (JSONException e) {</span>
+<span class="nc" id="L174">                            e.printStackTrace();</span>
+<span class="nc" id="L175">                            Toast.makeText(SignupScreen.this, &quot;Signup succeeded but parsing failed.&quot;, Toast.LENGTH_LONG).show();</span>
+<span class="nc" id="L176">                        }</span>
+<span class="nc" id="L177">                    }</span>
+
+                },
+<span class="nc" id="L180">                new Response.ErrorListener() {</span>
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+<span class="nc" id="L183">                        error.printStackTrace();</span>
+<span class="nc" id="L184">                        Toast.makeText(getApplicationContext(), &quot;Signup error, try again&quot;, Toast.LENGTH_LONG).show();</span>
+<span class="nc" id="L185">                    }</span>
+                })
+<span class="nc" id="L187">        {</span>
+            @Override
+            public Map&lt;String, String&gt; getHeaders() throws AuthFailureError {
+<span class="nc" id="L190">                HashMap&lt;String, String&gt; headers = new HashMap&lt;String, String&gt;();</span>
+<span class="nc" id="L191">                headers.put(&quot;Content-Type&quot;, &quot;application/json&quot;);</span>
+<span class="nc" id="L192">                return headers;</span>
+            }
+
+            @Override
+            public Map&lt;String, String&gt; getParams() {
+<span class="nc" id="L197">                HashMap&lt;String, String&gt; params = new HashMap&lt;String, String&gt;();</span>
+<span class="nc" id="L198">                params.put(&quot;email&quot;, email);</span>
+<span class="nc" id="L199">                params.put(&quot;username&quot;, username);</span>
+<span class="nc" id="L200">                params.put(&quot;password&quot;, password);</span>
+<span class="nc" id="L201">                return params;</span>
+            }
+        };
+<span class="nc" id="L204">        VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(newUserRequest);</span>
+<span class="nc" id="L205">    }</span>
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span>Generated by the Android Gradle plugin 8.8.2</div></body></html>

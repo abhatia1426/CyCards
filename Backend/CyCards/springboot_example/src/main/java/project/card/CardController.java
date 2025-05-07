@@ -3,6 +3,9 @@ package project.card;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import project.Game.DeckService;
+import org.springframework.http.HttpStatus;
+
 
 import java.util.List;
 import java.util.Map;
@@ -13,10 +16,12 @@ import java.util.stream.Collectors;
 public class CardController {
 
     private final CardRepository cardRepository;
+    private final DeckService deckService;
 
     @Autowired
-    public CardController(CardRepository cardRepository) {
+    public CardController(CardRepository cardRepository, DeckService deckService) {
         this.cardRepository = cardRepository;
+        this.deckService = deckService;
     }
 
     @GetMapping("/game/{gameId}")
@@ -48,7 +53,8 @@ public class CardController {
 
     @PostMapping("/game/{gameId}/deck/shuffle")
     public ResponseEntity<Map<String, String>> shuffleDeck(@PathVariable Long gameId) {
-        return ResponseEntity.ok(Map.of("message", "Deck shuffled"));
+        // Actual shuffle logic should be in GameService when a game starts
+        return ResponseEntity.ok(Map.of("message", "Deck shuffle logic belongs in GameService"));
     }
 
     @GetMapping("/stats/{gameId}")
@@ -58,6 +64,7 @@ public class CardController {
         int deckCount = (int) cardRepository.countRemainingCardsInDeck(gameId);
 
         Map<CardColor, Long> colorCounts = allCards.stream()
+                .filter(card -> card.getColor() != null) // Exclude null colors before grouping
                 .collect(Collectors.groupingBy(Card::getColor, Collectors.counting()));
         Map<CardType, Long> typeCounts = allCards.stream()
                 .collect(Collectors.groupingBy(Card::getType, Collectors.counting()));
@@ -69,5 +76,25 @@ public class CardController {
                 "colorDistribution", colorCounts,
                 "typeDistribution", typeCounts
         ));
+    }
+
+    @PostMapping("/create-deck")
+    public ResponseEntity<?> createDeckTemplate() {
+        try {
+            List<Card> createdCards = deckService.createAndSaveUnoDeckTemplateIfNotExists();
+            if (createdCards.isEmpty() && cardRepository.count() > 0) {
+                return ResponseEntity.ok(Map.of("message", "Deck template already exists. No new cards created. Total cards: " + cardRepository.count()));
+            } else if (!createdCards.isEmpty()) {
+                return ResponseEntity.status(HttpStatus.CREATED).body(Map.of(
+                        "message", "Successfully created Uno deck template.",
+                        "cardsCreated", createdCards.size()
+                ));
+            } else {
+                return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(Map.of("message", "Failed to create deck template."));
+            }
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(Map.of("message", "Error creating deck template: " + e.getMessage()));
+        }
     }
 }

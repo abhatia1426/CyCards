@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>HomeScreen.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=0;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">debug</a> &gt; <a href="index.source.html" class="el_package">com.example.androidexample.Home</a> &gt; <span class="el_source">HomeScreen.java</span></div><h1>HomeScreen.java</h1><pre class="source lang-java linenums">package com.example.androidexample.Home;
+
+import androidx.appcompat.app.AppCompatActivity;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.os.Bundle;
+import android.util.Log;
+import android.view.View;
+import android.widget.Button;
+import android.widget.ImageView;
+import android.widget.TextView;
+
+import com.android.volley.Request;
+import com.android.volley.toolbox.JsonObjectRequest;
+import com.android.volley.toolbox.Volley;
+import com.example.androidexample.Home.Badges.BadgesScreen;
+import com.example.androidexample.Home.Leaderboard.LeaderboardScreen;
+import com.example.androidexample.Home.Lobby.LobbyScreen;
+import com.example.androidexample.Home.Users.EditProfileScreen;
+import com.example.androidexample.Home.Users.ViewUsersScreen;
+import com.example.androidexample.R;
+import com.example.androidexample.Home.Settings.SettingsScreen;
+import com.example.androidexample.Websockets.WebSocketListener;
+import com.example.androidexample.Websockets.WebSocketManager_AdminUpdates;
+
+import org.java_websocket.handshake.ServerHandshake;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+<span class="fc" id="L30">public class HomeScreen extends AppCompatActivity {</span>
+    private TextView homeUsernameView;
+    private Button usersettingsButton, createlobbyButton, viewUsersButton, leaderboardButton;
+    private ImageView profileImageView, cyLogo;
+    private SharedPreferences sharedPreferences;
+
+    //---------------------- LINKS  ----------------------//
+
+//     //LINKS TO USE ON MAIN //
+//     private static final String USERS_URL = &quot;http://coms-3090-044.class.las.iastate.edu:8080/api/users/username/&quot;;
+//     private static final String WS_URL = &quot;ws://coms-3090-044.class.las.iastate.edu:8080/user-updates&quot;;
+
+    // LINKS FOR TESTING //
+    private static final String USERS_URL = &quot;http://10.0.2.2:8080/api/users/username/&quot;;
+    private static final String WS_URL = &quot;ws://10.0.2.2:8080/user-updates&quot;;
+
+    //---------------------- LINKS  ----------------------//
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+<span class="fc" id="L50">        super.onCreate(savedInstanceState);</span>
+<span class="fc" id="L51">        setContentView(R.layout.screen_home);</span>
+
+<span class="fc" id="L53">        homeUsernameView = findViewById(R.id.home_screen_username);</span>
+<span class="fc" id="L54">        sharedPreferences = getSharedPreferences(&quot;UserPrefs&quot;, MODE_PRIVATE);</span>
+
+        // Get current user
+<span class="fc" id="L57">        String username = getIntent().getStringExtra(&quot;USERNAME&quot;);</span>
+<span class="pc bpc" id="L58" title="3 of 4 branches missed.">        if (username == null || username.isEmpty()) {</span>
+<span class="fc" id="L59">            username = sharedPreferences.getString(&quot;USERNAME&quot;, &quot;&quot;);</span>
+        } else {
+<span class="nc" id="L61">            sharedPreferences.edit().putString(&quot;USERNAME&quot;, username).apply();</span>
+        }
+<span class="fc" id="L63">        final String finalUsername = username;</span>
+
+<span class="fc" id="L65">        profileImageView = findViewById(R.id.home_profile_pfp);</span>
+<span class="fc" id="L66">        cyLogo = findViewById(R.id.cy_logo_top_right);</span>
+<span class="fc" id="L67">        usersettingsButton = findViewById(R.id.home_settings_btn);</span>
+<span class="fc" id="L68">        createlobbyButton = findViewById(R.id.home_lobby_btn);</span>
+<span class="fc" id="L69">        viewUsersButton = findViewById(R.id.view_users_btn);</span>
+<span class="fc" id="L70">        leaderboardButton = findViewById(R.id.leaderboard_btn);</span>
+
+<span class="fc" id="L72">        TextView badgesHintLabel = findViewById(R.id.badges_hint_label);</span>
+<span class="fc" id="L73">        badgesHintLabel.setOnClickListener(v -&gt; {</span>
+<span class="nc" id="L74">            startActivity(new Intent(this, BadgesScreen.class));</span>
+<span class="nc" id="L75">        });</span>
+
+
+        // Badge UI elements
+<span class="fc" id="L79">        ImageView badgeImage = findViewById(R.id.background_badges); // background circle</span>
+<span class="fc" id="L80">        ImageView badgeOverlay = findViewById(R.id.current_badge_icon); // overlayed badge</span>
+//        TextView badgeName = findViewById(R.id.current_badge_name);
+
+        // Load badge from preferences
+<span class="fc" id="L84">        String badgeDrawable = sharedPreferences.getString(&quot;CURRENT_BADGE_IMAGE&quot;, &quot;background_badges&quot;);</span>
+<span class="fc" id="L85">        String badgeTitle = sharedPreferences.getString(&quot;CURRENT_BADGE_NAME&quot;, &quot;none&quot;);</span>
+<span class="pc bpc" id="L86" title="1 of 2 branches missed.">        if (badgeTitle.equalsIgnoreCase(&quot;none&quot;)) {</span>
+<span class="fc" id="L87">            badgeTitle = &quot;Win CyCards to collect Badges!&quot;;</span>
+        }
+
+
+//        badgeName.setText(badgeTitle);
+
+        // Show or hide overlay depending on badge
+<span class="pc bpc" id="L94" title="4 of 6 branches missed.">        if (badgeDrawable == null || badgeDrawable.equals(&quot;background_badges&quot;) || badgeDrawable.equalsIgnoreCase(&quot;null&quot;)) {</span>
+<span class="fc" id="L95">            badgeOverlay.setVisibility(View.GONE); // only background visible</span>
+        } else {
+<span class="nc" id="L97">            int badgeResId = getResources().getIdentifier(badgeDrawable, &quot;drawable&quot;, getPackageName());</span>
+<span class="nc" id="L98">            badgeOverlay.setVisibility(View.VISIBLE);</span>
+<span class="nc" id="L99">            badgeOverlay.setImageResource(badgeResId);</span>
+
+<span class="nc" id="L101">            TextView badgeText = findViewById(R.id.custom_badge_letters);</span>
+<span class="nc bnc" id="L102" title="All 2 branches missed.">            if (&quot;badge_1&quot;.equals(badgeDrawable)) {</span>
+<span class="nc" id="L103">                String customLetters = sharedPreferences.getString(&quot;CUSTOM_BADGE_NAME&quot;, &quot;ISU&quot;);</span>
+<span class="nc" id="L104">                badgeText.setText(customLetters);</span>
+<span class="nc" id="L105">                badgeText.setVisibility(View.VISIBLE);</span>
+<span class="nc" id="L106">            } else {</span>
+<span class="nc" id="L107">                badgeText.setVisibility(View.GONE);</span>
+            }
+
+        }
+
+        // Button logic
+<span class="fc" id="L113">        cyLogo.setOnClickListener(v -&gt; {</span>
+<span class="fc" id="L114">            startActivity(new Intent(this, BadgesScreen.class));</span>
+<span class="fc" id="L115">        });</span>
+
+<span class="fc" id="L117">        viewUsersButton.setOnClickListener(v -&gt; {</span>
+<span class="fc" id="L118">            startActivity(new Intent(this, ViewUsersScreen.class));</span>
+<span class="fc" id="L119">        });</span>
+
+<span class="fc" id="L121">        leaderboardButton.setOnClickListener(v -&gt; {</span>
+<span class="fc" id="L122">            startActivity(new Intent(this, LeaderboardScreen.class));</span>
+<span class="fc" id="L123">        });</span>
+
+<span class="fc" id="L125">        View profileClickArea = findViewById(R.id.profile_click_area);</span>
+<span class="fc" id="L126">        TextView editHint = findViewById(R.id.edit_profile_hint);</span>
+
+<span class="fc" id="L128">        View.OnClickListener goToEditProfile = v -&gt; {</span>
+<span class="fc" id="L129">            Intent intent = new Intent(this, EditProfileScreen.class);</span>
+<span class="fc" id="L130">            intent.putExtra(&quot;USERNAME&quot;, finalUsername);</span>
+<span class="fc" id="L131">            startActivity(intent);</span>
+<span class="fc" id="L132">        };</span>
+
+<span class="fc" id="L134">        profileImageView.setOnClickListener(goToEditProfile);</span>
+<span class="fc" id="L135">        homeUsernameView.setOnClickListener(goToEditProfile);</span>
+<span class="fc" id="L136">        editHint.setOnClickListener(goToEditProfile);</span>
+<span class="fc" id="L137">        profileClickArea.setOnClickListener(goToEditProfile);</span>
+
+<span class="fc" id="L139">        updateProfileUI();</span>
+
+        // WebSocket updates
+<span class="fc" id="L142">        WebSocketManager_AdminUpdates.getInstance().setWebSocketListener(new WebSocketListener() {</span>
+            @Override
+            public void onWebSocketOpen(ServerHandshake handshake) {
+<span class="nc" id="L145">                Log.d(&quot;UserUpdatesWS&quot;, &quot;Connected&quot;);</span>
+<span class="nc" id="L146">            }</span>
+
+            @Override
+            public void onWebSocketMessage(String message) {
+<span class="nc" id="L150">                Log.d(&quot;UserUpdatesWS&quot;, &quot;Received message: &quot; + message);</span>
+
+                try {
+<span class="nc" id="L153">                    JSONObject json = new JSONObject(message);</span>
+
+<span class="nc bnc" id="L155" title="All 2 branches missed.">                    if (!&quot;USER_UPDATED&quot;.equals(json.optString(&quot;type&quot;))) return;</span>
+
+<span class="nc" id="L157">                    String updatedUsername = json.optString(&quot;username&quot;, &quot;&quot;);</span>
+<span class="nc" id="L158">                    String currentUsername = sharedPreferences.getString(&quot;USERNAME&quot;, &quot;&quot;);</span>
+<span class="nc bnc" id="L159" title="All 2 branches missed.">                    if (!updatedUsername.equals(currentUsername)) return;</span>
+
+<span class="nc" id="L161">                    String updatedEmail = json.optString(&quot;email&quot;, &quot;&quot;);</span>
+<span class="nc" id="L162">                    String updatedProfileImage = json.optString(&quot;profileImage&quot;, &quot;pfp_cy&quot;);</span>
+
+<span class="nc bnc" id="L164" title="All 2 branches missed.">                    String badgeNameWS = json.isNull(&quot;badgeName&quot;) ? null : json.optString(&quot;badgeName&quot;, null);</span>
+<span class="nc" id="L165">                    int badgeNumberWS = json.optInt(&quot;badgeNumber&quot;, 0);</span>
+
+<span class="nc bnc" id="L167" title="All 6 branches missed.">                    boolean hasBadge = badgeNameWS != null &amp;&amp; !badgeNameWS.trim().isEmpty() &amp;&amp; !badgeNameWS.equalsIgnoreCase(&quot;null&quot;);</span>
+<span class="nc bnc" id="L168" title="All 2 branches missed.">                    String badgeDrawableWS = hasBadge ? &quot;badge_&quot; + badgeNumberWS : &quot;background_badges&quot;;</span>
+
+<span class="nc" id="L170">                    runOnUiThread(() -&gt; {</span>
+<span class="nc" id="L171">                        homeUsernameView.setText(&quot;@&quot; + updatedUsername);</span>
+<span class="nc" id="L172">                        int updatedResId = getResources().getIdentifier(updatedProfileImage, &quot;drawable&quot;, getPackageName());</span>
+<span class="nc" id="L173">                        profileImageView.setImageResource(updatedResId);</span>
+
+<span class="nc" id="L175">                        ImageView badgeOverlay = findViewById(R.id.current_badge_icon);</span>
+//                        TextView badgeName = findViewById(R.id.current_badge_name);
+
+<span class="nc bnc" id="L178" title="All 2 branches missed.">                        if (!hasBadge) {</span>
+<span class="nc" id="L179">                            badgeOverlay.setVisibility(View.GONE);</span>
+//                            badgeName.setText(&quot;Win CyCards to collect Badges!&quot;);
+                        } else {
+<span class="nc" id="L182">                            int badgeResId = getResources().getIdentifier(badgeDrawableWS, &quot;drawable&quot;, getPackageName());</span>
+<span class="nc" id="L183">                            badgeOverlay.setVisibility(View.VISIBLE);</span>
+<span class="nc" id="L184">                            badgeOverlay.setImageResource(badgeResId);</span>
+//                            badgeName.setText(badgeNameWS);
+                        }
+
+<span class="nc" id="L188">                        SharedPreferences.Editor editor = sharedPreferences.edit();</span>
+<span class="nc" id="L189">                        editor.putString(&quot;USERNAME&quot;, updatedUsername);</span>
+<span class="nc" id="L190">                        editor.putString(&quot;EMAIL&quot;, updatedEmail);</span>
+<span class="nc" id="L191">                        editor.putString(&quot;PROFILE_IMAGE&quot;, updatedProfileImage);</span>
+<span class="nc" id="L192">                        editor.putString(&quot;CURRENT_BADGE_IMAGE&quot;, badgeDrawableWS);</span>
+<span class="nc bnc" id="L193" title="All 2 branches missed.">                        editor.putString(&quot;CURRENT_BADGE_NAME&quot;, hasBadge ? badgeNameWS : &quot;Win CyCards to collect Badges!&quot;);</span>
+<span class="nc" id="L194">                        editor.putBoolean(&quot;NEEDS_REFRESH&quot;, true);</span>
+<span class="nc" id="L195">                        editor.apply();</span>
+<span class="nc" id="L196">                    });</span>
+
+<span class="nc" id="L198">                } catch (JSONException e) {</span>
+<span class="nc" id="L199">                    Log.e(&quot;UserUpdatesWS&quot;, &quot;Invalid JSON received&quot;, e);</span>
+<span class="nc" id="L200">                }</span>
+<span class="nc" id="L201">            }</span>
+
+<span class="fc" id="L203">            @Override public void onWebSocketClose(int code, String reason, boolean remote) {}</span>
+            @Override public void onWebSocketError(Exception ex) {
+<span class="fc" id="L205">                Log.e(&quot;UserUpdatesWS&quot;, &quot;WebSocket error&quot;, ex);</span>
+<span class="fc" id="L206">            }</span>
+        });
+
+<span class="fc" id="L209">        WebSocketManager_AdminUpdates.getInstance().connectWebSocket(WS_URL);</span>
+
+<span class="fc" id="L211">        createlobbyButton.setOnClickListener(v -&gt; {</span>
+<span class="fc" id="L212">            Intent intent = new Intent(this, LobbyScreen.class);</span>
+<span class="fc" id="L213">            intent.putExtra(&quot;USERNAME&quot;, finalUsername);</span>
+<span class="fc" id="L214">            startActivity(intent);</span>
+<span class="fc" id="L215">        });</span>
+
+<span class="fc" id="L217">        usersettingsButton.setOnClickListener(v -&gt; {</span>
+<span class="fc" id="L218">            startActivity(new Intent(this, SettingsScreen.class));</span>
+<span class="fc" id="L219">        });</span>
+<span class="fc" id="L220">    }</span>
+
+    private void updateProfileUI() {
+<span class="fc" id="L223">        String profileImage = sharedPreferences.getString(&quot;PROFILE_IMAGE&quot;, &quot;pfp_cy&quot;);</span>
+<span class="fc" id="L224">        int resId = getResources().getIdentifier(profileImage, &quot;drawable&quot;, getPackageName());</span>
+<span class="fc" id="L225">        profileImageView.setImageResource(resId);</span>
+<span class="fc" id="L226">    }</span>
+
+    @Override
+    protected void onResume() {
+<span class="fc" id="L230">        super.onResume();</span>
+
+<span class="pc bpc" id="L232" title="1 of 2 branches missed.">        if (sharedPreferences.getBoolean(&quot;NEEDS_REFRESH&quot;, false)) {</span>
+<span class="nc" id="L233">            sharedPreferences.edit().putBoolean(&quot;NEEDS_REFRESH&quot;, false).apply();</span>
+<span class="nc" id="L234">            recreate(); // Full refresh of UI</span>
+        }
+
+        // Load current username (in case it was changed)
+<span class="fc" id="L238">        String currentUsername = sharedPreferences.getString(&quot;USERNAME&quot;, &quot;&quot;);</span>
+<span class="fc" id="L239">        String url = USERS_URL + currentUsername;</span>
+
+<span class="fc" id="L241">        JsonObjectRequest request = new JsonObjectRequest(Request.Method.GET, url, null,</span>
+                response -&gt; {
+                    try {
+<span class="nc" id="L244">                        String updatedUsername = response.getString(&quot;username&quot;);</span>
+<span class="nc" id="L245">                        String updatedEmail = response.getString(&quot;email&quot;);</span>
+<span class="nc" id="L246">                        String updatedProfileImage = response.getString(&quot;profileImage&quot;);</span>
+<span class="nc" id="L247">                        String currentBadge = sharedPreferences.getString(&quot;CURRENT_BADGE_IMAGE&quot;, &quot;background_badges&quot;);</span>
+<span class="nc" id="L248">                        TextView badgeText = findViewById(R.id.custom_badge_letters);</span>
+
+<span class="nc bnc" id="L250" title="All 2 branches missed.">                        if (&quot;badge_1&quot;.equals(currentBadge)) {</span>
+<span class="nc" id="L251">                            String customLetters = sharedPreferences.getString(&quot;CUSTOM_BADGE_NAME&quot;, &quot;ISU&quot;);</span>
+<span class="nc" id="L252">                            badgeText.setText(customLetters);</span>
+<span class="nc" id="L253">                            badgeText.setVisibility(View.VISIBLE);</span>
+<span class="nc" id="L254">                        } else {</span>
+<span class="nc" id="L255">                            badgeText.setVisibility(View.GONE);</span>
+                        }
+
+<span class="nc" id="L258">                        homeUsernameView.setText(&quot;@&quot; + updatedUsername);</span>
+
+                        // Apply profile image
+<span class="nc" id="L261">                        int resId = getResources().getIdentifier(updatedProfileImage, &quot;drawable&quot;, getPackageName());</span>
+<span class="nc" id="L262">                        profileImageView.setImageResource(resId);</span>
+
+<span class="nc" id="L264">                        sharedPreferences.edit()</span>
+<span class="nc" id="L265">                                .putString(&quot;USERNAME&quot;, updatedUsername)</span>
+<span class="nc" id="L266">                                .putString(&quot;EMAIL&quot;, updatedEmail)</span>
+<span class="nc" id="L267">                                .putString(&quot;PROFILE_IMAGE&quot;, updatedProfileImage)</span>
+<span class="nc" id="L268">                                .putInt(&quot;gamesWon&quot;, sharedPreferences.getInt(&quot;gamesWon&quot;, 0))</span>
+<span class="nc" id="L269">                                .apply();</span>
+<span class="nc" id="L270">                    } catch (JSONException e) {</span>
+<span class="nc" id="L271">                        Log.e(&quot;HomeScreen&quot;, &quot;Failed to parse user JSON&quot;, e);</span>
+<span class="nc" id="L272">                    }</span>
+<span class="nc" id="L273">                },</span>
+<span class="fc" id="L274">                error -&gt; Log.e(&quot;HomeScreen&quot;, &quot;Failed to fetch user data&quot;, error)</span>
+        );
+
+<span class="fc" id="L277">        Volley.newRequestQueue(this).add(request);</span>
+<span class="fc" id="L278">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span>Generated by the Android Gradle plugin 8.8.2</div></body></html>

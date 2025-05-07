@@ -2,12 +2,10 @@ package project.card;
 
 import jakarta.persistence.*;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import project.user.User;
+import com.fasterxml.jackson.annotation.JsonBackReference;
 
-/**
- * Entity representing a card in the UNO card game.
- */
 @Entity
-@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
 @Table(name = "cards")
 public class Card {
 
@@ -23,7 +21,7 @@ public class Card {
     private CardColor color;
 
     @Column(length = 10)
-    private String value;  // For number cards, this is the number (0-9)
+    private String value;
 
     @Column(name = "image_url")
     private String imageUrl;
@@ -38,11 +36,14 @@ public class Card {
     @Column(name = "game_id")
     private Long gameId;
 
-    // Default constructor
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "player_id")
+    @JsonBackReference
+    private User playerHoldingCard;
+
     public Card() {
     }
 
-    // Constructor for number cards
     public Card(CardColor color, CardType type, String value) {
         this.color = color;
         this.type = type;
@@ -52,7 +53,6 @@ public class Card {
         this.imageUrl = generateImageUrl();
     }
 
-    // Constructor for special cards (non-number)
     public Card(CardColor color, CardType type) {
         this.color = color;
         this.type = type;
@@ -62,7 +62,6 @@ public class Card {
         this.imageUrl = generateImageUrl();
     }
 
-    // Getters and Setters
     public Long getId() {
         return id;
     }
@@ -130,59 +129,68 @@ public class Card {
         this.gameId = gameId;
     }
 
-    // Helper methods
+    public User getPlayerHoldingCard() {
+        return playerHoldingCard;
+    }
+
+    public void setPlayerHoldingCard(User playerHoldingCard) {
+        this.playerHoldingCard = playerHoldingCard;
+    }
+
     private String generateImageUrl() {
         StringBuilder urlBuilder = new StringBuilder("/images/cards/");
 
         if (type == CardType.WILD || type == CardType.WILD_DRAW_FOUR) {
+            // Ensure WILD cards have a consistent base image path even if color changes later
             urlBuilder.append("wild/");
             urlBuilder.append(type.name().toLowerCase());
-            return urlBuilder.toString() + ".png";
-        }
+            // If color is set (e.g. after playing a wild), don't change the base image URL
+            // The actual displayed color choice is managed by game state, not the image URL itself.
+        } else if (this.color != null) {
+            urlBuilder.append(this.color.name().toLowerCase());
+            urlBuilder.append("/");
 
-        urlBuilder.append(color.name().toLowerCase());
-        urlBuilder.append("/");
-
-        if (type == CardType.NUMBER) {
-            urlBuilder.append(value);
+            if (type == CardType.NUMBER) {
+                urlBuilder.append(value);
+            } else {
+                urlBuilder.append(type.name().toLowerCase());
+            }
         } else {
-            urlBuilder.append(type.name().toLowerCase());
+            // Fallback or placeholder if color is somehow null for a non-wild card
+            // This shouldn't happen with proper creation logic
+            urlBuilder.append("unknown");
         }
+
 
         return urlBuilder.toString() + ".png";
     }
 
-    /**
-     * Determines if this card can be played on top of the given card.
-     * @param topCard The top card on the discard pile
-     * @return true if this card can be played, false otherwise
-     */
     public boolean canPlayOn(Card topCard) {
-        // Wild cards can always be played
         if (this.type == CardType.WILD || this.type == CardType.WILD_DRAW_FOUR) {
             return true;
         }
 
-        // If the top card is wild and a color was chosen, check if this card matches that color
+        // Handle the case where the top card was a Wild card and a color was chosen
         if ((topCard.getType() == CardType.WILD || topCard.getType() == CardType.WILD_DRAW_FOUR)
-                && topCard.getColor() != CardColor.WILD) {
+                && topCard.getColor() != CardColor.WILD && topCard.getColor() != null ) {
             return this.color == topCard.getColor();
         }
 
-        // Otherwise, the card can be played if it matches the color or type/value of the top card
+        // Standard play rules: Match color OR match type/value
         return this.color == topCard.getColor() ||
-                (this.type == topCard.getType() && this.type != CardType.NUMBER) ||
-                (this.type == CardType.NUMBER && topCard.getType() == CardType.NUMBER && this.value.equals(topCard.getValue()));
+                (this.type == topCard.getType() && this.type != CardType.NUMBER) || // Match action cards
+                (this.type == CardType.NUMBER && topCard.getType() == CardType.NUMBER && this.value != null && this.value.equals(topCard.getValue())); // Match number cards
     }
+
 
     @Override
     public String toString() {
         if (type == CardType.NUMBER) {
-            return color + " " + value;
+            return (color != null ? color : "") + " " + value;
         } else if (type == CardType.WILD || type == CardType.WILD_DRAW_FOUR) {
-            return type.toString();
+            return type.toString() + (color != null && color != CardColor.WILD ? " (" + color + ")" : ""); // Show chosen color if set
         } else {
-            return color + " " + type;
+            return (color != null ? color : "") + " " + type;
         }
     }
 }

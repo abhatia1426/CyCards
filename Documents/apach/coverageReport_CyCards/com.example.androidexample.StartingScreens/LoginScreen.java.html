@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>LoginScreen.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=0;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">debug</a> &gt; <a href="index.source.html" class="el_package">com.example.androidexample.StartingScreens</a> &gt; <span class="el_source">LoginScreen.java</span></div><h1>LoginScreen.java</h1><pre class="source lang-java linenums">package com.example.androidexample.StartingScreens;
+
+import androidx.appcompat.app.AppCompatActivity;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.content.res.ColorStateList;
+import android.graphics.Color;
+import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.util.Log;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.Toast;
+
+import com.android.volley.AuthFailureError;
+import com.android.volley.NetworkResponse;
+import com.android.volley.Request;
+import com.android.volley.Response;
+import com.android.volley.toolbox.JsonObjectRequest;
+import com.example.androidexample.Home.HomeScreen;
+import com.example.androidexample.R;
+import com.example.androidexample.VolleySingleton;
+
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.util.HashMap;
+import java.util.Map;
+
+<span class="fc" id="L31">public class LoginScreen extends AppCompatActivity {</span>
+
+    private Button loginButton, backButton;
+    private EditText usernameEntered, passwordEntered;
+
+    //---------------------- LINKS  ----------------------//
+
+//     //LINKS TO USE ON MAIN //
+ //    private static final String LOGIN_URL = &quot;http://coms-3090-044.class.las.iastate.edu:8080/api/users/login&quot;;
+
+    // LINKS FOR TESTING //
+<span class="fc" id="L42">    private final String LOGIN_URL = &quot;http://10.0.2.2:8080/api/users/login&quot;;</span>
+
+    //---------------------- LINKS  ----------------------//
+
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+<span class="fc" id="L49">        super.onCreate(savedInstanceState);</span>
+<span class="fc" id="L50">        setContentView(R.layout.screen_login);</span>
+
+        // Initialize views
+<span class="fc" id="L53">        usernameEntered = findViewById(R.id.login_username_edt);</span>
+<span class="fc" id="L54">        passwordEntered = findViewById(R.id.login_password_edt);</span>
+<span class="fc" id="L55">        loginButton = findViewById(R.id.login_login_btn);</span>
+
+<span class="fc" id="L57">        backButton = findViewById(R.id.back_to_welcome_btn);</span>
+<span class="fc" id="L58">        backButton.setOnClickListener(v -&gt; {</span>
+<span class="fc" id="L59">            finish(); // Optional: so user can’t return with back press</span>
+<span class="fc" id="L60">        });</span>
+
+        // Initially disable the login button and set default color
+<span class="fc" id="L63">        loginButton.setEnabled(false);</span>
+<span class="fc" id="L64">        loginButton.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor(&quot;#233d30&quot;))); // dark green</span>
+<span class="fc" id="L65">        loginButton.setTextColor(Color.parseColor(&quot;#89b3a0&quot;)); // makes text unreadable initially</span>
+
+<span class="fc" id="L67">        TextWatcher inputWatcher = new TextWatcher() {</span>
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+<span class="fc" id="L70">            }</span>
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                // Do nothing here — wait until afterTextChanged to evaluate input
+<span class="fc" id="L75">            }</span>
+
+            @Override
+            public void afterTextChanged(Editable s) {
+<span class="fc" id="L79">                String username = usernameEntered.getText().toString().trim();</span>
+<span class="fc" id="L80">                String password = passwordEntered.getText().toString().trim();</span>
+<span class="fc bfc" id="L81" title="All 4 branches covered.">                boolean enable = !username.isEmpty() &amp;&amp; !password.isEmpty();</span>
+
+<span class="fc bfc" id="L83" title="All 4 branches covered.">                if (enable &amp;&amp; !loginButton.isEnabled()) {</span>
+                    // Enable and style the button
+<span class="fc" id="L85">                    loginButton.setEnabled(true);</span>
+<span class="fc" id="L86">                    loginButton.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor(&quot;#89b3a0&quot;))); // bright yellow</span>
+<span class="fc" id="L87">                    loginButton.setTextColor(Color.parseColor(&quot;#233d30&quot;)); // dark green text</span>
+<span class="pc bpc" id="L88" title="1 of 4 branches missed.">                } else if (!enable &amp;&amp; loginButton.isEnabled()) {</span>
+                    // Disable and revert style
+<span class="nc" id="L90">                    loginButton.setEnabled(false);</span>
+<span class="nc" id="L91">                    loginButton.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor(&quot;#233d30&quot;))); // dark green background</span>
+<span class="nc" id="L92">                    loginButton.setTextColor(Color.parseColor(&quot;#89b3a0&quot;)); //</span>
+                }
+<span class="fc" id="L94">            }</span>
+
+        };
+
+<span class="fc" id="L98">        usernameEntered.addTextChangedListener(inputWatcher);</span>
+<span class="fc" id="L99">        passwordEntered.addTextChangedListener(inputWatcher);</span>
+
+<span class="fc" id="L101">        loginButton.setOnClickListener(v -&gt; {</span>
+<span class="fc" id="L102">            String username = usernameEntered.getText().toString().trim();</span>
+<span class="fc" id="L103">            String password = passwordEntered.getText().toString().trim();</span>
+<span class="fc" id="L104">            loginUser(username, password);</span>
+<span class="fc" id="L105">        });</span>
+<span class="fc" id="L106">    }</span>
+
+    private void loginUser(String username, String password) {
+        try {
+<span class="fc" id="L110">            JSONObject body = new JSONObject();</span>
+<span class="fc" id="L111">            body.put(&quot;username&quot;, username);</span>
+<span class="fc" id="L112">            body.put(&quot;password&quot;, password);</span>
+
+<span class="fc" id="L114">            JsonObjectRequest loginRequest = new JsonObjectRequest(</span>
+                    Request.Method.POST,
+                    LOGIN_URL,
+                    body,
+                    response -&gt; {
+<span class="nc" id="L119">                        Log.d(&quot;Login&quot;, &quot;Response: &quot; + response.toString());</span>
+                        try {
+                            // Optional: extract more fields from the response
+<span class="nc" id="L122">                            String user = response.getString(&quot;username&quot;);</span>
+<span class="nc" id="L123">                            String email = response.getString(&quot;email&quot;);</span>
+<span class="nc" id="L124">                            int userId = response.getInt(&quot;userId&quot;);</span>
+<span class="nc" id="L125">                            String profileImage = response.optString(&quot;profileImage&quot;, &quot;pfp_cy&quot;);  // fallback if null</span>
+
+
+<span class="nc bnc" id="L128" title="All 2 branches missed.">                            String badgeName = response.isNull(&quot;badgeName&quot;) ? null : response.optString(&quot;badgeName&quot;, null);</span>
+<span class="nc" id="L129">                            int badgeNumber = response.optInt(&quot;badgeNumber&quot;, 0);</span>
+
+<span class="nc bnc" id="L131" title="All 6 branches missed.">                            String badgeDrawable = (badgeName == null || badgeName.equalsIgnoreCase(&quot;null&quot;) || badgeName.trim().isEmpty())</span>
+<span class="nc" id="L132">                                    ? &quot;background_badges&quot; : &quot;badge_&quot; + badgeNumber;</span>
+
+
+
+<span class="nc" id="L136">                            SharedPreferences sharedPreferences = getSharedPreferences(&quot;UserPrefs&quot;, MODE_PRIVATE);</span>
+<span class="nc" id="L137">                            Log.d(&quot;EditProfile&quot;, &quot;Updating userId = &quot; + userId);</span>
+
+<span class="nc" id="L139">                            String customBadgeName = response.optString(&quot;customBadgeName&quot;, &quot;ISU&quot;);</span>
+
+
+<span class="nc" id="L142">                            int gamesWon = response.optInt(&quot;gamesWon&quot;, 0);</span>
+
+<span class="nc" id="L144">                            sharedPreferences.edit()</span>
+<span class="nc" id="L145">                                    .putInt(&quot;USER_ID&quot;, userId)</span>
+<span class="nc" id="L146">                                    .putString(&quot;USERNAME&quot;, user)</span>
+<span class="nc" id="L147">                                    .putString(&quot;EMAIL&quot;, email)</span>
+<span class="nc" id="L148">                                    .putString(&quot;PASSWORD&quot;, password)</span>
+<span class="nc" id="L149">                                    .putString(&quot;PROFILE_IMAGE&quot;, profileImage)</span>
+<span class="nc" id="L150">                                    .putInt(&quot;gamesWon&quot;, gamesWon)</span>
+<span class="nc bnc" id="L151" title="All 2 branches missed.">                                    .putString(&quot;CURRENT_BADGE_NAME&quot;, badgeName != null ? badgeName : &quot;none&quot;)</span>
+<span class="nc" id="L152">                                    .putString(&quot;CURRENT_BADGE_IMAGE&quot;, badgeDrawable)</span>
+<span class="nc" id="L153">                                    .putString(&quot;CUSTOM_BADGE_NAME&quot;, customBadgeName)</span>
+<span class="nc" id="L154">                                    .apply();</span>
+
+                            // go to home screen
+<span class="nc" id="L157">                            Intent intent = new Intent(LoginScreen.this, HomeScreen.class);</span>
+<span class="nc" id="L158">                            intent.putExtra(&quot;USERNAME&quot;, user);</span>
+<span class="nc" id="L159">                            intent.putExtra(&quot;EMAIL&quot;, email);</span>
+<span class="nc" id="L160">                            startActivity(intent);</span>
+<span class="nc" id="L161">                            finish();</span>
+<span class="nc" id="L162">                        } catch (JSONException e) {</span>
+<span class="nc" id="L163">                            e.printStackTrace();</span>
+<span class="nc" id="L164">                            Toast.makeText(LoginScreen.this, &quot;Error parsing user data.&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L165">                        }</span>
+<span class="nc" id="L166">                    },</span>
+                    error -&gt; {
+<span class="fc" id="L168">                        Log.e(&quot;Login&quot;, &quot;Login failed: &quot; + error.toString());</span>
+<span class="pc bpc" id="L169" title="1 of 2 branches missed.">                        if (error.networkResponse != null) {</span>
+<span class="nc" id="L170">                            Log.e(&quot;Login&quot;, &quot;Status Code: &quot; + error.networkResponse.statusCode);</span>
+<span class="nc" id="L171">                            Log.e(&quot;Login&quot;, &quot;Response Data: &quot; + new String(error.networkResponse.data));</span>
+                        }
+<span class="fc" id="L173">                        Toast.makeText(LoginScreen.this, &quot;Login failed. Check credentials or server connection.&quot;, Toast.LENGTH_LONG).show();</span>
+<span class="fc" id="L174">                    }</span>
+<span class="fc" id="L175">            ) {</span>
+                @Override
+                public Map&lt;String, String&gt; getHeaders() throws AuthFailureError {
+<span class="fc" id="L178">                    HashMap&lt;String, String&gt; headers = new HashMap&lt;&gt;();</span>
+<span class="fc" id="L179">                    headers.put(&quot;Content-Type&quot;, &quot;application/json&quot;);</span>
+<span class="fc" id="L180">                    return headers;</span>
+                }
+
+                @Override
+                protected Response&lt;JSONObject&gt; parseNetworkResponse(NetworkResponse response) {
+<span class="nc" id="L185">                    Log.d(&quot;LoginResponseHeaders&quot;, &quot;Headers: &quot; + response.headers);</span>
+<span class="nc" id="L186">                    return super.parseNetworkResponse(response);</span>
+                }
+            };
+
+<span class="fc" id="L190">            VolleySingleton.getInstance(this).addToRequestQueue(loginRequest);</span>
+
+<span class="nc" id="L192">        } catch (JSONException e) {</span>
+<span class="nc" id="L193">            e.printStackTrace();</span>
+<span class="nc" id="L194">            Toast.makeText(LoginScreen.this, &quot;Error creating login request.&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="fc" id="L195">        }</span>
+<span class="fc" id="L196">    }</span>
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span>Generated by the Android Gradle plugin 8.8.2</div></body></html>

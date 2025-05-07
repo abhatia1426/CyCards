@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>LobbyScreen.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=0;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">debug</a> &gt; <a href="index.source.html" class="el_package">com.example.androidexample.Home.Lobby</a> &gt; <span class="el_source">LobbyScreen.java</span></div><h1>LobbyScreen.java</h1><pre class="source lang-java linenums">package com.example.androidexample.Home.Lobby;
+
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
+import androidx.recyclerview.widget.GridLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.util.Log;
+import android.widget.Button;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import com.android.volley.Request;
+import com.android.volley.toolbox.JsonObjectRequest;
+import com.android.volley.toolbox.Volley;
+import com.example.androidexample.Home.Game.GameScreen;
+import com.example.androidexample.R;
+import com.example.androidexample.Websockets.WebSocketListener;
+import com.example.androidexample.Websockets.WebSocketManager_LobbyScreen;
+
+import org.java_websocket.handshake.ServerHandshake;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+
+<span class="fc" id="L29">public class LobbyScreen extends AppCompatActivity implements WebSocketListener {</span>
+
+    private RecyclerView playersGrid;
+    private PlayerGridAdapter gridAdapter;
+
+    private Button startGameButton;
+    private TextView lobbyStatus;
+
+    private Map&lt;String, String&gt; usernameToPfp;
+
+
+    private ArrayList&lt;String&gt; playersList;
+
+    private String username;
+
+    //---------------------- LINKS  ----------------------//
+
+
+//     //LINKS TO USE ON MAIN //
+//     private static final String USERS_URL = &quot;http://coms-3090-044.class.las.iastate.edu:8080/api/users/username/&quot;;
+//     private static final String WS_URL = &quot;ws://coms-3090-044.class.las.iastate.edu:8080/lobby/&quot;;
+//
+
+
+    // LINKS FOR TESTING //
+    private static final String USERS_URL = &quot;http://10.0.2.2:8080/api/users/username/&quot;;
+
+    private static final String WS_URL = &quot;ws://10.0.2.2:8080/lobby/&quot;;
+
+    //---------------------- LINKS  ----------------------//
+
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+<span class="fc" id="L63">        super.onCreate(savedInstanceState);</span>
+<span class="fc" id="L64">        setContentView(R.layout.screen_lobby);</span>
+
+<span class="fc" id="L66">        startGameButton = findViewById(R.id.start_game_button);</span>
+<span class="fc" id="L67">        lobbyStatus = findViewById(R.id.lobby_status);</span>
+
+<span class="fc" id="L69">        playersList = new ArrayList&lt;&gt;();</span>
+
+<span class="fc" id="L71">        usernameToPfp = new HashMap&lt;&gt;();</span>
+<span class="fc" id="L72">        gridAdapter = new PlayerGridAdapter(playersList, usernameToPfp);</span>
+
+
+<span class="fc" id="L75">        playersGrid = findViewById(R.id.players_grid);</span>
+<span class="fc" id="L76">        playersGrid.setLayoutManager(new GridLayoutManager(this, 2));</span>
+<span class="fc" id="L77">        playersGrid.setAdapter(gridAdapter);</span>
+
+<span class="fc" id="L79">        int spacingInPixels = getResources().getDimensionPixelSize(R.dimen.grid_spacing);</span>
+<span class="fc" id="L80">        playersGrid.addItemDecoration(new GridSpacingItemDecoration(spacingInPixels));</span>
+
+
+<span class="fc" id="L83">        startGameButton.setEnabled(false);</span>
+
+<span class="fc" id="L85">        WebSocketManager_LobbyScreen.getInstance().setWebSocketListener(this);</span>
+
+<span class="fc" id="L87">        username = getSharedPreferences(&quot;UserPrefs&quot;, MODE_PRIVATE).getString(&quot;USERNAME&quot;, &quot;&quot;);</span>
+<span class="pc bpc" id="L88" title="1 of 2 branches missed.">        if (username.isEmpty()) {</span>
+<span class="nc" id="L89">            Toast.makeText(this, &quot;No username found&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L90">            finish();</span>
+<span class="nc" id="L91">            return;</span>
+        }
+
+<span class="fc" id="L94">        String websocketUrl = WS_URL + username;</span>
+<span class="fc" id="L95">        WebSocketManager_LobbyScreen.getInstance().connectWebSocket(websocketUrl);</span>
+
+<span class="fc" id="L97">        startGameButton.setOnClickListener(v -&gt; {</span>
+<span class="nc bnc" id="L98" title="All 2 branches missed.">            if (playersList.size() == 4) {</span>
+<span class="nc" id="L99">                WebSocketManager_LobbyScreen.getInstance().sendMessage(&quot;START_GAME&quot;);</span>
+            }
+<span class="nc" id="L101">        });</span>
+
+<span class="fc" id="L103">        Button backButton = findViewById(R.id.back_button);</span>
+<span class="fc" id="L104">        backButton.setOnClickListener(v -&gt; {</span>
+<span class="nc" id="L105">            WebSocketManager_LobbyScreen.getInstance().sendMessage(&quot;LEAVE_LOBBY&quot;);</span>
+<span class="nc" id="L106">            WebSocketManager_LobbyScreen.getInstance().disconnectWebSocket();</span>
+<span class="nc" id="L107">            finish();</span>
+<span class="nc" id="L108">        });</span>
+<span class="fc" id="L109">    }</span>
+
+    private void fetchProfileImageForUser(String username) {
+<span class="fc" id="L112">        String url = USERS_URL + username;</span>
+
+<span class="fc" id="L114">        Volley.newRequestQueue(this).add(new JsonObjectRequest(</span>
+                Request.Method.GET, url, null,
+                response -&gt; {
+<span class="nc" id="L117">                    String profileImage = response.optString(&quot;profileImage&quot;, &quot;pfp_cy&quot;);</span>
+<span class="nc" id="L118">                    usernameToPfp.put(username, profileImage);</span>
+<span class="nc" id="L119">                    gridAdapter.notifyDataSetChanged();  // update view once image is retrieved</span>
+<span class="nc" id="L120">                },</span>
+<span class="fc" id="L121">                error -&gt; Log.e(&quot;LobbyScreen&quot;, &quot;Error fetching profile image for &quot; + username + &quot;: &quot; + error.getMessage())</span>
+        ));
+<span class="fc" id="L123">    }</span>
+
+
+    @Override
+    public void onWebSocketMessage(String message) {
+<span class="fc" id="L128">        runOnUiThread(() -&gt; {</span>
+<span class="fc" id="L129">            Log.d(&quot;LobbyScreen&quot;, &quot;WebSocket Message: &quot; + message);</span>
+
+<span class="fc bfc" id="L131" title="All 2 branches covered.">            if (message.startsWith(&quot;LOBBY_PLAYERS:&quot;)) {</span>
+<span class="fc" id="L132">                String list = message.replace(&quot;LOBBY_PLAYERS:&quot;, &quot;&quot;).trim();</span>
+<span class="fc" id="L133">                playersList.clear();</span>
+<span class="pc bpc" id="L134" title="1 of 2 branches missed.">                if (!list.isEmpty()) {</span>
+<span class="fc" id="L135">                    String[] usernames = list.split(&quot;,&quot;);</span>
+<span class="fc bfc" id="L136" title="All 2 branches covered.">                    for (String name : usernames) {</span>
+<span class="fc" id="L137">                        String trimmedName = name.trim();</span>
+<span class="fc" id="L138">                        playersList.add(trimmedName);</span>
+
+                        // Only fetch if not already cached
+<span class="pc bpc" id="L141" title="1 of 2 branches missed.">                        if (!usernameToPfp.containsKey(trimmedName)) {</span>
+<span class="fc" id="L142">                            fetchProfileImageForUser(trimmedName);</span>
+                        }
+                    }
+
+                }
+<span class="fc" id="L147">                gridAdapter.notifyDataSetChanged();</span>
+<span class="fc bfc" id="L148" title="All 2 branches covered.">                startGameButton.setEnabled(playersList.size() == 4);</span>
+
+<span class="fc bfc" id="L150" title="All 2 branches covered.">                if (playersList.size() == 4) {</span>
+<span class="fc" id="L151">                    lobbyStatus.setText(&quot;Ready to start game!&quot;);</span>
+<span class="fc" id="L152">                    lobbyStatus.setBackgroundResource(R.drawable.status_ready);</span>
+<span class="fc" id="L153">                    lobbyStatus.setTextColor(ContextCompat.getColor(this, R.color.lobby_status_ready));</span>
+<span class="fc" id="L154">                    startGameButton.setEnabled(true);</span>
+<span class="fc" id="L155">                    startGameButton.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.start_enabled));</span>
+<span class="fc" id="L156">                    startGameButton.setTextColor(ContextCompat.getColor(this, R.color.start_text_enabled));</span>
+                } else {
+<span class="fc" id="L158">                    lobbyStatus.setText(&quot;Waiting for four players to join...&quot;);</span>
+<span class="fc" id="L159">                    lobbyStatus.setBackgroundResource(R.drawable.status_waiting);</span>
+<span class="fc" id="L160">                    lobbyStatus.setTextColor(ContextCompat.getColor(this, R.color.lobby_status_waiting));</span>
+<span class="fc" id="L161">                    startGameButton.setEnabled(false);</span>
+<span class="fc" id="L162">                    startGameButton.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.start_disabled));</span>
+<span class="fc" id="L163">                    startGameButton.setTextColor(ContextCompat.getColor(this, R.color.start_text_disabled));</span>
+                }
+<span class="pc bpc" id="L165" title="1 of 2 branches missed.">            } else if (message.equals(&quot;START_GAME&quot;)) {</span>
+<span class="fc" id="L166">                Log.d(&quot;LobbyScreen&quot;, &quot;Game starting!&quot;);</span>
+<span class="fc" id="L167">                Intent intent = new Intent(LobbyScreen.this, GameScreen.class);</span>
+<span class="fc" id="L168">                startActivity(intent);</span>
+<span class="fc" id="L169">                finish();</span>
+            }
+<span class="fc" id="L171">        });</span>
+<span class="fc" id="L172">    }</span>
+
+    @Override
+    public void onWebSocketClose(int code, String reason, boolean remote) {
+<span class="fc" id="L176">        runOnUiThread(() -&gt; Toast.makeText(LobbyScreen.this, &quot;Left Lobby! &quot; + reason, Toast.LENGTH_SHORT).show());</span>
+<span class="fc" id="L177">    }</span>
+
+    @Override
+    public void onWebSocketOpen(ServerHandshake handshakedata) {
+<span class="nc" id="L181">        runOnUiThread(() -&gt; Log.d(&quot;LobbyScreen&quot;, &quot;WebSocket Opened&quot;));</span>
+<span class="nc" id="L182">    }</span>
+
+    @Override
+    public void onWebSocketError(Exception ex) {
+<span class="fc" id="L186">        runOnUiThread(() -&gt; Toast.makeText(LobbyScreen.this, &quot;WebSocket Error: &quot; + ex.getMessage(), Toast.LENGTH_SHORT).show());</span>
+<span class="fc" id="L187">    }</span>
+
+    @Override
+    protected void onDestroy() {
+<span class="fc" id="L191">        super.onDestroy();</span>
+<span class="fc" id="L192">        WebSocketManager_LobbyScreen.getInstance().removeWebSocketListener();</span>
+<span class="fc" id="L193">    }</span>
+
+}
+
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span>Generated by the Android Gradle plugin 8.8.2</div></body></html>

@@ -2,23 +2,23 @@ package project.Game;
 //
 //import jakarta.persistence.*;
 //import project.user.User;
+//import project.card.Card;
+//import project.card.CardColor;
 //
 //import java.time.LocalDateTime;
-//import java.util.ArrayList;
-//import java.util.Collections;
-//import java.util.List;
+//import java.util.HashSet;
+//import java.util.Set;
 //import java.util.Objects;
-//import java.util.Random;
 //
 //@Entity
 //@Table(name = "games")
 public class Game {
 }
 //
-//
-//
 //    public enum Status {
-//        WAITING, IN_PROGRESS, COMPLETED
+//        WAITING,    // Lobby phase, waiting for players
+//        IN_PROGRESS,// Game actively being played
+//        COMPLETED   // Game has finished
 //    }
 //
 //    @Id
@@ -35,26 +35,38 @@ public class Game {
 //            joinColumns = @JoinColumn(name = "game_id"),
 //            inverseJoinColumns = @JoinColumn(name = "user_id")
 //    )
-//    private List<User> players = new ArrayList<>();
+//    private Set<User> players = new HashSet<>();
 //
 //    @Enumerated(EnumType.STRING)
 //    @Column(nullable = false)
 //    private Status status;
 //
-//    @Column(name = "created_at", nullable = false)
+//    @Column(name = "created_at", nullable = false, updatable = false)
 //    private LocalDateTime createdAt;
 //
-//    @Column(name = "current_player_id")
-//    private Long currentPlayerId;
+//    @Column(name = "started_at")
+//    private LocalDateTime startedAt;
 //
-//    @Column(name = "direction")
+//    @Column(name = "completed_at")
+//    private LocalDateTime completedAt;
+//
+//    @ManyToOne
+//    @JoinColumn(name = "current_player_id")
+//    private User currentPlayer;
+//
+//    @Column(name = "direction_clockwise", nullable = false)
 //    private boolean directionClockwise = true;
 //
-//    @Column(name = "uno_called")
-//    private boolean unoCalled = false;
-//
-//    @Column(name = "invitation_code", unique = true, nullable = false)
+//    @Column(name = "invitation_code", unique = true, nullable = false, length = 6)
 //    private String invitationCode;
+//
+//    @ManyToOne
+//    @JoinColumn(name = "current_top_card_id")
+//    private Card currentTopCard;
+//
+//    @Enumerated(EnumType.STRING)
+//    @Column(name = "chosen_wild_color", nullable = true)
+//    private CardColor chosenWildColor;
 //
 //    public Game() {
 //        this.createdAt = LocalDateTime.now();
@@ -62,7 +74,7 @@ public class Game {
 //    }
 //
 //    public Game(User creator, String invitationCode) {
-//        this();
+//        this(); // Call default constructor
 //        Objects.requireNonNull(creator, "Game creator cannot be null");
 //        Objects.requireNonNull(invitationCode, "Invitation code cannot be null");
 //        this.creator = creator;
@@ -70,100 +82,51 @@ public class Game {
 //        this.players.add(creator);
 //    }
 //
-//    public boolean canJoin() {
-//        return this.status == Status.WAITING && this.players.size() < 4;
-//    }
-//
-//    public boolean canStart() {
-//        return this.status == Status.WAITING && this.players.size() == 4;
-//    }
-//
-//    public boolean startGame() {
-//        if (!canStart()) {
-//            return false;
-//        }
-//        this.status = Status.IN_PROGRESS;
-//        this.currentPlayerId = this.creator.getId();
-//        return true;
-//    }
-//
-//    public Long nextTurn() {
-//        if (this.players.isEmpty() || this.currentPlayerId == null) {
-//            return null;
-//        }
-//        int currentIndex = getCurrentPlayerIndex();
-//        if (currentIndex == -1) {
-//            this.currentPlayerId = this.players.get(0).getId();
-//            return this.currentPlayerId;
-//        }
-//
-//        int nextIndex = calculateNextIndex(currentIndex);
-//        this.currentPlayerId = players.get(nextIndex).getId();
-//        return this.currentPlayerId;
-//    }
-//
-//    public void skipTurn() {
-//        nextTurn();
-//        nextTurn();
-//    }
-//
-//    public void reverseDirection() {
-//        this.directionClockwise = !this.directionClockwise;
-//    }
-//
-//    private int getCurrentPlayerIndex() {
-//        for (int i = 0; i < players.size(); i++) {
-//            if (players.get(i).getId().equals(this.currentPlayerId)) {
-//                return i;
-//            }
-//        }
-//        return -1;
-//    }
-//
-//    private int calculateNextIndex(int currentIndex) {
-//        int size = players.size();
-//        if (size == 0) return -1;
-//
-//        int step = directionClockwise ? 1 : -1;
-//        return (currentIndex + step + size) % size;
-//    }
-//
-//    public boolean isCreator(Long userId) {
-//        return this.creator != null && this.creator.getId().equals(userId);
-//    }
-//
-//    public boolean hasPlayer(Long userId) {
-//        if (userId == null) return false;
-//        return this.players.stream().anyMatch(p -> p.getId().equals(userId));
-//    }
-//
-//    public boolean isCurrentPlayer(Long userId) {
-//        return this.currentPlayerId != null && this.currentPlayerId.equals(userId);
-//    }
-//
-//    public void completeGame(Long winnerId) {
-//        this.status = Status.COMPLETED;
-//        this.currentPlayerId = winnerId;
-//    }
 //
 //    public Long getId() { return id; }
 //    public void setId(Long id) { this.id = id; }
+//
 //    public User getCreator() { return creator; }
 //    public void setCreator(User creator) { this.creator = creator; }
-//    public List<User> getPlayers() { return players; }
-//    public void setPlayers(List<User> players) { this.players = players; }
+//
+//    public Set<User> getPlayers() { return players; }
+//    public void setPlayers(Set<User> players) { this.players = players; }
+//
 //    public Status getStatus() { return status; }
 //    public void setStatus(Status status) { this.status = status; }
+//
 //    public LocalDateTime getCreatedAt() { return createdAt; }
-//    public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
-//    public Long getCurrentPlayerId() { return currentPlayerId; }
-//    public void setCurrentPlayerId(Long currentPlayerId) { this.currentPlayerId = currentPlayerId; }
+//
+//    public LocalDateTime getStartedAt() { return startedAt; }
+//    public void setStartedAt(LocalDateTime startedAt) { this.startedAt = startedAt; }
+//
+//    public LocalDateTime getCompletedAt() { return completedAt; }
+//    public void setCompletedAt(LocalDateTime completedAt) { this.completedAt = completedAt; }
+//
+//    public User getCurrentPlayer() { return currentPlayer; }
+//    public void setCurrentPlayer(User currentPlayer) { this.currentPlayer = currentPlayer; }
+//
 //    public boolean isDirectionClockwise() { return directionClockwise; }
 //    public void setDirectionClockwise(boolean directionClockwise) { this.directionClockwise = directionClockwise; }
-//    public boolean getUnoCalled() { return unoCalled; }
-//    public void setUnoCalled(boolean unoCalled) { this.unoCalled = unoCalled; }
+//
 //    public String getInvitationCode() { return invitationCode; }
 //    public void setInvitationCode(String invitationCode) { this.invitationCode = invitationCode; }
+//
+//    public Card getCurrentTopCard() { return currentTopCard; }
+//    public void setCurrentTopCard(Card currentTopCard) { this.currentTopCard = currentTopCard; }
+//
+//    public CardColor getChosenWildColor() { return chosenWildColor; }
+//    public void setChosenWildColor(CardColor chosenWildColor) { this.chosenWildColor = chosenWildColor; }
+//
+//
+//    public boolean hasPlayer(User user) {
+//        if (user == null || user.getId() == 0) return false; // Check if user or ID is valid
+//        return this.players.stream().anyMatch(p -> p.getId() == user.getId());
+//    }
+//
+//    public boolean isCreator(User user) {
+//        return this.creator != null && user != null && this.creator.getId() == user.getId();
+//    }
 //
 //    @Override
 //    public boolean equals(Object o) {

@@ -31,7 +31,7 @@ public class User {
     private String username;
     private String email;
     private String password;
-    private boolean isActive;
+    private Boolean isActive;
 
     @ElementCollection(fetch = FetchType.EAGER)
     @CollectionTable(name = "user_roles", joinColumns = @JoinColumn(name = "user_id"))
@@ -90,13 +90,14 @@ public class User {
         this.password = password;
     }
 
-    public boolean isActive() {
+    public Boolean isActive() {
         return isActive;
     }
 
-    public void setActive(boolean active) {
+    public void setActive(Boolean active) {
         isActive = active;
     }
+
 
     public Set<Role> getRoles() {
         return roles;

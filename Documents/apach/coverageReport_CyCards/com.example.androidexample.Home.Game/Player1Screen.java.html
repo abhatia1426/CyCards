@@ -1,0 +1,428 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Player1Screen.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=0;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">debug</a> &gt; <a href="index.source.html" class="el_package">com.example.androidexample.Home.Game</a> &gt; <span class="el_source">Player1Screen.java</span></div><h1>Player1Screen.java</h1><pre class="source lang-java linenums">package com.example.androidexample.Home.Game;
+
+import android.app.AlertDialog;
+import android.content.Intent;
+import android.os.Bundle;
+import android.text.InputType;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.annotation.VisibleForTesting;
+import androidx.appcompat.app.AppCompatActivity;
+
+import com.android.volley.Request;
+import com.android.volley.RequestQueue;
+import com.android.volley.Response;
+import com.android.volley.VolleyError;
+import com.android.volley.toolbox.JsonArrayRequest;
+import com.android.volley.toolbox.JsonObjectRequest;
+import com.android.volley.toolbox.StringRequest;
+import com.android.volley.toolbox.Volley;
+import com.example.androidexample.R;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import android.os.CountDownTimer;
+
+import java.util.Arrays;
+
+
+<span class="fc" id="L33">public class Player1Screen extends AppCompatActivity {</span>
+    private static final String P1_URL = &quot;http://coms-3090-044.class.las.iastate.edu:8080/api/hands&quot;; //TODO: Update to /player1hand or whatever we call the table
+    private static final String CARDS_URL = &quot;http://coms-3090-044.class.las.iastate.edu:8080/api/cards&quot;;
+    private static final String DISCARD_URL = &quot;http://coms-3090-044.class.las.iastate.edu:8080/api/discard-piles&quot;; //TODO: Make sure this table is created
+    private static final String UNO_URL = &quot;http://coms-3090-044.class.las.iastate.edu:8080/api/hands/game/1/call-uno&quot;;
+    private static final String TIMER_URL = &quot;http://coms-3090-044.class.las.iastate.edu:8080/api/timerdata&quot;;
+
+    private Button playButton, drawButton, unoButton, chatButton;
+    private TextView playerLabelText, currentCardText, handLabelText, currentHandText, turnTimerText;
+    private JSONArray player1Hand;
+<span class="fc" id="L43">    private CountDownTimer turnTimer = null;</span>
+    private String username, textPL;
+    private boolean reverse;
+    private boolean skip;
+    public boolean uno;
+    public RequestQueue queue;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+<span class="fc" id="L52">        super.onCreate(savedInstanceState);</span>
+<span class="fc" id="L53">        setContentView(R.layout.activity_player_one_screen);</span>
+
+<span class="fc" id="L55">        queue = Volley.newRequestQueue(this);</span>
+
+<span class="fc" id="L57">        username = getIntent().getStringExtra(&quot;USERNAME&quot;);</span>
+<span class="fc" id="L58">        textPL = &quot;Your Turn, &quot; + username + &quot;!&quot;;</span>
+
+<span class="fc" id="L60">        playerLabelText = findViewById(R.id.playerLabelText);</span>
+<span class="fc" id="L61">        playerLabelText.setText(textPL);</span>
+<span class="fc" id="L62">        currentCardText = findViewById(R.id.currentCardText);</span>
+<span class="fc" id="L63">        currentCardText.setText(&quot;YELLOW_8&quot;); //TODO: Use a GET to obtain the current card information. Or maybe pass it in</span>
+<span class="fc" id="L64">        handLabelText = findViewById(R.id.handLabelText); //Hard coded in the layout, this won't change</span>
+<span class="fc" id="L65">        currentHandText = findViewById(R.id.currentHandText);</span>
+<span class="fc" id="L66">        currentHandText.setText(&quot;1. YELLOW_2\n2. GREEN_8\n3. WILD\n 4. BLUE_7\n5. RED_SKIP&quot;); //TODO: Use a GET to obtain the current hand information.</span>
+<span class="fc" id="L67">        turnTimerText = findViewById(R.id.turnTimerText);</span>
+
+<span class="fc" id="L69">        playButton = findViewById(R.id.playButton);</span>
+<span class="pc" id="L70">        playButton.setOnClickListener(v -&gt; showPlayCardDialog());</span>
+<span class="fc" id="L71">        drawButton = findViewById(R.id.drawButton);</span>
+<span class="pc" id="L72">        drawButton.setOnClickListener(v -&gt; drawCardSequence());</span>
+<span class="fc" id="L73">        unoButton = findViewById(R.id.unoButton);</span>
+<span class="pc" id="L74">        unoButton.setOnClickListener(v -&gt; unoCallout());</span>
+<span class="fc" id="L75">        chatButton = findViewById(R.id.chatButton);</span>
+<span class="pc" id="L76">        chatButton.setOnClickListener(v -&gt; gotoChat());</span>
+
+<span class="fc" id="L78">        uno = false;</span>
+
+<span class="fc" id="L80">        startTimer();</span>
+<span class="fc" id="L81">    }</span>
+
+    private void startTimer() {
+<span class="fc" id="L84">        turnTimer = new CountDownTimer(5000, 1000) { //Just set to 2 minutes for now, can be adjusted as desired</span>
+            public void onTick(long millisUntilFinished) {
+<span class="fc" id="L86">                turnTimerText.setText(&quot;Time Remaining: &quot; + (millisUntilFinished / 1000));</span>
+<span class="fc" id="L87">            }</span>
+
+            public void onFinish() {
+<span class="fc" id="L90">                turnTimerText.setText(&quot;Time's Up!&quot;); //TODO: Initiate the &quot;Draw Card&quot; action sequence from here</span>
+<span class="fc" id="L91">                timerEndRequest();</span>
+                //cancelTimer();
+                //drawCardSequence();
+<span class="fc" id="L94">            }</span>
+        };
+<span class="fc" id="L96">        turnTimer.start();</span>
+<span class="fc" id="L97">        timerStartRequest();</span>
+        //updateHand(false);
+<span class="fc" id="L99">    }</span>
+
+    void cancelTimer() {
+<span class="pc bpc" id="L102" title="1 of 2 branches missed.">        if(turnTimer != null) {</span>
+<span class="fc" id="L103">            turnTimer.cancel();</span>
+        }
+<span class="fc" id="L105">    }</span>
+
+    private void timerStartRequest() {
+<span class="fc" id="L108">        String starturl = TIMER_URL + &quot;/start-turn&quot;;</span>
+<span class="fc" id="L109">        StringRequest postRequest = new StringRequest(</span>
+                Request.Method.POST,
+                starturl,
+<span class="fc" id="L112">                new Response.Listener&lt;String&gt;() {</span>
+                    @Override
+                    public void onResponse(String response) {
+                        //updateHand(false); //TODO: Maybe remove or comment out if not working
+<span class="fc" id="L116">                    }</span>
+                },
+<span class="fc" id="L118">                new Response.ErrorListener() {</span>
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+<span class="nc" id="L121">                        Toast.makeText(Player1Screen.this, &quot;Error starting timer&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L122">                        error.printStackTrace();</span>
+<span class="nc" id="L123">                    }</span>
+                });
+
+<span class="fc" id="L126">        queue.add(postRequest);</span>
+<span class="fc" id="L127">    }</span>
+
+    private void timerEndRequest() {
+<span class="fc" id="L130">        String endurl = TIMER_URL + &quot;/end-turn&quot;;</span>
+<span class="fc" id="L131">        StringRequest postRequest = new StringRequest(</span>
+                Request.Method.POST,
+                endurl,
+<span class="fc" id="L134">                new Response.Listener&lt;String&gt;() {</span>
+                    @Override
+                    public void onResponse(String response) {
+                        //updateHand(true); //TODO: Maybe remove or comment out if not working
+<span class="fc" id="L138">                    }</span>
+                },
+<span class="fc" id="L140">                new Response.ErrorListener() {</span>
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+<span class="nc" id="L143">                        Toast.makeText(Player1Screen.this, &quot;Error stopping timer&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L144">                        error.printStackTrace();</span>
+<span class="nc" id="L145">                    }</span>
+                });
+
+<span class="fc" id="L148">        queue.add(postRequest);</span>
+<span class="fc" id="L149">        cancelTimer();</span>
+<span class="fc" id="L150">    }</span>
+
+    public void gotoChat() {
+<span class="nc" id="L153">        Intent intent = new Intent(Player1Screen.this, ChatScreen1.class);</span>
+<span class="nc" id="L154">        intent.putExtra(&quot;USERNAME&quot;, username);</span>
+<span class="nc" id="L155">        startActivity(intent);</span>
+<span class="nc" id="L156">    }</span>
+
+    public void updateHand(boolean EndTurn) { //TODO: Make sure this works with the new link
+<span class="nc" id="L159">        JsonArrayRequest jsonArrayRequest = new JsonArrayRequest(</span>
+                Request.Method.GET,
+                P1_URL,
+                null,
+<span class="nc" id="L163">                new Response.Listener&lt;JSONArray&gt;() {</span>
+                    @Override
+                    public void onResponse(JSONArray response) {
+<span class="nc" id="L166">                        player1Hand = response;</span>
+<span class="nc" id="L167">                        currentHandText.setText(player1Hand.toString()); //TODO: Check for formatting, maybe change the size of the text or add indenting</span>
+
+<span class="nc bnc" id="L169" title="All 2 branches missed.">                        if (player1Hand.length() == 0) {</span>
+<span class="nc" id="L170">                            Toast.makeText(Player1Screen.this, &quot;Hand is empty!&quot;, Toast.LENGTH_SHORT).show();</span>
+                        }
+<span class="nc" id="L172">                    }</span>
+                },
+<span class="nc" id="L174">                new Response.ErrorListener() {</span>
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+<span class="nc" id="L177">                        Toast.makeText(Player1Screen.this, &quot;Error loading hand!&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L178">                        error.printStackTrace();</span>
+<span class="nc" id="L179">                    }</span>
+                });
+
+<span class="nc" id="L182">        queue.add(jsonArrayRequest);</span>
+
+<span class="nc bnc" id="L184" title="All 2 branches missed.">        if(EndTurn) { //TODO: Finish</span>
+<span class="nc bnc" id="L185" title="All 2 branches missed.">            if(reverse) {</span>
+<span class="nc bnc" id="L186" title="All 2 branches missed.">                if(skip) {</span>
+                    //Goto Player 3 screen
+                }
+                else {
+                    //Goto Player 4 screen
+                }
+            }
+            else {
+<span class="nc bnc" id="L194" title="All 2 branches missed.">                if(skip) {</span>
+                    //Goto Player 3 screen
+                }
+                else {
+                    //Goto Player 2 screen
+                }
+            }
+        }
+<span class="nc" id="L202">    }</span>
+
+    public void drawCardSequence() { //TODO: Need to somehow GET just the topmost card from the table
+<span class="nc bnc" id="L205" title="All 2 branches missed.">        if(turnTimer != null) {</span>
+<span class="nc" id="L206">            turnTimer.cancel();</span>
+        }
+<span class="nc" id="L208">        JsonObjectRequest getRequest = new JsonObjectRequest( //GET the card from the deck</span>
+                Request.Method.GET,
+                CARDS_URL,
+                null,
+<span class="nc" id="L212">                new Response.Listener&lt;JSONObject&gt;() {</span>
+                    @Override
+                    public void onResponse(JSONObject response) {
+<span class="nc" id="L215">                        postToHand(response); //Move to posting the card</span>
+<span class="nc" id="L216">                    }</span>
+                },
+<span class="nc" id="L218">                new Response.ErrorListener() {</span>
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+<span class="nc" id="L221">                        Toast.makeText(Player1Screen.this, &quot;Error loading card!&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L222">                        error.printStackTrace();</span>
+<span class="nc" id="L223">                    }</span>
+                });
+<span class="nc" id="L225">        queue.add(getRequest);</span>
+
+<span class="nc" id="L227">    }</span>
+
+    public void showPlayCardDialog() { //TODO: See if this works
+<span class="nc" id="L230">        AlertDialog.Builder builder = new AlertDialog.Builder(this);</span>
+<span class="nc" id="L231">        builder.setTitle(&quot;Play a Card&quot;);</span>
+
+        // Create input field
+<span class="nc" id="L234">        final EditText input = new EditText(this);</span>
+<span class="nc" id="L235">        input.setInputType(InputType.TYPE_CLASS_NUMBER);</span>
+<span class="nc" id="L236">        input.setHint(&quot;Enter Card ID&quot;);</span>
+<span class="nc" id="L237">        builder.setView(input);</span>
+
+<span class="nc" id="L239">        builder.setPositiveButton(&quot;Play&quot;, (dialog, which) -&gt; {</span>
+<span class="nc" id="L240">            String cardIdStr = input.getText().toString().trim();</span>
+<span class="nc bnc" id="L241" title="All 2 branches missed.">            if (!cardIdStr.isEmpty()) {</span>
+                try {
+<span class="nc" id="L243">                    int cardId = Integer.parseInt(cardIdStr);</span>
+<span class="nc" id="L244">                    playCardSequence(cardId);</span>
+<span class="nc" id="L245">                } catch (NumberFormatException e) {</span>
+<span class="nc" id="L246">                    Toast.makeText(Player1Screen.this, &quot;Invalid ID!&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L247">                }</span>
+            } else {
+<span class="nc" id="L249">                Toast.makeText(Player1Screen.this, &quot;ID cannot be empty!&quot;, Toast.LENGTH_SHORT).show();</span>
+            }
+<span class="nc" id="L251">        });</span>
+
+<span class="nc" id="L253">        builder.setNegativeButton(&quot;Cancel&quot;, (dialog, which) -&gt; dialog.dismiss());</span>
+<span class="nc" id="L254">        builder.show();</span>
+<span class="nc" id="L255">    }</span>
+
+<span class="fc" id="L257">    @VisibleForTesting</span>
+    public int lastPlayedCardId = -1;
+
+    public void playCardSequence(int cardId) {
+<span class="nc" id="L261">        lastPlayedCardId = cardId; // Test tracking</span>
+<span class="nc" id="L262">        String infoURL = P1_URL + &quot;/&quot; + cardId;</span>
+
+<span class="nc" id="L264">        JsonObjectRequest getRequest = new JsonObjectRequest( //GET the card from the user's hand</span>
+                Request.Method.GET,
+                infoURL,
+                null,
+<span class="nc" id="L268">                new Response.Listener&lt;JSONObject&gt;() {</span>
+                    @Override
+                    public void onResponse(JSONObject response) {
+<span class="nc" id="L271">                        clearDiscard(response, cardId); //Move to posting the card, carry card and cardId along through the discard</span>
+<span class="nc" id="L272">                    }</span>
+                },
+<span class="nc" id="L274">                new Response.ErrorListener() {</span>
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+<span class="nc" id="L277">                        Toast.makeText(Player1Screen.this, &quot;Error loading card!&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L278">                        error.printStackTrace();</span>
+<span class="nc" id="L279">                    }</span>
+                });
+<span class="nc" id="L281">        queue.add(getRequest);</span>
+<span class="nc" id="L282">    }</span>
+
+    public void unoCallout() {
+<span class="fc" id="L285">        uno = true;</span>
+
+<span class="fc" id="L287">        JsonObjectRequest postRequest = new JsonObjectRequest(</span>
+                Request.Method.POST,
+                UNO_URL,
+                null,
+<span class="fc" id="L291">                new Response.Listener&lt;JSONObject&gt;() {</span>
+                    @Override
+                    public void onResponse(JSONObject response) {
+<span class="nc" id="L294">                        Toast.makeText(Player1Screen.this, &quot;UNO!&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L295">                    }</span>
+                },
+<span class="fc" id="L297">                new Response.ErrorListener() {</span>
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+<span class="fc" id="L300">                        Toast.makeText(Player1Screen.this, &quot;Error sending uno!&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="fc" id="L301">                        error.printStackTrace();</span>
+<span class="fc" id="L302">                    }</span>
+                });
+
+<span class="fc" id="L305">        queue.add(postRequest);</span>
+<span class="fc" id="L306">    }</span>
+
+    public static boolean validateCardInput(String type, String color, String value) { //TODO: Probably have to change or get rid of this
+<span class="fc" id="L309">        String[] validTypes = {&quot;NUMBER&quot;, &quot;SPECIAL&quot;, &quot;WILD&quot;};</span>
+<span class="fc" id="L310">        String[] validColors = {&quot;RED&quot;, &quot;YELLOW&quot;, &quot;GREEN&quot;, &quot;BLUE&quot;, &quot;&quot;}; // Empty for wild cards</span>
+<span class="fc" id="L311">        String[] validSpecialValues = {&quot;SKIP&quot;, &quot;REVERSE&quot;, &quot;DRAW_TWO&quot;};</span>
+<span class="fc" id="L312">        String[] validWildValues = {&quot;WILD&quot;, &quot;WILD_DRAW_FOUR&quot;};</span>
+
+<span class="fc bfc" id="L314" title="All 2 branches covered.">        if (!Arrays.asList(validTypes).contains(type)) return false;</span>
+
+<span class="fc bfc" id="L316" title="All 2 branches covered.">        if (type.equals(&quot;NUMBER&quot;)) {</span>
+            try {
+<span class="fc" id="L318">                int num = Integer.parseInt(value);</span>
+<span class="pc bpc" id="L319" title="1 of 6 branches missed.">                return num &gt;= 0 &amp;&amp; num &lt;= 9 &amp;&amp; Arrays.asList(validColors).contains(color);</span>
+<span class="fc" id="L320">            } catch (NumberFormatException e) {</span>
+<span class="fc" id="L321">                return false;</span>
+            }
+<span class="fc bfc" id="L323" title="All 2 branches covered.">        } else if (type.equals(&quot;SPECIAL&quot;)) {</span>
+<span class="pc bpc" id="L324" title="1 of 4 branches missed.">            return Arrays.asList(validSpecialValues).contains(value) &amp;&amp; Arrays.asList(validColors).contains(color);</span>
+<span class="pc bpc" id="L325" title="1 of 2 branches missed.">        } else if (type.equals(&quot;WILD&quot;)) {</span>
+<span class="pc bpc" id="L326" title="1 of 4 branches missed.">            return Arrays.asList(validWildValues).contains(value) &amp;&amp; color.isEmpty();</span>
+        }
+
+<span class="nc" id="L329">        return false;</span>
+    }
+
+    public void postToHand(JSONObject newCard) { //TODO: Probably have to change this
+
+<span class="fc" id="L334">            JsonObjectRequest postRequest = new JsonObjectRequest(Request.Method.POST,</span>
+                    P1_URL,
+                    newCard,
+                    response -&gt; {
+<span class="nc" id="L338">                        Toast.makeText(Player1Screen.this, &quot;Card added to your hand!&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L339">                        deleteFromDeck(1); //Move to deleting card</span>
+<span class="nc" id="L340">                    },</span>
+                    error -&gt; {
+<span class="nc bnc" id="L342" title="All 2 branches missed.">                        if (error.networkResponse != null) {</span>
+<span class="nc" id="L343">                            String errorData = new String(error.networkResponse.data);</span>
+                        }
+<span class="nc" id="L345">                        Toast.makeText(Player1Screen.this, &quot;Error adding card!&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L346">                    });</span>
+
+<span class="fc" id="L348">            queue.add(postRequest);</span>
+<span class="fc" id="L349">    }</span>
+
+    public void postToDiscard(JSONObject card, int cardId) { //TODO: See if this works
+<span class="fc" id="L352">            JsonObjectRequest postRequest = new JsonObjectRequest(Request.Method.POST,</span>
+                    DISCARD_URL,
+                    card,
+                    response -&gt; {
+<span class="nc" id="L356">                        Toast.makeText(Player1Screen.this, &quot;Played the card!&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L357">                        deleteFromHand(cardId); //Move to deleting card</span>
+<span class="nc" id="L358">                    },</span>
+                    error -&gt; {
+<span class="nc" id="L360">                        Toast.makeText(Player1Screen.this, &quot;Error playing card!&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L361">                    });</span>
+
+<span class="fc" id="L363">            queue.add(postRequest);</span>
+<span class="fc" id="L364">    }</span>
+
+    public void clearDiscard(JSONObject card, int cardId) { //TODO: See if this works
+<span class="nc" id="L367">        StringRequest deleteRequest = new StringRequest(</span>
+                Request.Method.DELETE,
+                DISCARD_URL,
+                response -&gt; {
+<span class="nc" id="L371">                    Toast.makeText(Player1Screen.this, &quot;Discard clear!&quot;, Toast.LENGTH_SHORT).show();</span>
+
+<span class="nc" id="L373">                    postToDiscard(card, cardId);</span>
+<span class="nc" id="L374">                },</span>
+                error -&gt; {
+<span class="nc" id="L376">                    Toast.makeText(Player1Screen.this, &quot;Error clearing discard!&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L377">                });</span>
+
+<span class="nc" id="L379">        queue.add(deleteRequest);</span>
+<span class="nc" id="L380">    }</span>
+
+    public void deleteFromHand(int cardID) { //TODO: See if this works
+<span class="nc" id="L383">        String url = P1_URL + &quot;/&quot; + cardID;</span>
+
+<span class="nc" id="L385">        StringRequest deleteRequest = new StringRequest(</span>
+                Request.Method.DELETE,
+                url,
+                response -&gt; {
+<span class="nc" id="L389">                    Toast.makeText(Player1Screen.this, &quot;Card ID &quot; + cardID + &quot; deleted!&quot;, Toast.LENGTH_SHORT).show();</span>
+
+                    //TODO: I deleted a delay here. Hopefully that doesn't screw anything up, but it might
+<span class="nc" id="L392">                    updateHand(true); //Refresh player hand and end the turn</span>
+<span class="nc" id="L393">                },</span>
+                error -&gt; {
+<span class="nc" id="L395">                    Toast.makeText(Player1Screen.this, &quot;Error deleting card ID &quot; + cardID + &quot;!&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L396">                });</span>
+
+<span class="nc" id="L398">        queue.add(deleteRequest);</span>
+<span class="nc" id="L399">    }</span>
+
+    public void deleteFromDeck(int cardID) { //TODO: Probably have to change this. I just need it to delete the top card so maybe don't need ID
+<span class="nc" id="L402">        String url = CARDS_URL + &quot;/&quot; + cardID;</span>
+
+<span class="nc" id="L404">        StringRequest deleteRequest = new StringRequest(</span>
+                Request.Method.DELETE,
+                url,
+                response -&gt; {
+<span class="nc" id="L408">                    Toast.makeText(Player1Screen.this, &quot;Card ID &quot; + cardID + &quot; deleted!&quot;, Toast.LENGTH_SHORT).show();</span>
+
+<span class="nc" id="L410">                    updateHand(true); //Update the hand and end the turn. Update is technically superfluous</span>
+<span class="nc" id="L411">                },</span>
+                error -&gt; {
+<span class="nc" id="L413">                    Toast.makeText(Player1Screen.this, &quot;Error deleting card ID &quot; + cardID + &quot;!&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L414">                });</span>
+
+<span class="nc" id="L416">        queue.add(deleteRequest);</span>
+<span class="nc" id="L417">    }</span>
+
+
+
+    @VisibleForTesting
+    public boolean isUnoCalled() {
+<span class="fc" id="L423">        return uno;</span>
+    }
+
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span>Generated by the Android Gradle plugin 8.8.2</div></body></html>
