@@ -85,10 +85,10 @@ import java.util.Map;
 <span class="fc" id="L85">        WebSocketManager_LobbyScreen.getInstance().setWebSocketListener(this);</span>
 
 <span class="fc" id="L87">        username = getSharedPreferences(&quot;UserPrefs&quot;, MODE_PRIVATE).getString(&quot;USERNAME&quot;, &quot;&quot;);</span>
-<span class="fc bfc" id="L88" title="All 2 branches covered.">        if (username.isEmpty()) {</span>
-<span class="fc" id="L89">            Toast.makeText(this, &quot;No username found&quot;, Toast.LENGTH_SHORT).show();</span>
-<span class="fc" id="L90">            finish();</span>
-<span class="fc" id="L91">            return;</span>
+<span class="pc bpc" id="L88" title="1 of 2 branches missed.">        if (username.isEmpty()) {</span>
+<span class="nc" id="L89">            Toast.makeText(this, &quot;No username found&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L90">            finish();</span>
+<span class="nc" id="L91">            return;</span>
         }
 
 <span class="fc" id="L94">        String websocketUrl = WS_URL + username;</span>
@@ -109,67 +109,67 @@ import java.util.Map;
 <span class="fc" id="L109">    }</span>
 
     private void fetchProfileImageForUser(String username) {
-<span class="nc" id="L112">        String url = USERS_URL + username;</span>
+<span class="fc" id="L112">        String url = USERS_URL + username;</span>
 
-<span class="nc" id="L114">        Volley.newRequestQueue(this).add(new JsonObjectRequest(</span>
+<span class="fc" id="L114">        Volley.newRequestQueue(this).add(new JsonObjectRequest(</span>
                 Request.Method.GET, url, null,
                 response -&gt; {
 <span class="nc" id="L117">                    String profileImage = response.optString(&quot;profileImage&quot;, &quot;pfp_cy&quot;);</span>
 <span class="nc" id="L118">                    usernameToPfp.put(username, profileImage);</span>
 <span class="nc" id="L119">                    gridAdapter.notifyDataSetChanged();  // update view once image is retrieved</span>
 <span class="nc" id="L120">                },</span>
-<span class="nc" id="L121">                error -&gt; Log.e(&quot;LobbyScreen&quot;, &quot;Error fetching profile image for &quot; + username + &quot;: &quot; + error.getMessage())</span>
+<span class="fc" id="L121">                error -&gt; Log.e(&quot;LobbyScreen&quot;, &quot;Error fetching profile image for &quot; + username + &quot;: &quot; + error.getMessage())</span>
         ));
-<span class="nc" id="L123">    }</span>
+<span class="fc" id="L123">    }</span>
 
 
     @Override
     public void onWebSocketMessage(String message) {
-<span class="nc" id="L128">        runOnUiThread(() -&gt; {</span>
-<span class="nc" id="L129">            Log.d(&quot;LobbyScreen&quot;, &quot;WebSocket Message: &quot; + message);</span>
+<span class="fc" id="L128">        runOnUiThread(() -&gt; {</span>
+<span class="fc" id="L129">            Log.d(&quot;LobbyScreen&quot;, &quot;WebSocket Message: &quot; + message);</span>
 
-<span class="nc bnc" id="L131" title="All 2 branches missed.">            if (message.startsWith(&quot;LOBBY_PLAYERS:&quot;)) {</span>
-<span class="nc" id="L132">                String list = message.replace(&quot;LOBBY_PLAYERS:&quot;, &quot;&quot;).trim();</span>
-<span class="nc" id="L133">                playersList.clear();</span>
-<span class="nc bnc" id="L134" title="All 2 branches missed.">                if (!list.isEmpty()) {</span>
-<span class="nc" id="L135">                    String[] usernames = list.split(&quot;,&quot;);</span>
-<span class="nc bnc" id="L136" title="All 2 branches missed.">                    for (String name : usernames) {</span>
-<span class="nc" id="L137">                        String trimmedName = name.trim();</span>
-<span class="nc" id="L138">                        playersList.add(trimmedName);</span>
+<span class="fc bfc" id="L131" title="All 2 branches covered.">            if (message.startsWith(&quot;LOBBY_PLAYERS:&quot;)) {</span>
+<span class="fc" id="L132">                String list = message.replace(&quot;LOBBY_PLAYERS:&quot;, &quot;&quot;).trim();</span>
+<span class="fc" id="L133">                playersList.clear();</span>
+<span class="pc bpc" id="L134" title="1 of 2 branches missed.">                if (!list.isEmpty()) {</span>
+<span class="fc" id="L135">                    String[] usernames = list.split(&quot;,&quot;);</span>
+<span class="fc bfc" id="L136" title="All 2 branches covered.">                    for (String name : usernames) {</span>
+<span class="fc" id="L137">                        String trimmedName = name.trim();</span>
+<span class="fc" id="L138">                        playersList.add(trimmedName);</span>
 
                         // Only fetch if not already cached
-<span class="nc bnc" id="L141" title="All 2 branches missed.">                        if (!usernameToPfp.containsKey(trimmedName)) {</span>
-<span class="nc" id="L142">                            fetchProfileImageForUser(trimmedName);</span>
+<span class="pc bpc" id="L141" title="1 of 2 branches missed.">                        if (!usernameToPfp.containsKey(trimmedName)) {</span>
+<span class="fc" id="L142">                            fetchProfileImageForUser(trimmedName);</span>
                         }
                     }
 
                 }
-<span class="nc" id="L147">                gridAdapter.notifyDataSetChanged();</span>
-<span class="nc bnc" id="L148" title="All 2 branches missed.">                startGameButton.setEnabled(playersList.size() == 4);</span>
+<span class="fc" id="L147">                gridAdapter.notifyDataSetChanged();</span>
+<span class="fc bfc" id="L148" title="All 2 branches covered.">                startGameButton.setEnabled(playersList.size() == 4);</span>
 
-<span class="nc bnc" id="L150" title="All 2 branches missed.">                if (playersList.size() == 4) {</span>
-<span class="nc" id="L151">                    lobbyStatus.setText(&quot;Ready to start game!&quot;);</span>
-<span class="nc" id="L152">                    lobbyStatus.setBackgroundResource(R.drawable.status_ready);</span>
-<span class="nc" id="L153">                    lobbyStatus.setTextColor(ContextCompat.getColor(this, R.color.lobby_status_ready));</span>
-<span class="nc" id="L154">                    startGameButton.setEnabled(true);</span>
-<span class="nc" id="L155">                    startGameButton.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.start_enabled));</span>
-<span class="nc" id="L156">                    startGameButton.setTextColor(ContextCompat.getColor(this, R.color.start_text_enabled));</span>
+<span class="fc bfc" id="L150" title="All 2 branches covered.">                if (playersList.size() == 4) {</span>
+<span class="fc" id="L151">                    lobbyStatus.setText(&quot;Ready to start game!&quot;);</span>
+<span class="fc" id="L152">                    lobbyStatus.setBackgroundResource(R.drawable.status_ready);</span>
+<span class="fc" id="L153">                    lobbyStatus.setTextColor(ContextCompat.getColor(this, R.color.lobby_status_ready));</span>
+<span class="fc" id="L154">                    startGameButton.setEnabled(true);</span>
+<span class="fc" id="L155">                    startGameButton.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.start_enabled));</span>
+<span class="fc" id="L156">                    startGameButton.setTextColor(ContextCompat.getColor(this, R.color.start_text_enabled));</span>
                 } else {
-<span class="nc" id="L158">                    lobbyStatus.setText(&quot;Waiting for four players to join...&quot;);</span>
-<span class="nc" id="L159">                    lobbyStatus.setBackgroundResource(R.drawable.status_waiting);</span>
-<span class="nc" id="L160">                    lobbyStatus.setTextColor(ContextCompat.getColor(this, R.color.lobby_status_waiting));</span>
-<span class="nc" id="L161">                    startGameButton.setEnabled(false);</span>
-<span class="nc" id="L162">                    startGameButton.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.start_disabled));</span>
-<span class="nc" id="L163">                    startGameButton.setTextColor(ContextCompat.getColor(this, R.color.start_text_disabled));</span>
+<span class="fc" id="L158">                    lobbyStatus.setText(&quot;Waiting for four players to join...&quot;);</span>
+<span class="fc" id="L159">                    lobbyStatus.setBackgroundResource(R.drawable.status_waiting);</span>
+<span class="fc" id="L160">                    lobbyStatus.setTextColor(ContextCompat.getColor(this, R.color.lobby_status_waiting));</span>
+<span class="fc" id="L161">                    startGameButton.setEnabled(false);</span>
+<span class="fc" id="L162">                    startGameButton.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.start_disabled));</span>
+<span class="fc" id="L163">                    startGameButton.setTextColor(ContextCompat.getColor(this, R.color.start_text_disabled));</span>
                 }
-<span class="nc bnc" id="L165" title="All 2 branches missed.">            } else if (message.equals(&quot;START_GAME&quot;)) {</span>
-<span class="nc" id="L166">                Log.d(&quot;LobbyScreen&quot;, &quot;Game starting!&quot;);</span>
-<span class="nc" id="L167">                Intent intent = new Intent(LobbyScreen.this, GameScreen.class);</span>
-<span class="nc" id="L168">                startActivity(intent);</span>
-<span class="nc" id="L169">                finish();</span>
+<span class="pc bpc" id="L165" title="1 of 2 branches missed.">            } else if (message.equals(&quot;START_GAME&quot;)) {</span>
+<span class="fc" id="L166">                Log.d(&quot;LobbyScreen&quot;, &quot;Game starting!&quot;);</span>
+<span class="fc" id="L167">                Intent intent = new Intent(LobbyScreen.this, GameScreen.class);</span>
+<span class="fc" id="L168">                startActivity(intent);</span>
+<span class="fc" id="L169">                finish();</span>
             }
-<span class="nc" id="L171">        });</span>
-<span class="nc" id="L172">    }</span>
+<span class="fc" id="L171">        });</span>
+<span class="fc" id="L172">    }</span>
 
     @Override
     public void onWebSocketClose(int code, String reason, boolean remote) {

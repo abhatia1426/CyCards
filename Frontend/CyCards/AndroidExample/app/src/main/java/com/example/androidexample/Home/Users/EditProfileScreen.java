@@ -280,22 +280,31 @@ public class EditProfileScreen extends AppCompatActivity {
         JsonObjectRequest request = new JsonObjectRequest(Request.Method.PUT, putUrl, jsonBody,
                 response -> {
                     Toast.makeText(this, "Profile updated!", Toast.LENGTH_SHORT).show();
-                    sharedPreferences.edit()
-                            .putString("USERNAME", updatedUsername)
-                            .putString("EMAIL", updatedEmail)
-                            .putString("PASSWORD", updatedPassword)
-                            .putString("PROFILE_IMAGE", selectedPfp)
-                            .putString("CURRENT_BADGE_IMAGE", badgeDrawable)
-                            .putString("CURRENT_BADGE_NAME", badgeName)
-                            .putBoolean("NEEDS_REFRESH", true)
-                            .apply();
+                    applySharedPreferences(updatedUsername, updatedEmail, updatedPassword, selectedPfp, badgeDrawable, badgeName);
                 },
                 error -> {
-                    Log.e("PROFILE_ERROR", error.toString());
                     Toast.makeText(this, "Failed to update", Toast.LENGTH_SHORT).show();
                 });
 
         Volley.newRequestQueue(this).add(request);
     }
+
+    public void applySharedPreferences(String username, String email, String password, String profileImage, String badgeImage, String badgeName) {
+        sharedPreferences.edit()
+                .putString("USERNAME", username)
+                .putString("EMAIL", email)
+                .putString("PASSWORD", password)
+                .putString("PROFILE_IMAGE", profileImage)
+                .putString("CURRENT_BADGE_IMAGE", badgeImage)
+                .putString("CURRENT_BADGE_NAME", badgeName)
+                .putBoolean("NEEDS_REFRESH", true)
+                .apply();
+    }
+
+
+
+
+
+
 }
 

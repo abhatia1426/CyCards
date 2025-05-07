@@ -4,7 +4,6 @@ import android.app.AlertDialog;
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.InputType;
-import android.util.Log;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
@@ -43,7 +42,9 @@ public class Player1Screen extends AppCompatActivity {
     private JSONArray player1Hand;
     private CountDownTimer turnTimer = null;
     private String username, textPL;
-    private boolean reverse, skip, uno;
+    private boolean reverse;
+    private boolean skip;
+    public boolean uno;
     public RequestQueue queue;
 
     @Override
@@ -304,7 +305,7 @@ public class Player1Screen extends AppCompatActivity {
         queue.add(postRequest);
     }
 
-    public boolean validateCardInput(String type, String color, String value) { //TODO: Probably have to change or get rid of this
+    public static boolean validateCardInput(String type, String color, String value) { //TODO: Probably have to change or get rid of this
         String[] validTypes = {"NUMBER", "SPECIAL", "WILD"};
         String[] validColors = {"RED", "YELLOW", "GREEN", "BLUE", ""}; // Empty for wild cards
         String[] validSpecialValues = {"SKIP", "REVERSE", "DRAW_TWO"};
@@ -340,10 +341,6 @@ public class Player1Screen extends AppCompatActivity {
                     error -> {
                         if (error.networkResponse != null) {
                             String errorData = new String(error.networkResponse.data);
-                            Log.e("API_ERROR", "POST Error: " + error.toString());
-                            Log.e("API_ERROR", "Error Response: " + errorData);
-                        } else {
-                            Log.e("API_ERROR", "POST Error: No response data (Possibly network issue)");
                         }
                         Toast.makeText(Player1Screen.this, "Error adding card!", Toast.LENGTH_SHORT).show();
                     });
@@ -360,13 +357,6 @@ public class Player1Screen extends AppCompatActivity {
                         deleteFromHand(cardId); //Move to deleting card
                     },
                     error -> {
-                        if (error.networkResponse != null) {
-                            String errorData = new String(error.networkResponse.data);
-                            Log.e("API_ERROR", "POST Error: " + error.toString());
-                            Log.e("API_ERROR", "Error Response: " + errorData);
-                        } else {
-                            Log.e("API_ERROR", "POST Error: No response data (Possibly network issue)");
-                        }
                         Toast.makeText(Player1Screen.this, "Error playing card!", Toast.LENGTH_SHORT).show();
                     });
 
@@ -425,5 +415,13 @@ public class Player1Screen extends AppCompatActivity {
 
         queue.add(deleteRequest);
     }
+
+
+
+    @VisibleForTesting
+    public boolean isUnoCalled() {
+        return uno;
+    }
+
 
 }

@@ -203,4 +203,5 @@ public class SignupScreen extends AppCompatActivity {
         };
         VolleySingleton.getInstance(getApplicationContext()).addToRequestQueue(newUserRequest);
     }
+
 }

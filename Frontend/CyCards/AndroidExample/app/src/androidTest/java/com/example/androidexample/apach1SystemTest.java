@@ -113,14 +113,18 @@ public class apach1SystemTest {
     public void testEditProfileFieldValidation() {
         ActivityScenario.launch(EditProfileScreen.class);
 
+        // Save button should start disabled
         onView(withId(R.id.edit_profile_save_btn)).check(matches(not(isEnabled())));
 
-        onView(withId(R.id.edit_profile_username)).perform(typeText("testuser"), closeSoftKeyboard());
-        onView(withId(R.id.edit_profile_email)).perform(typeText("test@email.com"), closeSoftKeyboard());
-        onView(withId(R.id.edit_profile_password)).perform(typeText("testpass"), closeSoftKeyboard());
+        // Clear existing text and enter new values
+        onView(withId(R.id.edit_profile_username)).perform(clearText(), typeText("testuser"), closeSoftKeyboard());
+        onView(withId(R.id.edit_profile_email)).perform(clearText(), typeText("test@email.com"), closeSoftKeyboard());
+        onView(withId(R.id.edit_profile_password)).perform(clearText(), typeText("testpass"), closeSoftKeyboard());
 
+        // Save button should now be enabled
         onView(withId(R.id.edit_profile_save_btn)).check(matches(isEnabled()));
     }
+
 
     @Test
     public void testEditProfilePfpClickOpensDialog() {

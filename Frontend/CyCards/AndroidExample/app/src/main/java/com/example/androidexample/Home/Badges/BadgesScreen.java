@@ -106,7 +106,7 @@ public class BadgesScreen extends AppCompatActivity {
         Volley.newRequestQueue(this).add(request);
     }
 
-    private void renderBadges(int wins) {
+    public void renderBadges(int wins) {
         badgeGrid.removeAllViews();
 
         for (int i = 0; i < badgeImages.length; i++) {
