@@ -1,0 +1,106 @@
+INSTRUMENTATION_STATUS: class=android.support.test.internal.runner.junit3.AndroidTestSuite
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=
+android.support.test.internal.runner.junit3.AndroidTestSuite:
+INSTRUMENTATION_STATUS: test=null
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=android.support.test.internal.runner.junit3.AndroidTestSuite
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=
+android.support.test.internal.runner.junit3.AndroidTestSuite:
+INSTRUMENTATION_STATUS: test=null
+INSTRUMENTATION_STATUS_CODE: -3
+INSTRUMENTATION_STATUS: class=android.support.test.internal.runner.junit3.DelegatingFilterableTestSuite
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=
+android.support.test.internal.runner.junit3.DelegatingFilterableTestSuite:
+INSTRUMENTATION_STATUS: test=null
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=android.support.test.internal.runner.junit3.DelegatingFilterableTestSuite
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=
+android.support.test.internal.runner.junit3.DelegatingFilterableTestSuite:
+INSTRUMENTATION_STATUS: test=null
+INSTRUMENTATION_STATUS_CODE: -3
+INSTRUMENTATION_STATUS: class=android.support.test.internal.runner.junit3.DelegatingTestSuite
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=
+android.support.test.internal.runner.junit3.DelegatingTestSuite:
+INSTRUMENTATION_STATUS: test=null
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=android.support.test.internal.runner.junit3.DelegatingTestSuite
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=
+android.support.test.internal.runner.junit3.DelegatingTestSuite:
+INSTRUMENTATION_STATUS: test=null
+INSTRUMENTATION_STATUS_CODE: -3
+INSTRUMENTATION_STATUS: class=android.support.test.internal.runner.junit3.NonExecutingTestSuite
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=
+android.support.test.internal.runner.junit3.NonExecutingTestSuite:
+INSTRUMENTATION_STATUS: test=null
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=android.support.test.internal.runner.junit3.NonExecutingTestSuite
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=
+android.support.test.internal.runner.junit3.NonExecutingTestSuite:
+INSTRUMENTATION_STATUS: test=null
+INSTRUMENTATION_STATUS_CODE: -3
+INSTRUMENTATION_STATUS: class=android.support.test.internal.runner.junit3.NonLeakyTestSuite
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=
+android.support.test.internal.runner.junit3.NonLeakyTestSuite:
+INSTRUMENTATION_STATUS: test=null
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=android.support.test.internal.runner.junit3.NonLeakyTestSuite
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=
+android.support.test.internal.runner.junit3.NonLeakyTestSuite:
+INSTRUMENTATION_STATUS: test=null
+INSTRUMENTATION_STATUS_CODE: -3
+INSTRUMENTATION_STATUS: class=com.example.intenttest.SystemTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=
+com.example.intenttest.SystemTest:
+INSTRUMENTATION_STATUS: test=testLogin
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.example.intenttest.SystemTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=testLogin
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: coverageFilePath=/data/data/com.example.intenttest/coverage.ec
+INSTRUMENTATION_RESULT: stream=
+
+Time: 3.412
+
+OK (1 test)
+
+
+Generated code coverage data to /data/data/com.example.intenttest/coverage.ec
+INSTRUMENTATION_CODE: -1
+

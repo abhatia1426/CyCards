@@ -1,0 +1,368 @@
+05-06 17:28:34.844  6951  6966 I TestRunner: started: testLogin(com.example.intenttest.SystemTest)
+05-06 17:28:34.846  6951  6966 W Settings: Setting always_finish_activities has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+05-06 17:28:34.852   532  1710 V GrammaticalInflectionUtils: AttributionSource: android.content.AttributionSource@bad1ff13 does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+05-06 17:28:34.868  1044  1044 W SplitSelectStateCtor: Missing session instanceIds
+05-06 17:28:34.868  1044  1044 D StatsLog: LAUNCHER_SPLIT_SELECTION_EXIT_INTERRUPTED
+05-06 17:28:34.875  1044  1044 I TopTaskTracker: onTaskMovedToFront: (moved taskInfo to front) taskId=1369, baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.example.intenttest/.MainActivity }
+05-06 17:28:34.877   383   383 I BpBinder: onLastStrongRef automatically unlinking death recipients:
+05-06 17:28:34.903  1350  2412 I AiAiTextClassifier: [VisualCortexAdapter]: provideRegistration: Registered Prominent Screen Entities for updates.
+05-06 17:28:34.938  1044  1517 D EGL_emulation: app_time_stats: avg=34762.37ms min=34762.37ms max=34762.37ms count=1
+05-06 17:28:34.990  6951  6951 D AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderService : Service not found
+05-06 17:28:35.006  1044  1517 D EGL_emulation: app_time_stats: avg=6080.98ms min=1.50ms max=145691.72ms count=24
+05-06 17:28:35.024   764   889 D EGL_emulation: app_time_stats: avg=34947.36ms min=34947.36ms max=34947.36ms count=1
+05-06 17:28:35.032  6951  6951 D LifecycleMonitor: Lifecycle status change: com.example.intenttest.MainActivity@49b6a84 in: PRE_ON_CREATE
+05-06 17:28:35.033  6951  6951 V ActivityScenario: Activity lifecycle changed event received but ignored because the reported transition was not ON_CREATE while the last known transition was PRE_ON_CREATE
+05-06 17:28:35.054  1350  2412 I AiAiTextClassifier: [VisualCortexAdapter]: provideRegistration: Registered Prominent Screen Entities for updates.
+05-06 17:28:35.089  1350  2412 I AiAiTextClassifier: [VisualCortexAdapter]: provideRegistration: Registered Prominent Screen Entities for updates.
+05-06 17:28:35.105  1350  2412 I AiAiTextClassifier: [VisualCortexAdapter]: provideRegistration: Registered Prominent Screen Entities for updates.
+05-06 17:28:35.109  1350  2412 I AiAiTextClassifier: [VisualCortexAdapter]: provideRegistration: Registered Prominent Screen Entities for updates.
+05-06 17:28:35.123  1350  2412 I AiAiTextClassifier: [VisualCortexAdapter]: provideRegistration: Registered Prominent Screen Entities for updates.
+05-06 17:28:35.136  6951  6951 W mple.intenttest: Accessing hidden method Landroid/view/View;->computeFitSystemWindows(Landroid/graphics/Rect;Landroid/graphics/Rect;)Z (unsupported, reflection, allowed)
+05-06 17:28:35.137  6951  6951 W mple.intenttest: Accessing hidden method Landroid/view/ViewGroup;->makeOptionalFitsSystemWindows()V (unsupported, reflection, allowed)
+05-06 17:28:35.166  1350  2412 I AiAiTextClassifier: [VisualCortexAdapter]: provideRegistration: Registered Prominent Screen Entities for updates.
+05-06 17:28:35.176  1350  2412 I AiAiTextClassifier: [VisualCortexAdapter]: provideRegistration: Registered Prominent Screen Entities for updates.
+05-06 17:28:35.182  6951  6951 D CompatChangeReporter: Compat change id reported: 210923482; UID 10234; state: ENABLED
+05-06 17:28:35.192  1350  2412 I AiAiTextClassifier: [VisualCortexAdapter]: provideRegistration: Registered Prominent Screen Entities for updates.
+05-06 17:28:35.204  1350  2412 I AiAiTextClassifier: [VisualCortexAdapter]: provideRegistration: Registered Prominent Screen Entities for updates.
+05-06 17:28:35.208  1350  2412 I AiAiTextClassifier: [VisualCortexAdapter]: provideRegistration: Registered Prominent Screen Entities for updates.
+05-06 17:28:35.216  1350  2412 I AiAiTextClassifier: [VisualCortexAdapter]: provideRegistration: Registered Prominent Screen Entities for updates.
+05-06 17:28:35.258  6951  6951 D LifecycleMonitor: Lifecycle status change: com.example.intenttest.MainActivity@49b6a84 in: CREATED
+05-06 17:28:35.259  6951  6951 V ActivityScenario: Update currentActivityStage to CREATED, currentActivity=com.example.intenttest.MainActivity@49b6a84
+05-06 17:28:35.268  6951  6951 D LifecycleMonitor: Lifecycle status change: com.example.intenttest.MainActivity@49b6a84 in: STARTED
+05-06 17:28:35.273  1044  1044 D VRI[NexusLauncherActivity]: visibilityChanged oldVisibility=true newVisibility=false
+05-06 17:28:35.274  6951  6951 V ActivityScenario: Update currentActivityStage to STARTED, currentActivity=com.example.intenttest.MainActivity@49b6a84
+05-06 17:28:35.279  1044  1044 D NexusLauncherModelDelegate: notifySmartspaceEvent: SmartspaceTargetEvent{mSmartspaceTarget=null, mSmartspaceActionId='null', mEventType=7}
+05-06 17:28:35.281  6951  6951 D LifecycleMonitor: Lifecycle status change: com.example.intenttest.MainActivity@49b6a84 in: RESUMED
+05-06 17:28:35.281  6951  6951 V ActivityScenario: Update currentActivityStage to RESUMED, currentActivity=com.example.intenttest.MainActivity@49b6a84
+05-06 17:28:35.297  6951  6951 W HWUI    : Unknown dataspace 0
+05-06 17:28:35.369  6951  6969 I EGL_emulation: Opening libGLESv1_CM_emulation.so
+05-06 17:28:35.369  6951  6969 I EGL_emulation: Opening libGLESv2_emulation.so
+05-06 17:28:35.386  6951  6969 W HWUI    : Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+05-06 17:28:35.386  6951  6969 W HWUI    : Failed to initialize 101010-2 format, error = EGL_SUCCESS
+05-06 17:28:35.402   127   127 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+05-06 17:28:35.403  6951  6969 I Gralloc4: mapper 4.x is not supported
+05-06 17:28:35.448   532   553 W ziparchive: Unable to open '/data/app/~~xgDw7K3GG16J4_jPt6wrUg==/com.example.intenttest-ItDdnUSr84hiksY3qLSUMQ==/base.dm': No such file or directory
+05-06 17:28:35.448   532   553 I ActivityTaskManager: Displayed com.example.intenttest/.MainActivity for user 0: +596ms
+05-06 17:28:35.459  6951  6951 I AssistStructure: Flattened final assist data: 1112 bytes, containing 1 windows, 5 views
+05-06 17:28:35.483   532   638 I ImeTracker: com.example.intenttest:21f6c6dd: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+05-06 17:28:35.483   532   638 I ImeTracker: com.example.intenttest:21f6c6dd: onCancelled at PHASE_SERVER_SHOULD_HIDE
+05-06 17:28:35.509  1232  1232 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():2043
+05-06 17:28:35.515  1044  1044 D BaseDepthController: setSurface:
+05-06 17:28:35.515  1044  1044 D BaseDepthController: 	mWaitingOnSurfaceValidity: false
+05-06 17:28:35.515  1044  1044 D BaseDepthController: 	mSurface: null
+05-06 17:28:35.515  1232  1232 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatus():100 repeatCheckTimes = 0, locked = false
+05-06 17:28:35.515  1044  1044 D BaseDepthController: mSurface is null and mCurrentBlur is: 0
+05-06 17:28:35.516  1044  1044 D StateManager: goToState - fromState: Normal, toState: Normal, partial trace:
+05-06 17:28:35.516  1044  1044 D StateManager: 	at com.android.launcher3.statemanager.StateManager.moveToRestState(go/retraceme 2855a437b73635ce9cad76b9289087e631bbb67fc90008a0da13d343a00e5041:4)
+05-06 17:28:35.516  1044  1044 D StateManager: 	at com.android.launcher3.statemanager.StateManager.moveToRestState(go/retraceme 2855a437b73635ce9cad76b9289087e631bbb67fc90008a0da13d343a00e5041:1)
+05-06 17:28:35.516  1044  1044 D StateManager: 	at com.android.launcher3.statemanager.StatefulActivity.onStop(go/retraceme 2855a437b73635ce9cad76b9289087e631bbb67fc90008a0da13d343a00e5041:34)
+05-06 17:28:35.516  1044  1044 D StatsLog: LAUNCHER_ONSTOP
+05-06 17:28:35.519  1044  1044 D StatsLog: LAUNCHER_GOOGLE_SEARCH_RESTORE_LIST_SIZE_AFTER_ACTIVITY_RESTART
+05-06 17:28:35.521  1044  1573 D OneSearchSuggestProvider: Shut down the binder channel
+05-06 17:28:35.525  6951  6966 W FileTestStorage: Output properties is not supported.
+05-06 17:28:35.529  1232  1232 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=com.example.intenttest, inputType=20001, inputTypeString=Normal[MultiLine], enableLearning=true, autoCorrection=true, autoComplete=true, imeOptions=40000006, privateImeOptions=null, actionName=DONE, actionLabel=null, initialSelStart=0, initialSelEnd=0, initialCapsMode=0, label=null, fieldId=2131230892, fieldName=null, extras=Bundle[mParcelledData.dataSize=168], hintText=non-empty, hintLocales=[]}}, false)
+05-06 17:28:35.541  1232  1232 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatus():100 repeatCheckTimes = 1, locked = false
+05-06 17:28:35.542  6951  6966 I Tracing : Tracer added: class androidx.test.platform.tracing.AndroidXTracer
+05-06 17:28:35.550  1462  1462 D BoundBrokerSvc: onBind: Intent { act=com.google.android.mdd.service.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsBoundBrokerService }
+05-06 17:28:35.550  1462  1462 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.mdd.service.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsBoundBrokerService }
+05-06 17:28:35.553  1462  3518 W AbstractServiceBroker: calling package is not null : com.google.android.gms for service ids : [152] [CONTEXT service_id=259 ]
+05-06 17:28:35.559  6951  6966 D EventInjectionStrategy: Creating injection strategy with input manager.
+05-06 17:28:35.560  6951  6966 W mple.intenttest: Accessing hidden method Landroid/hardware/input/InputManager;->getInstance()Landroid/hardware/input/InputManager; (unsupported, reflection, allowed)
+05-06 17:28:35.566  6951  6966 W mple.intenttest: Accessing hidden method Landroid/hardware/input/InputManager;->injectInputEvent(Landroid/view/InputEvent;I)Z (unsupported, reflection, allowed)
+05-06 17:28:35.566  6951  6966 W mple.intenttest: Accessing hidden field Landroid/hardware/input/InputManager;->INJECT_INPUT_EVENT_MODE_WAIT_FOR_FINISH:I (unsupported, reflection, allowed)
+05-06 17:28:35.573  6951  6966 W mple.intenttest: Accessing hidden method Landroid/view/ViewConfiguration;->getDoubleTapMinTime()I (unsupported, reflection, allowed)
+05-06 17:28:35.580   965   965 V InlineSuggestionRenderService: handleDestroySuggestionViews called for 0:1316174492
+05-06 17:28:35.592  6951  6951 W mple.intenttest: Accessing hidden method Landroid/os/MessageQueue;->next()Landroid/os/Message; (unsupported, reflection, allowed)
+05-06 17:28:35.599  1073  1149 W AbstractServiceBroker: calling package is not null : com.google.android.gms for service ids : [41] [CONTEXT service_id=259 ]
+05-06 17:28:35.601  1073  1149 W AbstractServiceBroker: calling package is not null : com.google.android.gms for service ids : [40] [CONTEXT service_id=259 ]
+05-06 17:28:35.604  6951  6951 W mple.intenttest: Accessing hidden field Landroid/os/MessageQueue;->mMessages:Landroid/os/Message; (unsupported, reflection, allowed)
+05-06 17:28:35.604  6951  6951 W mple.intenttest: Accessing hidden method Landroid/os/Message;->recycleUnchecked()V (unsupported, reflection, allowed)
+05-06 17:28:35.607  6951  6951 W mple.intenttest: Accessing hidden method Landroid/view/WindowManagerGlobal;->getInstance()Landroid/view/WindowManagerGlobal; (unsupported, reflection, allowed)
+05-06 17:28:35.609  6951  6951 W mple.intenttest: Accessing hidden field Landroid/view/WindowManagerGlobal;->mViews:Ljava/util/ArrayList; (unsupported, reflection, allowed)
+05-06 17:28:35.609  6951  6951 W mple.intenttest: Accessing hidden field Landroid/view/WindowManagerGlobal;->mParams:Ljava/util/ArrayList; (unsupported, reflection, allowed)
+05-06 17:28:35.617  6951  6951 I ViewInteraction: Performing 'type text(text to test)' action on view view.getId() is <2131230892/com.example.intenttest:id/edt>
+05-06 17:28:35.690  1073  2107 I NullBinder: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl, calling uid: 1000, calling pid: 0
+05-06 17:28:35.690  1073  2107 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+05-06 17:28:35.692  6951  6951 I ImeTracker: com.example.intenttest:82cccb62: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser true
+05-06 17:28:35.693  6951  6951 D InputMethodManager: showSoftInput() view=androidx.appcompat.widget.AppCompatEditText{4d35df6 VFED..CL. .F.P.... 278,535-803,666 #7f0800ac app:id/edt aid=1073741824} flags=0 reason=SHOW_SOFT_INPUT
+05-06 17:28:35.700   532   674 W IPCThreadState: Sending oneway calls to frozen process.
+05-06 17:28:35.703  1232  1232 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1392 onStartInputView(EditorInfo{EditorInfo{packageName=com.example.intenttest, inputType=20001, inputTypeString=Normal[MultiLine], enableLearning=true, autoCorrection=true, autoComplete=true, imeOptions=40000006, privateImeOptions=null, actionName=DONE, actionLabel=null, initialSelStart=0, initialSelEnd=0, initialCapsMode=0, label=null, fieldId=2131230892, fieldName=null, extras=Bundle[{androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true}], hintText=non-empty, hintLocales=[]}}, false)
+05-06 17:28:35.704  2385  3364 D WM-NetworkStateTracker: Network capabilities changed: [ Transports: WIFI Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&VALIDATED&NOT_ROAMING&FOREGROUND&NOT_CONGESTED&NOT_SUSPENDED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED LinkUpBandwidth>=12000Kbps LinkDnBandwidth>=30000Kbps TransportInfo: <SSID: <unknown ssid>, BSSID: 02:00:00:00:00:00, MAC: 02:00:00:00:00:00, IP: /10.0.2.16, Security type: 0, Supplicant state: COMPLETED, Wi-Fi standard: legacy, RSSI: -50, Link speed: 2Mbps, Tx Link speed: 2Mbps, Max Supported Tx Link speed: 11Mbps, Rx Link speed: 2Mbps, Max Supported Rx Link speed: 11Mbps, Frequency: 2447MHz, Net ID: -1, Metered hint: false, score: 60, isUsable: true, CarrierMerged: false, SubscriptionId: -1, IsPrimary: -1, Trusted: true, Restricted: false, Ephemeral: false, OEM paid: false, OEM private: false, OSU AP: false, FQDN: <none>, Provider friendly name: <none>, Requesting package name: <none><none>MLO Information: , Is TID-To-Link negotiation supported by the AP: false, AP MLD Address: <none>, AP MLO Link Id: <none>, AP MLO Affiliated links: <none>, Vendor Data: <none>> SignalStrength: -50 UnderlyingNetworks: Null]
+05-06 17:28:35.704   532   674 W IPCThreadState: Sending oneway calls to frozen process.
+05-06 17:28:35.704   532   674 W IPCThreadState: Sending oneway calls to frozen process.
+05-06 17:28:35.707  4348  4403 D WM-NetworkStateTracker: Network capabilities changed: [ Transports: WIFI Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&VALIDATED&NOT_ROAMING&FOREGROUND&NOT_CONGESTED&NOT_SUSPENDED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED LinkUpBandwidth>=12000Kbps LinkDnBandwidth>=30000Kbps TransportInfo: <SSID: <unknown ssid>, BSSID: 02:00:00:00:00:00, MAC: 02:00:00:00:00:00, IP: /10.0.2.16, Security type: 0, Supplicant state: COMPLETED, Wi-Fi standard: legacy, RSSI: -50, Link speed: 2Mbps, Tx Link speed: 2Mbps, Max Supported Tx Link speed: 11Mbps, Rx Link speed: 2Mbps, Max Supported Rx Link speed: 11Mbps, Frequency: 2447MHz, Net ID: -1, Metered hint: false, score: 60, isUsable: true, CarrierMerged: false, SubscriptionId: -1, IsPrimary: -1, Trusted: true, Restricted: false, Ephemeral: false, OEM paid: false, OEM private: false, OSU AP: false, FQDN: <none>, Provider friendly name: <none>, Requesting package name: <none><none>MLO Information: , Is TID-To-Link negotiation supported by the AP: false, AP MLD Address: <none>, AP MLO Link Id: <none>, AP MLO Affiliated links: <none>, Vendor Data: <none>> SignalStrength: -50 UnderlyingNetworks: Null]
+05-06 17:28:35.707  1411  1902 I BugleRcsEngine: Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=56 ]
+05-06 17:28:35.708  1232  1232 I KeyboardHeightUtil: KeyboardHeightUtil.getOemKeyboardHeightRatio():161 systemKeyboardHeightRatio:1.000000.
+05-06 17:28:35.708  1411  2247 I BugleRcsEngine: handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[e25610d7-b946]>Handler" thread_id=63 ]
+05-06 17:28:35.716  1232  1232 I AndroidIME: InputBundleManager.loadActiveInputBundleId():483 loadActiveInputBundleId: en-US, ime_english_united_states
+05-06 17:28:35.718  1232  1232 I AndroidIME: AbstractIme.onActivate():90 LatinIme.onActivate() : EditorInfo = EditorInfo{packageName=com.example.intenttest, inputType=20001, inputTypeString=Normal[MultiLine], enableLearning=true, autoCorrection=true, autoComplete=true, imeOptions=40000006, privateImeOptions=null, actionName=DONE, actionLabel=null, initialSelStart=0, initialSelEnd=0, initialCapsMode=0, label=null, fieldId=2131230892, fieldName=null, extras=Bundle[{androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true}], hintText=non-empty, hintLocales=[]}, IncognitoMode = false, DeviceLocked = false
+05-06 17:28:35.721  1411  2247 I BugleRcsEngine: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897] [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=63 ]
+05-06 17:28:35.724  1232  1232 I InputBundle: InputBundle.consumeEvent():949 Skip consuming an event as keyboard status is 0
+05-06 17:28:35.732  1232  1232 I Delight5Facilitator: Delight5Facilitator.initializeForIme():729 initializeForIme() : Locale = [en_US], layout = qwerty
+05-06 17:28:35.738   764   880 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda11@8aa8109
+05-06 17:28:35.739   532  1696 W InputManager-JNI: Input channel object '6135922 Splash Screen com.example.intenttest (client)' was disposed without first being removed with the input manager!
+05-06 17:28:35.802  1232  1232 I LatinIme: LatinIme.updateEnableInlineSuggestionsOnDecoderSideFlags():1256 inline flag updated to:false
+05-06 17:28:35.818  1073  2107 I FontLog : (REDACTED) Received query %s, URI %s
+05-06 17:28:35.818  1073  2107 I FontLog : (REDACTED) Query [%s] resolved to %s
+05-06 17:28:35.820  1232  1232 I LatinIme: LatinIme.updateEnableInlineSuggestionsOnDecoderSideFlags():1256 inline flag updated to:false
+05-06 17:28:35.821  1073  2107 I FontLog : (REDACTED) Fetch %s end status %s
+05-06 17:28:35.837  1073  2107 I FontLog : (REDACTED) Pulling font file for id = %d, cache size = %d
+05-06 17:28:35.853  1073  2107 I FontLog : (REDACTED) Pulling font file for id = %d, cache size = %d
+05-06 17:28:35.930  1232  1232 I InputBundle: InputBundle.consumeEvent():949 Skip consuming an event as keyboard status is 0
+05-06 17:28:35.931  1232  1232 I InputBundle: InputBundle.consumeEvent():949 Skip consuming an event as keyboard status is 0
+05-06 17:28:35.935  1232  1232 I KeyboardWrapper: KeyboardWrapper.activateKeyboard():562 activateKeyboard(): type=prime, status=0, imeDef=kyj{stringId=ime_english_united_states, language=en-US, languageTag=en-US, processedConditions={enable_number_row=false, device=phone}, className=com.google.android.libraries.inputmethod.ime.experiment.ExperimentImeWrapper, label=0, keyEventInterpreter=null, inlineComposing=true, autoCapital=true, announceAutoSelectedCandidate=true, statusIcon=0, primeKeyboardType=SOFT, indicatorIcon=0, indicatorLabel=US, displayAppCompletions=true, extraValues=kyb{#0x7f0b021c=TypedValue{t=0x3/d=0x0 "writing_helper_enable_by_word_revert=false"}, #0x7f0b0222=TypedValue{t=0x3/d=0x0 "com.google.android.apps.inputmethod.libs.latin5.LatinIme"}, #0x7f0b0223=TypedValue{t=0x3/d=0x0 "com.google.android.apps.inputmethod.libs.edittracker.EditTrackingImeWrapper"}, #0x7f0b0224=TypedValue{t=0x3/d=0x0 "com.google.android.apps.inputmethod.libs.latin5.LatinIme"}}, processors=lac@24bb347, unacceptableMetaKeys=4098, languageSpecificSettings=0, asciiCapable=true, alwaysShowSuggestions=false, useAsciiPasswordKeyboard=false, secondaryIme=null, keyboardGroupDef=kzl@1737911, phenotypeFlagId=0, localizationLanguageTag=null, supportsInlineSuggestion=true}
+05-06 17:28:35.935  1232  1232 I KeyboardManager: KeyboardManager.requestKeyboard():248 Creating keyboard prime, imeId=ime_english_united_states, cacheKey=theme_!gsf_!pgsans_!pgsf_!use_system_font_BORDER=true_FLAVOR_DPI=XXHDPI_KEYBOARD_WIDTH_CATEGORY=NORMAL_LIGHT_THEME=true_PHYSICAL_DIAGONAL=6.1297245_SCREEN_SHORTEST_WIDTH=411_SCREEN_SHORTEST_WIDTH_NO_SCALE=411_bottom4dp_enable_google_fonts_icons=true_enable_popup_on_keypress=true_keyboard_redesign_google_sans=true_noshadow_overlay_builtin_dynamic_color_light_base.binarypb:gm3-light-fffaf8ff-ff495d92-e193b79a50e130fc32bee4b104211b83_silkpopup_unify_function_key_color=true
+05-06 17:28:35.943  1232  1232 I KeyboardWrapper: KeyboardWrapper.onKeyboardReady():212 onKeyboardReady(): type=prime(prime), kb=com.google.android.apps.inputmethod.latin.keyboard.LatinPrimeKeyboard@1cef877
+05-06 17:28:35.943  1232  1232 I KeyboardWrapper: KeyboardWrapper.doActivateKeyboard():589 doActivateKeyboard(): prime
+05-06 17:28:35.948  6951  6951 D UiControllerImpl: Injecting string: "text to test"
+05-06 17:28:35.975  1232  1232 I KeyboardViewHelper: KeyboardViewHelper.getView():178 Get view with height ratio:1.000000
+05-06 17:28:35.994  1232  1232 I KeyboardHeightUtil: KeyboardHeightUtil.calculateMaxKeyboardBodyHeight():46 leave 281 height for app when ime window height:2211, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1814
+05-06 17:28:35.996  1232  1232 I GlobeKeyExtension: GlobeKeyExtension.getKeyboardInitialStates():131
+05-06 17:28:35.998  1232  1232 W Keyboard: Keyboard.getKeyboardViewHelper():597 null helper is returned: keyboardDef=kze{processedConditions={enable_more_candidates_view_for_multilingual=false, layout_9key_split=false, enable_secondary_symbols=false, language=en-US, deprecate_long_press_space_for_ime_picker=false, expressions=normal, enable_flick_symbols=false, variant=qwerty, device=phone, keyboard_mode=normal, show_secondary_digits=true, enable_preemptive_decode=true, rtl_layout=false}, globalConditions={global_theme_key=theme_!gsf_!pgsans_!pgsf_!use_system_font_BORDER=true_FLAVOR_DPI=XXHDPI_KEYBOARD_WIDTH_CATEGORY=NORMAL_LIGHT_THEME=true_PHYSICAL_DIAGONAL=6.1297245_SCREEN_SHORTEST_WIDTH=411_SCREEN_SHORTEST_WIDTH_NO_SCALE=411_bottom4dp_enable_google_fonts_icons=true_enable_popup_on_keypress=true_keyboard_redesign_google_sans=true_noshadow_overlay_builtin_dynamic_color_light_base.binarypb:gm3-light-fffaf8ff-ff495d92-e193b79a50e130fc32bee4b104211b83_silkpopup_unify_function_key_color=true, global_locale=en_US, global_density_dpi=420, global_orientation=1}, className=.latin.keyboard.LatinPrimeKeyboard, resourceIds=[#0x7f17065e, #0x7f1708dc], initialStates=0, keyboardViewDefs=[kzt{direction=null, id=#0x7f0b0166, isScalable=true, layoutId=#0x7f0e0346, type=BODY, touchable=true, defaultShow=true}, kzt{direction=null, id=#0x7f0b0166, isScalable=false, layoutId=#0x7f0e01db, type=FLOATING_CANDIDATES, touchable=false, defaultShow=false}, kzt{direction=LOCALE, id=#0x7f0b0166, isScalable=false, layoutId=#0x7f0e04da, type=HEADER, touchable=true, defaultShow=true}], persistentStates=0, persistentStatesPrefKey=null, popupBubbleLayoutId=#0x7f0e05ce, recentKeyLayoutId=0, recentKeyPopupLayoutId=0, recentKeyType=null, rememberRecentKey=NONE, sessionStates=17592186044419}, type=WIDGET, helpersCreated=[kkl@57329df, kkl@a44f62c, kkl@46668f5, null], context.getResources().getConfiguration(): {1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h914dp 420dpi nrml long port finger qwerty/v/v dpad/v winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 0 - 1080, 2400) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.8 fontWeightAdjustment=0}
+05-06 17:28:35.998  1232  1232 I KeyboardHeightUtil: KeyboardHeightUtil.calculateMaxKeyboardBodyHeight():46 leave 281 height for app when ime window height:2211, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1814
+05-06 17:28:36.004  1232  1232 I AndroidIME: InputBundleManager.startInput():361 startInput() with kzp[keyboardType=prime, payload=null]
+05-06 17:28:36.004  1232  1232 I GlobeKeyExtension: GlobeKeyExtension.onActivate():70
+05-06 17:28:36.013  1232  1232 I CrowdsourceExtension: CrowdsourceExtension.checkIfDefaultBrowserIsAllowed():109 Failed to get default browser. The default browser may be deactivated.
+05-06 17:28:36.015  1232  1232 I HardKeyTracker: HardKeyTracker.unregisterKeySequence():182 Unregister key sequence lsr{labelResId=2132020165, callback=cbb@af70ebb, lastModifier=2, keyCodes=[56], actions=[0]}
+05-06 17:28:36.015  1232  1232 I HardKeyTracker: HardKeyTracker.unregisterKeySequence():182 Unregister key sequence lsr{labelResId=2132020165, callback=cbb@7d1e616, lastModifier=0, keyCodes=[317], actions=[0]}
+05-06 17:28:36.015  1232  1232 I HardKeyTracker: HardKeyTracker.registerKeySequence():138 Register key sequence lsr{labelResId=2132020165, callback=cbb@421a8f7, lastModifier=2, keyCodes=[56], actions=[0]}
+05-06 17:28:36.015  1232  1232 I HardKeyTracker: HardKeyTracker.registerKeySequence():138 Register key sequence lsr{labelResId=2132020165, callback=cbb@b810282, lastModifier=0, keyCodes=[317], actions=[0]}
+05-06 17:28:36.018  1232  1232 I VoiceInputManagerWrapper: VoiceInputManagerWrapper.cancelShutdown():100 cancelShutdown()
+05-06 17:28:36.018  1232  1232 I VoiceInputManagerWrapper: VoiceInputManagerWrapper.syncLanguagePacks():112 syncLanguagePacks()
+05-06 17:28:36.019  1232  1232 I VoiceInputManager: VoiceInputManager.onKeyboardActivated():1023 onKeyboardActivated() [UD]
+05-06 17:28:36.019  1232  1232 I AccessoryInputModeManager: AccessoryInputModeManager.onModeStarted():322 Accessory input mode started: null
+05-06 17:28:36.020  1232  1232 I ProactiveUndoTriggerExtension: ProactiveUndoTriggerExtension.eventConsumer$lambda$0():125 kyp{intention=null, keyCode=-10160, DEACTIVATE_SUPPLEMENTARY_KEYBOARD, data=accessory_candidates_consumer}
+05-06 17:28:36.020  1232  1232 W SupplementaryKeyboardsWrapper: SupplementaryKeyboardsWrapper.deactivateKeyboard():160 keyboard accessory_candidates_consumer is not activated before!
+05-06 17:28:36.027  1232  4042 I SpeechFactory: SpeechRecognitionFactory.maybeScheduleAutoPackDownloadForFallback():161 maybeScheduleAutoPackDownloadForFallback()
+05-06 17:28:36.029   764   889 D EGL_emulation: app_time_stats: avg=59.12ms min=7.67ms max=753.93ms count=17
+05-06 17:28:36.059  1232  4042 I FallbackOnDeviceRecognitionProvider: FallbackOnDeviceRecognitionProvider.maybeScheduleAutoPackDownload():198 maybeScheduleAutoPackDownload() for language tag en-US
+05-06 17:28:36.068  1232  1232 I KeyboardModeUtils: KeyboardModeUtils.getKeyboardBottomOffset():437 inch: 0.000000 ydpi: 420.000000 adjustKeyboardBottomByDisplaySize: false currentDensityDpi: 420 defaultDensityDpi: 420 keyboardBottomToScreenPx: 0 keyboardBottomToNavBarPx: -126 navBarHeight: 126
+05-06 17:28:36.068  1232  1232 I KeyboardHeightUtil: KeyboardHeightUtil.calculateMaxKeyboardBodyHeight():46 leave 281 height for app when ime window height:2211, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1814
+05-06 17:28:36.068  1232  1232 I KeyboardHeightUtil: KeyboardHeightUtil.calculateMaxKeyboardBodyHeight():46 leave 281 height for app when ime window height:2211, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1814
+05-06 17:28:36.068  1232  1232 I KeyboardHeightUtil: KeyboardHeightUtil.calculateMaxKeyboardBodyHeight():46 leave 281 height for app when ime window height:2211, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1814
+05-06 17:28:36.068  1232  1232 I KeyboardHeightUtil: KeyboardHeightUtil.calculateMaxKeyboardBodyHeight():46 leave 281 height for app when ime window height:2211, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1814
+05-06 17:28:36.069  1232  1232 W ExtensionWrapper: ExtensionWrapper.setExtensionViewVisibility():801 interface koa is not activate
+05-06 17:28:36.072  1232  1232 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatus():100 repeatCheckTimes = 1, locked = false
+05-06 17:28:36.073  1232  1232 I HardKeyTracker: HardKeyTracker.unregisterKeySequence():182 Unregister key sequence lsr{labelResId=2132020169, callback=cbb@197a1ee, lastModifier=2, keyCodes=[48], actions=[0]}
+05-06 17:28:36.073  1232  1232 I HardKeyTracker: HardKeyTracker.registerKeySequence():138 Register key sequence lsr{labelResId=2132020169, callback=cbb@775cf45, lastModifier=2, keyCodes=[48], actions=[0]}
+05-06 17:28:36.076  1232  1232 I HardKeyTracker: HardKeyTracker.unregisterKeySequence():182 Unregister key sequence lsr{labelResId=2132020170, callback=cbb@5051cab, lastModifier=2, keyCodes=[32], actions=[0]}
+05-06 17:28:36.077  1232  1232 I HardKeyTracker: HardKeyTracker.registerKeySequence():138 Register key sequence lsr{labelResId=2132020170, callback=cbb@676ce54, lastModifier=2, keyCodes=[32], actions=[0]}
+05-06 17:28:36.077  1232  1232 I VoiceImeExtension: VoiceImeExtension.shouldStartVoiceInputAutomaticallyInCurrentInputBox():469 No private IME option set to start voice input.
+05-06 17:28:36.083  1232  1232 I ProactiveUndoTriggerExtension: ProactiveUndoTriggerExtension.eventConsumer$lambda$0():125 kyp{intention=DECODE, keyCode=48, T, data=t}
+05-06 17:28:36.083  1232  1232 I Delight5Decoder: Delight5DecoderWrapper.setKeyboardLayout():521 setKeyboardLayout()
+05-06 17:28:36.088  1232  1232 I ProactiveUndoTriggerExtension: ProactiveUndoTriggerExtension.eventConsumer$lambda$0():125 kyp{intention=null, keyCode=-10188, SET_KEYBOARD_LAYOUT, data=# qsn@d7525947}
+05-06 17:28:36.102  1232  1232 I KeyboardModeUtils: KeyboardModeUtils.getKeyboardBottomOffset():437 inch: 0.000000 ydpi: 420.000000 adjustKeyboardBottomByDisplaySize: false currentDensityDpi: 420 defaultDensityDpi: 420 keyboardBottomToScreenPx: 0 keyboardBottomToNavBarPx: -126 navBarHeight: 126
+05-06 17:28:36.104  1232  1232 I KeyboardHeightUtil: KeyboardHeightUtil.calculateMaxKeyboardBodyHeight():46 leave 281 height for app when ime window height:2211, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1814
+05-06 17:28:36.104  1232  1232 I KeyboardHeightUtil: KeyboardHeightUtil.calculateMaxKeyboardBodyHeight():46 leave 281 height for app when ime window height:2211, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1814
+05-06 17:28:36.104  1232  1232 I WindowMetricsNotification: WindowMetricsNotification.notifyWithWindow():166
+05-06 17:28:36.104  1232  1232 I WindowMetricsNotification: WindowMetricsNotification.notify():159 mub[bounds=Rect(0, 63 - 1080, 2400), insets=Rect(0, 0 - 0, 126), densityDpi=420, smallestScreenWidthDp=411, displayWidth=1080, displayHeight=2400, xdpi=420.0, ydpi=420.0, isTrustable=true, displayId=0]; DisplayMetrics{density=2.625, width=1080, height=2400, scaledDensity=2.625, xdpi=420.0, ydpi=420.0}
+05-06 17:28:36.143  1232  1232 I ProactiveUndoTriggerExtension: ProactiveUndoTriggerExtension.eventConsumer$lambda$0():125 kyp{intention=DECODE, keyCode=48, T, data=t}
+05-06 17:28:36.145  1232  1847 W native  : W0000 00:00:1746570516.143696    1847 user_feature_cache_jni.cc:125] Timeout happens, usually it indicates a task run too long, consider to run it asynchronously: GetSerializedDataTask
+05-06 17:28:36.148  1232  1232 I ProactiveUndoTriggerExtension: ProactiveUndoTriggerExtension.eventConsumer$lambda$0():125 kyp{intention=DECODE, keyCode=33, E, data=e}
+05-06 17:28:36.151  6951  6951 D InsetsController: show(ime(), fromIme=true)
+05-06 17:28:36.157  1232  1232 I GoogleInputMethodService: GoogleInputMethodService$1.onKeyboardViewShown():312 onKeyboardViewShown: keyboardType=prime, keyboardViewType=HEADER keyboardView=com.google.android.libraries.inputmethod.widgets.SoftKeyboardView{b41fe57 V.E...... ........ 0,0-1080,116}
+05-06 17:28:36.158  1232  1232 I KeyboardHeightUtil: KeyboardHeightUtil.calculateMaxKeyboardBodyHeight():46 leave 281 height for app when ime window height:2211, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1814
+05-06 17:28:36.163  1232  1232 I GoogleInputMethodService: GoogleInputMethodService$1.onKeyboardViewShown():312 onKeyboardViewShown: keyboardType=prime, keyboardViewType=BODY keyboardView=com.google.android.libraries.inputmethod.widgets.SoftKeyboardView{c0fa53b V.E...... ........ 0,0-1080,641}
+05-06 17:28:36.163  1232  1232 I KeyboardHeightUtil: KeyboardHeightUtil.calculateMaxKeyboardBodyHeight():46 leave 281 height for app when ime window height:2211, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1814
+05-06 17:28:36.164  1232  1232 I NewLanguagePromptExtension: NewLanguagePromptExtension$1.onKeyboardViewShown():96 Not show new language banner: no change in enabled input method entries
+05-06 17:28:36.165  1232  1232 I ProactiveUndoTriggerExtension: ProactiveUndoTriggerExtension.eventConsumer$lambda$0():125 kyp{intention=null, keyCode=-10044, UPDATE_KEYBOARD_LAYOUT, data=# qsn@2355f389}
+05-06 17:28:36.165  1232  1232 I ProactiveUndoTriggerExtension: ProactiveUndoTriggerExtension.eventConsumer$lambda$0():125 kyp{intention=null, keyCode=-10188, SET_KEYBOARD_LAYOUT, data=# qsn@e819072e}
+05-06 17:28:36.165  1232  1232 W InputContextProxy: InputContextProxy.applyClientDiffInternal():957 Ignore [FetchSuggestions] diff due to stale request: 658<661, inputStateId=456, lastInputStateId=458
+05-06 17:28:36.165  1232  1232 I ProactiveUndoTriggerExtension: ProactiveUndoTriggerExtension.eventConsumer$lambda$0():125 kyp{intention=null, keyCode=-10044, UPDATE_KEYBOARD_LAYOUT, data=# qsn@2355f389}
+05-06 17:28:36.165  1232  1232 I ProactiveUndoTriggerExtension: ProactiveUndoTriggerExtension.eventConsumer$lambda$0():125 kyp{intention=null, keyCode=-10188, SET_KEYBOARD_LAYOUT, data=# qsn@e819072e}
+05-06 17:28:36.166  1232  1232 I KeyboardModeUtils: KeyboardModeUtils.getKeyboardBottomOffset():437 inch: 0.000000 ydpi: 420.000000 adjustKeyboardBottomByDisplaySize: false currentDensityDpi: 420 defaultDensityDpi: 420 keyboardBottomToScreenPx: 0 keyboardBottomToNavBarPx: -126 navBarHeight: 126
+05-06 17:28:36.166  1232  1232 I KeyboardHeightUtil: KeyboardHeightUtil.calculateMaxKeyboardBodyHeight():46 leave 281 height for app when ime window height:2211, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1814
+05-06 17:28:36.166  1232  1232 I KeyboardHeightUtil: KeyboardHeightUtil.calculateMaxKeyboardBodyHeight():46 leave 281 height for app when ime window height:2211, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1814
+05-06 17:28:36.171  1232  1232 W AndroidSpellCheckerService: AndroidSpellCheckerService.initialize():73 initialize...
+05-06 17:28:36.171  1232  1232 I ShortcutsDataManager: ShortcutsDataManager.onContentChanged():72 onContentChanged()
+05-06 17:28:36.172  1232  1232 I ContactsDataManager: ContactsDataManager.onContentChanged():153 onContentChanged()
+05-06 17:28:36.172  1232  1232 W AndroidSpellCheckerService: AndroidSpellCheckerService.initialize():83 initialize...done
+05-06 17:28:36.174  1232  1232 W TooltipLifecycleManager: TooltipLifecycleManager.dismissTooltips():154 Tooltip with id spell_check_add_to_dictionary not found in tooltipManager.
+05-06 17:28:36.190  1232  4399 I AndroidSpellCheckerService: AndroidSpellCheckerService.createSession():139 com.google.android.keyboard.client.delight5.LanguageIdentifier@42e758f is created
+05-06 17:28:36.195  1232  1232 I ProactiveUndoTriggerExtension: ProactiveUndoTriggerExtension.eventConsumer$lambda$0():125 kyp{intention=DECODE, keyCode=33, E, data=e}
+05-06 17:28:36.198  1232  1232 I ProactiveUndoTriggerExtension: ProactiveUndoTriggerExtension.eventConsumer$lambda$0():125 kyp{intention=DECODE, keyCode=52, X, data=x}
+05-06 17:28:36.200  1462  1462 D BoundBrokerSvc: onBind: Intent { act=com.google.firebase.dynamiclinks.service.START pkg=com.google.android.gms }
+05-06 17:28:36.200  1462  1462 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.firebase.dynamiclinks.service.START pkg=com.google.android.gms }
+05-06 17:28:36.202  6951  6992 W InteractionJankMonitor: Initializing without READ_DEVICE_CONFIG permission. enabled=false, interval=1, missedFrameThreshold=3, frameTimeThreshold=64, package=com.example.intenttest
+05-06 17:28:36.212  1462  3518 W AbstractServiceBroker: calling package is not null : com.google.android.inputmethod.latin for service ids : [131] [CONTEXT service_id=259 ]
+05-06 17:28:36.219  6951  6992 D InteractionJankMonitor: Build configuration failed!
+05-06 17:28:36.219  6951  6992 D InteractionJankMonitor: java.lang.IllegalArgumentException: Must pass in a valid surface control if only instrument surface;
+05-06 17:28:36.219  6951  6992 D InteractionJankMonitor: 	at com.android.internal.jank.InteractionJankMonitor$Configuration.validate(InteractionJankMonitor.java:833)
+05-06 17:28:36.219  6951  6992 D InteractionJankMonitor: 	at com.android.internal.jank.InteractionJankMonitor$Configuration.<init>(InteractionJankMonitor.java:774)
+05-06 17:28:36.219  6951  6992 D InteractionJankMonitor: 	at com.android.internal.jank.InteractionJankMonitor$Configuration.<init>(Unknown Source:0)
+05-06 17:28:36.219  6951  6992 D InteractionJankMonitor: 	at com.android.internal.jank.InteractionJankMonitor$Configuration$Builder.build(InteractionJankMonitor.java:753)
+05-06 17:28:36.219  6951  6992 D InteractionJankMonitor: 	at com.android.internal.jank.InteractionJankMonitor.begin(InteractionJankMonitor.java:333)
+05-06 17:28:36.219  6951  6992 D InteractionJankMonitor: 	at android.view.inputmethod.ImeTracker$ImeJankTracker.onRequestAnimation(ImeTracker.java:852)
+05-06 17:28:36.219  6951  6992 D InteractionJankMonitor: 	at android.view.InsetsController$InternalAnimationControlListener$1.onAnimationStart(InsetsController.java:442)
+05-06 17:28:36.219  6951  6992 D InteractionJankMonitor: 	at android.animation.Animator$AnimatorListener.onAnimationStart(Animator.java:692)
+05-06 17:28:36.219  6951  6992 D InteractionJankMonitor: 	at android.animation.Animator$AnimatorCaller$$ExternalSyntheticLambda0.call(D8$$SyntheticClass:0)
+05-06 17:28:36.219  6951  6992 D InteractionJankMonitor: 	at android.animation.Animator.callOnList(Animator.java:666)
+05-06 17:28:36.219  6951  6992 D InteractionJankMonitor: 	at android.animation.Animator.notifyListeners(Animator.java:609)
+05-06 17:28:36.219  6951  6992 D InteractionJankMonitor: 	at android.animation.Animator.notifyStartListeners(Animator.java:626)
+05-06 17:28:36.219  6951  6992 D InteractionJankMonitor: 	at android.animation.ValueAnimator.startAnimation(ValueAnimator.java:1334)
+05-06 17:28:36.219  6951  6992 D InteractionJankMonitor: 	at android.animation.ValueAnimator.start(ValueAnimator.java:1149)
+05-06 17:28:36.219  6951  6992 D InteractionJankMonitor: 	at android.animation.ValueAnimator.start(ValueAnimator.java:1173)
+05-06 17:28:36.219  6951  6992 D InteractionJankMonitor: 	at android.view.InsetsController$InternalAnimationControlListener.onReady(InsetsController.java:461)
+05-06 17:28:36.219  6951  6992 D InteractionJankMonitor: 	at android.view.InsetsAnimationThreadControlRunner.lambda$new$0(InsetsAnimationThreadControlRunner.java:129)
+05-06 17:28:36.219  6951  6992 D InteractionJankMonitor: 	at android.view.InsetsAnimationThreadControlRunner.$r8$lambda$DLuG7Ht_vy5T5uYr29Rzhu2CZeY(Unknown Source:0)
+05-06 17:28:36.219  6951  6992 D InteractionJankMonitor: 	at android.view.InsetsAnimationThreadControlRunner$$ExternalSyntheticLambda2.run(D8$$SyntheticClass:0)
+05-06 17:28:36.219  6951  6992 D InteractionJankMonitor: 	at android.os.Handler.handleCallback(Handler.java:959)
+05-06 17:28:36.219  6951  6992 D InteractionJankMonitor: 	at android.os.Handler.dispatchMessage(Handler.java:100)
+05-06 17:28:36.219  6951  6992 D InteractionJankMonitor: 	at android.os.Looper.loopOnce(Looper.java:232)
+05-06 17:28:36.219  6951  6992 D InteractionJankMonitor: 	at android.os.Looper.loop(Looper.java:317)
+05-06 17:28:36.219  6951  6992 D InteractionJankMonitor: 	at android.os.HandlerThread.run(HandlerThread.java:85)
+05-06 17:28:36.220  1232  1232 I ProactiveUndoTriggerExtension: ProactiveUndoTriggerExtension.eventConsumer$lambda$0():125 kyp{intention=DECODE, keyCode=52, X, data=x}
+05-06 17:28:36.222  1232  1232 I ProactiveUndoTriggerExtension: ProactiveUndoTriggerExtension.eventConsumer$lambda$0():125 kyp{intention=DECODE, keyCode=48, T, data=t}
+05-06 17:28:36.227  1232  1232 I ProactiveUndoTriggerExtension: ProactiveUndoTriggerExtension.eventConsumer$lambda$0():125 kyp{intention=DECODE, keyCode=48, T, data=t}
+05-06 17:28:36.252  1232  1232 I ProactiveUndoTriggerExtension: ProactiveUndoTriggerExtension.eventConsumer$lambda$0():125 kyp{intention=DECODE, keyCode=62, SPACE, data= }
+05-06 17:28:36.259  1073  2107 W AbstractServiceBroker: calling package is not null : com.google.android.gms for service ids : [40] [CONTEXT service_id=259 ]
+05-06 17:28:36.262  1073  2107 W AbstractServiceBroker: calling package is not null : com.google.android.gms for service ids : [41] [CONTEXT service_id=259 ]
+05-06 17:28:36.293  1232  1232 W InputContextProxy: InputContextProxy.waitForDecoderResponse():1632 Timed out while waiting for suggestion fetch request.
+05-06 17:28:36.299  1232  1232 I ProactiveUndoTriggerExtension: ProactiveUndoTriggerExtension.eventConsumer$lambda$0():125 kyp{intention=DECODE, keyCode=62, SPACE, data= }
+05-06 17:28:36.300  1232  1232 I ProactiveUndoTriggerExtension: ProactiveUndoTriggerExtension.eventConsumer$lambda$0():125 kyp{intention=DECODE, keyCode=48, T, data=t}
+05-06 17:28:36.317  1232  1232 I ProactiveUndoTriggerExtension: ProactiveUndoTriggerExtension.eventConsumer$lambda$0():125 kyp{intention=DECODE, keyCode=48, T, data=t}
+05-06 17:28:36.319  1232  1232 I ProactiveUndoTriggerExtension: ProactiveUndoTriggerExtension.eventConsumer$lambda$0():125 kyp{intention=DECODE, keyCode=43, O, data=o}
+05-06 17:28:36.331  1232  1232 I ProactiveUndoTriggerExtension: ProactiveUndoTriggerExtension.eventConsumer$lambda$0():125 kyp{intention=DECODE, keyCode=43, O, data=o}
+05-06 17:28:36.334  1232  1232 I ProactiveUndoTriggerExtension: ProactiveUndoTriggerExtension.eventConsumer$lambda$0():125 kyp{intention=DECODE, keyCode=62, SPACE, data= }
+05-06 17:28:36.375  1232  1232 W InputContextProxy: InputContextProxy.waitForDecoderResponse():1632 Timed out while waiting for suggestion fetch request.
+05-06 17:28:36.380  1232  1847 I native  : I0000 00:00:1746570516.380552    1847 input-context-store.cc:268] Ignoring stale client request for FetchSuggestions
+05-06 17:28:36.399  1232  1232 I ProactiveUndoTriggerExtension: ProactiveUndoTriggerExtension.eventConsumer$lambda$0():125 kyp{intention=DECODE, keyCode=62, SPACE, data= }
+05-06 17:28:36.400  1232  1232 I ProactiveUndoTriggerExtension: ProactiveUndoTriggerExtension.eventConsumer$lambda$0():125 kyp{intention=DECODE, keyCode=48, T, data=t}
+05-06 17:28:36.413  1044  1517 D EGL_emulation: app_time_stats: avg=27.44ms min=0.51ms max=498.84ms count=39
+05-06 17:28:36.417  6951  6951 I ImeTracker: com.example.intenttest:82cccb62: onShown
+05-06 17:28:36.417  1232  1232 I ProactiveUndoTriggerExtension: ProactiveUndoTriggerExtension.eventConsumer$lambda$0():125 kyp{intention=DECODE, keyCode=48, T, data=t}
+05-06 17:28:36.421  1232  1232 I ProactiveUndoTriggerExtension: ProactiveUndoTriggerExtension.eventConsumer$lambda$0():125 kyp{intention=DECODE, keyCode=33, E, data=e}
+05-06 17:28:36.432  1232  1232 I ProactiveUndoTriggerExtension: ProactiveUndoTriggerExtension.eventConsumer$lambda$0():125 kyp{intention=DECODE, keyCode=33, E, data=e}
+05-06 17:28:36.434  1232  1232 I ProactiveUndoTriggerExtension: ProactiveUndoTriggerExtension.eventConsumer$lambda$0():125 kyp{intention=DECODE, keyCode=47, S, data=s}
+05-06 17:28:36.450  1232  1232 I ProactiveUndoTriggerExtension: ProactiveUndoTriggerExtension.eventConsumer$lambda$0():125 kyp{intention=DECODE, keyCode=47, S, data=s}
+05-06 17:28:36.451  1232  1232 I ProactiveUndoTriggerExtension: ProactiveUndoTriggerExtension.eventConsumer$lambda$0():125 kyp{intention=DECODE, keyCode=48, T, data=t}
+05-06 17:28:36.464  6951  6969 D EGL_emulation: app_time_stats: avg=42.43ms min=0.98ms max=264.58ms count=23
+05-06 17:28:36.466  1232  1232 I ProactiveUndoTriggerExtension: ProactiveUndoTriggerExtension.eventConsumer$lambda$0():125 kyp{intention=DECODE, keyCode=48, T, data=t}
+05-06 17:28:36.468  6951  6951 I ViewInteraction: Performing 'close keyboard' action on view view.getId() is <2131230892/com.example.intenttest:id/edt>
+05-06 17:28:36.468  6951  6951 D IdlingRegistry: Registering idling resources: [androidx.test.espresso.action.CloseKeyboardAction$CloseKeyboardIdlingResult@7238eb]
+05-06 17:28:36.469  6951  6951 I ImeTracker: com.example.intenttest:230e5ca8: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false
+05-06 17:28:36.470  1232  1232 I GoogleInputMethodService: GoogleInputMethodService.onFinishInputView():1524
+05-06 17:28:36.470  1232  1232 I GlobeKeyExtension: GlobeKeyExtension.onDeactivate():104
+05-06 17:28:36.470  1232  1232 I VoiceInputManagerWrapper: VoiceInputManagerWrapper.shutdown():122 shutdown()
+05-06 17:28:36.471  1232  1232 W TooltipLifecycleManager: TooltipLifecycleManager.dismissTooltips():154 Tooltip with id spell_check_add_to_dictionary not found in tooltipManager.
+05-06 17:28:36.471  1232  1232 I InputBundle: InputBundle.consumeEvent():949 Skip consuming an event as keyboard status is 0
+05-06 17:28:36.473  6951  6951 D InsetsController: hide(ime(), fromIme=true)
+05-06 17:28:36.473  1232  1232 I AndroidIME: AbstractIme.onDeactivate():203 LatinIme.onDeactivate()
+05-06 17:28:36.475  1232  1232 W TooltipLifecycleManager: TooltipLifecycleManager.dismissTooltips():154 Tooltip with id undo_access_point_promotion_banner not found in tooltipManager.
+05-06 17:28:36.483  1232  1847 I native  : I0000 00:00:1746570516.483519    1847 input-context-store.cc:191] Ignoring stale client request for OverrideDecodedCandidates
+05-06 17:28:36.484  1232  1847 I Delight5Decoder: Delight5DecoderWrapper.setKeyboardLayout():521 setKeyboardLayout()
+05-06 17:28:36.486  1232  1847 I Delight5Decoder: Delight5DecoderWrapper.setKeyboardLayout():521 setKeyboardLayout()
+05-06 17:28:36.486  1232  1232 I KeyboardModeUtils: KeyboardModeUtils.getKeyboardBottomOffset():437 inch: 0.000000 ydpi: 420.000000 adjustKeyboardBottomByDisplaySize: false currentDensityDpi: 420 defaultDensityDpi: 420 keyboardBottomToScreenPx: 0 keyboardBottomToNavBarPx: -126 navBarHeight: 126
+05-06 17:28:36.486  1232  1232 I KeyboardHeightUtil: KeyboardHeightUtil.calculateMaxKeyboardBodyHeight():46 leave 281 height for app when ime window height:2211, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1814
+05-06 17:28:36.486  1232  1232 I KeyboardHeightUtil: KeyboardHeightUtil.calculateMaxKeyboardBodyHeight():46 leave 281 height for app when ime window height:2211, header height:116 and isFullscreenMode:false, so the max keyboard body height is:1814
+05-06 17:28:36.490  1232  1847 W Delight5Decoder: Delight5DecoderWrapper.shouldAbandonMessage():2263 Detected old [FetchSuggestions] request in background: 682<683
+05-06 17:28:36.493  1232  1232 W InputContextProxy: InputContextProxy.applyClientDiffInternal():957 Ignore [FetchSuggestions] diff due to stale request: 660<683, inputStateId=0, lastInputStateId=469
+05-06 17:28:36.591  1232  1236 I putmethod.latin: Compiler allocated 5074KB to compile android.view.textservice.SentenceSuggestionsInfo[] gif.onGetSentenceSuggestionsMultiple(android.view.textservice.TextInfo[], int)
+05-06 17:28:36.696  6951  6951 I ImeTracker: com.example.intenttest:d7b95035: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT_ON_ANIMATION_STATE_CHANGED fromUser false
+05-06 17:28:36.696   532   638 I ImeTracker: com.example.intenttest:d7b95035: onCancelled at PHASE_SERVER_SHOULD_HIDE
+05-06 17:28:36.696  6951  6951 I ImeTracker: com.example.intenttest:230e5ca8: onHidden
+05-06 17:28:36.782  6951  6951 D IdlingRegistry: Unregistering idling resources: [androidx.test.espresso.action.CloseKeyboardAction$CloseKeyboardIdlingResult@7238eb]
+05-06 17:28:36.783  6951  6951 I ViewInteraction: Performing 'single click' action on view view.getId() is <2131231181/com.example.intenttest:id/toSecondBtn>
+05-06 17:28:36.832   532   549 V GrammaticalInflectionUtils: AttributionSource: android.content.AttributionSource@bad1ff13 does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+05-06 17:28:36.844   383   383 I BpBinder: onLastStrongRef automatically unlinking death recipients:
+05-06 17:28:36.852   372   602 D audioserver: logFgsApiBegin: FGS Logger Transaction failed, -129
+05-06 17:28:36.855   532   549 W AS.PlaybackActivityMon: No piid assigned for invalid/internal port id 15
+05-06 17:28:36.866  6951  6951 D LifecycleMonitor: Lifecycle status change: com.example.intenttest.MainActivity@49b6a84 in: PAUSED
+05-06 17:28:36.867  6951  6951 V ActivityScenario: Update currentActivityStage to PAUSED, currentActivity=com.example.intenttest.MainActivity@49b6a84
+05-06 17:28:36.906  6951  6955 I mple.intenttest: Compiler allocated 4206KB to compile void android.widget.TextView.<init>(android.content.Context, android.util.AttributeSet, int, int)
+05-06 17:28:36.942  6951  6951 D LifecycleMonitor: Lifecycle status change: com.example.intenttest.SecondActivity@c451889 in: PRE_ON_CREATE
+05-06 17:28:36.942  6951  6951 V ActivityScenario: Activity lifecycle changed event received but ignored because the intent does not match. startActivityIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.example.intenttest/.MainActivity }, activity.getIntent()=Intent { cmp=com.example.intenttest/.SecondActivity (has extras) }, activity=com.example.intenttest.SecondActivity@c451889
+05-06 17:28:36.956  6951  6951 D LifecycleMonitor: Lifecycle status change: com.example.intenttest.SecondActivity@c451889 in: CREATED
+05-06 17:28:36.956  6951  6951 V ActivityScenario: Activity lifecycle changed event received but ignored because the intent does not match. startActivityIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.example.intenttest/.MainActivity }, activity.getIntent()=Intent { cmp=com.example.intenttest/.SecondActivity (has extras) }, activity=com.example.intenttest.SecondActivity@c451889
+05-06 17:28:36.957  6951  6951 D LifecycleMonitor: Lifecycle status change: com.example.intenttest.SecondActivity@c451889 in: STARTED
+05-06 17:28:36.957  6951  6951 V ActivityScenario: Activity lifecycle changed event received but ignored because the intent does not match. startActivityIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.example.intenttest/.MainActivity }, activity.getIntent()=Intent { cmp=com.example.intenttest/.SecondActivity (has extras) }, activity=com.example.intenttest.SecondActivity@c451889
+05-06 17:28:36.958  6951  6951 D LifecycleMonitor: Lifecycle status change: com.example.intenttest.SecondActivity@c451889 in: RESUMED
+05-06 17:28:36.958  6951  6951 V ActivityScenario: Activity lifecycle changed event received but ignored because the intent does not match. startActivityIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.example.intenttest/.MainActivity }, activity.getIntent()=Intent { cmp=com.example.intenttest/.SecondActivity (has extras) }, activity=com.example.intenttest.SecondActivity@c451889
+05-06 17:28:36.990   532   553 I ActivityTaskManager: Displayed com.example.intenttest/.SecondActivity for user 0: +153ms
+05-06 17:28:37.098   372   510 D audioserver: logFgsApiEnd: FGS Logger Transaction failed, -129
+05-06 17:28:37.113   532   638 I ImeTracker: com.example.intenttest:cffbc1c4: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+05-06 17:28:37.113   532   638 I ImeTracker: com.example.intenttest:cffbc1c4: onCancelled at PHASE_SERVER_SHOULD_HIDE
+05-06 17:28:37.115  1232  1232 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():2043
+05-06 17:28:37.131  6951  6951 W RemoteInputConnectionImpl: requestCursorUpdates on inactive InputConnection
+05-06 17:28:37.134  1232  1232 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatus():100 repeatCheckTimes = 0, locked = false
+05-06 17:28:37.134  1232  1232 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=com.example.intenttest, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+05-06 17:28:37.135  1232  1232 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatus():100 repeatCheckTimes = 1, locked = false
+05-06 17:28:37.136  1232  1232 I ShortcutsDataManager: AbstractContentDataManager.startImportContentTask():243 startImportContentTask()
+05-06 17:28:37.136  1232  1850 I ShortcutsDataManager: AbstractContentDataManager$ImportContentTask.doInBackground():258 doInBackground()
+05-06 17:28:37.136  1232  1850 I PersonalDictionaryDataHandler: PersonalDictionaryDataHandler.beginProcess():114 LanguageTags = [en-US]
+05-06 17:28:37.177  1232  1850 I ShortcutsDataManager: AbstractContentDataManager.importRecords():349 importRecords() : Success : Count = 0
+05-06 17:28:37.183  1232  1850 I ShortcutsDataManager: AbstractContentDataManager.importContentData():298 importContentData() : Ending import process
+05-06 17:28:37.186  6951  6955 I mple.intenttest: Compiler allocated 5250KB to compile void android.view.ViewRootImpl.performTraversals()
+05-06 17:28:37.186  1232  1847 I Delight5Decoder: Delight5DecoderWrapper.unloadLanguageModel():957 unloadLanguageModel() : 4, version [n/a]
+05-06 17:28:37.192  1232  1850 I PersonalLanguageModelUpdater: PersonalLanguageModelUpdater$UpdateOperation.performInternal():165 run() : Added 0 words and 0 shortcuts
+05-06 17:28:37.192  1232  1850 I DynamicLanguageModelOperation: DynamicLanguageModelOperation.perform():43 perform() : 4 : dqh : Completed
+05-06 17:28:37.192  1232  1847 I Delight5Decoder: Delight5DecoderWrapper.loadLanguageModel():740 loadLanguageModel() : 4, version [n/a]
+05-06 17:28:37.192  1232  1847 I Delight5Decoder: Delight5DecoderWrapper.loadLanguageModel():785 Loaded dynamic LM 4.en
+05-06 17:28:37.193  1232  1232 I ShortcutsDataManager: AbstractContentDataManager$ImportContentTask.onPostExecute():269 onPostExecute() : Result = [2,0]
+05-06 17:28:37.193  1232  1232 I ShortcutsDataManager: ShortcutsDataManager.onImportFinished():82 onImportFinished() : Result = 2 : Count = 0
+05-06 17:28:37.212   532   674 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+05-06 17:28:37.214   532   674 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+05-06 17:28:37.214   532   674 D InetDiagMessage: Destroyed live tcp sockets for uids={10191} in 3ms
+05-06 17:28:37.214   532   674 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+05-06 17:28:37.214   532   674 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+05-06 17:28:37.214   532   674 D InetDiagMessage: Destroyed live tcp sockets for uids={20191} in 0ms
+05-06 17:28:37.216  1232  1232 W TooltipLifecycleManager: TooltipLifecycleManager.dismissTooltips():154 Tooltip with id undo_access_point_promotion_banner not found in tooltipManager.
+05-06 17:28:37.241  6951  6951 I ViewInteraction: Checking 'androidx.test.espresso.intent.Intents$2@6693595' assertion on view view.getRootView() to equal view
+05-06 17:28:37.242  6951  6951 I ViewInteraction: Performing 'single click' action on view view.getId() is <2131231180/com.example.intenttest:id/toMainBtn>
+05-06 17:28:37.285   372   602 D audioserver: logFgsApiBegin: FGS Logger Transaction failed, -129
+05-06 17:28:37.285   532  1369 W AS.PlaybackActivityMon: No piid assigned for invalid/internal port id 15
+05-06 17:28:37.290   532  1369 V GrammaticalInflectionUtils: AttributionSource: android.content.AttributionSource@bad1ff13 does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+05-06 17:28:37.299  6951  6951 D LifecycleMonitor: Lifecycle status change: com.example.intenttest.SecondActivity@c451889 in: PAUSED
+05-06 17:28:37.299  6951  6951 V ActivityScenario: Activity lifecycle changed event received but ignored because the intent does not match. startActivityIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.example.intenttest/.MainActivity }, activity.getIntent()=Intent { cmp=com.example.intenttest/.SecondActivity (has extras) }, activity=com.example.intenttest.SecondActivity@c451889
+05-06 17:28:37.301   372   510 D AudioFlinger: mixer(0xb400007b56a438e0) throttle end: throttle time(34)
+05-06 17:28:37.317  6951  6951 D LifecycleMonitor: Lifecycle status change: com.example.intenttest.MainActivity@95add68 in: PRE_ON_CREATE
+05-06 17:28:37.317  6951  6951 V ActivityScenario: Activity lifecycle changed event received but ignored because the intent does not match. startActivityIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.example.intenttest/.MainActivity }, activity.getIntent()=Intent { cmp=com.example.intenttest/.MainActivity }, activity=com.example.intenttest.MainActivity@95add68
+05-06 17:28:37.322  6951  6951 D LifecycleMonitor: Lifecycle status change: com.example.intenttest.MainActivity@95add68 in: CREATED
+05-06 17:28:37.322  6951  6951 V ActivityScenario: Activity lifecycle changed event received but ignored because the intent does not match. startActivityIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.example.intenttest/.MainActivity }, activity.getIntent()=Intent { cmp=com.example.intenttest/.MainActivity }, activity=com.example.intenttest.MainActivity@95add68
+05-06 17:28:37.323  6951  6951 D LifecycleMonitor: Lifecycle status change: com.example.intenttest.MainActivity@95add68 in: STARTED
+05-06 17:28:37.323  6951  6951 V ActivityScenario: Activity lifecycle changed event received but ignored because the intent does not match. startActivityIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.example.intenttest/.MainActivity }, activity.getIntent()=Intent { cmp=com.example.intenttest/.MainActivity }, activity=com.example.intenttest.MainActivity@95add68
+05-06 17:28:37.323  6951  6951 D LifecycleMonitor: Lifecycle status change: com.example.intenttest.MainActivity@95add68 in: RESUMED
+05-06 17:28:37.323  6951  6951 V ActivityScenario: Activity lifecycle changed event received but ignored because the intent does not match. startActivityIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.example.intenttest/.MainActivity }, activity.getIntent()=Intent { cmp=com.example.intenttest/.MainActivity }, activity=com.example.intenttest.MainActivity@95add68
+05-06 17:28:37.353   532   553 I ActivityTaskManager: Displayed com.example.intenttest/.MainActivity for user 0: +59ms
+05-06 17:28:37.396  6951  6951 D LifecycleMonitor: Lifecycle status change: com.example.intenttest.MainActivity@49b6a84 in: STOPPED
+05-06 17:28:37.396  6951  6951 V ActivityScenario: Update currentActivityStage to STOPPED, currentActivity=com.example.intenttest.MainActivity@49b6a84
+05-06 17:28:37.412  6951  6969 D HWUI    : endAllActiveAnimators on 0xb400007a118651f0 (RippleDrawable) with handle 0xb400007a9189f560
+05-06 17:28:37.480   532   638 I ImeTracker: com.example.intenttest:b4cc73ef: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+05-06 17:28:37.480   532   638 I ImeTracker: com.example.intenttest:b4cc73ef: onCancelled at PHASE_SERVER_SHOULD_HIDE
+05-06 17:28:37.480  1232  1232 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():2043
+05-06 17:28:37.481  1232  1232 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatus():100 repeatCheckTimes = 0, locked = false
+05-06 17:28:37.481  1232  1232 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=com.example.intenttest, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+05-06 17:28:37.482  1232  1232 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatus():100 repeatCheckTimes = 1, locked = false
+05-06 17:28:37.506   372   510 D audioserver: logFgsApiEnd: FGS Logger Transaction failed, -129
+05-06 17:28:37.680  6951  6951 I ViewInteraction: Checking 'androidx.test.espresso.intent.Intents$2@71c6e3c' assertion on view view.getRootView() to equal view
+05-06 17:28:37.685   532  1369 V GrammaticalInflectionUtils: AttributionSource: android.content.AttributionSource@95476169 does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+05-06 17:28:37.704   532   556 V GrammaticalInflectionUtils: AttributionSource: android.content.AttributionSource@95476169 does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+05-06 17:28:37.707  1044  1044 I TopTaskTracker: onTaskMovedToFront: (moved taskInfo to front) taskId=1370, baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.example.intenttest.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity }
+05-06 17:28:37.709  6951  6951 D LifecycleMonitor: Lifecycle status change: com.example.intenttest.MainActivity@95add68 in: PAUSED
+05-06 17:28:37.709  6951  6951 V ActivityScenario: Activity lifecycle changed event received but ignored because the intent does not match. startActivityIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.example.intenttest/.MainActivity }, activity.getIntent()=Intent { cmp=com.example.intenttest/.MainActivity }, activity=com.example.intenttest.MainActivity@95add68
+05-06 17:28:37.725   320   320 D Zygote  : Forked child process 7006
+05-06 17:28:37.736  7006  7006 I intenttest.test: Late-enabling -Xcheck:jni
+05-06 17:28:37.755  7006  7006 I intenttest.test: Using CollectorTypeCMC GC.
+05-06 17:28:37.758   391   407 I adbd    : jdwp connection from 7006
+05-06 17:28:37.784  6951  6951 D VRI[SecondActivity]: visibilityChanged oldVisibility=true newVisibility=false
+05-06 17:28:37.786   764   889 D EGL_emulation: app_time_stats: avg=439.08ms min=15.05ms max=1203.41ms count=4
+05-06 17:28:37.790  7006  7006 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+05-06 17:28:37.798  6951  6969 D HWUI    : endAllActiveAnimators on 0xb400007a11872660 (RippleDrawable) with handle 0xb400007a918a2ad0
+05-06 17:28:37.823  7006  7006 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
+05-06 17:28:37.827  7006  7006 D nativeloader: Configuring clns-7 for other apk /system/framework/android.test.mock.jar. target_sdk_version=33, uses_libraries=ALL, library_path=/data/app/~~v8j0yOE32sJN9DM75n0Qjw==/com.example.intenttest.test-mNI9z7YW6AKOJZaL6lnvBQ==/lib/arm64, permitted_path=/data:/mnt/expand:/data/user/0/com.example.intenttest.test
+05-06 17:28:37.831  7006  7006 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
+05-06 17:28:37.835  7006  7006 D nativeloader: Configuring clns-8 for other apk /system/framework/android.test.runner.jar. target_sdk_version=33, uses_libraries=ALL, library_path=/data/app/~~v8j0yOE32sJN9DM75n0Qjw==/com.example.intenttest.test-mNI9z7YW6AKOJZaL6lnvBQ==/lib/arm64, permitted_path=/data:/mnt/expand:/data/user/0/com.example.intenttest.test
+05-06 17:28:37.835  7006  7006 W ziparchive: Unable to open '/data/app/~~v8j0yOE32sJN9DM75n0Qjw==/com.example.intenttest.test-mNI9z7YW6AKOJZaL6lnvBQ==/base.dm': No such file or directory
+05-06 17:28:37.835  7006  7006 W ziparchive: Unable to open '/data/app/~~v8j0yOE32sJN9DM75n0Qjw==/com.example.intenttest.test-mNI9z7YW6AKOJZaL6lnvBQ==/base.dm': No such file or directory
+05-06 17:28:37.889  7006  7006 D nativeloader: Configuring clns-9 for other apk /data/app/~~v8j0yOE32sJN9DM75n0Qjw==/com.example.intenttest.test-mNI9z7YW6AKOJZaL6lnvBQ==/base.apk. target_sdk_version=33, uses_libraries=, library_path=/data/app/~~v8j0yOE32sJN9DM75n0Qjw==/com.example.intenttest.test-mNI9z7YW6AKOJZaL6lnvBQ==/lib/arm64, permitted_path=/data:/mnt/expand:/data/user/0/com.example.intenttest.test
+05-06 17:28:37.896  7006  7006 V GraphicsEnvironment: Currently set values for:
+05-06 17:28:37.896  7006  7006 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+05-06 17:28:37.896  7006  7006 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+05-06 17:28:37.896  7006  7006 V GraphicsEnvironment: Global.Settings values are invalid: number of packages: 0, number of values: 0
+05-06 17:28:37.896  7006  7006 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+05-06 17:28:37.947  1044  1517 D EGL_emulation: app_time_stats: avg=102.25ms min=13.56ms max=1134.51ms count=15
+05-06 17:28:37.976  7006  7006 W HWUI    : Unknown dataspace 0
+05-06 17:28:37.979  6951  6951 D LifecycleMonitor: Lifecycle status change: com.example.intenttest.MainActivity@49b6a84 in: DESTROYED
+05-06 17:28:37.979  6951  6951 V ActivityScenario: Update currentActivityStage to DESTROYED, currentActivity=null
+05-06 17:28:37.980  6951  6951 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda11@705cc04
+05-06 17:28:37.981  6951  6966 I TestRunner: finished: testLogin(com.example.intenttest.SystemTest)
