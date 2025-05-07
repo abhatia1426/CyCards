@@ -91,7 +91,7 @@ import java.util.List;
     private void fetchCurrentUserRank() {
 <span class="fc" id="L92">        SharedPreferences prefs = getSharedPreferences(&quot;UserPrefs&quot;, MODE_PRIVATE);</span>
 <span class="fc" id="L93">        String username = prefs.getString(&quot;USERNAME&quot;, &quot;&quot;);</span>
-<span class="fc bfc" id="L94" title="All 2 branches covered.">        if (username.isEmpty()) return;</span>
+<span class="pc bpc" id="L94" title="1 of 2 branches missed.">        if (username.isEmpty()) return;</span>
 
 <span class="fc" id="L96">        String url = RANK_URL_BASE + username;</span>
 

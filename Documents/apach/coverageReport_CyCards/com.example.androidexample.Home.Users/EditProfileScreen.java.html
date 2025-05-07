@@ -83,29 +83,29 @@ import android.graphics.Color;
         // Count how many badges are unlocked
 <span class="fc" id="L84">        int unlockedCount = 0;</span>
 <span class="fc bfc" id="L85" title="All 2 branches covered.">        for (int required : requiredWins) {</span>
-<span class="pc bpc" id="L86" title="1 of 2 branches missed.">            if (wins &gt;= required) unlockedCount++;</span>
+<span class="fc bfc" id="L86" title="All 2 branches covered.">            if (wins &gt;= required) unlockedCount++;</span>
         }
 
         // Validate badge
-<span class="pc bpc" id="L90" title="7 of 8 branches missed.">        if (wins == 0 || unlockedCount == 0 || badgeDrawable.equals(&quot;background_badges&quot;) || badgeName.equals(&quot;none&quot;)) {</span>
+<span class="pc bpc" id="L90" title="3 of 8 branches missed.">        if (wins == 0 || unlockedCount == 0 || badgeDrawable.equals(&quot;background_badges&quot;) || badgeName.equals(&quot;none&quot;)) {</span>
 <span class="fc" id="L91">            badgePreview.setImageDrawable(null);</span>
 <span class="fc" id="L92">            badgeName = &quot;none&quot;;</span>
 <span class="fc" id="L93">            badgeDrawable = &quot;background_badges&quot;;</span>
         } else {
-<span class="nc" id="L95">            boolean valid = false;</span>
-<span class="nc bnc" id="L96" title="All 2 branches missed.">            for (int i = 0; i &lt; unlockedCount; i++) {</span>
-<span class="nc bnc" id="L97" title="All 2 branches missed.">                if (badgeImageNames[i].equals(badgeDrawable)) {</span>
-<span class="nc" id="L98">                    badgeName = badgeLabels[i];</span>
-<span class="nc" id="L99">                    valid = true;</span>
-<span class="nc" id="L100">                    break;</span>
+<span class="fc" id="L95">            boolean valid = false;</span>
+<span class="pc bpc" id="L96" title="1 of 2 branches missed.">            for (int i = 0; i &lt; unlockedCount; i++) {</span>
+<span class="fc bfc" id="L97" title="All 2 branches covered.">                if (badgeImageNames[i].equals(badgeDrawable)) {</span>
+<span class="fc" id="L98">                    badgeName = badgeLabels[i];</span>
+<span class="fc" id="L99">                    valid = true;</span>
+<span class="fc" id="L100">                    break;</span>
                 }
             }
-<span class="nc bnc" id="L103" title="All 2 branches missed.">            if (!valid) {</span>
+<span class="pc bpc" id="L103" title="1 of 2 branches missed.">            if (!valid) {</span>
 <span class="nc" id="L104">                badgeDrawable = &quot;badge_1&quot;;</span>
 <span class="nc" id="L105">                badgeName = sharedPreferences.getString(&quot;CUSTOM_BADGE_NAME&quot;, &quot;ISU&quot;);</span>
             }
-<span class="nc" id="L107">            int badgeResId = getResources().getIdentifier(badgeDrawable, &quot;drawable&quot;, getPackageName());</span>
-<span class="nc" id="L108">            badgePreview.setImageResource(badgeResId);</span>
+<span class="fc" id="L107">            int badgeResId = getResources().getIdentifier(badgeDrawable, &quot;drawable&quot;, getPackageName());</span>
+<span class="fc" id="L108">            badgePreview.setImageResource(badgeResId);</span>
         }
 
 <span class="fc" id="L111">        badgeLabel.setText(&quot;Tap to change Badge&quot;);</span>
@@ -280,23 +280,32 @@ import android.graphics.Color;
 <span class="nc" id="L280">        JsonObjectRequest request = new JsonObjectRequest(Request.Method.PUT, putUrl, jsonBody,</span>
                 response -&gt; {
 <span class="nc" id="L282">                    Toast.makeText(this, &quot;Profile updated!&quot;, Toast.LENGTH_SHORT).show();</span>
-<span class="nc" id="L283">                    sharedPreferences.edit()</span>
-<span class="nc" id="L284">                            .putString(&quot;USERNAME&quot;, updatedUsername)</span>
-<span class="nc" id="L285">                            .putString(&quot;EMAIL&quot;, updatedEmail)</span>
-<span class="nc" id="L286">                            .putString(&quot;PASSWORD&quot;, updatedPassword)</span>
-<span class="nc" id="L287">                            .putString(&quot;PROFILE_IMAGE&quot;, selectedPfp)</span>
-<span class="nc" id="L288">                            .putString(&quot;CURRENT_BADGE_IMAGE&quot;, badgeDrawable)</span>
-<span class="nc" id="L289">                            .putString(&quot;CURRENT_BADGE_NAME&quot;, badgeName)</span>
-<span class="nc" id="L290">                            .putBoolean(&quot;NEEDS_REFRESH&quot;, true)</span>
-<span class="nc" id="L291">                            .apply();</span>
-<span class="nc" id="L292">                },</span>
+<span class="nc" id="L283">                    applySharedPreferences(updatedUsername, updatedEmail, updatedPassword, selectedPfp, badgeDrawable, badgeName);</span>
+<span class="nc" id="L284">                },</span>
                 error -&gt; {
-<span class="nc" id="L294">                    Log.e(&quot;PROFILE_ERROR&quot;, error.toString());</span>
-<span class="nc" id="L295">                    Toast.makeText(this, &quot;Failed to update&quot;, Toast.LENGTH_SHORT).show();</span>
-<span class="nc" id="L296">                });</span>
+<span class="nc" id="L286">                    Toast.makeText(this, &quot;Failed to update&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L287">                });</span>
 
-<span class="nc" id="L298">        Volley.newRequestQueue(this).add(request);</span>
-<span class="nc" id="L299">    }</span>
+<span class="nc" id="L289">        Volley.newRequestQueue(this).add(request);</span>
+<span class="nc" id="L290">    }</span>
+
+    public void applySharedPreferences(String username, String email, String password, String profileImage, String badgeImage, String badgeName) {
+<span class="fc" id="L293">        sharedPreferences.edit()</span>
+<span class="fc" id="L294">                .putString(&quot;USERNAME&quot;, username)</span>
+<span class="fc" id="L295">                .putString(&quot;EMAIL&quot;, email)</span>
+<span class="fc" id="L296">                .putString(&quot;PASSWORD&quot;, password)</span>
+<span class="fc" id="L297">                .putString(&quot;PROFILE_IMAGE&quot;, profileImage)</span>
+<span class="fc" id="L298">                .putString(&quot;CURRENT_BADGE_IMAGE&quot;, badgeImage)</span>
+<span class="fc" id="L299">                .putString(&quot;CURRENT_BADGE_NAME&quot;, badgeName)</span>
+<span class="fc" id="L300">                .putBoolean(&quot;NEEDS_REFRESH&quot;, true)</span>
+<span class="fc" id="L301">                .apply();</span>
+<span class="fc" id="L302">    }</span>
+
+
+
+
+
+
 }
 
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span>Generated by the Android Gradle plugin 8.8.2</div></body></html>

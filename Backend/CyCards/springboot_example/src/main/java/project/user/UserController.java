@@ -166,17 +166,37 @@ public class UserController {
         if (userOptional.isEmpty()) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("message", "User not found"));
         }
+
         User userToUpdate = userOptional.get();
-        if (updatedUserFromRequest.getUsername() != null) userToUpdate.setUsername(updatedUserFromRequest.getUsername());
-        if (updatedUserFromRequest.getEmail() != null) userToUpdate.setEmail(updatedUserFromRequest.getEmail());
+
+        if (updatedUserFromRequest.getUsername() != null) {
+            userToUpdate.setUsername(updatedUserFromRequest.getUsername());
+        }
+        if (updatedUserFromRequest.getEmail() != null) {
+            userToUpdate.setEmail(updatedUserFromRequest.getEmail());
+        }
         if (updatedUserFromRequest.getPassword() != null && !updatedUserFromRequest.getPassword().isEmpty()) {
             userToUpdate.setPassword(passwordEncoder.encode(updatedUserFromRequest.getPassword()));
         }
-        if (updatedUserFromRequest.getProfileImage() != null) userToUpdate.setProfileImage(updatedUserFromRequest.getProfileImage());
-        if (updatedUserFromRequest.getGamesWon() != null) userToUpdate.setGamesWon(updatedUserFromRequest.getGamesWon());
-        if (updatedUserFromRequest.getBadgeNumber() != null) userToUpdate.setBadgeNumber(updatedUserFromRequest.getBadgeNumber());
-        if (updatedUserFromRequest.getBadgeName() != null) userToUpdate.setBadgeName(updatedUserFromRequest.getBadgeName());
+        if (updatedUserFromRequest.getProfileImage() != null) {
+            userToUpdate.setProfileImage(updatedUserFromRequest.getProfileImage());
+        }
+        if (updatedUserFromRequest.getGamesWon() != null) {
+            userToUpdate.setGamesWon(updatedUserFromRequest.getGamesWon());
+        }
+        if (updatedUserFromRequest.getBadgeNumber() != null) {
+            userToUpdate.setBadgeNumber(updatedUserFromRequest.getBadgeNumber());
+        }
+        if (updatedUserFromRequest.getBadgeName() != null) {
+            userToUpdate.setBadgeName(updatedUserFromRequest.getBadgeName());
+        }
+        if (updatedUserFromRequest.isActive() != null) {
+            userToUpdate.setActive(updatedUserFromRequest.isActive());
+        }
+
+        // Preserve roles and other fields
         userRepository.save(userToUpdate);
+
         Map<String, Object> updatePayload = new HashMap<>();
         updatePayload.put("type", "USER_UPDATED");
         updatePayload.put("userId", userToUpdate.getId());
@@ -186,6 +206,7 @@ public class UserController {
         updatePayload.put("active", userToUpdate.isActive());
         updatePayload.put("badgeNumber", userToUpdate.getBadgeNumber());
         updatePayload.put("badgeName", userToUpdate.getBadgeName());
+
         try {
             String json = new ObjectMapper().writeValueAsString(updatePayload);
             UserUpdateServer.broadcastUpdate(json);
@@ -193,6 +214,7 @@ public class UserController {
         } catch (Exception e) {
             LOGGER.warn("Failed to send websocket update: {}", e.getMessage());
         }
+
         return ResponseEntity.ok(Map.of("message", "success"));
     }
 
@@ -202,14 +224,72 @@ public class UserController {
         if (userOptional.isEmpty()) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("message", "User not found"));
         }
+
         User userToDelete = userOptional.get();
-        if (userToDelete.getRoles() != null) {
+
+        // Prevent cascading deletes if roles are mapped with orphanRemoval = true
+        if (userToDelete.getRoles() != null && !userToDelete.getRoles().isEmpty()) {
             userToDelete.getRoles().clear();
             userRepository.save(userToDelete);
         }
-        userRepository.deleteById(id);
+
+        userRepository.delete(userToDelete);
+
         return ResponseEntity.ok(Map.of("message", "success"));
     }
+
+
+
+//    @PutMapping("/{id}")
+//    public ResponseEntity<?> updateUser(@PathVariable int id, @RequestBody User updatedUserFromRequest) {
+//        Optional<User> userOptional = userRepository.findById(id);
+//        if (userOptional.isEmpty()) {
+//            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("message", "User not found"));
+//        }
+//        User userToUpdate = userOptional.get();
+//        if (updatedUserFromRequest.getUsername() != null) userToUpdate.setUsername(updatedUserFromRequest.getUsername());
+//        if (updatedUserFromRequest.getEmail() != null) userToUpdate.setEmail(updatedUserFromRequest.getEmail());
+//        if (updatedUserFromRequest.getPassword() != null && !updatedUserFromRequest.getPassword().isEmpty()) {
+//            userToUpdate.setPassword(passwordEncoder.encode(updatedUserFromRequest.getPassword()));
+//        }
+//        if (updatedUserFromRequest.getProfileImage() != null) userToUpdate.setProfileImage(updatedUserFromRequest.getProfileImage());
+//        if (updatedUserFromRequest.getGamesWon() != null) userToUpdate.setGamesWon(updatedUserFromRequest.getGamesWon());
+//        if (updatedUserFromRequest.getBadgeNumber() != null) userToUpdate.setBadgeNumber(updatedUserFromRequest.getBadgeNumber());
+//        if (updatedUserFromRequest.getBadgeName() != null) userToUpdate.setBadgeName(updatedUserFromRequest.getBadgeName());
+//        userRepository.save(userToUpdate);
+//        Map<String, Object> updatePayload = new HashMap<>();
+//        updatePayload.put("type", "USER_UPDATED");
+//        updatePayload.put("userId", userToUpdate.getId());
+//        updatePayload.put("username", userToUpdate.getUsername());
+//        updatePayload.put("email", userToUpdate.getEmail());
+//        updatePayload.put("profileImage", userToUpdate.getProfileImage());
+//        updatePayload.put("active", userToUpdate.isActive());
+//        updatePayload.put("badgeNumber", userToUpdate.getBadgeNumber());
+//        updatePayload.put("badgeName", userToUpdate.getBadgeName());
+//        try {
+//            String json = new ObjectMapper().writeValueAsString(updatePayload);
+//            UserUpdateServer.broadcastUpdate(json);
+//            HomeScreenServer.sendUpdateToUser(userToUpdate.getUsername(), json);
+//        } catch (Exception e) {
+//            LOGGER.warn("Failed to send websocket update: {}", e.getMessage());
+//        }
+//        return ResponseEntity.ok(Map.of("message", "success"));
+//    }
+//
+//    @DeleteMapping("/{id}")
+//    public ResponseEntity<?> deleteUser(@PathVariable int id) {
+//        Optional<User> userOptional = userRepository.findById(id);
+//        if (userOptional.isEmpty()) {
+//            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("message", "User not found"));
+//        }
+//        User userToDelete = userOptional.get();
+//        if (userToDelete.getRoles() != null) {
+//            userToDelete.getRoles().clear();
+//            userRepository.save(userToDelete);
+//        }
+//        userRepository.deleteById(id);
+//        return ResponseEntity.ok(Map.of("message", "success"));
+//    }
 
     @GetMapping("/username/{username}")
     public ResponseEntity<?> getUserByUsername(@PathVariable String username) {
