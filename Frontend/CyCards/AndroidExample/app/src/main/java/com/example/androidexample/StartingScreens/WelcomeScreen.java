@@ -19,7 +19,7 @@ import com.example.androidexample.R;
 public class WelcomeScreen extends AppCompatActivity {
 
     private Button loginButton;
-    private TextView signupText;  // new clickable text view
+    private TextView signupText;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

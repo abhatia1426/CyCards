@@ -52,7 +52,6 @@ public class LobbyScreen extends AppCompatActivity implements WebSocketListener 
 
     // LINKS FOR TESTING //
     private static final String USERS_URL = "http://10.0.2.2:8080/api/users/username/";
-
     private static final String WS_URL = "ws://10.0.2.2:8080/lobby/";
 
     //---------------------- LINKS  ----------------------//
