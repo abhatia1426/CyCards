@@ -1,0 +1,34 @@
+android-build:
+  image: afirefly/android-ci:java17
+  stage: androidbuild
+  tags:
+    - imikebe_tag
+  before_script:
+    - export GRADLE_USER_HOME=`pwd`/.gradle
+    - chmod +x ./Frontend/CyCards/AndroidExample/gradlew
+  script:
+    - cd Frontend/CyCards/AndroidExample
+    - ./gradlew build
+  only:
+    refs:
+      - imikebe_CICD
+    changes:
+      - Frontend/**/*
+
+android-test:
+  image: afirefly/android-ci:java17
+  stage: androidtest
+  tags:
+    - imikebe_tag
+  before_script:
+    - export GRADLE_USER_HOME=`pwd`/.gradle
+    - chmod +x ./Frontend/CyCards/AndroidExample/gradlew
+  script:
+    - cd Frontend/CyCards/AndroidExample
+    - ./gradlew test
+  only:
+    refs:
+      - imikebe_CICD
+    changes:
+      - Frontend/**/*
+
