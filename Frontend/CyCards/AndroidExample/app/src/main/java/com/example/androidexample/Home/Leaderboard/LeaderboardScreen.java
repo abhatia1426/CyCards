@@ -43,13 +43,13 @@ public class LeaderboardScreen extends AppCompatActivity {
     //---------------------- LINKS  ----------------------//
 
 //     //LINKS TO USE ON MAIN //
-//     private static final String TOP5_URL = "http://coms-3090-044.class.las.iastate.edu:8080/api/users/leaderboard/top5";
-//     private static final String RANK_URL_BASE = "http://coms-3090-044.class.las.iastate.edu:8080/api/users/leaderboard/rank/";
+     private static final String TOP5_URL = "http://coms-3090-044.class.las.iastate.edu:8080/api/users/leaderboard/top5";
+     private static final String RANK_URL_BASE = "http://coms-3090-044.class.las.iastate.edu:8080/api/users/leaderboard/rank/";
 
 
     // LINKS FOR TESTING //
-    private static final String TOP5_URL = "http://10.0.2.2:8080/api/users/leaderboard/top5";
-    private static final String RANK_URL_BASE = "http://10.0.2.2:8080/api/users/leaderboard/rank/";
+//    private static final String TOP5_URL = "http://10.0.2.2:8080/api/users/leaderboard/top5";
+//    private static final String RANK_URL_BASE = "http://10.0.2.2:8080/api/users/leaderboard/rank/";
 
     //---------------------- LINKS  ----------------------//
 

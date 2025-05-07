@@ -42,7 +42,19 @@ public class EditProfileScreen extends AppCompatActivity {
     public String selectedPfp = "pfp_cy";
     public int userId;
 
-    private static final String USERS_URL = "http://10.0.2.2:8080/api/users";
+
+    //---------------------- LINKS  ----------------------//
+
+    //     //LINKS TO USE ON MAIN //
+    private static final String USERS_URL = "http://coms-3090-044.class.las.iastate.edu:8080/api/users";
+
+
+    // LINKS FOR TESTING //
+    //private static final String USERS_URL = "http://10.0.2.2:8080/api/users";
+
+    //---------------------- LINKS  ----------------------//
+
+
 
     private final int[] requiredWins = {1, 3, 5, 10, 15, 20, 25, 30, 40, 50};
     private final String[] badgeImageNames = {

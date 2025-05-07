@@ -57,10 +57,10 @@ public class BadgesScreen extends AppCompatActivity {
     //---------------------- LINKS  ----------------------//
 
 //     //LINKS TO USE ON MAIN //
-//     private static final String USER_URL_BASE = "http://coms-3090-044.class.las.iastate.edu:8080/api/users/username/";
+     private static final String USER_URL_BASE = "http://coms-3090-044.class.las.iastate.edu:8080/api/users/username/";
 
     // LINKS FOR TESTING //
-    private static final String USER_URL_BASE = "http://10.0.2.2:8080/api/users/username/";
+   // private static final String USER_URL_BASE = "http://10.0.2.2:8080/api/users/username/";
 
     //---------------------- LINKS  ----------------------//
 

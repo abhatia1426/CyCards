@@ -161,6 +161,8 @@ public class LoginScreen extends AppCompatActivity {
                             finish();
                         } catch (JSONException e) {
                             e.printStackTrace();
+                            Log.d("Login test", "Raw JSON: " + response.toString());
+
                             Toast.makeText(LoginScreen.this, "Error parsing user data.", Toast.LENGTH_SHORT).show();
                         }
                     },

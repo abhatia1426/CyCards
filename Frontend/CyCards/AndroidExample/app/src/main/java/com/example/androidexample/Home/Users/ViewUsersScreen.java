@@ -45,8 +45,21 @@ public class ViewUsersScreen extends AppCompatActivity {
     private String badgeName;
 
 
-    private static final String USERS_URL = "http://10.0.2.2:8080/api/users";
-    private static final String WS_URL = "ws://10.0.2.2:8080/user-updates";
+    //---------------------- LINKS  ----------------------//
+
+    //     //LINKS TO USE ON MAIN //
+    private static final String USERS_URL = "http://coms-3090-044.class.las.iastate.edu:8080/api/users";
+    private static final String WS_URL = "http://coms-3090-044.class.las.iastate.edu:8080/user-updates";
+
+
+    // LINKS FOR TESTING //
+//    private static final String USERS_URL = "http://10.0.2.2:8080/api/users";
+//    private static final String WS_URL = "ws://10.0.2.2:8080/user-updates";
+
+    //---------------------- LINKS  ----------------------//
+
+
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

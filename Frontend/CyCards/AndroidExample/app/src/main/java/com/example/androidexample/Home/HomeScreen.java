@@ -210,7 +210,8 @@ public class HomeScreen extends AppCompatActivity {
         WebSocketManager_AdminUpdates.getInstance().connectWebSocket(WS_URL);
 
         createlobbyButton.setOnClickListener(v -> { //TODO: Edited for testing, change back
-            Intent intent = new Intent(this, GameScreen.class);
+//            Intent intent = new Intent(this, GameScreen.class);
+            Intent intent = new Intent(this, LobbyScreen.class);
             intent.putExtra("USERNAME", finalUsername);
             startActivity(intent);
         });

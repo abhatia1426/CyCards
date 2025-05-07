@@ -61,15 +61,15 @@ public class AdminScreen extends AppCompatActivity implements UserAdapter.OnUser
     //---------------------- LINKS  ----------------------//
 
 //     //LINKS TO USE ON MAIN //
-//     private static final String USERS_URL = "http://coms-3090-044.class.las.iastate.edu:8080/api/users";
-//     private static final String SIGNUP_USER_URL = "http://coms-3090-044.class.las.iastate.edu:8080/api/users/register"
-//     private static final String WS_URL = "ws://coms-3090-044.class.las.iastate.edu:8080/user-updates";
+     private static final String USERS_URL = "http://coms-3090-044.class.las.iastate.edu:8080/api/users";
+     private static final String SIGNUP_USER_URL = "http://coms-3090-044.class.las.iastate.edu:8080/api/users/register";
+     private static final String WS_URL = "ws://coms-3090-044.class.las.iastate.edu:8080/user-updates";
 
 
     // LINKS FOR TESTING //
-    private static final String USERS_URL = "http://10.0.2.2:8080/api/users";
-    private static final String SIGNUP_USER_URL = "http://10.0.2.2:8080/api/users/register"; ;
-    private static final String WS_URL = "ws://10.0.2.2:8080/user-updates";
+//    private static final String USERS_URL = "http://10.0.2.2:8080/api/users";
+//    private static final String SIGNUP_USER_URL = "http://10.0.2.2:8080/api/users/register"; ;
+//    private static final String WS_URL = "ws://10.0.2.2:8080/user-updates";
 
     //---------------------- LINKS  ----------------------//
 
