@@ -41,6 +41,7 @@ public class SecurityConfig {
                                 AntPathRequestMatcher.antMatcher("/images/**"),
                                 AntPathRequestMatcher.antMatcher("/favicon.ico")
                         ).permitAll()
+                        .requestMatchers("/api/users/**").permitAll()
                         .requestMatchers("/api/users", "/api/users/").permitAll()
                         .requestMatchers("/api/users/register", "/api/users/login").permitAll()
                         .requestMatchers("/api/cards/create-deck").permitAll()
