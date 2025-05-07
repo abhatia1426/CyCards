@@ -1,7 +1,5 @@
-package project.PlayerHands;
+package project.PlayerHands.Player3Hands;
 import jakarta.persistence.*;
-
-import project.card.Card;
 
 import project.Game.PlayerCard;
 

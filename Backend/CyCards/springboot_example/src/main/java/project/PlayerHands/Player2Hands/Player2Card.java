@@ -1,7 +1,5 @@
-package project.PlayerHands;
+package project.PlayerHands.Player2Hands;
 import jakarta.persistence.*;
-
-import project.card.Card;
 
 import project.Game.PlayerCard;
 
@@ -11,7 +9,7 @@ import project.Game.PlayerCard;
 public class Player2Card extends PlayerCard {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.TABLE)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
 

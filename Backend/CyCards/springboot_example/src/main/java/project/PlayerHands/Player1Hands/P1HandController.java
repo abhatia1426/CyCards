@@ -1,45 +1,42 @@
-package project.PlayerHands;
+package project.PlayerHands.Player1Hands;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
-import project.card.CardColor;
-import project.card.CardType;
 
 import java.util.List;
 import java.util.logging.Logger;
 
 
 @RestController
-@RequestMapping("/api/p2hand")
-public class P2HandController {
+@RequestMapping("/api/p1hand")
+public class P1HandController {
 
-    private static final Logger LOGGER = Logger.getLogger(P2HandController.class.getName());
-
-    @Autowired
-    private P2HandRepository p2HandRepository;
+    private static final Logger LOGGER = Logger.getLogger(P1HandController.class.getName());
 
     @Autowired
-    private P2HandService p2HandService;
+    private P1HandRepository p1HandRepository;
+
+    @Autowired
+    private P1HandService p1HandService;
 
     @PersistenceContext
     private EntityManager entityManager;
 
     // GET: Fetch all cards
     @GetMapping
-    public List<Player2Card> getAllCards() {
+    public List<Player1Card> getAllCards() {
         LOGGER.info("Fetching all cards");
-        return p2HandRepository.findAll();
+        return p1HandRepository.findAll();
     }
 
     // GET: Fetch a card by ID
     @GetMapping("/{id}")
     public ResponseEntity<?> getCardById(@PathVariable Long id) {
         LOGGER.info("Fetching card with ID: " + id);
-        Player2Card card = p2HandRepository.findById(id).orElse(null);
+        Player1Card card = p1HandRepository.findById(id).orElse(null);
         if (card == null) {
             LOGGER.warning("Card with ID " + id + " not found");
             return ResponseEntity.badRequest().body("{\"message\":\"Card not found\"}");
@@ -49,22 +46,22 @@ public class P2HandController {
 
     // POST: Create a new card
     @PostMapping
-    public ResponseEntity<?> createCard(@RequestBody Player2Card card) {
+    public ResponseEntity<?> createCard(@RequestBody Player1Card card) {
         LOGGER.info("Creating new card: " + card);
         if (card == null || card.getType() == null || card.getValue() == null) {
             LOGGER.warning("Invalid card data");
             return ResponseEntity.badRequest().body("{\"message\":\"Invalid card data\"}");
         }
-        Player2Card savedCard = p2HandRepository.save(card);
+        Player1Card savedCard = p1HandRepository.save(card);
         LOGGER.info("Card created with ID: " + savedCard.getId());
         return ResponseEntity.ok("{\"message\":\"success\", \"id\":" + savedCard.getId() + "}");
     }
 
     // PUT: Update a card by ID
     @PutMapping("/{id}")
-    public ResponseEntity<?> updateCard(@PathVariable Long id, @RequestBody Player2CardUpdateRequest updateRequest) {
+    public ResponseEntity<?> updateCard(@PathVariable Long id, @RequestBody Player1CardUpdateRequest updateRequest) {
         LOGGER.info("Updating card with ID: " + id);
-        Player2Card existingCard = p2HandRepository.findById(id).orElse(null);
+        Player1Card existingCard = p1HandRepository.findById(id).orElse(null);
         if (existingCard == null) {
             LOGGER.warning("Card with ID " + id + " not found");
             return ResponseEntity.badRequest().body("{\"message\":\"Card not found\"}");
@@ -82,7 +79,7 @@ public class P2HandController {
             if (updateRequest.getValue() != null && !updateRequest.getValue().trim().isEmpty()) {
                 existingCard.setValue(updateRequest.getValue());
             }
-            p2HandRepository.save(existingCard);
+            p1HandRepository.save(existingCard);
             LOGGER.info("Card with ID " + id + " updated successfully");
             return ResponseEntity.ok("{\"message\":\"success\"}");
         } catch (Exception e) {
@@ -95,19 +92,19 @@ public class P2HandController {
     @DeleteMapping("/{id}")
     public ResponseEntity<?> deleteCard(@PathVariable Long id) {
         LOGGER.info("Deleting card with ID: " + id);
-        Player2Card card = p2HandRepository.findById(id).orElse(null);
+        Player1Card card = p1HandRepository.findById(id).orElse(null);
         if (card == null) {
             LOGGER.warning("Card with ID " + id + " not found");
             return ResponseEntity.badRequest().body("{\"message\":\"Card not found\"}");
         }
-        p2HandRepository.deleteById(id);
+        p1HandRepository.deleteById(id);
         LOGGER.info("Card with ID " + id + " deleted successfully");
         return ResponseEntity.ok("{\"message\":\"success\"}");
     }
 }
 
 // DTO for updating cards
-class Player2CardUpdateRequest {
+class Player1CardUpdateRequest {
     private String type;
     private String color;
     private String value;
